@@ -211,6 +211,25 @@ const ok = (cond, msg) => { if (cond) passed.push(msg); else problems.push(msg);
       const ovp = async (sel, label) => { await sleep(900); const r = await screen.evaluate(sel => { const cs = [...document.querySelectorAll(sel)].map(c => c.getBoundingClientRect()); let ov = 0; for (let i = 0; i < cs.length; i++) for (let j = i + 1; j < cs.length; j++) { const a = cs[i], b = cs[j], w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); if (w > 14 && h > 14) ov++; } return { n: cs.length, ov }; }, sel); ok(r.n > 0 && r.ov === 0, label + ' sin solapes (' + r.n + ' elementos, ' + r.ov + ' solapes)'); };
       await ovp('.cork .piece', 'Tablon lleno');
       { const sc = await screen.evaluate(() => { const m = /scale\(([\d.]+)\)/.exec(document.querySelector('.cork .grid').style.transform || ''); return m ? +m[1] : 1; }); console.log('  (escala del tablon con todo: ' + sc.toFixed(2) + ')'); ok(sc >= 0.55, 'Tablon lleno: las piezas siguen siendo legibles (escala ' + sc.toFixed(2) + ')'); }
+      // Mando con muchas pruebas: filtros y busqueda
+      await mc('[data-tab="tablon"]'); await sleep(500);
+      ok(await mando.locator('.piece-row').count() === n, `Movil: el tablon lista las ${n} pruebas`);
+      ok(await mando.locator('.chip').count() >= 4, 'Movil: hay filtros por tipo');
+      const kindChip = mando.locator('.chip:not([data-filter=all]):not([data-filter=new])').nth(0); const before = await mando.locator('.piece-row').count();
+      await kindChip.click(); await sleep(300);
+      const after = await mando.locator('.piece-row').count();
+      ok(after > 0 && after < before, `Movil: filtrar por tipo reduce la lista (${before} a ${after})`);
+      await mando.locator('.chip', { hasText: 'Todas' }).click(); await sleep(200);
+      const firstTitle = await mando.locator('.piece-row h4').nth(3).innerText();
+      await mando.fill('#q', firstTitle.slice(0, 6)); await sleep(300);
+      const found = await mando.locator('.piece-row').count();
+      ok(found >= 1 && found < n, `Movil: la busqueda acota la lista (${found})`);
+      ok(await mando.evaluate(() => document.activeElement && document.activeElement.id === 'q'), 'Movil: el cuadro de busqueda mantiene el foco al escribir');
+      await mando.fill('#q', 'zzzz'); await sleep(250); ok(await mando.locator('.piece-row').count() === 0, 'Movil: busqueda sin resultados');
+      await mando.fill('#q', ''); await sleep(250);
+      await mc('[data-tab="gente"]'); await mc('[data-suspect="' + full.suspects[0].id + '"]'); await mc('text=Presentar una prueba'); await sleep(300);
+      ok(await mando.locator('.chip').count() >= 4 && await mando.locator('button[data-present]').count() === n, 'Movil: la lista de presentar pruebas tambien tiene filtros');
+      await mc('text=Presentar una prueba'); await sleep(200);
       for (const sus of full.suspects) {
         await act({ type: 'set_view', view: 'sospechosos', id: sus.id }); await act({ type: 'set_ui', presenting: true }); await sleep(400);
         await fits('presentar prueba ' + sus.id);

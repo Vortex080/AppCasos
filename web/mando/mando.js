@@ -3,7 +3,7 @@
   const { API, live, esc, icon, planoSvg, thumbSvg, KIND_LABEL } = UI;
   const app = document.getElementById('app'), modal = document.getElementById('modal');
   let caso = null, activeId = null, st = null, cases = [];
-  const ui = { tab: 'caso', room: null, suspect: null, file: null, result: null, presentOpen: false, confirmReset: false };
+  const ui = { filter: 'all', q: '', seenCount: 0, tab: 'caso', room: null, suspect: null, file: null, result: null, presentOpen: false, confirmReset: false };
 
   const NAV = [['caso', 'doc', 'Caso'], ['plano', 'map', 'Plano'], ['tablon', 'pin', 'Tablón'], ['gente', 'person', 'Gente'], ['archivos', 'folder', 'Archivos'], ['acusar', 'scale', 'Acusar']];
 
@@ -53,12 +53,31 @@
       ${room.objects.map((o, i) => `<div class="card row"><div class="grow"><h4>${i + 1}. ${esc(o.name)}</h4><span class="tag ${st.examined.includes(o.id) ? 'ok' : ''}">${st.examined.includes(o.id) ? 'EXAMINADO' : 'SIN EXAMINAR'}</span></div><button class="btn sm gold" data-examine="${o.id}">Examinar</button></div>`).join('')}</div>`;
   }
 
+  // ---- filtros de pruebas (tablon y presentar): evitan la lista interminable ----
+  const norm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const kindIcon = k => (k === 'document' || k === 'letter' || k === 'clipping') ? 'doc' : k === 'photo' ? 'lens' : k === 'evidence' ? 'key' : 'pin';
+  function filtered() {
+    const all = st.cluesData.map((c, i) => ({ ...c, idx: i, isNew: i >= ui.seenCount })).reverse(); // mas recientes primero
+    if (ui.filter === 'new' && !all.some(c => c.isNew)) ui.filter = 'all';
+    const q = norm(ui.q);
+    const list = all.filter(c => (ui.filter === 'all' || (ui.filter === 'new' ? c.isNew : c.kind === ui.filter || (!c.kind && ui.filter === 'note'))) && (!q || norm(c.title + ' ' + (KIND_LABEL[c.kind] || '')).includes(q)));
+    return { all, list };
+  }
+  function filterBar(all) {
+    const kinds = Object.keys(KIND_LABEL).filter(k => all.some(c => (c.kind || 'note') === k));
+    const newN = all.filter(c => c.isNew).length;
+    const chip = (id, label, n) => `<button class="chip ${ui.filter === id ? 'on' : ''}" data-filter="${id}">${label} <b>${n}</b></button>`;
+    return `<input id="q" class="search" type="search" placeholder="Buscar pista…" value="${esc(ui.q)}" autocomplete="off" autocapitalize="off">
+      <div class="chips">${chip('all', 'Todas', all.length)}${newN ? chip('new', 'Nuevas', newN) : ''}${kinds.map(k => chip(k, KIND_LABEL[k] + 's', all.filter(c => (c.kind || 'note') === k).length)).join('')}</div>`;
+  }
   function tTablon() {
     const openId = st.view.name === 'tablon' ? st.view.id : null;
     const cl = st.cluesData, i = cl.findIndex(c => c.id === openId);
-    return `<div class="pad"><h2 class="t">Tablón</h2><p class="sub">Toca una pieza para verla en grande en el proyector.</p>
-      ${openId ? `<div class="card"><h4>En pantalla: ${esc(cl[i].title)}</h4><div class="row"><button class="btn sm ghost" data-piece="${cl[(i - 1 + cl.length) % cl.length].id}">← Anterior</button><button class="btn sm ghost" data-piece="${cl[(i + 1) % cl.length].id}">Siguiente →</button><button class="btn sm red" data-act='{"type":"close_piece"}'>Cerrar</button></div></div>` : ''}
-      ${cl.length ? cl.map(c => `<div class="card row" data-piece="${c.id}" style="cursor:pointer"><div>${icon(c.kind === 'document' || c.kind === 'letter' || c.kind === 'clipping' ? 'doc' : c.kind === 'photo' ? 'lens' : c.kind === 'evidence' ? 'key' : 'pin', 30, '#2b2118')}</div><div class="grow"><h4>${esc(c.title)}</h4><span class="tag">${esc((KIND_LABEL[c.kind] || 'NOTA').toUpperCase())}</span></div></div>`).join('') : '<p class="sub">Aún no hay pistas. Examinad salas e interrogad.</p>'}</div>`;
+    const { all, list } = filtered();
+    const nav = list.length ? list.map(c => c.id) : cl.map(c => c.id), pos = nav.indexOf(openId);
+    return `<div class="pad"><h2 class="t">Tablón <span class="cnt">${cl.length}</span></h2><p class="sub">Toca una pieza para verla en grande en el proyector.</p>
+      ${openId ? `<div class="card"><h4>En pantalla: ${esc(cl[i].title)}</h4><div class="row"><button class="btn sm ghost" data-piece="${nav[(pos - 1 + nav.length) % nav.length]}">← Anterior</button><button class="btn sm ghost" data-piece="${nav[(pos + 1) % nav.length]}">Siguiente →</button><button class="btn sm red" data-act='{"type":"close_piece"}'>Cerrar</button></div></div>` : ''}
+      ${cl.length ? filterBar(all) + (list.length ? list.map(c => `<div class="card row piece-row" data-piece="${c.id}">${icon(kindIcon(c.kind), 28, '#2b2118')}<div class="grow"><h4>${esc(c.title)}</h4><span class="tag">${esc((KIND_LABEL[c.kind] || 'Nota').toUpperCase())}</span></div>${c.isNew ? '<span class="newtag">NUEVA</span>' : ''}</div>`).join('') : '<p class="sub">Ninguna pista coincide.</p>') : '<p class="sub">Aún no hay pistas. Examinad salas e interrogad.</p>'}</div>`;
   }
 
   function tGente() {
@@ -70,7 +89,7 @@
       ${last ? `<div class="res"><b>${last.type === 'ask' ? 'RESPUESTA' : 'REACCIÓN'}</b>${esc(last.type === 'ask' ? last.answer : last.text)}</div>` : ''}${ui.result && ui.result.error ? resBox() : ''}
       ${caso.interrogation_rounds.map(r => { const open = unlockedRounds.includes(r.id), qs = s.questions.filter(q => q.round === r.id); return `<div class="tag" style="margin:14px 0 4px">${esc(r.name.toUpperCase())}${open ? '' : ' · BLOQUEADA'}</div>${qs.map(q => `<button class="q ${st.asked.includes(q.id) ? 'done' : ''}" ${open ? `data-ask="${q.id}"` : 'disabled'}>${st.asked.includes(q.id) ? '✓ ' : ''}${esc(q.text)}</button>`).join('')}`; }).join('')}
       <div class="sep"></div><button class="btn gold" data-ui='{"presentOpen":${!ui.presentOpen}}'>Presentar una prueba</button>
-      ${ui.presentOpen ? (st.cluesData.length ? st.cluesData.map(c => `<button class="q" data-present="${c.id}">${esc(c.title)}</button>`).join('') : '<p class="sub">Aún no tenéis pistas.</p>') : ''}</div>`;
+      ${ui.presentOpen ? (st.cluesData.length ? (() => { const f = filtered(); return filterBar(f.all) + (f.list.length ? f.list.map(c => `<button class="q" data-present="${c.id}">${esc(c.title)}</button>`).join('') : '<p class="sub">Ninguna pista coincide.</p>'); })() : '<p class="sub">Aún no tenéis pistas.</p>') : ''}</div>`;
   }
 
   function tArchivos() {
@@ -116,22 +135,25 @@
   function paint(html) {
     if (html === lastHtml) return;
     const key = ui.tab + '|' + ui.room + '|' + ui.suspect + '|' + ui.file + '|' + (st ? st.finished : '') + '|' + (st ? st.view.name === 'tablon' && st.view.id : '') + '|' + !!ui.presentOpen + '|' + (st ? st.accusation.answers && Object.keys(st.accusation.answers).length : '');
+    const ae = document.activeElement, keepQ = ae && ae.id === 'q', caret = keepQ ? ae.selectionStart : 0;
     const y = window.scrollY, changed = key !== lastKey; lastHtml = html; lastKey = key; app.innerHTML = html;
     app.querySelectorAll('.card,.q,.opt,.btn').forEach((el, i) => el.style.setProperty('--i', Math.min(i, 10)));
     if (changed) { window.scrollTo(0, ui.keepScroll ? y : 0); app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter'); clearTimeout(window.__t); window.__t = setTimeout(() => app.classList.remove('enter'), 900); } else window.scrollTo(0, y);
+    if (keepQ) { const q = document.getElementById('q'); if (q) { q.focus(); try { q.setSelectionRange(caret, caret); } catch (e) {} } }
   }
   let lastKey = '';
 
   // ---------- eventos ----------
   document.addEventListener('click', async e => {
-    const t = e.target.closest('[data-start],[data-exit],[data-act],[data-tab],[data-room],[data-examine],[data-piece],[data-suspect],[data-ask],[data-present],[data-file],[data-accuse],[data-ui]');
+    const t = e.target.closest('[data-filter],[data-start],[data-exit],[data-act],[data-tab],[data-room],[data-examine],[data-piece],[data-suspect],[data-ask],[data-present],[data-file],[data-accuse],[data-ui]');
     const g = e.target.closest('#planom g.room');
     if (g && !t) { const r = g.dataset.room; if (r) await goRoom(r); return; }
     if (!t) return;
     const d = t.dataset;
+    if (d.filter) { ui.filter = d.filter; render(); return; }
     if (d.start) { await API.post('/api/start', { id: d.start, reset: !!d.reset }); ui.tab = 'caso'; ui.room = ui.suspect = ui.file = null; ui.result = null; return; }
     if (d.exit) { await API.post('/api/exit'); return; }
-    if (d.tab) { if (ui.presentOpen) run({ type: 'set_ui', presenting: false }); ui.tab = d.tab; ui.result = null; ui.suspect = null; ui.file = null; ui.presentOpen = false; ui.room = ui.tab === 'plano' ? ui.room : null; const v = { caso: 'expediente', plano: 'plano', tablon: 'tablon', gente: 'sospechosos', archivos: 'archivos', acusar: 'acusacion' }[d.tab]; if (!(d.tab === 'plano' && ui.room)) await run({ type: 'set_view', view: v }); render(); return; }
+    if (d.tab) { if (ui.tab === 'tablon' && d.tab !== 'tablon') ui.seenCount = st.cluesData.length; if (d.tab === 'tablon') { ui.filter = ui.filter; } if (ui.presentOpen) run({ type: 'set_ui', presenting: false }); ui.tab = d.tab; ui.result = null; ui.suspect = null; ui.file = null; ui.presentOpen = false; ui.room = ui.tab === 'plano' ? ui.room : null; const v = { caso: 'expediente', plano: 'plano', tablon: 'tablon', gente: 'sospechosos', archivos: 'archivos', acusar: 'acusacion' }[d.tab]; if (!(d.tab === 'plano' && ui.room)) await run({ type: 'set_view', view: v }); render(); return; }
     if (d.ui) { Object.assign(ui, JSON.parse(d.ui)); ui.result = null; run({ type: 'set_ui', presenting: !!(ui.presentOpen && ui.suspect) }); const o = JSON.parse(d.ui);
       if (ui.room === null && ui.tab === 'plano') await run({ type: 'set_view', view: 'plano' });
       if (o.suspect === null && ui.tab === 'gente') await run({ type: 'set_view', view: 'sospechosos' });
@@ -148,6 +170,8 @@
     if (d.accuse) { const a = JSON.parse(d.accuse); ui.result = null; await run({ type: 'accuse_answer', step: a.step, value: a.value }); return; }
   });
 
+  document.addEventListener('input', e => { if (e.target.id === 'q') { ui.q = e.target.value; render(); } });
+
   async function goRoom(id) {
     ui.result = null; const r = await run({ type: 'enter_room', room: id });
     if (r.ok) ui.room = id; render();
@@ -156,7 +180,7 @@
   // Las llamadas a /api/action ya provocan un SSE; tambien repintamos con cada estado
   live(async msg => {
     if (!msg.active) { caso = null; st = null; activeId = null; try { cases = await API.get('/api/cases'); } catch (e) {} render(); return; }
-    if (msg.active !== activeId || !caso) { caso = await API.get('/api/case'); activeId = msg.active; ui.tab = 'caso'; ui.room = ui.suspect = ui.file = null; }
+    if (msg.active !== activeId || !caso) { caso = await API.get('/api/case'); activeId = msg.active; ui.tab = 'caso'; ui.filter = 'all'; ui.q = ''; ui.seenCount = msg.state.cluesData.length; ui.room = ui.suspect = ui.file = null; }
     st = msg.state; render();
   });
 })();
