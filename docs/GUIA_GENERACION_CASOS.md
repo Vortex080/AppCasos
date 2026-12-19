@@ -279,3 +279,9 @@ El diseño dibuja el mueble; el caso decide cuál y dónde. Cada objeto de cada 
 - Los muebles de una sala no deben solaparse; deja libre el paso delante de las puertas.
 - `decor` (opcional, por sala): adornos no examinables (alfombras, plantas, sillas sueltas).
 - Un objeto pequeño (una carta, una copa) va como `generic` o apoyado sobre un mueble, con un `w`/`h` pequeño.
+
+## Iconos e imágenes (sin emojis)
+
+La interfaz usa iconos de trazo propios, nunca emojis. En los datos:
+- Objetos: `icon` es el **nombre** de un icono del catálogo del diseño (por ejemplo `cabinet, book, clock, sofa, glass, door, folder`), no un emoji.
+- Sospechosos: `portrait.image` (ruta opcional a una imagen). Si no hay imagen se muestra una silueta con `portrait.color`; `portrait.emoji` queda obsoleto.
