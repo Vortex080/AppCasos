@@ -65,6 +65,18 @@ const reg = (id, kind) => {
 };
 hyps.forEach(h => reg(h.id, 'hipotesis'));
 rooms.forEach(r => reg(r.id, 'sala'));
+// Mobiliario del plano
+const FURN_TYPES = ['bed','tv','body','table','round','sofa','desk','shelf','fire','rug','tub','counter','piano','clock','chair','plant','generic'];
+rooms.forEach(r => {
+  const items = [...arr(r.objects).map(o => [o.id, o.furniture]), ...arr(r.decor).map((d, i) => [`decor${i}`, d])];
+  items.forEach(([id, f]) => {
+    if (!f) return err(`Mueble: ${id} (sala ${r.id}) no tiene "furniture"`);
+    if (!FURN_TYPES.includes(f.type)) err(`Mueble ${id}: tipo "${f.type}" no esta en el catalogo`);
+    const ok = [f.x, f.y, f.w, f.h].every(n => typeof n === 'number' && n >= 0 && n <= 1);
+    if (!ok || f.x + f.w > 1.0001 || f.y + f.h > 1.0001) err(`Mueble ${id}: x,y,w,h deben estar entre 0 y 1 y caber en la sala`);
+  });
+});
+
 objects.forEach(o => reg(o.id, 'objeto'));
 suspects.forEach(s => { reg(s.id, 'sospechoso'); arr(s.questions).forEach(q => reg(q.id, 'pregunta')); });
 clues.forEach(x => reg(x.id, 'pista'));

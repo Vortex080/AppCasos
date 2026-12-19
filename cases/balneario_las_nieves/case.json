@@ -101,14 +101,37 @@
             "name": "Libro de registro",
             "icon": "📖",
             "examine_text": "El conserje anotó: «Copia de la llave del Gabinete entregada al señor Vidal para recoger el contrato, 22:00». Más tarde la línea fue tachada con tinta.",
-            "gives_clue": "llave_duplicada"
+            "gives_clue": "llave_duplicada",
+            "furniture": {
+              "type": "generic",
+              "x": 0.04,
+              "y": 0.04,
+              "w": 0.12,
+              "h": 0.1
+            }
           },
           {
             "id": "buzon_telegramas",
             "name": "Buzón de telegramas",
             "icon": "✉️",
             "examine_text": "Un telegrama arrugado a nombre de Vidal: «Si no rebajan el precio, nos retiramos. Junta de Madrid».",
-            "gives_clue": "telegrama_gonzalo"
+            "gives_clue": "telegrama_gonzalo",
+            "furniture": {
+              "type": "generic",
+              "x": 0.58,
+              "y": 0.04,
+              "w": 0.12,
+              "h": 0.1
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.3,
+            "y": 0.3,
+            "w": 0.4,
+            "h": 0.3
           }
         ]
       },
@@ -127,21 +150,51 @@
             "name": "Mesa de billar",
             "icon": "🎱",
             "examine_text": "Al tapete verde le falta una tira, cortada limpiamente a tijera por un borde. Esa noche nadie jugó al billar.",
-            "gives_clue": "tapete_cortado"
+            "gives_clue": "tapete_cortado",
+            "furniture": {
+              "type": "table",
+              "x": 0.04,
+              "y": 0.04,
+              "w": 0.36,
+              "h": 0.2
+            }
           },
           {
             "id": "bolso_ines",
             "name": "Bolso de Inés",
             "icon": "👜",
             "examine_text": "En un bolso de mano hay una carta de un tal Ramón: «Si tu padre se niega, nos vamos el lunes. Necesitamos el dinero».",
-            "gives_clue": "carta_novio_ines"
+            "gives_clue": "carta_novio_ines",
+            "furniture": {
+              "type": "generic",
+              "x": 0.58,
+              "y": 0.04,
+              "w": 0.12,
+              "h": 0.1
+            }
           },
           {
             "id": "atril_orquesta",
             "name": "Atril de la orquesta",
             "icon": "🎼",
             "examine_text": "Un programa de la gala con una anotación a lápiz: «23:30, brindis de despedida. Retirada de la orquesta a las doce».",
-            "gives_clue": null
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.04,
+              "y": 0.76,
+              "w": 0.12,
+              "h": 0.1
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.3,
+            "y": 0.3,
+            "w": 0.4,
+            "h": 0.3
           }
         ]
       },
@@ -160,14 +213,37 @@
             "name": "Mesa de la cena",
             "icon": "🍽️",
             "examine_text": "Don Evaristo comió y bebió lo mismo que todos, sin molestia alguna. La sopa, el cabrito y el vino no pudieron ser la causa.",
-            "gives_clue": "cena_normal"
+            "gives_clue": "cena_normal",
+            "furniture": {
+              "type": "table",
+              "x": 0.04,
+              "y": 0.04,
+              "w": 0.36,
+              "h": 0.2
+            }
           },
           {
             "id": "vitrina_relojes",
             "name": "Vitrina de relojes",
             "icon": "⌚",
             "examine_text": "La colección de relojes de bolsillo de don Evaristo. Falta uno, el más antiguo, y el hueco está limpio de polvo.",
-            "gives_clue": null
+            "gives_clue": null,
+            "furniture": {
+              "type": "clock",
+              "x": 0.58,
+              "y": 0.04,
+              "w": 0.07,
+              "h": 0.1
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.3,
+            "y": 0.3,
+            "w": 0.4,
+            "h": 0.3
           }
         ]
       },
@@ -186,42 +262,93 @@
             "name": "Taza de chocolate",
             "icon": "☕",
             "examine_text": "En el fondo de la taza queda un poso arenoso y amargo, distinto del chocolate. Huele a medicina disuelta.",
-            "gives_clue": "taza_veronal"
+            "gives_clue": "taza_veronal",
+            "furniture": {
+              "type": "generic",
+              "x": 0.04,
+              "y": 0.04,
+              "w": 0.12,
+              "h": 0.1
+            }
           },
           {
             "id": "rejilla",
             "name": "Rejilla de ventilación",
             "icon": "🕳️",
             "examine_text": "La rejilla del muro, a más de dos metros de altura, está taponada con un trapo verde empapado, metido a presión.",
-            "gives_clue": "rejilla_taponada"
+            "gives_clue": "rejilla_taponada",
+            "furniture": {
+              "type": "generic",
+              "x": 0.58,
+              "y": 0.04,
+              "w": 0.12,
+              "h": 0.1
+            }
           },
           {
             "id": "llave_cerradura",
             "name": "Llave en la cerradura",
             "icon": "🔑",
             "examine_text": "La llave está puesta por dentro. En el ojo del mango hay enrolladas hebras de hilo de seda rojo y un arañazo de alfiler.",
-            "gives_clue": "llave_hilo"
+            "gives_clue": "llave_hilo",
+            "furniture": {
+              "type": "generic",
+              "x": 0.04,
+              "y": 0.76,
+              "w": 0.12,
+              "h": 0.1
+            }
           },
           {
             "id": "taburete",
             "name": "Taburete",
             "icon": "🪑",
             "examine_text": "Un taburete bajo la rejilla, con la marca de un tacón pequeño y fino en el asiento. Nadie del servicio usa tacón.",
-            "gives_clue": "taburete_tacon"
+            "gives_clue": "taburete_tacon",
+            "furniture": {
+              "type": "generic",
+              "x": 0.58,
+              "y": 0.76,
+              "w": 0.12,
+              "h": 0.1
+            }
           },
           {
             "id": "reloj_sobremesa",
             "name": "Reloj de sobremesa",
             "icon": "🕰️",
             "examine_text": "El reloj de la mesa marca las 23:20, hora que parece la de la muerte. No se oye el tictac.",
-            "gives_clue": "reloj_parado"
+            "gives_clue": "reloj_parado",
+            "furniture": {
+              "type": "clock",
+              "x": 0.04,
+              "y": 0.4,
+              "w": 0.07,
+              "h": 0.1
+            }
           },
           {
             "id": "escritorio_vacio",
             "name": "Escritorio",
             "icon": "📝",
             "examine_text": "Papeles de relojería, lupas y un cuaderno de reparaciones. No hay ninguna carta de despedida ni nota alguna.",
-            "gives_clue": "sin_nota"
+            "gives_clue": "sin_nota",
+            "furniture": {
+              "type": "desk",
+              "x": 0.7,
+              "y": 0.4,
+              "w": 0.3,
+              "h": 0.16
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "body",
+            "x": 0.35,
+            "y": 0.4,
+            "w": 0.3,
+            "h": 0.25
           }
         ]
       },
@@ -240,21 +367,51 @@
             "name": "Escritorio de don Evaristo",
             "icon": "📄",
             "examine_text": "Un borrador sin firmar: «El lunes, antes de firmar, declararé ante todos que el análisis de 1926 fue amañado. No cargaré con esa mentira».",
-            "gives_clue": "carta_confesion"
+            "gives_clue": "carta_confesion",
+            "furniture": {
+              "type": "desk",
+              "x": 0.04,
+              "y": 0.04,
+              "w": 0.3,
+              "h": 0.16
+            }
           },
           {
             "id": "cajon_deudas",
             "name": "Cajón de pagarés",
             "icon": "💸",
             "examine_text": "Un pagaré de Leandro por doce mil pesetas, con una firma sospechosamente parecida a la de su tío. Está sin cobrar.",
-            "gives_clue": "deuda_leandro"
+            "gives_clue": "deuda_leandro",
+            "furniture": {
+              "type": "generic",
+              "x": 0.58,
+              "y": 0.04,
+              "w": 0.12,
+              "h": 0.1
+            }
           },
           {
             "id": "caja_fuerte",
             "name": "Caja fuerte",
             "icon": "🔐",
             "examine_text": "Abierta con la clave del propio don Evaristo. Contiene el testamento y las escrituras del balneario.",
-            "gives_clue": "testamento"
+            "gives_clue": "testamento",
+            "furniture": {
+              "type": "generic",
+              "x": 0.04,
+              "y": 0.76,
+              "w": 0.12,
+              "h": 0.1
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.3,
+            "y": 0.3,
+            "w": 0.4,
+            "h": 0.3
           }
         ]
       },
@@ -273,21 +430,51 @@
             "name": "Archivador de fichas",
             "icon": "🗂️",
             "examine_text": "La ficha de don Evaristo: fractura de cadera en 1927, rigidez permanente. «Prohibido subir a escaleras o taburetes».",
-            "gives_clue": "cadera_evaristo"
+            "gives_clue": "cadera_evaristo",
+            "furniture": {
+              "type": "shelf",
+              "x": 0.04,
+              "y": 0.04,
+              "w": 0.34,
+              "h": 0.1
+            }
           },
           {
             "id": "libro_recetas",
             "name": "Libro de recetas",
             "icon": "📕",
             "examine_text": "Veronal recetado este invierno a dos personas: don Evaristo, por su insomnio, y doña Clotilde Salvatierra, por sus nervios.",
-            "gives_clue": "veronal_recetado"
+            "gives_clue": "veronal_recetado",
+            "furniture": {
+              "type": "generic",
+              "x": 0.58,
+              "y": 0.04,
+              "w": 0.12,
+              "h": 0.1
+            }
           },
           {
             "id": "botiquin",
             "name": "Botiquín del doctor",
             "icon": "💊",
             "examine_text": "Al frasco de veronal del doctor le faltan seis comprimidos respecto al registro. Rueda no sabe explicarlo de inmediato.",
-            "gives_clue": "pastillas_faltan"
+            "gives_clue": "pastillas_faltan",
+            "furniture": {
+              "type": "generic",
+              "x": 0.04,
+              "y": 0.76,
+              "w": 0.12,
+              "h": 0.1
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.3,
+            "y": 0.3,
+            "w": 0.4,
+            "h": 0.3
           }
         ]
       },
@@ -306,14 +493,37 @@
             "name": "Colgador de llaves",
             "icon": "🗝️",
             "examine_text": "Tomasa guarda aquí su manojo de llaves maestras, entre ellas la del Gabinete del Reloj, colgada en su gancho.",
-            "gives_clue": "llavero_tomasa"
+            "gives_clue": "llavero_tomasa",
+            "furniture": {
+              "type": "generic",
+              "x": 0.04,
+              "y": 0.04,
+              "w": 0.12,
+              "h": 0.1
+            }
           },
           {
             "id": "olla_chocolate",
             "name": "Olla del chocolate",
             "icon": "🍫",
             "examine_text": "Quedan restos de chocolate en la olla, sin olor ni poso extraño. El chocolate salió limpio de la cocina.",
-            "gives_clue": "chocolate_limpio"
+            "gives_clue": "chocolate_limpio",
+            "furniture": {
+              "type": "generic",
+              "x": 0.58,
+              "y": 0.04,
+              "w": 0.12,
+              "h": 0.1
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.3,
+            "y": 0.3,
+            "w": 0.4,
+            "h": 0.3
           }
         ]
       },
@@ -332,14 +542,37 @@
             "name": "Banco de la glorieta",
             "icon": "🌿",
             "examine_text": "Bajo el banco, un pañuelo bordado con las iniciales «C. S.» y una hebra de seda roja prendida en el borde.",
-            "gives_clue": "panuelo_bordado"
+            "gives_clue": "panuelo_bordado",
+            "furniture": {
+              "type": "sofa",
+              "x": 0.04,
+              "y": 0.04,
+              "w": 0.34,
+              "h": 0.18
+            }
           },
           {
             "id": "farol_roto",
             "name": "Farol apagado",
             "icon": "🏮",
             "examine_text": "El farol de la glorieta está apagado desde la víspera: alguien lo desenroscó para charlar a oscuras.",
-            "gives_clue": null
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.58,
+              "y": 0.04,
+              "w": 0.12,
+              "h": 0.1
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.3,
+            "y": 0.3,
+            "w": 0.4,
+            "h": 0.3
           }
         ]
       },
@@ -358,21 +591,51 @@
             "name": "Costurero",
             "icon": "🧵",
             "examine_text": "Un costurero con madejas de seda de todos los colores. A la madeja roja le falta un tramo, y la hebra que queda coincide con la de la llave.",
-            "gives_clue": "costurero_seda"
+            "gives_clue": "costurero_seda",
+            "furniture": {
+              "type": "generic",
+              "x": 0.04,
+              "y": 0.04,
+              "w": 0.12,
+              "h": 0.1
+            }
           },
           {
             "id": "baul_recuerdos",
             "name": "Baúl de recuerdos",
             "icon": "🧳",
             "examine_text": "Una fotografía de 1921: una joven con cofia y brazalete de la Cruz Roja ante un hospital de campaña en Melilla. Al dorso: «Clotilde S.».",
-            "gives_clue": "pasado_enfermera"
+            "gives_clue": "pasado_enfermera",
+            "furniture": {
+              "type": "generic",
+              "x": 0.58,
+              "y": 0.04,
+              "w": 0.12,
+              "h": 0.1
+            }
           },
           {
             "id": "mesa_tocador",
             "name": "Tocador",
             "icon": "💄",
             "examine_text": "Frascos de perfume, un rosario y una carta sin terminar dirigida a su sobrina: «Después del lunes todo se sabrá, y Evaristo no lo comprende…».",
-            "gives_clue": null
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.04,
+              "y": 0.76,
+              "w": 0.12,
+              "h": 0.1
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.3,
+            "y": 0.3,
+            "w": 0.4,
+            "h": 0.3
           }
         ]
       }

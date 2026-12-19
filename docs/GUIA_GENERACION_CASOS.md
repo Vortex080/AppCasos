@@ -150,7 +150,9 @@ PREMIO_FINAL: [...]
     "rooms": [ {
       "id": "", "name": "", "x": 0, "y": 0, "w": 4, "h": 3,
       "description": "(max. 30 palabras)", "unlock_phase": 1,
-      "objects": [ { "id": "", "name": "", "icon": "emoji", "examine_text": "", "gives_clue": "clue_id|null" } ]
+      "objects": [ { "id": "", "name": "", "icon": "emoji", "examine_text": "", "gives_clue": "clue_id|null",
+        "furniture": { "type": "catalogo", "x": 0.1, "y": 0.1, "w": 0.3, "h": 0.2 } } ],
+      "decor": [ { "type": "rug|chair|plant|body", "x": 0, "y": 0, "w": 0.2, "h": 0.2 } ]
     } ],
     "doors": [ { "from": "room_id", "to": "room_id" } ]
   },
@@ -267,3 +269,13 @@ Responde solo con el JSON.
 Ver `tools/validate.js`. Comprueba: cantidades, ids y referencias, culpable unico, 6 o mas pistas clave hacia el culpable, pistas falsas explicadas, plano sin solapes y conexo, origen y fase coherentes de cada pista, condiciones de avance alcanzables, presentaciones con reaccion, resbalon de conocimiento en una pregunta del culpable, acusacion con opciones correctas y limites de palabras.
 
 Lo que un script no puede comprobar (que el caso sea bueno y deducible) se comprueba jugando una vez, o pidiendo a otra IA que intente resolverlo solo con el JSON.
+
+
+## Mobiliario del plano (datos, no diseño)
+
+El diseño dibuja el mueble; el caso decide cuál y dónde. Cada objeto de cada sala lleva `furniture`:
+- `type`: uno de `bed, table, round, sofa, desk, shelf, fire, rug, tub, counter, piano, clock, chair, generic`.
+- `x, y, w, h`: posición y tamaño **dentro de la sala**, como fracción de 0 a 1 (0,0 = esquina superior izquierda de la sala). Deben caber: `x+w <= 1` e `y+h <= 1`.
+- Los muebles de una sala no deben solaparse; deja libre el paso delante de las puertas.
+- `decor` (opcional, por sala): adornos no examinables (alfombras, plantas, sillas sueltas).
+- Un objeto pequeño (una carta, una copa) va como `generic` o apoyado sobre un mueble, con un `w`/`h` pequeño.
