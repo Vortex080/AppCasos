@@ -6,7 +6,7 @@
     "setting": "Teatro Cervantes, Úbeda (Jaén), diciembre de 1952",
     "tone": "clasico",
     "duration_min": 150,
-    "version": 2,
+    "version": 3,
     "players": [
       "Antonio",
       "Andrea"
@@ -85,12 +85,12 @@
     "rooms": [
       {
         "id": "vestibulo",
-        "name": "Vestíbulo y taquilla",
-        "x": 0,
+        "name": "Vestíbulo y foyer",
+        "x": 3,
         "y": 5,
-        "w": 3,
+        "w": 5,
         "h": 3,
-        "description": "Entrada del teatro, con la taquilla y la escalera a la platea. Huele a madera vieja y a cera de suelo.",
+        "description": "La entrada del teatro, con la taquilla a un lado y el café del foyer al fondo. Huele a cera de suelo y a anís.",
         "unlock_phase": 1,
         "objects": [
           {
@@ -101,160 +101,66 @@
             "gives_clue": "c_lista_invitados",
             "furniture": {
               "type": "counter",
-              "x": 0.017,
-              "y": 0.017,
-              "w": 0.6,
-              "h": 0.133
+              "x": 0.268,
+              "y": 0.013,
+              "w": 0.36,
+              "h": 0.133,
+              "marks": [
+                {
+                  "type": "papel",
+                  "x": 0.2,
+                  "y": 0.5,
+                  "s": 0.4
+                }
+              ]
             }
           },
           {
             "id": "o_cartel_func",
             "name": "Cartel de la función",
             "icon": "doc",
-            "examine_text": "Un cartel de «La daga del conde», estreno el domingo en Madrid y ensayo general esta noche. Alguien ha pegado encima un trozo de papel con la hora.",
+            "examine_text": "Un cartel enmarcado de «La daga del conde», con el estreno en Madrid anunciado para el domingo.",
             "gives_clue": null,
             "furniture": {
-              "type": "shelf",
-              "x": 0.017,
-              "y": 0.15,
-              "w": 0.533,
+              "type": "cuadro",
+              "x": 0.528,
+              "y": 0.147,
+              "w": 0.1,
               "h": 0.1
             }
           },
-          {
-            "id": "o_buzon",
-            "name": "Buzón de sugerencias",
-            "icon": "generic",
-            "examine_text": "Un buzón de hojalata abollado. Dentro, un papel de caramelo y una postal de una admiradora.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "generic",
-              "x": 0.617,
-              "y": 0.017,
-              "w": 0.117,
-              "h": 0.1
-            }
-          },
-          {
-            "id": "o_reloj_vest",
-            "name": "Reloj de la taquilla",
-            "icon": "clock",
-            "examine_text": "Un reloj de pared que adelanta cinco minutos, según el taquillero. Marca las diez y veinte de la mañana.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "generic",
-              "x": 0.75,
-              "y": 0.017,
-              "w": 0.117,
-              "h": 0.1
-            }
-          },
-          {
-            "id": "o_paraguas",
-            "name": "Paragüero de hierro",
-            "icon": "generic",
-            "examine_text": "Dos paraguas negros y un bastón con empuñadura de nácar. Gotean sobre las baldosas.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "generic",
-              "x": 0.617,
-              "y": 0.117,
-              "w": 0.117,
-              "h": 0.1
-            }
-          },
-          {
-            "id": "o_cuadros",
-            "name": "Fotografías de funciones pasadas",
-            "icon": "generic",
-            "examine_text": "Una pared de fotografías enmarcadas con funciones de otros años. En varias aparece don Aurelio, siempre en el centro.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "shelf",
-              "x": 0.017,
-              "y": 0.25,
-              "w": 0.533,
-              "h": 0.1
-            }
-          }
-        ],
-        "decor": [
-          {
-            "type": "rug",
-            "x": 0.25,
-            "y": 0.333,
-            "w": 0.5,
-            "h": 0.333
-          },
-          {
-            "type": "clock",
-            "x": 0.583,
-            "y": 0.583,
-            "w": 0.083,
-            "h": 0.1
-          },
-          {
-            "type": "plant",
-            "x": 0.25,
-            "y": 0.383,
-            "w": 0.1,
-            "h": 0.1
-          },
-          {
-            "type": "plant",
-            "x": 0.017,
-            "y": 0.85,
-            "w": 0.1,
-            "h": 0.1
-          },
-          {
-            "type": "chair",
-            "x": 0.517,
-            "y": 0.717,
-            "w": 0.1,
-            "h": 0.1
-          },
-          {
-            "type": "chair",
-            "x": 0.85,
-            "y": 0.15,
-            "w": 0.1,
-            "h": 0.1
-          }
-        ],
-        "windows": [
-          {
-            "side": "s",
-            "at": 0.3
-          },
-          {
-            "side": "w",
-            "at": 0.5
-          }
-        ]
-      },
-      {
-        "id": "foyer",
-        "name": "Café del foyer",
-        "x": 3,
-        "y": 6,
-        "w": 4,
-        "h": 2,
-        "description": "El café donde se tomaba una copa en los descansos. Todavía huele a anís y a café requemado.",
-        "unlock_phase": 1,
-        "objects": [
           {
             "id": "o_bandeja",
-            "name": "Bandeja de copas del brindis",
+            "name": "Mesa con las copas del brindis",
             "icon": "glass",
-            "examine_text": "Una bandeja con las copas del brindis de la escena segunda. En el fondo de una queda un resto blanquecino y espeso.",
+            "examine_text": "Una mesa con las copas del brindis de la escena segunda, tres sobre el mantel. En el fondo de una queda un resto blanquecino y espeso.",
             "gives_clue": "c_copa_vino",
             "furniture": {
-              "type": "round",
-              "x": 0.413,
-              "y": 0.375,
-              "w": 0.2,
-              "h": 0.4
+              "type": "table",
+              "x": 0.008,
+              "y": 0.107,
+              "w": 0.26,
+              "h": 0.217,
+              "marks": [
+                {
+                  "type": "copa",
+                  "x": 0.25,
+                  "y": 0.5,
+                  "s": 0.3
+                },
+                {
+                  "type": "copa",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.3
+                },
+                {
+                  "type": "copa",
+                  "x": 0.75,
+                  "y": 0.5,
+                  "s": 0.3
+                }
+              ]
             }
           },
           {
@@ -265,10 +171,10 @@
             "gives_clue": null,
             "furniture": {
               "type": "counter",
-              "x": 0.338,
-              "y": 0.025,
-              "w": 0.45,
-              "h": 0.2
+              "x": 0.628,
+              "y": 0.013,
+              "w": 0.36,
+              "h": 0.133
             }
           },
           {
@@ -278,39 +184,33 @@
             "examine_text": "Una cafetera enorme, todavía tibia. Alguien se llevó el último café del intermedio.",
             "gives_clue": null,
             "furniture": {
-              "type": "generic",
-              "x": 0.788,
-              "y": 0.175,
-              "w": 0.087,
-              "h": 0.15
+              "type": "caja",
+              "x": 0.628,
+              "y": 0.147,
+              "w": 0.08,
+              "h": 0.1
             }
           },
           {
-            "id": "o_mesa_foyer",
-            "name": "Mesa de los críticos",
+            "id": "o_mesa_criticos",
+            "name": "Mesita de los críticos",
             "icon": "generic",
-            "examine_text": "Una mesita con tres sillas y un cenicero lleno. Hay una tarjeta de visita doblada: «Sr. Moncada, Madrid».",
+            "examine_text": "Una mesita con un cenicero lleno y una tarjeta de visita doblada: «Sr. Moncada, Madrid».",
             "gives_clue": null,
             "furniture": {
-              "type": "table",
-              "x": 0.013,
-              "y": 0.165,
-              "w": 0.325,
-              "h": 0.325
-            }
-          },
-          {
-            "id": "o_cartel_cafe",
-            "name": "Cartel de precios",
-            "icon": "doc",
-            "examine_text": "Un cartel con los precios del anís y el café. Lo han tachado con lápiz para el ensayo.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "generic",
-              "x": 0.888,
-              "y": 0.175,
-              "w": 0.087,
-              "h": 0.15
+              "type": "mesilla",
+              "x": 0.368,
+              "y": 0.147,
+              "w": 0.08,
+              "h": 0.133,
+              "marks": [
+                {
+                  "type": "papel",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.35
+                }
+              ]
             }
           },
           {
@@ -320,10 +220,1194 @@
             "examine_text": "Una estufa de leña con la puerta entreabierta. Está apagada desde hace horas.",
             "gives_clue": null,
             "furniture": {
-              "type": "fire",
-              "x": 0.788,
-              "y": 0.025,
+              "type": "estufa",
+              "x": 0.268,
+              "y": 0.147,
+              "w": 0.1,
+              "h": 0.167
+            }
+          },
+          {
+            "id": "o_paraguas",
+            "name": "Perchero con abrigos",
+            "icon": "generic",
+            "examine_text": "Un perchero con dos abrigos y un sombrero de señora. Gotean sobre las baldosas.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "perchero",
+              "x": 0.448,
+              "y": 0.147,
+              "w": 0.08,
+              "h": 0.133
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.35,
+            "y": 0.333,
+            "w": 0.3,
+            "h": 0.333
+          },
+          {
+            "type": "clock",
+            "x": 0.888,
+            "y": 0.347,
+            "w": 0.05,
+            "h": 0.1
+          },
+          {
+            "type": "plant",
+            "x": 0.028,
+            "y": 0.513,
+            "w": 0.06,
+            "h": 0.1
+          },
+          {
+            "type": "chair",
+            "x": 0.468,
+            "y": 0.347,
+            "w": 0.06,
+            "h": 0.1
+          },
+          {
+            "type": "chair",
+            "x": 0.508,
+            "y": 0.747,
+            "w": 0.06,
+            "h": 0.1
+          },
+          {
+            "type": "lampara",
+            "x": 0.228,
+            "y": 0.847,
+            "w": 0.07,
+            "h": 0.117
+          }
+        ],
+        "windows": [
+          {
+            "side": "s",
+            "at": 0.15
+          },
+          {
+            "side": "s",
+            "at": 0.85
+          }
+        ]
+      },
+      {
+        "id": "platea",
+        "name": "Patio de butacas",
+        "x": 2,
+        "y": 2,
+        "w": 8,
+        "h": 3,
+        "description": "La sala de espectadores, con filas y filas de butacas de terciopelo gastado frente al escenario. Desde aquí se ve la marca de tiza.",
+        "unlock_phase": 1,
+        "objects": [
+          {
+            "id": "o_contrabajo",
+            "name": "Contrabajo del foso",
+            "icon": "generic",
+            "examine_text": "Un contrabajo apoyado junto al foso de la orquesta. Alguien ha dejado un sombrero de copa sobre el cuerpo del instrumento.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "contrabajo",
+              "x": 0.125,
+              "y": 0.017,
+              "w": 0.044,
+              "h": 0.3,
+              "marks": [
+                {
+                  "type": "sombrero",
+                  "x": 0.5,
+                  "y": 0.48,
+                  "s": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_palco",
+            "name": "Butaca del crítico",
+            "icon": "doc",
+            "examine_text": "Una butaca con tarjeta reservada: «Sr. Moncada, crítico de Madrid». Bajo el asiento hay un telegrama doblado.",
+            "gives_clue": "c_critico_madrid",
+            "furniture": {
+              "type": "armchair",
+              "x": 0.863,
+              "y": 0.033,
+              "w": 0.087,
+              "h": 0.233,
+              "marks": [
+                {
+                  "type": "papel",
+                  "x": 0.5,
+                  "y": 0.6,
+                  "s": 0.3
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_atriles",
+            "name": "Atriles del foso",
+            "icon": "generic",
+            "examine_text": "Los atriles de la orquesta, con las partituras abiertas por la escena de la daga.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "caja",
+              "x": 0.367,
+              "y": 0.013,
+              "w": 0.05,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_programas",
+            "name": "Programas de mano",
+            "icon": "doc",
+            "examine_text": "Un montón de programas de mano con el reparto. El nombre del autor ocupa la línea más grande.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "caja",
+              "x": 0.417,
+              "y": 0.013,
+              "w": 0.05,
+              "h": 0.1,
+              "marks": [
+                {
+                  "type": "papel",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.4
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_candilejas",
+            "name": "Candilejas del proscenio",
+            "icon": "generic",
+            "examine_text": "Una hilera de bombillas a ras de escenario. Los cristales están ennegrecidos por el humo del ensayo.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "shelf",
+              "x": 0.168,
+              "y": 0.013,
               "w": 0.2,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_abrigos",
+            "name": "Abrigos olvidados",
+            "icon": "generic",
+            "examine_text": "Dos abrigos y un chal colgados de un respaldo. Nadie ha vuelto a por ellos.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "perchero",
+              "x": 0.005,
+              "y": 0.013,
+              "w": 0.05,
+              "h": 0.133
+            }
+          },
+          {
+            "id": "o_lampara_sala",
+            "name": "Lámpara de la sala",
+            "icon": "generic",
+            "examine_text": "Una araña de bombillas con un cristal roto. Se apagó y se encendió dos veces durante el ensayo.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "lampara",
+              "x": 0.055,
+              "y": 0.013,
+              "w": 0.044,
+              "h": 0.117
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "butacas",
+            "x": 0.037,
+            "y": 0.333,
+            "w": 0.275,
+            "h": 0.317
+          },
+          {
+            "type": "butacas",
+            "x": 0.35,
+            "y": 0.333,
+            "w": 0.275,
+            "h": 0.317
+          },
+          {
+            "type": "butacas",
+            "x": 0.662,
+            "y": 0.333,
+            "w": 0.275,
+            "h": 0.317
+          },
+          {
+            "type": "butacas",
+            "x": 0.037,
+            "y": 0.657,
+            "w": 0.275,
+            "h": 0.317
+          },
+          {
+            "type": "butacas",
+            "x": 0.35,
+            "y": 0.657,
+            "w": 0.275,
+            "h": 0.317
+          },
+          {
+            "type": "butacas",
+            "x": 0.662,
+            "y": 0.657,
+            "w": 0.275,
+            "h": 0.317
+          },
+          {
+            "type": "plant",
+            "x": 0.193,
+            "y": 0.113,
+            "w": 0.037,
+            "h": 0.1
+          },
+          {
+            "type": "clock",
+            "x": 0.63,
+            "y": 0.547,
+            "w": 0.031,
+            "h": 0.1
+          }
+        ],
+        "windows": []
+      },
+      {
+        "id": "escenario",
+        "name": "Escenario",
+        "x": 4,
+        "y": 0,
+        "w": 5,
+        "h": 2,
+        "description": "El escenario, con el decorado del salón del conde. En el suelo hay una marca de tiza roja donde cayó don Aurelio.",
+        "unlock_phase": 1,
+        "objects": [
+          {
+            "id": "o_daga",
+            "name": "Daga clavada en la capa",
+            "icon": "knife",
+            "examine_text": "Una daga de hoja larga con la empuñadura de plata, clavada en el costado de la capa. Es antigua, de coleccionista, y brilla recién afilada.",
+            "gives_clue": "c_daga_real",
+            "furniture": {
+              "type": "capa",
+              "x": 0.46,
+              "y": 0.3,
+              "w": 0.16,
+              "h": 0.3,
+              "marks": [
+                {
+                  "type": "daga",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.5
+                },
+                {
+                  "type": "sangre",
+                  "x": 0.5,
+                  "y": 0.45,
+                  "s": 0.25
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_concha",
+            "name": "Concha del apuntador",
+            "icon": "book",
+            "examine_text": "La concha donde se esconde el apuntador, al borde del escenario. Dentro, un libreto abierto con anotaciones a lápiz azul.",
+            "gives_clue": "c_libreto_apuntado",
+            "furniture": {
+              "type": "concha",
+              "x": 0.18,
+              "y": 0.81,
+              "w": 0.12,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_tablas",
+            "name": "Tablas del escenario",
+            "icon": "generic",
+            "examine_text": "Las tablas están manchadas de sangre en un corro grande, con un arrastre hacia un lado. Alguien intentó mover al herido.",
+            "gives_clue": "c_mancha_tablas",
+            "furniture": {
+              "type": "generic",
+              "x": 0.68,
+              "y": 0.475,
+              "w": 0.07,
+              "h": 0.15,
+              "marks": [
+                {
+                  "type": "sangre",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_telon",
+            "name": "Telón de fondo",
+            "icon": "generic",
+            "examine_text": "El telón rojo del fondo, medio corrido. Hay una huella de bota grande en la parte baja, sobre el terciopelo.",
+            "gives_clue": "c_huella_telon",
+            "furniture": {
+              "type": "telon",
+              "x": 0.2,
+              "y": 0.025,
+              "w": 0.6,
+              "h": 0.1,
+              "marks": [
+                {
+                  "type": "huella",
+                  "x": 0.7,
+                  "y": 0.6,
+                  "s": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_sangre_falsa",
+            "name": "Bolsita de sangre falsa",
+            "icon": "generic",
+            "examine_text": "Una bolsita de gelatina roja, intacta, escondida para la escena. Ni se rompió ni se usó.",
+            "gives_clue": "c_sangre_falsa",
+            "furniture": {
+              "type": "caja",
+              "x": 0.908,
+              "y": 0.02,
+              "w": 0.08,
+              "h": 0.15,
+              "marks": [
+                {
+                  "type": "sangre",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.3
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_reparto",
+            "name": "Cartel del reparto",
+            "icon": "doc",
+            "examine_text": "Un cartel clavado en un bastidor con los papeles de cada actor: don Aurelio, el conde; Ramón, el hijo; Clementina, la condesa.",
+            "gives_clue": "c_reparto",
+            "furniture": {
+              "type": "cuadro",
+              "x": 0.008,
+              "y": 0.02,
+              "w": 0.1,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_sillon",
+            "name": "Sillón del conde",
+            "icon": "generic",
+            "examine_text": "Un sillón de terciopelo con un hundimiento en el asiento. Lleva el escudo del conde bordado en el respaldo.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "armchair",
+              "x": 0.1,
+              "y": 0.25,
+              "w": 0.14,
+              "h": 0.35
+            }
+          },
+          {
+            "id": "o_candelabros",
+            "name": "Candelabros de atrezo",
+            "icon": "generic",
+            "examine_text": "Candelabros de latón con velas eléctricas. Funcionan y están apagados.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "lampara",
+              "x": 0.108,
+              "y": 0.02,
+              "w": 0.07,
+              "h": 0.175
+            }
+          },
+          {
+            "id": "o_ventanal",
+            "name": "Ventanal de cartón piedra",
+            "icon": "generic",
+            "examine_text": "Un ventanal pintado con una luna dibujada. Del otro lado sale un cable que va hasta el telar.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "cuadro",
+              "x": 0.808,
+              "y": 0.02,
+              "w": 0.1,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_tarima",
+            "name": "Tarima del trono",
+            "icon": "generic",
+            "examine_text": "Una tarima de dos peldaños con el trono encima. La alfombra roja está arrugada por el forcejeo.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "banco",
+              "x": 0.248,
+              "y": 0.12,
+              "w": 0.24,
+              "h": 0.15
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.35,
+            "y": 0.25,
+            "w": 0.3,
+            "h": 0.5
+          },
+          {
+            "type": "lampara",
+            "x": 0.888,
+            "y": 0.47,
+            "w": 0.07,
+            "h": 0.175
+          },
+          {
+            "type": "plant",
+            "x": 0.908,
+            "y": 0.67,
+            "w": 0.06,
+            "h": 0.15
+          },
+          {
+            "type": "chair",
+            "x": 0.008,
+            "y": 0.37,
+            "w": 0.06,
+            "h": 0.15
+          }
+        ],
+        "windows": [
+          {
+            "side": "n",
+            "at": 0.25
+          },
+          {
+            "side": "n",
+            "at": 0.75
+          }
+        ],
+        "marks": [
+          {
+            "type": "tiza",
+            "x": 0.54,
+            "y": 0.47,
+            "s": 0.28
+          },
+          {
+            "type": "sangre",
+            "x": 0.53,
+            "y": 0.48,
+            "s": 0.1
+          }
+        ]
+      },
+      {
+        "id": "pasillo_oeste",
+        "name": "Pasillo de camerinos",
+        "x": 0,
+        "y": 2,
+        "w": 2,
+        "h": 3,
+        "description": "Un pasillo estrecho que lleva del patio de butacas a los camerinos y a la sastrería. Huele a polvos de arroz.",
+        "unlock_phase": 1,
+        "objects": [
+          {
+            "id": "o_fusibles",
+            "name": "Cuadro de fusibles",
+            "icon": "generic",
+            "examine_text": "Una caja de fusibles con la puerta abierta. Está toda en orden y nadie ha tocado nada.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "caja",
+              "x": 0.52,
+              "y": 0.013,
+              "w": 0.2,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_extintor",
+            "name": "Extintor",
+            "icon": "generic",
+            "examine_text": "Un extintor rojo colgado de un clavo. Tiene el precinto intacto.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "barril",
+              "x": 0.02,
+              "y": 0.013,
+              "w": 0.25,
+              "h": 0.167
+            }
+          },
+          {
+            "id": "o_avisos",
+            "name": "Tablón de avisos",
+            "icon": "doc",
+            "examine_text": "Un tablón con avisos de ensayo y una lista de multas por llegar tarde.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "cuadro",
+              "x": 0.27,
+              "y": 0.013,
+              "w": 0.25,
+              "h": 0.1
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "clock",
+            "x": 0.47,
+            "y": 0.613,
+            "w": 0.125,
+            "h": 0.1
+          },
+          {
+            "type": "plant",
+            "x": 0.82,
+            "y": 0.047,
+            "w": 0.15,
+            "h": 0.1
+          }
+        ],
+        "windows": [
+          {
+            "side": "w",
+            "at": 0.5
+          }
+        ],
+        "corridor": true
+      },
+      {
+        "id": "camerinos",
+        "name": "Camerinos",
+        "x": 0,
+        "y": 0,
+        "w": 2,
+        "h": 2,
+        "description": "Los camerinos de la compañía, divididos con biombos. Espejos con bombillas, frascos de maquillaje y flores marchitas.",
+        "unlock_phase": 2,
+        "objects": [
+          {
+            "id": "o_cam_ramon",
+            "name": "Tocador de Ramón",
+            "icon": "generic",
+            "examine_text": "El tocador de Ramón, con un frasco de pastillas destapado y un guión subrayado en rojo.",
+            "gives_clue": "c_luminal_ramon",
+            "furniture": {
+              "type": "cajonera",
+              "x": 0.02,
+              "y": 0.02,
+              "w": 0.4,
+              "h": 0.2,
+              "marks": [
+                {
+                  "type": "copa",
+                  "x": 0.3,
+                  "y": 0.5,
+                  "s": 0.3
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_cam_clementina",
+            "name": "Tocador de Clementina",
+            "icon": "generic",
+            "examine_text": "El tocador de Clementina, lleno de flores. Sobre él hay una carta con su letra, sin enviar.",
+            "gives_clue": "c_carta_clementina",
+            "furniture": {
+              "type": "mesilla",
+              "x": 0.42,
+              "y": 0.02,
+              "w": 0.2,
+              "h": 0.2,
+              "marks": [
+                {
+                  "type": "papel",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.4
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_espejo_nota",
+            "name": "Espejo con una nota",
+            "icon": "generic",
+            "examine_text": "Una nota pegada al espejo del camerino de la primera actriz, con la letra de don Aurelio.",
+            "gives_clue": "c_nota_ruptura",
+            "furniture": {
+              "type": "cuadro",
+              "x": 0.62,
+              "y": 0.02,
+              "w": 0.25,
+              "h": 0.15,
+              "marks": [
+                {
+                  "type": "papel",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.4
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_fotos_comp",
+            "name": "Fotografías de la compañía",
+            "icon": "generic",
+            "examine_text": "Fotos de la compañía en gira. En una de 1946 aparecen todos con trajes de época, y el apuntador sujeta un cuaderno.",
+            "gives_clue": "c_foto_compania",
+            "furniture": {
+              "type": "cuadro",
+              "x": 0.62,
+              "y": 0.17,
+              "w": 0.25,
+              "h": 0.15
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "chair",
+            "x": 0.12,
+            "y": 0.67,
+            "w": 0.15,
+            "h": 0.15
+          },
+          {
+            "type": "plant",
+            "x": 0.37,
+            "y": 0.52,
+            "w": 0.15,
+            "h": 0.15
+          },
+          {
+            "type": "clock",
+            "x": 0.52,
+            "y": 0.52,
+            "w": 0.125,
+            "h": 0.15
+          }
+        ],
+        "windows": [
+          {
+            "side": "n",
+            "at": 0.5
+          },
+          {
+            "side": "w",
+            "at": 0.5
+          }
+        ]
+      },
+      {
+        "id": "telar",
+        "name": "Telar y pasarela",
+        "x": 2,
+        "y": 0,
+        "w": 2,
+        "h": 2,
+        "description": "El telar del teatro, con la pasarela alta y los contrapesos. Desde arriba se ve el escenario entero.",
+        "unlock_phase": 3,
+        "objects": [
+          {
+            "id": "o_navaja",
+            "name": "Navaja de Eladio",
+            "icon": "knife",
+            "examine_text": "Una navaja de monte sobre una caja, con restos de cuerda en la hoja. Es del tramoyista, para cortar sogas.",
+            "gives_clue": "c_navaja_eladio",
+            "furniture": {
+              "type": "caja",
+              "x": 0.62,
+              "y": 0.17,
+              "w": 0.2,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_baul_apuntador",
+            "name": "Baúl del apuntador",
+            "icon": "generic",
+            "examine_text": "Un baúl con las cosas de Anselmo: dos libretos, un termo, y una medalla de sanidad militar envuelta en un pañuelo.",
+            "gives_clue": "c_practicante_ebro",
+            "furniture": {
+              "type": "baul",
+              "x": 0.02,
+              "y": 0.02,
+              "w": 0.35,
+              "h": 0.2,
+              "marks": [
+                {
+                  "type": "medalla",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.4
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_cuaderno_apuntes",
+            "name": "Cuaderno de apuntes del apuntador",
+            "icon": "book",
+            "examine_text": "Un cuaderno de ensayo con anotaciones a lápiz azul y la letra pulcra y redondeada del apuntador.",
+            "gives_clue": "c_letra_apuntador",
+            "furniture": {
+              "type": "cuadro",
+              "x": 0.62,
+              "y": 0.02,
+              "w": 0.25,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_poleas",
+            "name": "Rollos de cuerda",
+            "icon": "generic",
+            "examine_text": "Rollos de cuerda gruesa con nudos marineros. Una cuerda cuelga suelta, sin atar.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "barril",
+              "x": 0.37,
+              "y": 0.02,
+              "w": 0.25,
+              "h": 0.25
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "chair",
+            "x": 0.22,
+            "y": 0.47,
+            "w": 0.15,
+            "h": 0.15
+          },
+          {
+            "type": "plant",
+            "x": 0.82,
+            "y": 0.22,
+            "w": 0.15,
+            "h": 0.15
+          },
+          {
+            "type": "clock",
+            "x": 0.07,
+            "y": 0.82,
+            "w": 0.125,
+            "h": 0.15
+          }
+        ],
+        "windows": [
+          {
+            "side": "n",
+            "at": 0.5
+          }
+        ]
+      },
+      {
+        "id": "utileria",
+        "name": "Utilería",
+        "x": 9,
+        "y": 0,
+        "w": 3,
+        "h": 2,
+        "description": "La sala de utilería, con la mesa de objetos de escena, un armero de madera y bastidores apilados. Todo tiene su ficha.",
+        "unlock_phase": 2,
+        "objects": [
+          {
+            "id": "o_ficha",
+            "name": "Ficha de utilería firmada",
+            "icon": "doc",
+            "examine_text": "La ficha de la escena de la daga, firmada por Matilde: «puñal ✓». Debajo hay otra marca, a lápiz azul, con una hora.",
+            "gives_clue": "c_ficha_utileria",
+            "furniture": {
+              "type": "cuadro",
+              "x": 0.18,
+              "y": 0.17,
+              "w": 0.167,
+              "h": 0.15,
+              "marks": [
+                {
+                  "type": "papel",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.4
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_fichas_sueltas",
+            "name": "Fichas sueltas de utilería",
+            "icon": "doc",
+            "examine_text": "Un taco de fichas de utilería, todas con la misma letra, que no es la de la utilera.",
+            "gives_clue": "c_fichas_dictadas",
+            "furniture": {
+              "type": "caja",
+              "x": 0.347,
+              "y": 0.17,
+              "w": 0.133,
+              "h": 0.15,
+              "marks": [
+                {
+                  "type": "papel",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.4
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_afilar",
+            "name": "Rueda de afilar",
+            "icon": "generic",
+            "examine_text": "Una rueda de afilar con polvo fresco de acero y una lata de aceite. Es la de Eladio, el tramoyista.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "barril",
+              "x": 0.013,
+              "y": 0.17,
+              "w": 0.167,
+              "h": 0.25,
+              "marks": [
+                {
+                  "type": "mancha",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.5
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_mesa_util",
+            "name": "Mesa de utilería",
+            "icon": "generic",
+            "examine_text": "Una mesa larga con las etiquetas de cada objeto. Falta el hueco del puñal, marcado con tiza en el tablero.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "banco",
+              "x": 0.013,
+              "y": 0.02,
+              "w": 0.4,
+              "h": 0.15,
+              "marks": [
+                {
+                  "type": "tiza",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.45
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_armero",
+            "name": "Armero de utilería",
+            "icon": "generic",
+            "examine_text": "Un armero con espadas de madera pintadas, un trabuco y dos cimitarras sin filo.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "rack",
+              "x": 0.413,
+              "y": 0.02,
+              "w": 0.333,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_cajas",
+            "name": "Cajas de atrezo",
+            "icon": "generic",
+            "examine_text": "Cajas con copas de latón, candelabros y una calavera de escayola.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "baul",
+              "x": 0.747,
+              "y": 0.02,
+              "w": 0.233,
+              "h": 0.2
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "chair",
+            "x": 0.347,
+            "y": 0.82,
+            "w": 0.1,
+            "h": 0.15
+          },
+          {
+            "type": "plant",
+            "x": 0.747,
+            "y": 0.57,
+            "w": 0.1,
+            "h": 0.15
+          },
+          {
+            "type": "clock",
+            "x": 0.647,
+            "y": 0.62,
+            "w": 0.083,
+            "h": 0.15
+          }
+        ],
+        "windows": [
+          {
+            "side": "n",
+            "at": 0.5
+          },
+          {
+            "side": "e",
+            "at": 0.5
+          }
+        ]
+      },
+      {
+        "id": "pasillo_este",
+        "name": "Pasillo de bastidores",
+        "x": 10,
+        "y": 2,
+        "w": 2,
+        "h": 3,
+        "description": "Un pasillo estrecho tras el escenario que une la utilería con el despacho. Huele a polvo y a cuerda.",
+        "unlock_phase": 2,
+        "objects": [
+          {
+            "id": "o_cuerda_pasarela",
+            "name": "Cuerda de la pasarela",
+            "icon": "generic",
+            "examine_text": "Un cabo de cuerda enrollado junto a la escalera de la pasarela. Está seco y bien atado.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "caja",
+              "x": 0.52,
+              "y": 0.013,
+              "w": 0.2,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_cartel_salida",
+            "name": "Cartel de salidas",
+            "icon": "doc",
+            "examine_text": "Un cartel con las salidas de emergencia y la prohibición de fumar entre bastidores.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "cuadro",
+              "x": 0.27,
+              "y": 0.013,
+              "w": 0.25,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_cubo_arena",
+            "name": "Cubo de arena",
+            "icon": "generic",
+            "examine_text": "Un cubo de arena para apagar incendios. Está lleno hasta el borde y sin una huella.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "barril",
+              "x": 0.02,
+              "y": 0.013,
+              "w": 0.25,
+              "h": 0.167
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "clock",
+            "x": 0.57,
+            "y": 0.547,
+            "w": 0.125,
+            "h": 0.1
+          },
+          {
+            "type": "plant",
+            "x": 0.57,
+            "y": 0.18,
+            "w": 0.15,
+            "h": 0.1
+          }
+        ],
+        "windows": [
+          {
+            "side": "e",
+            "at": 0.5
+          }
+        ],
+        "corridor": true
+      },
+      {
+        "id": "despacho",
+        "name": "Despacho de don Aurelio",
+        "x": 8,
+        "y": 5,
+        "w": 4,
+        "h": 2,
+        "description": "El despacho del empresario, tapizado de carteles y con una vitrina de armas antiguas. Una ventana da al patio trasero. Hay luz de lámpara y olor a tabaco.",
+        "unlock_phase": 2,
+        "objects": [
+          {
+            "id": "o_vitrina",
+            "name": "Vitrina de armas antiguas",
+            "icon": "lock",
+            "examine_text": "Una vitrina con puñales y dagas sobre terciopelo azul. Falta una daga: el hueco sigue marcado en el terciopelo.",
+            "gives_clue": "c_vitrina_abierta",
+            "furniture": {
+              "type": "vitrina",
+              "x": 0.46,
+              "y": 0.02,
+              "w": 0.225,
+              "h": 0.175,
+              "marks": [
+                {
+                  "type": "tiza",
+                  "x": 0.55,
+                  "y": 0.5,
+                  "s": 0.3
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_cajon",
+            "name": "Cajón del escritorio",
+            "icon": "folder",
+            "examine_text": "Un cajón con un manuscrito original a máquina y con correcciones a mano, atado con una cinta.",
+            "gives_clue": "c_manuscrito_original",
+            "furniture": {
+              "type": "cajonera",
+              "x": 0.26,
+              "y": 0.02,
+              "w": 0.2,
+              "h": 0.2,
+              "marks": [
+                {
+                  "type": "papel",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.4
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_telegramas",
+            "name": "Telegramas sobre el escritorio",
+            "icon": "doc",
+            "examine_text": "Un telegrama de la cadena Cines Ideal ofreciendo comprar el teatro. Está arrugado.",
+            "gives_clue": "c_telegrama_cines",
+            "furniture": {
+              "type": "caja",
+              "x": 0.785,
+              "y": 0.17,
+              "w": 0.1,
+              "h": 0.15,
+              "marks": [
+                {
+                  "type": "papel",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.4
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_escritorio_d",
+            "name": "Escritorio del director",
+            "icon": "generic",
+            "examine_text": "Un escritorio de caoba con una lámpara y un cenicero. El cenicero tiene tres colillas del mismo cigarro.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "desk",
+              "x": 0.01,
+              "y": 0.02,
+              "w": 0.25,
+              "h": 0.25
+            }
+          },
+          {
+            "id": "o_licorera",
+            "name": "Licorera de coñac",
+            "icon": "glass",
+            "examine_text": "Una licorera de cristal con un dedo de coñac. Hay dos copas usadas a su lado.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "mesilla",
+              "x": 0.685,
+              "y": 0.02,
+              "w": 0.1,
+              "h": 0.2,
+              "marks": [
+                {
+                  "type": "copa",
+                  "x": 0.2,
+                  "y": 0.5,
+                  "s": 0.3
+                },
+                {
+                  "type": "copa",
+                  "x": 0.8,
+                  "y": 0.5,
+                  "s": 0.3
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_retrato",
+            "name": "Retrato del director joven",
+            "icon": "generic",
+            "examine_text": "Un retrato al óleo de don Aurelio en su juventud, con bigote y capa. Alguien ha puesto un lazo negro en una esquina.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "cuadro",
+              "x": 0.785,
+              "y": 0.02,
+              "w": 0.125,
               "h": 0.15
             }
           }
@@ -338,436 +1422,34 @@
           },
           {
             "type": "clock",
-            "x": 0.137,
-            "y": 0.775,
+            "x": 0.26,
+            "y": 0.37,
             "w": 0.062,
             "h": 0.15
           },
           {
             "type": "plant",
-            "x": 0.788,
-            "y": 0.725,
+            "x": 0.635,
+            "y": 0.47,
             "w": 0.075,
             "h": 0.15
           },
           {
             "type": "chair",
-            "x": 0.013,
-            "y": 0.675,
+            "x": 0.785,
+            "y": 0.52,
             "w": 0.075,
             "h": 0.15
           },
           {
-            "type": "chair",
-            "x": 0.913,
-            "y": 0.425,
-            "w": 0.075,
-            "h": 0.15
-          },
-          {
-            "type": "chair",
-            "x": 0.262,
-            "y": 0.675,
-            "w": 0.075,
-            "h": 0.15
+            "type": "perchero",
+            "x": 0.16,
+            "y": 0.52,
+            "w": 0.1,
+            "h": 0.2
           }
         ],
         "windows": [
-          {
-            "side": "s",
-            "at": 0.5
-          }
-        ]
-      },
-      {
-        "id": "platea",
-        "name": "Patio de butacas",
-        "x": 1,
-        "y": 2,
-        "w": 5,
-        "h": 3,
-        "description": "La sala de espectadores, con cuatrocientas butacas de terciopelo gastado. Desde aquí se ve el escenario entero.",
-        "unlock_phase": 1,
-        "objects": [
-          {
-            "id": "o_palco",
-            "name": "Palco del crítico",
-            "icon": "doc",
-            "examine_text": "Una butaca con tarjeta reservada: «Sr. Moncada, crítico de Madrid». Bajo el asiento hay un telegrama doblado.",
-            "gives_clue": "c_critico_madrid",
-            "furniture": {
-              "type": "sofa",
-              "x": 0.01,
-              "y": 0.017,
-              "w": 0.3,
-              "h": 0.233
-            }
-          },
-          {
-            "id": "o_butacas",
-            "name": "Primera fila de butacas",
-            "icon": "generic",
-            "examine_text": "Butacas de terciopelo granate. En una hay una bufanda olvidada y un programa de mano con anotaciones.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "sofa",
-              "x": 0.31,
-              "y": 0.017,
-              "w": 0.3,
-              "h": 0.233
-            }
-          },
-          {
-            "id": "o_pasamanos",
-            "name": "Pasamanos de la platea",
-            "icon": "generic",
-            "examine_text": "Un pasamanos de latón pulido por décadas de manos. Está frío y limpio.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "shelf",
-              "x": 0.15,
-              "y": 0.25,
-              "w": 0.32,
-              "h": 0.1
-            }
-          },
-          {
-            "id": "o_foso",
-            "name": "Foso de la orquesta",
-            "icon": "generic",
-            "examine_text": "Un foso con atriles vacíos. Alguien se ha dejado un sombrero de copa sobre un contrabajo.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "table",
-              "x": 0.61,
-              "y": 0.11,
-              "w": 0.26,
-              "h": 0.217
-            }
-          },
-          {
-            "id": "o_programas",
-            "name": "Programas de mano",
-            "icon": "doc",
-            "examine_text": "Un montón de programas de mano impresos, con el reparto y el título. El nombre del autor ocupa la línea más grande.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "generic",
-              "x": 0.87,
-              "y": 0.017,
-              "w": 0.07,
-              "h": 0.1
-            }
-          },
-          {
-            "id": "o_lampara_sala",
-            "name": "Lámpara de la sala",
-            "icon": "generic",
-            "examine_text": "Una araña de bombillas con un cristal roto. Se apagó y se encendió dos veces durante el ensayo.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "generic",
-              "x": 0.87,
-              "y": 0.117,
-              "w": 0.07,
-              "h": 0.1
-            }
-          },
-          {
-            "id": "o_abrigos",
-            "name": "Abrigos olvidados en las butacas",
-            "icon": "generic",
-            "examine_text": "Dos abrigos, un chal y un sombrero de señora. Nadie ha vuelto a por ellos.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "armchair",
-              "x": 0.01,
-              "y": 0.25,
-              "w": 0.14,
-              "h": 0.233
-            }
-          },
-          {
-            "id": "o_candilejas",
-            "name": "Candilejas del proscenio",
-            "icon": "generic",
-            "examine_text": "Una hilera de bombillas a ras de escenario. Los cristales están ennegrecidos por el humo del ensayo.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "shelf",
-              "x": 0.15,
-              "y": 0.35,
-              "w": 0.32,
-              "h": 0.1
-            }
-          }
-        ],
-        "decor": [
-          {
-            "type": "rug",
-            "x": 0.35,
-            "y": 0.333,
-            "w": 0.3,
-            "h": 0.333
-          },
-          {
-            "type": "clock",
-            "x": 0.91,
-            "y": 0.35,
-            "w": 0.05,
-            "h": 0.1
-          },
-          {
-            "type": "plant",
-            "x": 0.35,
-            "y": 0.45,
-            "w": 0.06,
-            "h": 0.1
-          },
-          {
-            "type": "plant",
-            "x": 0.45,
-            "y": 0.75,
-            "w": 0.06,
-            "h": 0.1
-          },
-          {
-            "type": "chair",
-            "x": 0.45,
-            "y": 0.483,
-            "w": 0.06,
-            "h": 0.1
-          },
-          {
-            "type": "chair",
-            "x": 0.57,
-            "y": 0.483,
-            "w": 0.06,
-            "h": 0.1
-          },
-          {
-            "type": "chair",
-            "x": 0.15,
-            "y": 0.617,
-            "w": 0.06,
-            "h": 0.1
-          }
-        ],
-        "windows": [
-          {
-            "side": "w",
-            "at": 0.5
-          },
-          {
-            "side": "n",
-            "at": 0.8
-          }
-        ]
-      },
-      {
-        "id": "escenario",
-        "name": "Escenario",
-        "x": 6,
-        "y": 0,
-        "w": 5,
-        "h": 3,
-        "description": "El escenario, con el decorado del salón del conde. En el suelo hay una marca de tiza roja donde cayó don Aurelio.",
-        "unlock_phase": 1,
-        "objects": [
-          {
-            "id": "o_daga",
-            "name": "Daga clavada en la capa",
-            "icon": "knife",
-            "examine_text": "Una daga de hoja larga con la empuñadura de plata, clavada en el costado de la capa. Es antigua, de coleccionista, y brilla recién afilada.",
-            "gives_clue": "c_daga_real",
-            "furniture": {
-              "type": "generic",
-              "x": 0.81,
-              "y": 0.117,
-              "w": 0.07,
-              "h": 0.1
-            }
-          },
-          {
-            "id": "o_concha",
-            "name": "Concha del apuntador",
-            "icon": "book",
-            "examine_text": "La concha donde se esconde el apuntador. Dentro, un libreto abierto con anotaciones a lápiz azul.",
-            "gives_clue": "c_libreto_apuntado",
-            "furniture": {
-              "type": "desk",
-              "x": 0.27,
-              "y": 0.017,
-              "w": 0.2,
-              "h": 0.167
-            }
-          },
-          {
-            "id": "o_tablas",
-            "name": "Tablas del escenario",
-            "icon": "generic",
-            "examine_text": "Las tablas están manchadas de sangre en un corro grande, con un arrastre hacia el telón. Alguien intentó incorporarlo.",
-            "gives_clue": "c_mancha_tablas",
-            "furniture": {
-              "type": "generic",
-              "x": 0.89,
-              "y": 0.117,
-              "w": 0.07,
-              "h": 0.1
-            }
-          },
-          {
-            "id": "o_telon",
-            "name": "Telón de boca",
-            "icon": "generic",
-            "examine_text": "El telón rojo, medio corrido. Hay una huella de bota grande en la parte baja, sobre el terciopelo.",
-            "gives_clue": "c_huella_telon",
-            "furniture": {
-              "type": "shelf",
-              "x": 0.61,
-              "y": 0.017,
-              "w": 0.32,
-              "h": 0.1
-            }
-          },
-          {
-            "id": "o_sangre_falsa",
-            "name": "Bolsita de sangre falsa",
-            "icon": "generic",
-            "examine_text": "Una bolsita de gelatina roja, intacta, escondida en la manga de la capa para la escena. Ni se rompió ni se usó.",
-            "gives_clue": "c_sangre_falsa",
-            "furniture": {
-              "type": "generic",
-              "x": 0.81,
-              "y": 0.217,
-              "w": 0.07,
-              "h": 0.1
-            }
-          },
-          {
-            "id": "o_reparto",
-            "name": "Cartel del reparto",
-            "icon": "doc",
-            "examine_text": "Un cartel clavado en un bastidor con los papeles de cada actor: don Aurelio, el conde; Ramón, el hijo; Clementina, la condesa.",
-            "gives_clue": "c_reparto",
-            "furniture": {
-              "type": "generic",
-              "x": 0.89,
-              "y": 0.217,
-              "w": 0.07,
-              "h": 0.1
-            }
-          },
-          {
-            "id": "o_sillon",
-            "name": "Sillón del conde",
-            "icon": "generic",
-            "examine_text": "Un sillón de terciopelo con un hundimiento en el asiento. Lleva el escudo del conde bordado en el respaldo.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "armchair",
-              "x": 0.47,
-              "y": 0.017,
-              "w": 0.14,
-              "h": 0.233
-            }
-          },
-          {
-            "id": "o_candelabros",
-            "name": "Candelabros de atrezo",
-            "icon": "generic",
-            "examine_text": "Candelabros de latón con velas eléctricas. Funcionan y están apagados, a falta de que alguien los encienda.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "generic",
-              "x": 0.47,
-              "y": 0.25,
-              "w": 0.07,
-              "h": 0.1
-            }
-          },
-          {
-            "id": "o_ventanal",
-            "name": "Ventanal de cartón piedra",
-            "icon": "generic",
-            "examine_text": "Un ventanal pintado con una luna dibujada. Del otro lado sale un cable que va hasta el telar.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "wardrobe",
-              "x": 0.61,
-              "y": 0.117,
-              "w": 0.2,
-              "h": 0.133
-            }
-          },
-          {
-            "id": "o_tarima",
-            "name": "Tarima del trono",
-            "icon": "generic",
-            "examine_text": "Una tarima de dos peldaños con el trono encima. La alfombra roja está arrugada por el forcejeo.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "table",
-              "x": 0.01,
-              "y": 0.11,
-              "w": 0.26,
-              "h": 0.217
-            }
-          }
-        ],
-        "decor": [
-          {
-            "type": "body",
-            "x": 0.55,
-            "y": 0.5,
-            "w": 0.24,
-            "h": 0.267
-          },
-          {
-            "type": "rug",
-            "x": 0.35,
-            "y": 0.333,
-            "w": 0.3,
-            "h": 0.333
-          },
-          {
-            "type": "clock",
-            "x": 0.35,
-            "y": 0.65,
-            "w": 0.05,
-            "h": 0.1
-          },
-          {
-            "type": "plant",
-            "x": 0.03,
-            "y": 0.817,
-            "w": 0.06,
-            "h": 0.1
-          },
-          {
-            "type": "chair",
-            "x": 0.27,
-            "y": 0.55,
-            "w": 0.06,
-            "h": 0.1
-          },
-          {
-            "type": "chair",
-            "x": 0.39,
-            "y": 0.883,
-            "w": 0.06,
-            "h": 0.1
-          }
-        ],
-        "windows": [
-          {
-            "side": "n",
-            "at": 0.3
-          },
-          {
-            "side": "n",
-            "at": 0.75
-          },
           {
             "side": "e",
             "at": 0.5
@@ -775,674 +1457,12 @@
         ]
       },
       {
-        "id": "pasillo",
-        "name": "Pasillo de bastidores",
-        "x": 6,
-        "y": 3,
-        "w": 3,
-        "h": 1,
-        "description": "Un pasillo estrecho que une el escenario con los camerinos. Huele a polvos de arroz y a sudor.",
-        "unlock_phase": 1,
-        "objects": [
-          {
-            "id": "o_fusibles",
-            "name": "Cuadro de fusibles",
-            "icon": "generic",
-            "examine_text": "Una caja de fusibles con la puerta abierta. Está toda en orden y nadie ha tocado nada.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "generic",
-              "x": 0.55,
-              "y": 0.05,
-              "w": 0.117,
-              "h": 0.3
-            }
-          },
-          {
-            "id": "o_extintor",
-            "name": "Extintor",
-            "icon": "generic",
-            "examine_text": "Un extintor rojo colgado de un clavo. Tiene el precinto intacto y una pegatina de 1950.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "generic",
-              "x": 0.683,
-              "y": 0.05,
-              "w": 0.117,
-              "h": 0.3
-            }
-          },
-          {
-            "id": "o_avisos",
-            "name": "Tablón de avisos",
-            "icon": "doc",
-            "examine_text": "Un tablón con avisos de ensayo y una lista de multas por llegar tarde. Está lleno de chinchetas.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "shelf",
-              "x": 0.017,
-              "y": 0.05,
-              "w": 0.533,
-              "h": 0.3
-            }
-          }
-        ],
-        "decor": [
-          {
-            "type": "clock",
-            "x": 0.617,
-            "y": 0.45,
-            "w": 0.083,
-            "h": 0.3
-          },
-          {
-            "type": "plant",
-            "x": 0.883,
-            "y": 0.35,
-            "w": 0.1,
-            "h": 0.3
-          }
-        ],
-        "windows": [],
-        "corridor": true
-      },
-      {
-        "id": "camerinos",
-        "name": "Camerinos",
-        "x": 6,
-        "y": 4,
-        "w": 3,
-        "h": 2,
-        "description": "Los camerinos de la compañía, divididos con biombos. Espejos con bombillas, frascos de maquillaje y flores marchitas.",
-        "unlock_phase": 2,
-        "objects": [
-          {
-            "id": "o_cam_ramon",
-            "name": "Camerino de Ramón",
-            "icon": "generic",
-            "examine_text": "El tocador de Ramón, con un frasco de pastillas abierto y un guión subrayado en rojo.",
-            "gives_clue": "c_luminal_ramon",
-            "furniture": {
-              "type": "desk",
-              "x": 0.45,
-              "y": 0.025,
-              "w": 0.333,
-              "h": 0.25
-            }
-          },
-          {
-            "id": "o_cam_clementina",
-            "name": "Camerino de Clementina",
-            "icon": "generic",
-            "examine_text": "El tocador de Clementina, lleno de flores. En el cajón hay una carta con su letra, sin enviar.",
-            "gives_clue": "c_carta_clementina",
-            "furniture": {
-              "type": "generic",
-              "x": 0.783,
-              "y": 0.025,
-              "w": 0.117,
-              "h": 0.15
-            }
-          },
-          {
-            "id": "o_espejo_nota",
-            "name": "Espejo con una nota",
-            "icon": "generic",
-            "examine_text": "Una nota pegada al espejo del camerino de la primera actriz, con la letra de don Aurelio.",
-            "gives_clue": "c_nota_ruptura",
-            "furniture": {
-              "type": "generic",
-              "x": 0.783,
-              "y": 0.175,
-              "w": 0.117,
-              "h": 0.15
-            }
-          },
-          {
-            "id": "o_fotos_comp",
-            "name": "Fotografías de la compañía",
-            "icon": "generic",
-            "examine_text": "Fotos de la compañía en gira. En una de 1946 aparecen todos con trajes de época, y el apuntador sujeta un cuaderno.",
-            "gives_clue": "c_foto_compania",
-            "furniture": {
-              "type": "generic",
-              "x": 0.783,
-              "y": 0.325,
-              "w": 0.117,
-              "h": 0.15
-            }
-          },
-          {
-            "id": "o_tocador",
-            "name": "Tocador de las comparsas",
-            "icon": "generic",
-            "examine_text": "Un tocador compartido con pelucas, barras de labios y dos plumas de avestruz.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "table",
-              "x": 0.017,
-              "y": 0.165,
-              "w": 0.433,
-              "h": 0.325
-            }
-          },
-          {
-            "id": "o_percha_cam",
-            "name": "Percha de los vestidos",
-            "icon": "generic",
-            "examine_text": "Una percha con vestidos de época y un abrigo de piel. Todo huele a alcanfor.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "generic",
-              "x": 0.45,
-              "y": 0.475,
-              "w": 0.117,
-              "h": 0.15
-            }
-          },
-          {
-            "id": "o_baul_maq",
-            "name": "Baúl de maquillaje",
-            "icon": "generic",
-            "examine_text": "Un baúl con barras de maquillaje y pelucas. Está revuelto, como si hubieran buscado algo.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "generic",
-              "x": 0.583,
-              "y": 0.475,
-              "w": 0.117,
-              "h": 0.15
-            }
-          }
-        ],
-        "decor": [
-          {
-            "type": "rug",
-            "x": 0.25,
-            "y": 0.25,
-            "w": 0.5,
-            "h": 0.5
-          },
-          {
-            "type": "clock",
-            "x": 0.883,
-            "y": 0.725,
-            "w": 0.083,
-            "h": 0.15
-          },
-          {
-            "type": "plant",
-            "x": 0.55,
-            "y": 0.675,
-            "w": 0.1,
-            "h": 0.15
-          },
-          {
-            "type": "chair",
-            "x": 0.75,
-            "y": 0.675,
-            "w": 0.1,
-            "h": 0.15
-          },
-          {
-            "type": "chair",
-            "x": 0.083,
-            "y": 0.725,
-            "w": 0.1,
-            "h": 0.15
-          }
-        ],
-        "windows": []
-      },
-      {
-        "id": "utileria",
-        "name": "Utilería y bastidores",
-        "x": 9,
-        "y": 3,
-        "w": 3,
-        "h": 3,
-        "description": "La sala de utilería, con la mesa de objetos de escena, armeros de madera y bastidores apilados. Todo tiene su ficha.",
-        "unlock_phase": 2,
-        "objects": [
-          {
-            "id": "o_ficha",
-            "name": "Ficha de utilería firmada",
-            "icon": "doc",
-            "examine_text": "La ficha de la escena de la daga, firmada por Matilde: «puñal ✓». Debajo hay otra marca, a lápiz azul, con una hora.",
-            "gives_clue": "c_ficha_utileria",
-            "furniture": {
-              "type": "generic",
-              "x": 0.783,
-              "y": 0.017,
-              "w": 0.117,
-              "h": 0.1
-            }
-          },
-          {
-            "id": "o_fichas_sueltas",
-            "name": "Fichas sueltas de utilería",
-            "icon": "doc",
-            "examine_text": "Un taco de fichas de utilería, todas con la misma letra, que no es la de la utilera.",
-            "gives_clue": "c_fichas_dictadas",
-            "furniture": {
-              "type": "generic",
-              "x": 0.783,
-              "y": 0.117,
-              "w": 0.117,
-              "h": 0.1
-            }
-          },
-          {
-            "id": "o_banco",
-            "name": "Banco de trabajo con piedra de afilar",
-            "icon": "generic",
-            "examine_text": "Una piedra de afilar con polvo fresco de acero y una lata de aceite. Es la de Eladio, el tramoyista.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "desk",
-              "x": 0.45,
-              "y": 0.017,
-              "w": 0.333,
-              "h": 0.167
-            }
-          },
-          {
-            "id": "o_mesa_util",
-            "name": "Mesa de utilería",
-            "icon": "table",
-            "examine_text": "Una mesa larga con las etiquetas de cada objeto. Falta el hueco del puñal, marcado con tiza en el tablero.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "table",
-              "x": 0.017,
-              "y": 0.11,
-              "w": 0.433,
-              "h": 0.217
-            }
-          },
-          {
-            "id": "o_armero",
-            "name": "Armero de utilería",
-            "icon": "generic",
-            "examine_text": "Un armero con espadas de madera pintadas, un trabuco y dos cimitarras sin filo.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "wardrobe",
-              "x": 0.45,
-              "y": 0.317,
-              "w": 0.333,
-              "h": 0.133
-            }
-          },
-          {
-            "id": "o_cuerdas_ut",
-            "name": "Madejas de cuerda",
-            "icon": "generic",
-            "examine_text": "Madejas de cuerda de cáñamo y poleas viejas. Huelen a alquitrán.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "generic",
-              "x": 0.783,
-              "y": 0.217,
-              "w": 0.117,
-              "h": 0.1
-            }
-          },
-          {
-            "id": "o_cajas",
-            "name": "Cajas de atrezo",
-            "icon": "generic",
-            "examine_text": "Cajas con copas de latón, candelabros y una calavera de escayola.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "generic",
-              "x": 0.783,
-              "y": 0.317,
-              "w": 0.117,
-              "h": 0.1
-            }
-          }
-        ],
-        "decor": [
-          {
-            "type": "rug",
-            "x": 0.25,
-            "y": 0.333,
-            "w": 0.5,
-            "h": 0.333
-          },
-          {
-            "type": "clock",
-            "x": 0.417,
-            "y": 0.45,
-            "w": 0.083,
-            "h": 0.1
-          },
-          {
-            "type": "plant",
-            "x": 0.55,
-            "y": 0.55,
-            "w": 0.1,
-            "h": 0.1
-          },
-          {
-            "type": "chair",
-            "x": 0.65,
-            "y": 0.65,
-            "w": 0.1,
-            "h": 0.1
-          }
-        ],
-        "windows": [
-          {
-            "side": "e",
-            "at": 0.3
-          }
-        ]
-      },
-      {
-        "id": "despacho",
-        "name": "Despacho de don Aurelio",
-        "x": 0,
-        "y": 0,
-        "w": 3,
-        "h": 2,
-        "description": "El despacho del empresario, tapizado de carteles y con una vitrina de armas antiguas. Hay luz de lámpara y olor a tabaco.",
-        "unlock_phase": 2,
-        "objects": [
-          {
-            "id": "o_vitrina",
-            "name": "Vitrina de armas antiguas",
-            "icon": "lock",
-            "examine_text": "Una vitrina con puñales y dagas sobre terciopelo azul. Falta una daga: el hueco sigue marcado en el terciopelo.",
-            "gives_clue": "c_vitrina_abierta",
-            "furniture": {
-              "type": "wardrobe",
-              "x": 0.35,
-              "y": 0.025,
-              "w": 0.333,
-              "h": 0.2
-            }
-          },
-          {
-            "id": "o_cajon",
-            "name": "Cajón del escritorio",
-            "icon": "folder",
-            "examine_text": "Un cajón con un manuscrito original a máquina y con correcciones a mano, atado con una cinta.",
-            "gives_clue": "c_manuscrito_original",
-            "furniture": {
-              "type": "generic",
-              "x": 0.683,
-              "y": 0.025,
-              "w": 0.117,
-              "h": 0.15
-            }
-          },
-          {
-            "id": "o_telegramas",
-            "name": "Telegramas sobre el escritorio",
-            "icon": "doc",
-            "examine_text": "Un telegrama de la cadena Cines Ideal ofreciendo comprar el teatro. Está arrugado.",
-            "gives_clue": "c_telegrama_cines",
-            "furniture": {
-              "type": "generic",
-              "x": 0.817,
-              "y": 0.025,
-              "w": 0.117,
-              "h": 0.15
-            }
-          },
-          {
-            "id": "o_escritorio_d",
-            "name": "Escritorio del director",
-            "icon": "generic",
-            "examine_text": "Un escritorio de caoba con una lámpara y un cenicero. El cenicero tiene tres colillas del mismo cigarro.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "desk",
-              "x": 0.017,
-              "y": 0.025,
-              "w": 0.333,
-              "h": 0.25
-            }
-          },
-          {
-            "id": "o_licorera",
-            "name": "Licorera de coñac",
-            "icon": "glass",
-            "examine_text": "Una licorera de cristal con un dedo de coñac. Hay dos copas usadas.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "generic",
-              "x": 0.683,
-              "y": 0.175,
-              "w": 0.117,
-              "h": 0.15
-            }
-          },
-          {
-            "id": "o_retrato",
-            "name": "Retrato del director joven",
-            "icon": "generic",
-            "examine_text": "Un retrato al óleo de don Aurelio en su juventud, con bigote y capa. Alguien ha puesto un lazo negro en una esquina.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "generic",
-              "x": 0.817,
-              "y": 0.175,
-              "w": 0.117,
-              "h": 0.15
-            }
-          }
-        ],
-        "decor": [
-          {
-            "type": "rug",
-            "x": 0.25,
-            "y": 0.25,
-            "w": 0.5,
-            "h": 0.5
-          },
-          {
-            "type": "clock",
-            "x": 0.15,
-            "y": 0.725,
-            "w": 0.083,
-            "h": 0.15
-          },
-          {
-            "type": "plant",
-            "x": 0.383,
-            "y": 0.325,
-            "w": 0.1,
-            "h": 0.15
-          },
-          {
-            "type": "chair",
-            "x": 0.55,
-            "y": 0.675,
-            "w": 0.1,
-            "h": 0.15
-          },
-          {
-            "type": "chair",
-            "x": 0.45,
-            "y": 0.775,
-            "w": 0.1,
-            "h": 0.15
-          },
-          {
-            "type": "shelf",
-            "x": 0.017,
-            "y": 0.525,
-            "w": 0.533,
-            "h": 0.15
-          }
-        ],
-        "windows": [
-          {
-            "side": "n",
-            "at": 0.3
-          },
-          {
-            "side": "w",
-            "at": 0.5
-          }
-        ]
-      },
-      {
-        "id": "telar",
-        "name": "Telar y pasarela",
-        "x": 3,
-        "y": 0,
-        "w": 3,
-        "h": 2,
-        "description": "El telar del teatro, con la pasarela alta y los contrapesos. Se ve el escenario desde arriba.",
-        "unlock_phase": 3,
-        "objects": [
-          {
-            "id": "o_navaja",
-            "name": "Navaja de Eladio",
-            "icon": "knife",
-            "examine_text": "Una navaja de monte sobre una caja, con restos de cuerda en la hoja. Es del tramoyista, para cortar sogas.",
-            "gives_clue": "c_navaja_eladio",
-            "furniture": {
-              "type": "generic",
-              "x": 0.55,
-              "y": 0.025,
-              "w": 0.117,
-              "h": 0.15
-            }
-          },
-          {
-            "id": "o_baul_apuntador",
-            "name": "Baúl del apuntador",
-            "icon": "generic",
-            "examine_text": "Un baúl con las cosas de Anselmo: dos libretos, un termo, y una medalla de sanidad militar envuelta en un pañuelo.",
-            "gives_clue": "c_practicante_ebro",
-            "furniture": {
-              "type": "generic",
-              "x": 0.683,
-              "y": 0.025,
-              "w": 0.117,
-              "h": 0.15
-            }
-          },
-          {
-            "id": "o_cuaderno_apuntes",
-            "name": "Cuaderno de apuntes del apuntador",
-            "icon": "book",
-            "examine_text": "Un cuaderno de ensayo con anotaciones a lápiz azul y la letra pulcra y redondeada del apuntador.",
-            "gives_clue": "c_letra_apuntador",
-            "furniture": {
-              "type": "generic",
-              "x": 0.817,
-              "y": 0.025,
-              "w": 0.117,
-              "h": 0.15
-            }
-          },
-          {
-            "id": "o_poleas",
-            "name": "Poleas del telar",
-            "icon": "generic",
-            "examine_text": "Poleas de hierro con sus cuerdas. Una está recién engrasada y desliza sin ruido.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "generic",
-              "x": 0.017,
-              "y": 0.175,
-              "w": 0.117,
-              "h": 0.15
-            }
-          },
-          {
-            "id": "o_sacos_arena",
-            "name": "Sacos de arena",
-            "icon": "generic",
-            "examine_text": "Sacos de arena de contrapeso, de lona cruda. Están perfectamente atados.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "generic",
-              "x": 0.15,
-              "y": 0.175,
-              "w": 0.117,
-              "h": 0.15
-            }
-          },
-          {
-            "id": "o_cuerdas_telar",
-            "name": "Cuerdas de los decorados",
-            "icon": "generic",
-            "examine_text": "Cuerdas gruesas con nudos marineros. Una cuelga suelta, sin atar.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "generic",
-              "x": 0.283,
-              "y": 0.175,
-              "w": 0.117,
-              "h": 0.15
-            }
-          },
-          {
-            "id": "o_pasarela",
-            "name": "Barandilla de la pasarela",
-            "icon": "generic",
-            "examine_text": "Una barandilla de hierro que cruza sobre el escenario. Desde aquí se ve la marca de tiza, minúscula.",
-            "gives_clue": null,
-            "furniture": {
-              "type": "shelf",
-              "x": 0.017,
-              "y": 0.025,
-              "w": 0.533,
-              "h": 0.15
-            }
-          }
-        ],
-        "decor": [
-          {
-            "type": "rug",
-            "x": 0.25,
-            "y": 0.25,
-            "w": 0.5,
-            "h": 0.5
-          },
-          {
-            "type": "clock",
-            "x": 0.65,
-            "y": 0.525,
-            "w": 0.083,
-            "h": 0.15
-          },
-          {
-            "type": "chair",
-            "x": 0.017,
-            "y": 0.575,
-            "w": 0.1,
-            "h": 0.15
-          },
-          {
-            "type": "plant",
-            "x": 0.35,
-            "y": 0.725,
-            "w": 0.1,
-            "h": 0.15
-          }
-        ],
-        "windows": [
-          {
-            "side": "n",
-            "at": 0.5
-          }
-        ]
-      },
-      {
-        "id": "vestuario",
+        "id": "sastreria",
         "name": "Sastrería y vestuario",
-        "x": 9,
-        "y": 6,
+        "x": 0,
+        "y": 5,
         "w": 3,
-        "h": 2,
+        "h": 3,
         "description": "La sastrería, con maniquíes, percheros y baúles de capas. Huele a naftalina y a tela mojada.",
         "unlock_phase": 3,
         "objects": [
@@ -1453,11 +1473,19 @@
             "examine_text": "Un baúl con las capas del segundo acto. Entre ellas, envuelto en papel de seda con trazos azules, hay un puñal de madera pintada.",
             "gives_clue": "c_punal_baul",
             "furniture": {
-              "type": "generic",
-              "x": 0.35,
-              "y": 0.025,
-              "w": 0.117,
-              "h": 0.15
+              "type": "baul",
+              "x": 0.447,
+              "y": 0.113,
+              "w": 0.233,
+              "h": 0.133,
+              "marks": [
+                {
+                  "type": "papel",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.5
+                }
+              ]
             }
           },
           {
@@ -1467,25 +1495,25 @@
             "examine_text": "Una caja de alfileres y un dedal de plata. No hay nada fuera de su sitio.",
             "gives_clue": "c_alfileres",
             "furniture": {
-              "type": "generic",
-              "x": 0.483,
-              "y": 0.025,
-              "w": 0.117,
-              "h": 0.15
+              "type": "caja",
+              "x": 0.447,
+              "y": 0.247,
+              "w": 0.133,
+              "h": 0.1
             }
           },
           {
             "id": "o_percheros",
             "name": "Percheros de la sastrería",
             "icon": "generic",
-            "examine_text": "Percheros con trajes de época. Todos con su etiqueta numerada.",
+            "examine_text": "Un riel con trajes de época, todos con su etiqueta numerada.",
             "gives_clue": null,
             "furniture": {
-              "type": "wardrobe",
-              "x": 0.017,
-              "y": 0.025,
+              "type": "rack",
+              "x": 0.447,
+              "y": 0.013,
               "w": 0.333,
-              "h": 0.2
+              "h": 0.1
             }
           },
           {
@@ -1495,11 +1523,11 @@
             "examine_text": "Un maniquí con una réplica de la capa del conde. Tiene un jirón cosido a toda prisa.",
             "gives_clue": null,
             "furniture": {
-              "type": "generic",
-              "x": 0.617,
-              "y": 0.025,
-              "w": 0.117,
-              "h": 0.15
+              "type": "perchero",
+              "x": 0.78,
+              "y": 0.013,
+              "w": 0.133,
+              "h": 0.133
             }
           },
           {
@@ -1509,11 +1537,11 @@
             "examine_text": "Un costurero con carretes de hilo de todos los colores y un metro de sastre.",
             "gives_clue": null,
             "furniture": {
-              "type": "generic",
-              "x": 0.75,
-              "y": 0.025,
-              "w": 0.117,
-              "h": 0.15
+              "type": "mesilla",
+              "x": 0.68,
+              "y": 0.147,
+              "w": 0.133,
+              "h": 0.133
             }
           },
           {
@@ -1523,11 +1551,47 @@
             "examine_text": "Un par de botas altas de cuero, embetunadas. Alguien las usó anoche y las dejó sin limpiar.",
             "gives_clue": null,
             "furniture": {
-              "type": "generic",
-              "x": 0.35,
-              "y": 0.175,
-              "w": 0.117,
-              "h": 0.15
+              "type": "caja",
+              "x": 0.813,
+              "y": 0.247,
+              "w": 0.133,
+              "h": 0.1,
+              "marks": [
+                {
+                  "type": "huella",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.6
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_mesa_corte",
+            "name": "Mesa de corte",
+            "icon": "generic",
+            "examine_text": "Una mesa grande de corte, con tijeras, tiza de sastre y patrones a medio cortar.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "table",
+              "x": 0.013,
+              "y": 0.107,
+              "w": 0.433,
+              "h": 0.217
+            }
+          },
+          {
+            "id": "o_espejo_sast",
+            "name": "Espejo de pruebas",
+            "icon": "generic",
+            "examine_text": "Un espejo alto de pruebas con el marco dorado desconchado. Tiene un cartel: «No tocar».",
+            "gives_clue": null,
+            "furniture": {
+              "type": "cuadro",
+              "x": 0.813,
+              "y": 0.147,
+              "w": 0.167,
+              "h": 0.1
             }
           }
         ],
@@ -1535,39 +1599,39 @@
           {
             "type": "rug",
             "x": 0.25,
-            "y": 0.25,
+            "y": 0.333,
             "w": 0.5,
-            "h": 0.5
+            "h": 0.333
           },
           {
             "type": "clock",
-            "x": 0.217,
-            "y": 0.575,
+            "x": 0.147,
+            "y": 0.847,
             "w": 0.083,
-            "h": 0.15
+            "h": 0.1
           },
           {
             "type": "plant",
-            "x": 0.383,
-            "y": 0.525,
+            "x": 0.28,
+            "y": 0.513,
             "w": 0.1,
-            "h": 0.15
+            "h": 0.1
           },
           {
             "type": "chair",
-            "x": 0.683,
-            "y": 0.825,
+            "x": 0.547,
+            "y": 0.447,
             "w": 0.1,
-            "h": 0.15
+            "h": 0.1
           }
         ],
         "windows": [
           {
-            "side": "s",
+            "side": "w",
             "at": 0.5
           },
           {
-            "side": "e",
+            "side": "s",
             "at": 0.5
           }
         ]
@@ -1575,54 +1639,63 @@
     ],
     "doors": [
       {
-        "from": "vestibulo",
-        "to": "foyer"
+        "from": "camerinos",
+        "to": "pasillo_oeste"
       },
       {
-        "from": "vestibulo",
-        "to": "platea"
-      },
-      {
-        "from": "foyer",
-        "to": "camerinos"
-      },
-      {
-        "from": "platea",
-        "to": "escenario"
-      },
-      {
-        "from": "platea",
-        "to": "pasillo"
-      },
-      {
-        "from": "escenario",
-        "to": "pasillo"
-      },
-      {
-        "from": "pasillo",
-        "to": "camerinos"
-      },
-      {
-        "from": "pasillo",
-        "to": "utileria"
-      },
-      {
-        "from": "escenario",
+        "from": "camerinos",
         "to": "telar"
       },
       {
         "from": "telar",
-        "to": "despacho"
+        "to": "escenario"
       },
       {
-        "from": "despacho",
-        "to": "platea"
+        "from": "escenario",
+        "to": "utileria"
       },
       {
         "from": "utileria",
-        "to": "vestuario"
+        "to": "pasillo_este"
+      },
+      {
+        "from": "escenario",
+        "to": "platea"
+      },
+      {
+        "from": "pasillo_oeste",
+        "to": "platea"
+      },
+      {
+        "from": "pasillo_este",
+        "to": "platea"
+      },
+      {
+        "from": "pasillo_oeste",
+        "to": "sastreria"
+      },
+      {
+        "from": "pasillo_este",
+        "to": "despacho"
+      },
+      {
+        "from": "platea",
+        "to": "vestibulo"
+      },
+      {
+        "from": "vestibulo",
+        "to": "despacho"
+      },
+      {
+        "from": "vestibulo",
+        "to": "sastreria"
       }
-    ]
+    ],
+    "entrance": {
+      "room": "vestibulo",
+      "side": "s",
+      "at": 0.5
+    }
   },
   "suspects": [
     {
@@ -3033,9 +3106,40 @@
           "Cambió el puñal de utilería por una daga de acero afilada",
           "Envenenó la copa del brindis de la escena segunda",
           "Cortó la cuerda de un decorado para que le cayera encima",
-          "Lo apuñaló directamente entre bastidores"
+          "Lo apuñaló directamente entre bastidores y colocó la daga después",
+          "Manipuló el muelle del puñal de utilería para que penetrase",
+          "Dio a Ramón una daga de verdad a escondidas durante el segundo acto",
+          "Hizo pasar por apuñalamiento una muerte natural por el corazón"
         ],
         "correct": "Cambió el puñal de utilería por una daga de acero afilada"
+      },
+      {
+        "id": "oportunidad",
+        "prompt": "¿Cómo consiguió la daga?",
+        "kind": "options",
+        "options": [
+          "Con el llavero prestado de la utilera abrió la vitrina del despacho",
+          "Forzó la vitrina con una palanca durante el ensayo",
+          "La sacó de la vitrina con la llave de don Julián",
+          "La compró a un anticuario de Úbeda esa misma semana",
+          "Se la entregó el propio don Aurelio para la escena",
+          "La tomó de la mesa de utilería, donde ya estaba mezclada"
+        ],
+        "correct": "Con el llavero prestado de la utilera abrió la vitrina del despacho"
+      },
+      {
+        "id": "ocultacion",
+        "prompt": "¿Qué hizo con el puñal de utilería?",
+        "kind": "options",
+        "options": [
+          "Lo escondió envuelto en papel de seda en el baúl de las capas",
+          "Lo quemó en la estufa del foyer",
+          "Lo tiró al foso de la orquesta",
+          "Se lo guardó en el bolsillo hasta el final del ensayo",
+          "Lo dejó en el despacho de don Aurelio",
+          "Lo devolvió al armero de la utilería"
+        ],
+        "correct": "Lo escondió envuelto en papel de seda en el baúl de las capas"
       },
       {
         "id": "motivo",
@@ -3045,7 +3149,10 @@
           "Evitar perder la autoría de su obra en el estreno de Madrid",
           "Impedir la venta del teatro a una cadena de cines",
           "Quedarse con el papel protagonista de la obra",
-          "Vengar una antigua traición amorosa"
+          "Vengar una antigua traición amorosa",
+          "Ocultar que había cobrado dinero de la taquilla",
+          "Impedir que don Aurelio descubriera su secreto",
+          "Sustituir a don Aurelio al frente de la compañía"
         ],
         "correct": "Evitar perder la autoría de su obra en el estreno de Madrid"
       },
@@ -3057,7 +3164,10 @@
           "Dijo dónde estaba escondido el puñal antes de que nadie lo hallara",
           "Citó la hora exacta de la muerte sin que se la dijeran",
           "Habló de la medalla del Ebro sin que nadie la mencionara",
-          "Sabía que la vitrina no estaba forzada"
+          "Sabía que la vitrina no estaba forzada",
+          "Describió el papel de seda con trazos azules sin haberlo visto",
+          "Mencionó la piedra de afilar de Eladio sin que nadie hablara de ella",
+          "Habló del manuscrito original antes de que se encontrara"
         ],
         "correct": "Dijo dónde estaba escondido el puñal antes de que nadie lo hallara"
       },

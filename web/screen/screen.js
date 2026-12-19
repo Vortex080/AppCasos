@@ -11,7 +11,7 @@
   const TABS = [['expediente', 'Expediente'], ['historia', 'Historia'], ['cronologia', 'Cronología'], ['plano', 'Plano'], ['sala', 'Sala'], ['tablon', 'Tablón'], ['sospechosos', 'Sospechosos'], ['archivos', 'Archivos'], ['acusacion', 'Acusación']];
   const top = st => {
     const ph = (caso.phases.find(p => p.id === st.phase) || {}).name || '';
-    return `<div class="top"><span>FASE ${st.phase} DE ${caso.phases.length} · ${esc(ph.toUpperCase())}</span><div class="tabs">${TABS.map(([k, n]) => `<span class="${st.view.name === k ? 'on' : ''}">${n.toUpperCase()}</span>`).join('')}</div><span>PISTAS ${st.clues.length} / ${caso.clueCount}</span></div>`;
+    return `<div class="top"><span>FASE ${st.phase} DE ${caso.phases.length} · ${esc(ph.toUpperCase())}</span><div class="tabs">${TABS.map(([k, n]) => `<span class="${st.view.name === k ? 'on' : ''}">${n.toUpperCase()}</span>`).join('')}</div><span>${st.guided ? `PISTAS ${st.clues.length} / ${caso.clueCount}` : `TABLÓN ${st.cluesData.length}`}</span></div>`;
   };
   const suspect = id => caso.suspects.find(s => s.id === id);
   const portrait = (s, size) => `<div class="pt" style="color:${esc((s.portrait || {}).color || '#6b4e2e')}">${icon('person', size, '#2b2118', 1)}</div>`;
@@ -96,7 +96,7 @@
   function vSospechosos(st) {
     const id = st.view.id;
     if (!id) {
-      return `<div class="view"><div class="sgrid">${caso.suspects.map(s => { const n = st.askedData.filter(a => a.suspect === s.id).length, t = s.questions.length; return `<div class="scard paper">${portrait(s, 110)}<div><h4>${esc(s.name)}</h4><div class="role">${esc(s.role)}${s.age ? ' · ' + s.age + ' años' : ''}</div><div class="desc">${esc(s.description)}</div></div><div class="prog">Interrogatorio: ${n} / ${t}<div class="bar"><i style="width:${t ? 100 * n / t : 0}%"></i></div></div></div>`; }).join('')}</div></div>`;
+      return `<div class="view"><div class="sgrid">${caso.suspects.map(s => { const n = st.askedData.filter(a => a.suspect === s.id).length, t = s.questions.filter(q => (caso.interrogation_rounds.find(r => r.id === q.round) || {}).unlock_phase <= st.phase).length; return `<div class="scard paper">${portrait(s, 110)}<div><h4>${esc(s.name)}</h4><div class="role">${esc(s.role)}${s.age ? ' · ' + s.age + ' años' : ''}</div><div class="desc">${esc(s.description)}</div></div><div class="prog">Interrogatorio: ${n} / ${t}<div class="bar"><i style="width:${t ? 100 * n / t : 0}%"></i></div></div></div>`; }).join('')}</div></div>`;
     }
     const s = suspect(id), qa = st.askedData.filter(a => a.suspect === id);
     const lastPresent = st.last && st.last.type === 'present' && st.last.suspect === id ? st.last : null;
@@ -108,7 +108,7 @@
     const lockedN = s.questions.length - qs.length;
     const panel = presenting
       ? `<h3>PRESENTAR UNA PRUEBA</h3><div class="qgrid clues" data-fitbox="1" data-max="21">${st.cluesData.length ? st.cluesData.map(c => `<div class="qi clue">${icon('pin', 20, '#d9a441')}${esc(c.title)}</div>`).join('') : '<div class="qi">Aún no tenéis pistas.</div>'}</div>`
-      : `<h3>PREGUNTAS</h3><div class="qgrid">${qs.map(q => `<div class="qi ${st.asked.includes(q.id) ? 'done' : ''} ${q.id === lastAsk ? 'now' : ''}">${st.asked.includes(q.id) ? icon('check', 20, '#6e8b4e') : icon('search', 20, '#d9a441')}${esc(q.text)}</div>`).join('')}</div>${lockedN ? `<div class="qlock">${icon('lock', 18, '#9a8667')} ${lockedN} pregunta${lockedN > 1 ? 's' : ''} más en próximas fases</div>` : ''}`;
+      : `<h3>PREGUNTAS</h3><div class="qgrid">${qs.map(q => `<div class="qi ${st.asked.includes(q.id) ? 'done' : ''} ${q.id === lastAsk ? 'now' : ''}">${st.asked.includes(q.id) ? icon('check', 20, '#6e8b4e') : icon('search', 20, '#d9a441')}${esc(q.text)}</div>`).join('')}</div>`;
     const exch = lastPresent ? [] : qa.slice(-1);
     return `<div class="view"><div class="ficha paper">${portrait(s, 150)}<h2>${esc(s.name)}</h2><div class="role">${esc(s.role)}${s.age ? ' · ' + s.age + ' años' : ''}</div><p>${esc(s.description)}</p><p><b>Relación:</b> ${esc(s.relation_to_victim)}</p></div>
       <div class="room-int ${presenting ? 'presenting' : ''}"><div class="chat"><h3>SALA DE INTERROGATORIOS</h3>${stmt}${exch.map(a => `<div class="bub you"><span class="who">VOSOTROS</span>${esc(a.text)}</div><div class="bub them"><span class="who">${esc(s.name.toUpperCase())}</span>${esc(a.answer)}</div>`).join('')}
@@ -123,6 +123,7 @@
   }
 
   function vAcusacion(st) {
+    if (st.phase < 4) return `<div class="view"><div class="acc"><div class="mono" style="text-align:center;font-size:30px;letter-spacing:10px;color:var(--red)">ACUSACIÓN FORMAL</div><div class="accbox paper"><h2>Aún no es el momento</h2><p style="font-size:26px;font-style:italic;text-align:center">La acusación se abre en la última fase, cuando tengáis todo sobre la mesa.</p></div></div></div>`;
     const steps = caso.accusation.steps, a = st.accusation;
     const answered = steps.filter(x => a.answers[x.id] != null).length, allDone = answered === steps.length;
     const cs = steps[Math.min(answered, steps.length - 1)];
@@ -130,7 +131,7 @@
     const label = (step, v) => step.kind === 'evidence' ? '' : (optsOf(step).find(o => o.v === v) || {}).t || v;
     return `<div class="view"><div class="acc"><div class="mono" style="text-align:center;font-size:30px;letter-spacing:10px;color:var(--red)">ACUSACIÓN FORMAL</div>
       <div class="steps">${steps.map((x, i) => `<div class="step ${a.answers[x.id] != null ? 'done' : (!allDone && x.id === cs.id) ? 'on' : ''}"><i>${i + 1}</i>${esc(x.id.toUpperCase())}</div>`).join('')}</div>
-      <div class="accbox paper">${allDone ? `<h2>Vuestra acusación</h2>${steps.map(x => `<div class="opt sel"><small>${esc(x.id.toUpperCase())}</small> ${esc(Array.isArray(a.answers[x.id]) ? a.answers[x.id].map(id => (st.cluesData.find(c => c.id === id) || {}).title || id).join(' · ') : label(x, a.answers[x.id]))}</div>`).join('')}<div class="note">Presentadla desde el móvil cuando estéis de acuerdo.</div>`
+      <div class="accbox paper${!allDone && cs.kind === 'options' && optsOf(cs).length > 5 ? ' many' : ''}">${allDone ? `<h2>Vuestra acusación</h2>${steps.map(x => `<div class="opt sel"><small>${esc(x.id.toUpperCase())}</small> ${esc(Array.isArray(a.answers[x.id]) ? a.answers[x.id].map(id => (st.cluesData.find(c => c.id === id) || {}).title || id).join(' · ') : label(x, a.answers[x.id]))}</div>`).join('')}<div class="note">Presentadla desde el móvil cuando estéis de acuerdo.</div>`
         : cs.kind === 'evidence' ? (() => { const sel = (st.ui && st.ui.accSel) || []; return `<h2>${esc(cs.prompt)}</h2><div class="selcount">${sel.length} de ${cs.pick} elegidas</div><div class="qgrid evid" data-fitbox="1" data-max="21">${st.cluesData.map(c => `<div class="qi ${sel.includes(c.id) ? 'now' : ''}">${icon(sel.includes(c.id) ? 'check' : 'pin', 20, sel.includes(c.id) ? '#1d1611' : '#d9a441')}${esc(c.title)}</div>`).join('')}</div>${answered ? `<div class="given">${steps.filter(x => a.answers[x.id] != null).map(x => `<span><small>${esc(x.id.toUpperCase())}</small> ${esc(Array.isArray(a.answers[x.id]) ? a.answers[x.id].length + ' pruebas' : label(x, a.answers[x.id]))}</span>`).join('')}</div>` : ''}`; })()
         : `<h2>${esc(cs.prompt)}</h2>${optsOf(cs).map(o => `<div class="opt">${esc(o.t)}</div>`).join('')}${answered ? `<div class="given">${steps.filter(x => a.answers[x.id] != null).map(x => `<span><small>${esc(x.id.toUpperCase())}</small> ${esc(label(x, a.answers[x.id]))}</span>`).join('')}</div>` : ''}`}
       ${a.result && !a.result.all ? `<div class="note">Intento ${a.attempts}: ${a.result.correct} de ${a.result.total} respuestas correctas. Repasad las pruebas.</div>` : ''}</div></div></div>`;

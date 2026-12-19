@@ -11,7 +11,7 @@ const problems = [], passed = [];
 const ok = (cond, msg) => { if (cond) passed.push(msg); else problems.push(msg); };
 
 (async () => {
-  const srv = spawn('node', [path.join(__dirname, '../server/index.js'), String(PORT)], { env: { ...process.env, STATE_DIR }, stdio: 'ignore' });
+  const srv = spawn('node', [path.join(__dirname, '../server/index.js'), String(PORT)], { env: { ...process.env, STATE_DIR, MISTERIO_GUIDED: '1' }, stdio: 'ignore' });
   try {
     for (let i = 0; i < 40; i++) { try { await fetch(BASE + '/api/cases'); break; } catch (e) { await new Promise(r => setTimeout(r, 150)); } }
     const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
@@ -104,7 +104,7 @@ const ok = (cond, msg) => { if (cond) passed.push(msg); else problems.push(msg);
     ok((await txt(screen)).includes('durmiendo como un tronco'), 'Proyector: muestra la respuesta del interrogatorio');
     await fits('interrogatorio');
     ok(await screen.evaluate(() => { const p = document.querySelector('.qpanel'), c = document.querySelector('.chat'); return p.getBoundingClientRect().top >= c.getBoundingClientRect().bottom - 1 && c.scrollHeight <= c.clientHeight + 2; }), 'Proyector: el chat no pisa la lista de preguntas');
-    ok(await mando.locator('.q[disabled]').count() >= 1, 'Movil: la ronda 2 esta bloqueada en la fase 1');
+    ok(await mando.locator('.q[disabled]').count() === 0 && !(await mando.locator('body').innerText()).includes('BLOQUEADA'), 'Movil: las preguntas bloqueadas no se muestran (sin spoiler)');
     await mc('text=Presentar una prueba'); await sleep(400);
     ok(await screen.locator('.qpanel .qi.clue').count() >= 1, 'Proyector: muestra la lista de pruebas al presentar');
     ok((await state()).ui.presenting === true, 'Estado: presentando');
@@ -217,10 +217,10 @@ const ok = (cond, msg) => { if (cond) passed.push(msg); else problems.push(msg);
       const { Engine, newState } = require('../server/engine');
       const full = JSON.parse(fs.readFileSync(path.join(__dirname, '../cases/balneario_las_nieves/case.json'), 'utf8'));
       { const t = new Engine(full, newState(full)); t.state.phase = 2; const rx = full.suspects.flatMap(x => (x.reactions || []).filter(r => r.min_phase > 2).map(r => [x.id, r.trigger_clue]));
-        ok(rx.length > 0, 'Caso real: hay reacciones retenidas hasta su ronda'); for (const [su, cl] of rx) { t.state.clues.push(cl); const r = t.apply({ type: 'present', suspect: su, clue: cl }); ok(r.ok && r.later && !t.state.presented.some(p => p.clue === cl), `Presentar ${cl} a ${su} antes de tiempo no desvela nada de una pregunta cerrada`); } }
+        ok(rx.length > 0, 'Caso real: hay reacciones retenidas hasta su ronda'); for (const [su, cl] of rx) { t.state.clues.push(cl); t.state.pinned.push(cl); const r = t.apply({ type: 'present', suspect: su, clue: cl }); ok(r.ok && r.later && !t.state.presented.some(p => p.clue === cl), `Presentar ${cl} a ${su} antes de tiempo no desvela nada de una pregunta cerrada`); } }
       const e = new Engine(full, newState(full)); const S = e.state;
       S.clues = full.clues.map(c => c.id); S.phase = 4; S.files = full.files.map(f => f.id);
-      S.examined = full.map.rooms.flatMap(r => r.objects.map(o => o.id)); S.asked = full.suspects.flatMap(x => x.questions.map(q => q.id));
+      S.pinned = S.clues.slice(); S.examined = full.map.rooms.flatMap(r => r.objects.map(o => o.id)); S.asked = full.suspects.flatMap(x => x.questions.map(q => q.id));
       S.visitedRooms = full.map.rooms.map(r => r.id);
       fs.writeFileSync(path.join(STATE_DIR, 'balneario_las_nieves.json'), JSON.stringify(S));
       await fetch(BASE + '/api/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: 'balneario_las_nieves', reset: false }) }); await sleep(600);

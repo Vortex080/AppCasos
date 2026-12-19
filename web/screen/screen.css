@@ -162,3 +162,7 @@
 .ribbon.facil { background: #5d8a4a; } .ribbon.medio { background: #c58a2b; } .ribbon.dificil { background: #9a2f2f; }
 .card.case, .ccard { position: relative; overflow: hidden; }
 .ccard h4 { padding-right: 20px; }
+
+.accbox.many .opt { padding: 9px 22px; margin: 7px 0; font-size: 27px; line-height: 1.15; }
+.accbox.many h2 { margin: 0 0 12px; }
+.accbox.many .given { margin-top: 12px; font-size: 18px; }

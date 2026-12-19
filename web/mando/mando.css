@@ -66,3 +66,16 @@ body { overscroll-behavior: none; -webkit-user-select: none; user-select: none; 
 .ribbon.facil { background: #5d8a4a; } .ribbon.medio { background: #c58a2b; } .ribbon.dificil { background: #9a2f2f; }
 .card.case, .ccard { position: relative; overflow: hidden; }
 .card.case h4 { padding-right: 44px; }
+
+.objcount { font: bold 14px 'Courier New', monospace; letter-spacing: 1px; color: var(--ink); background: #e9d9ae; border-radius: 8px; padding: 10px 12px; margin: 10px 0; text-align: center; }
+.objcount.done { background: #cfe0c4; color: var(--green); }
+.card.obj { border-left-width: 9px; }
+.card.obj.new { border-left-color: var(--gold); background: #fbf1d4; }
+.card.obj.new h4 { font-weight: bold; }
+.card.obj.seen { border-left-color: var(--green); background: #e6e0cd; opacity: .68; box-shadow: none; }
+.card.obj.seen h4 { font-weight: normal; text-decoration: line-through; text-decoration-color: rgba(0,0,0,.35); }
+.tag.pend { color: #8a5a00; font-weight: bold; }
+.btn.sm.ghost { padding: 6px 12px; font-size: 14px; }
+
+.pinbox { display: flex; gap: 8px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+.pinbox .pinned { font: bold 14px 'Courier New', monospace; color: var(--green); letter-spacing: 1px; margin-right: auto; }

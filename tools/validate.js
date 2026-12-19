@@ -26,16 +26,16 @@ const rooms = arr(c.map.rooms), suspects = arr(c.suspects), clues = arr(c.clues)
 const files = arr(c.files), phases = arr(c.phases), rounds = arr(c.interrogation_rounds), hyps = arr(c.hypotheses);
 
 // ---- Cantidades
-need(c.meta.version === 2, 'meta.version debe ser 2');
-need(suspects.length === 6, `Sospechosos: ${suspects.length} (6)`);
+const V3 = c.meta.version === 3; need(c.meta.version === 2 || V3, 'meta.version debe ser 2 o 3');
+if (V3) { const mx = { facil: 6, medio: 10, dificil: 15 }[c.meta.difficulty] || 6; need(suspects.length >= 2 && suspects.length <= mx, `Sospechosos: ${suspects.length} (2-${mx} segun nivel)`); } else need(suspects.length === 6, `Sospechosos: ${suspects.length} (6)`);
 need(hyps.length === 3, `Hipotesis: ${hyps.length} (3)`);
-need(rooms.length >= 9 && rooms.length <= 12, `Salas: ${rooms.length} (9-12; los pasillos cuentan como sala)`);
+if (V3) need(rooms.length >= 1 && rooms.length <= 20, `Salas: ${rooms.length} (1-20)`); else need(rooms.length >= 9 && rooms.length <= 12, `Salas: ${rooms.length} (9-12; los pasillos cuentan como sala)`);
 need(phases.length === 4, `Fases: ${phases.length} (4)`);
 need(rounds.length === 2, `Rondas: ${rounds.length} (2)`);
 need(files.length === 5, `Archivos: ${files.length} (5)`);
 const objects = rooms.flatMap(r => arr(r.objects).map(o => ({ ...o, room: r.id })));
 // Densidad de objetos segun nivel: facil muy guiado, dificil con muchos sitios donde perderse
-const DENS = { facil: { tot: [22, 28], room: [2, 3], scene: [2, 6] }, medio: { tot: [36, 50], room: [4, 6], scene: [6, 8] }, dificil: { tot: [52, 75], room: [6, 9], scene: [9, 12] } }[c.meta.difficulty] || { tot: [22, 28], room: [2, 3], scene: [2, 6] };
+const DENS = { facil: { tot: [22, 28], room: [2, 3], scene: [2, 6] }, medio: { tot: [36, 50], room: [4, 6], scene: [6, 8] }, dificil: { tot: [52, 80], room: V3 ? [4, 9] : [6, 9], scene: [9, 12] } }[c.meta.difficulty] || { tot: [22, 28], room: [2, 3], scene: [2, 6] };
 const RICH = !DEMO && ['medio', 'dificil'].includes(c.meta.difficulty);
 between(objects.length, DENS.tot[0], DENS.tot[1], 'Objetos totales');
 if (RICH) need(objects.filter(o => !o.gives_clue).length >= objects.length * 0.5, 'Al menos la mitad de los objetos deben ser de relleno (gives_clue null) para que el jugador decida que es pista');
@@ -70,7 +70,7 @@ need(arr(c.intro.paragraphs).length === 4, 'intro.paragraphs debe tener 4');
     if (RICH && !r.corridor) need(arr(r.decor).length >= 3, `Sala ${r.id}: al menos 3 elementos de decorado (alfombra, reloj, planta, sillas...) para que se vea llena`);
   });
   if (!DEMO && ['medio', 'dificil'].includes(c.meta.difficulty)) need(rooms.filter(r => arr(r.windows).length).length >= Math.ceil(rooms.length / 2), 'Al menos la mitad de las salas deben tener ventana');
-  const sx = new Set(rooms.map(r => r.w + 'x' + r.h)); if (!DEMO && ['medio', 'dificil'].includes(c.meta.difficulty)) need(sx.size >= 4, 'El plano debe tener salas de tamaños variados (al menos 4 tamaños distintos), no una cuadricula uniforme');
+  const sx = new Set(rooms.map(r => r.w + 'x' + r.h)); if (!DEMO && ['medio', 'dificil'].includes(c.meta.difficulty)) need(sx.size >= Math.min(4, rooms.length), 'El plano debe tener salas de tamaños variados (al menos 4 tamaños distintos), no una cuadricula uniforme');
   if (!DEMO && ['medio', 'dificil'].includes(c.meta.difficulty)) need(rooms.some(r => r.corridor), 'Debe haber al menos un pasillo (room.corridor: true)');
 }
 // ---- Ids
@@ -82,7 +82,7 @@ const reg = (id, kind) => {
 hyps.forEach(h => reg(h.id, 'hipotesis'));
 rooms.forEach(r => reg(r.id, 'sala'));
 // Mobiliario del plano
-const FURN_TYPES = ['bed','armchair','wardrobe','tv','body','table','round','sofa','desk','shelf','fire','rug','tub','counter','piano','clock','chair','plant','generic'];
+const FURN_TYPES = Object.keys(require('../web/shared/furniture-meta').T);
 rooms.forEach(r => {
   const items = [...arr(r.objects).map(o => [o.id, o.furniture]), ...arr(r.decor).map((d, i) => [`decor${i}`, d])];
   items.forEach(([id, f]) => {
@@ -172,6 +172,22 @@ if (rooms.length) {
   while (q.length) for (const n of adj.get(q.shift())) if (!vis.has(n)) { vis.add(n); q.push(n); }
   rooms.forEach(r => { if (!vis.has(r.id)) err(`Sala inalcanzable por puertas: ${r.id}`); });
 }
+
+if (V3 && !DEMO) {
+  const en = c.map.entrance, byR = new Map(rooms.map(r => [r.id, r]));
+  need(en && byR.has(en.room) && ['n', 's', 'e', 'w'].includes(en.side) && en.at >= 0 && en.at <= 1, 'map.entrance {room, side n|s|e|w, at 0-1} obligatorio: la entrada real del lugar');
+  if (en && byR.has(en.room)) {
+    const r = byR.get(en.room), onEdge = en.side === 'n' ? r.y === 0 : en.side === 's' ? r.y + r.h === (c.map.grid.rows) : en.side === 'w' ? r.x === 0 : r.x + r.w === c.map.grid.cols;
+    need(onEdge, `La entrada (${en.room}, ${en.side}) debe estar en el borde exterior del plano`);
+    need(r.unlock_phase === 1, 'La sala de la entrada debe estar abierta desde la fase 1');
+    const adj2 = new Map(rooms.map(x => [x.id, new Set()])); arr(c.map.doors).forEach(d => { if (adj2.has(d.from) && adj2.has(d.to)) { adj2.get(d.from).add(d.to); adj2.get(d.to).add(d.from); } });
+    const vis2 = new Set([en.room]), q2 = [en.room]; while (q2.length) for (const n of adj2.get(q2.shift())) if (!vis2.has(n)) { vis2.add(n); q2.push(n); }
+    rooms.forEach(x => need(vis2.has(x.id), `Sala inalcanzable desde la entrada: ${x.id}`));
+  }
+  arr(c.map.doors).forEach((d, i) => { const a = byR.get(d.from), b = byR.get(d.to); if (!a || !b) return;
+    const sv = (a.x + a.w === b.x || b.x + b.w === a.x) && Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) >= 1, sh = (a.y + a.h === b.y || b.y + b.h === a.y) && Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) >= 1;
+    need(sv || sh, `Puerta ${d.from}-${d.to}: las salas no comparten pared (puerta imposible)`); });
+}
 [2, 3].forEach(p => need(rooms.some(r => r.unlock_phase === p), `Debe haber una sala con unlock_phase ${p}`));
 
 // ---- Origen y fase de cada pista
@@ -228,15 +244,17 @@ phases.forEach((p, i) => {
 if (!DEMO && !['facil', 'medio', 'dificil'].includes(c.meta.difficulty)) err('meta.difficulty debe ser facil, medio o dificil');
 // ---- Acusacion
 const steps = arr(c.accusation.steps);
-need(steps.slice(0, 5).map(s => s.id).join(',') === 'modo,culpable,metodo,motivo,delata', 'accusation.steps: los 5 primeros pasos deben ser modo,culpable,metodo,motivo,delata');
-steps.slice(5).forEach(s => {
+const firstN = V3 ? steps.findIndex(s => s.kind === 'evidence') : 5, headN = firstN < 0 ? steps.length : firstN;
+if (V3) { need(steps.slice(0, 2).map(s => s.id).join(',') === 'modo,culpable', 'accusation.steps: los 2 primeros pasos deben ser modo,culpable'); ['metodo', 'motivo', 'delata'].forEach(id => need(steps.some(s => s.id === id && s.kind === 'options'), `accusation.steps: falta el paso de opciones "${id}"`)); steps.slice(2, headN).forEach(s => need(s.kind === 'options', `Paso ${s.id}: antes de las pruebas solo opciones`)); need(headN >= 5 && steps.length - headN >= 3, 'La acusacion v3 necesita al menos 3 pasos de opciones y 3 de pruebas'); }
+else need(steps.slice(0, 5).map(s => s.id).join(',') === 'modo,culpable,metodo,motivo,delata', 'accusation.steps: los 5 primeros pasos deben ser modo,culpable,metodo,motivo,delata');
+steps.slice(headN).forEach(s => {
   need(s.kind === 'evidence' && /^pruebas_/.test(s.id), `Paso extra ${s.id}: debe ser kind "evidence" con id pruebas_*`);
   need(Number.isInteger(s.pick) && s.pick >= 1 && arr(s.valid).length >= s.pick, `Paso ${s.id}: pick y valid (al menos pick pruebas validas)`);
   arr(s.valid).forEach(id => need(clueIds.has(id), `Paso ${s.id}: la prueba "${id}" no existe`));
   need(arr(s.valid).length <= s.pick + 4, `Paso ${s.id}: demasiadas pruebas validas (maximo pick+4)`);
 });
 steps.forEach(s => {
-  if (s.kind === 'options') { need(arr(s.options).length === 4, `Paso ${s.id}: 4 opciones`); need(arr(s.options).includes(s.correct), `Paso ${s.id}: correct no coincide exacto con una opcion`); }
+  if (s.kind === 'options') { need(V3 && c.meta.difficulty === 'dificil' ? (arr(s.options).length >= 6 && arr(s.options).length <= 8) : arr(s.options).length === 4, `Paso ${s.id}: ${V3 && c.meta.difficulty === 'dificil' ? '6-8' : '4'} opciones`); need(arr(s.options).includes(s.correct), `Paso ${s.id}: correct no coincide exacto con una opcion`); }
 });
 
 // ---- Reacciones que duplican preguntas de rondas aun cerradas (se podria saltar el bloqueo presentando pruebas)

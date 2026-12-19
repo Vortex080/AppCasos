@@ -22,13 +22,20 @@
 
   function header() {
     const ph = (caso.phases.find(p => p.id === st.phase) || {}).name || '';
-    return `<div class="hd"><span>FASE ${st.phase}/${caso.phases.length} · <b>${esc(ph.toUpperCase())}</b></span><span>PISTAS <b>${st.clues.length}/${caso.clueCount}</b></span></div>`;
+    return `<div class="hd"><span>FASE ${st.phase}/${caso.phases.length} · <b>${esc(ph.toUpperCase())}</b></span><span>${st.guided ? `PISTAS <b>${st.clues.length}/${caso.clueCount}</b>` : `TABLÓN <b>${st.cluesData.length}</b>`}</span></div>`;
   }
 
+  // Elegir si algo va al tablon (solo medio/dificil; en facil todo va solo)
+  function pinBox(id) {
+    if (!id || st.guided) return '';
+    return st.pinned.includes(id)
+      ? `<div class="pinbox"><span class="pinned">&#10003; En el tablón</span><button class="btn sm ghost" data-unpin="${id}">Quitar</button></div>`
+      : `<div class="pinbox"><button class="btn sm gold" data-pin="${id}">Coger como pista</button><button class="btn sm ghost" data-dismiss="1">No coger</button></div>`;
+  }
   function resBox() {
     const r = ui.result; if (!r) return '';
     if (r.error) return `<div class="res"><b>AVISO</b>${esc(r.error)}</div>`;
-    return `<div class="res"><b>${esc(r.title || 'RESULTADO')}</b>${esc(r.text || '')}</div>`;
+    return `<div class="res"><b>${esc(r.title || 'RESULTADO')}</b>${esc(r.text || '')}${pinBox(r.clueId || (r.objectId ? 'obj:' + r.objectId : null))}</div>`;
   }
 
   function tCaso() {
@@ -50,7 +57,8 @@
     const room = caso.map.rooms.find(r => r.id === ui.room); if (!room) { ui.room = null; return tPlano(); }
     return `<div class="pad"><button class="bk" data-ui='{"room":null}'>← Plano</button><h2 class="t">${esc(room.name)}</h2><p class="sub">${esc(room.description)}</p>
       <button class="btn ghost" data-act='{"type":"set_view","view":"sala","id":"${room.id}"}'>Mostrar sala en pantalla</button>${resBox()}
-      ${room.objects.map((o, i) => `<div class="card row"><div class="grow"><h4>${i + 1}. ${esc(o.name)}</h4><span class="tag ${st.examined.includes(o.id) ? 'ok' : ''}">${st.examined.includes(o.id) ? 'EXAMINADO' : 'SIN EXAMINAR'}</span></div><button class="btn sm gold" data-examine="${o.id}">Examinar</button></div>`).join('')}</div>`;
+      ${(() => { const left = room.objects.filter(o => !st.examined.includes(o.id)).length; return `<div class="objcount ${left ? '' : 'done'}">${left ? `Te quedan ${left} por examinar de ${room.objects.length}` : `Sala completa: ${room.objects.length} de ${room.objects.length} examinados`}</div>`; })()}
+      ${room.objects.map((o, i) => { const seen = st.examined.includes(o.id); return `<div class="card row obj ${seen ? 'seen' : 'new'}"><div class="grow"><h4>${i + 1}. ${esc(o.name)}</h4><span class="tag ${seen ? 'ok' : 'pend'}">${seen ? '&#10003; EXAMINADO' : '&#9679; SIN EXAMINAR'}</span></div><button class="btn sm ${seen ? 'ghost' : 'gold'}" data-examine="${o.id}">${seen ? 'Releer' : 'Examinar'}</button></div>`; }).join('')}</div>`;
   }
 
   // ---- filtros de pruebas (tablon y presentar): evitan la lista interminable ----
@@ -77,24 +85,24 @@
     const nav = list.length ? list.map(c => c.id) : cl.map(c => c.id), pos = nav.indexOf(openId);
     return `<div class="pad"><h2 class="t">Tablón <span class="cnt">${cl.length}</span></h2><p class="sub">Toca una pieza para verla en grande en el proyector.</p>
       ${openId ? `<div class="card"><h4>En pantalla: ${esc(cl[i].title)}</h4><div class="row"><button class="btn sm ghost" data-piece="${nav[(pos - 1 + nav.length) % nav.length]}">← Anterior</button><button class="btn sm ghost" data-piece="${nav[(pos + 1) % nav.length]}">Siguiente →</button><button class="btn sm red" data-act='{"type":"close_piece"}'>Cerrar</button></div></div>` : ''}
-      ${cl.length ? filterBar(all) + (list.length ? list.map(c => `<div class="card row piece-row" data-piece="${c.id}">${icon(kindIcon(c.kind), 28, '#2b2118')}<div class="grow"><h4>${esc(c.title)}</h4><span class="tag">${esc((KIND_LABEL[c.kind] || 'Nota').toUpperCase())}</span></div>${c.isNew ? '<span class="newtag">NUEVA</span>' : ''}</div>`).join('') : '<p class="sub">Ninguna pista coincide.</p>') : '<p class="sub">Aún no hay pistas. Examinad salas e interrogad.</p>'}</div>`;
+      ${cl.length ? filterBar(all) + (list.length ? list.map(c => `<div class="card row piece-row" data-piece="${c.id}">${icon(kindIcon(c.kind), 28, '#2b2118')}<div class="grow"><h4>${esc(c.title)}</h4><span class="tag">${esc((KIND_LABEL[c.kind] || 'Nota').toUpperCase())}</span></div>${c.isNew ? '<span class="newtag">NUEVA</span>' : ''}</div>`).join('') : '<p class="sub">Ninguna pista coincide.</p>') : '<p class="sub">Aún no hay pistas. Examinad salas e interrogad.</p>'}${!st.guided && st.unpinnedData.length ? `<div class="tag" style="margin:18px 0 6px">HALLADAS SIN FIJAR (${st.unpinnedData.length})</div>${st.unpinnedData.map(c => `<div class="card row"><div class="grow"><h4>${esc(c.title)}</h4></div><button class="btn sm gold" data-pin="${c.id}">Fijar</button></div>`).join('')}` : ''}</div>`;
   }
 
   function tGente() {
-    if (!ui.suspect) return `<div class="pad"><h2 class="t">Sospechosos</h2><p class="sub">Elige a quién interrogar.</p>${caso.suspects.map(s => { const n = st.askedData.filter(a => a.suspect === s.id).length; return `<div class="card row" data-suspect="${s.id}" style="cursor:pointer"><div>${icon('person', 40, '#2b2118', 1.2)}</div><div class="grow"><h4>${esc(s.name)}</h4><span class="tag">${esc(s.role.toUpperCase())} · ${n}/${s.questions.length}</span></div></div>`; }).join('')}</div>`;
+    if (!ui.suspect) return `<div class="pad"><h2 class="t">Sospechosos</h2><p class="sub">Elige a quién interrogar.</p>${caso.suspects.map(s => { const n = st.askedData.filter(a => a.suspect === s.id).length, tot = s.questions.filter(q => (caso.interrogation_rounds.find(r => r.id === q.round) || {}).unlock_phase <= st.phase).length; return `<div class="card row" data-suspect="${s.id}" style="cursor:pointer"><div>${icon('person', 40, '#2b2118', 1.2)}</div><div class="grow"><h4>${esc(s.name)}</h4><span class="tag">${esc(s.role.toUpperCase())} · ${n}/${tot}</span></div></div>`; }).join('')}</div>`;
     const s = caso.suspects.find(x => x.id === ui.suspect), unlockedRounds = caso.interrogation_rounds.filter(r => r.unlock_phase <= st.phase).map(r => r.id);
     const last = st.last && st.last.suspect === s.id && (st.last.type === 'ask' || st.last.type === 'present') ? st.last : null;
     return `<div class="pad"><button class="bk" data-ui='{"suspect":null,"presentOpen":false}'>← Sospechosos</button><h2 class="t">${esc(s.name)}</h2><p class="sub">${esc(s.role)}</p>
       <div class="card"><p>${esc(s.description)}</p>${s.statement ? `<p><b>Declaración:</b> ${esc(s.statement.text)}</p>` : ''}</div>
-      ${last ? `<div class="res"><b>${last.type === 'ask' ? 'RESPUESTA' : 'REACCIÓN'}</b>${esc(last.type === 'ask' ? last.answer : last.text)}</div>` : ''}${ui.result && ui.result.error ? resBox() : ''}
-      ${caso.interrogation_rounds.map(r => { const open = unlockedRounds.includes(r.id), qs = s.questions.filter(q => q.round === r.id); return `<div class="tag" style="margin:14px 0 4px">${esc(r.name.toUpperCase())}${open ? '' : ' · BLOQUEADA'}</div>${qs.map(q => `<button class="q ${st.asked.includes(q.id) ? 'done' : ''}" ${open ? `data-ask="${q.id}"` : 'disabled'}>${st.asked.includes(q.id) ? '✓ ' : ''}${esc(q.text)}</button>`).join('')}`; }).join('')}
+      ${last ? `<div class="res"><b>${last.type === 'ask' ? 'RESPUESTA' : 'REACCIÓN'}</b>${esc(last.type === 'ask' ? last.answer : last.text)}${pinBox(last.clueId)}</div>` : ''}${ui.result && ui.result.error ? resBox() : ''}
+      ${caso.interrogation_rounds.filter(r => unlockedRounds.includes(r.id)).map(r => { const qs = s.questions.filter(q => q.round === r.id); return `<div class="tag" style="margin:14px 0 4px">${esc(r.name.toUpperCase())}</div>${qs.map(q => `<button class="q ${st.asked.includes(q.id) ? 'done' : ''}" data-ask="${q.id}">${st.asked.includes(q.id) ? '✓ ' : ''}${esc(q.text)}</button>`).join('')}`; }).join('')}
       <div class="sep"></div><button class="btn gold" data-ui='{"presentOpen":${!ui.presentOpen}}'>Presentar una prueba</button>
       ${ui.presentOpen ? (st.cluesData.length ? (() => { const f = filtered(); return filterBar(f.all) + (f.list.length ? f.list.map(c => `<button class="q" data-present="${c.id}">${esc(c.title)}</button>`).join('') : '<p class="sub">Ninguna pista coincide.</p>'); })() : '<p class="sub">Aún no tenéis pistas.</p>') : ''}</div>`;
   }
 
   function tArchivos() {
     const f = ui.file ? st.filesData.find(x => x.id === ui.file) : null;
-    if (f) return `<div class="pad"><button class="bk" data-ui='{"file":null}'>← Archivos</button><h2 class="t">${esc(f.title)}</h2><p class="sub">${esc(f.subtitle)}</p>${f.sections.map(s => `<div class="card"><h4>${esc(s.heading)}</h4><p>${esc(s.text)}</p></div>`).join('')}</div>`;
+    if (f) return `<div class="pad"><button class="bk" data-ui='{"file":null}'>← Archivos</button><h2 class="t">${esc(f.title)}</h2><p class="sub">${esc(f.subtitle)}</p>${f.sections.map(s => `<div class="card"><h4>${esc(s.heading)}</h4><p>${esc(s.text)}</p></div>`).join('')}${st.last && st.last.type === 'file' && st.last.file === f.id && st.last.clueId ? `<div class="res"><b>ARCHIVO</b>¿Esto os sirve como pista?${pinBox(st.last.clueId)}</div>` : ''}</div>`;
     return `<div class="pad"><h2 class="t">Archivos</h2><p class="sub">Se leen en el proyector.</p>${resBox()}${caso.files.filter(x => st.phase >= x.unlock_phase).map(x => { const open = true; return `<div class="card row" ${open ? `data-file="${x.id}" style="cursor:pointer"` : 'style="opacity:.5"'}><div>${icon(open ? 'folder' : 'lock', 32, '#2b2118')}</div><div class="grow"><h4>${esc(x.title)}</h4><span class="tag ${open ? 'ok' : 'lock'}">${open ? (st.files.includes(x.id) ? 'LEÍDO' : 'DISPONIBLE') : 'TODAVÍA NO DISPONIBLE'}</span></div></div>`; }).join('')}</div>`;
   }
 
@@ -150,7 +158,7 @@
 
   // ---------- eventos ----------
   document.addEventListener('click', async e => {
-    const t = e.target.closest('[data-sel],[data-filter],[data-start],[data-exit],[data-act],[data-tab],[data-room],[data-examine],[data-piece],[data-suspect],[data-ask],[data-present],[data-file],[data-accuse],[data-ui]');
+    const t = e.target.closest('[data-sel],[data-filter],[data-start],[data-exit],[data-act],[data-tab],[data-room],[data-examine],[data-piece],[data-suspect],[data-ask],[data-present],[data-file],[data-accuse],[data-ui],[data-pin],[data-unpin],[data-dismiss]');
     const g = e.target.closest('#planom g.room');
     if (g && !t) { const r = g.dataset.room; if (r) await goRoom(r); return; }
     if (!t) return;
@@ -167,7 +175,10 @@
       render(); return; }
     if (d.act) { ui.result = null; await run(JSON.parse(d.act)); return; }
     if (d.room) return goRoom(d.room);
-    if (d.examine) { const r = await run({ type: 'examine', object: d.examine }); ui.result = r.ok ? { title: 'EXAMINANDO', text: r.text, clue: r.clue ? (st.cluesData.concat([]).find(c => c.id === r.clue) || {}).title || 'nueva pista' : null } : { error: r.error }; render(); return; }
+    if (d.pin) { await run({ type: 'pin', id: d.pin }); render(); return; }
+    if (d.unpin) { await run({ type: 'unpin', id: d.unpin }); render(); return; }
+    if (d.dismiss) { ui.result = null; if (st.last && st.last.clueId) st.last = Object.assign({}, st.last, { clueId: null }); render(); return; }
+    if (d.examine) { const r = await run({ type: 'examine', object: d.examine }); ui.result = r.ok ? { title: 'EXAMINANDO', text: r.text, objectId: d.examine, clueId: r.clueId || null } : { error: r.error }; render(); return; }
     if (d.piece) { ui.result = null; await run({ type: 'open_piece', clue: d.piece }); return; }
     if (d.suspect) { ui.suspect = d.suspect; ui.result = null; await run({ type: 'set_view', view: 'sospechosos', id: d.suspect }); render(); return; }
     if (d.ask) { ui.result = null; await run({ type: 'ask', suspect: ui.suspect, question: d.ask }); return; }

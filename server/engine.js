@@ -12,7 +12,8 @@ function newState(caso) {
     view: { name: 'expediente', id: null },
     visitedRooms: [caso.intro.found_in_room],
     examined: [],
-    clues: [],            // pistas halladas, en orden
+    clues: [],            // pistas halladas (descubiertas), en orden
+    pinned: [],           // lo que los jugadores han fijado en el tablon (id de pista u 'obj:<id>')
     deferred: [],         // pistas cuya fase aun no llega
     asked: [],            // ids de preguntas hechas
     files: [],            // archivos leidos
@@ -44,6 +45,7 @@ class Engine {
     this.caso = caso;
     this.ix = index(caso);
     this.state = state || newState(caso);
+    if (!this.state.pinned) this.state.pinned = this.state.clues.slice();
   }
 
   // ---- utilidades ----
@@ -56,16 +58,20 @@ class Engine {
     if (!clue) return false;
     if (clue.phase > s.phase) { s.deferred.push(clueId); return false; }
     s.clues.push(clueId);
+    if (this._guided()) s.pinned.push(clueId);
     this._notify('clue', clue.title);
     return true;
   }
+
+  // Facil/demo: guiado (todo lo que se halla va al tablon). Medio y dificil: los jugadores eligen que fijar.
+  _guided() { const m = this.caso.meta; return process.env.MISTERIO_GUIDED === '1' || m.difficulty === 'facil' || !!m.demo || !m.difficulty; }
 
   _releaseDeferred() {
     const s = this.state;
     const still = [];
     for (const id of s.deferred) {
       const c = this.ix.clues.get(id);
-      if (c.phase <= s.phase) { s.clues.push(id); this._notify('clue', c.title); } else still.push(id);
+      if (c.phase <= s.phase) { s.clues.push(id); if (this._guided()) s.pinned.push(id); this._notify('clue', c.title); } else still.push(id);
     }
     s.deferred = still;
   }
@@ -123,7 +129,7 @@ class Engine {
   }
 
   do_set_ui({ presenting, accSel }) {
-    this.state.ui = { presenting: !!presenting, accSel: Array.isArray(accSel) ? accSel.filter(x => this.state.clues.includes(x)).slice(0, 12) : [] };
+    this.state.ui = { presenting: !!presenting, accSel: Array.isArray(accSel) ? accSel.filter(x => this.state.pinned.includes(x)).slice(0, 12) : [] };
     this.state.updated = Date.now();
     return { ok: true };
   }
@@ -156,8 +162,9 @@ class Engine {
     if (r.unlock_phase > this.state.phase) return this._fail('Sala todavia cerrada');
     if (!this.state.examined.includes(object)) this.state.examined.push(object);
     const got = this._grant(o.gives_clue);
-    this.state.last = { type: 'examine', object, name: o.name, text: o.examine_text, clue: got ? this.ix.clues.get(o.gives_clue).title : null };
-    return this._done({ text: o.examine_text, clue: got ? o.gives_clue : null });
+    const cid = o.gives_clue && this.state.clues.includes(o.gives_clue) ? o.gives_clue : null;
+    this.state.last = { type: 'examine', object, name: o.name, text: o.examine_text, clue: got ? this.ix.clues.get(o.gives_clue).title : null, clueId: cid };
+    return this._done({ text: o.examine_text, clue: got ? o.gives_clue : null, clueId: cid });
   }
 
   do_read_file({ file }) {
@@ -167,6 +174,7 @@ class Engine {
     if (!this.state.files.includes(file)) this.state.files.push(file);
     this.state.view = { name: 'archivos', id: file };
     const got = this._grant(f.gives_clue);
+    this.state.last = { type: 'file', file, clueId: f.gives_clue && this.state.clues.includes(f.gives_clue) ? f.gives_clue : null };
     return this._done({ clue: got ? f.gives_clue : null });
   }
 
@@ -179,14 +187,14 @@ class Engine {
     const got = this._grant(q.gives_clue);
     this.state.view = { name: 'sospechosos', id: suspect };
     this.state.ui = { presenting: false };
-    this.state.last = { type: 'ask', suspect, question, text: q.text, answer: q.answer };
+    this.state.last = { type: 'ask', suspect, question, text: q.text, answer: q.answer, clueId: q.gives_clue && this.state.clues.includes(q.gives_clue) ? q.gives_clue : null };
     return this._done({ answer: q.answer, clue: got ? q.gives_clue : null });
   }
 
   do_present({ suspect, clue }) {
     const s = this.ix.suspects.get(suspect);
     if (!s) return this._fail('Sospechoso desconocido');
-    if (!this.state.clues.includes(clue)) return this._fail('No tienes esa pista');
+    if (!this.state.pinned.includes(clue)) return this._fail('Esa pista no esta en el tablon');
     this.state.ui = { presenting: false };
     const reaction = (s.reactions || []).find(r => r.trigger_clue === clue);
     // reaccion que todavia no toca (su contenido equivale a una pregunta de una ronda cerrada): no responde y no cuenta como presentada
@@ -195,14 +203,32 @@ class Engine {
     if (!reaction) { const t = 'No parece reconocer eso. Se encoge de hombros y no dice nada util.'; this.state.last = { type: 'present', suspect, clue, text: t }; this.state.view = { name: 'sospechosos', id: suspect }; return this._done({ text: t, generic: true }); }
     if (reaction.sets_flag && !this.state.flags.includes(reaction.sets_flag)) this.state.flags.push(reaction.sets_flag);
     const got = this._grant(reaction.unlocks_clue);
-    this.state.last = { type: 'present', suspect, clue, text: reaction.text };
+    this.state.last = { type: 'present', suspect, clue, text: reaction.text, clueId: reaction.unlocks_clue && this.state.clues.includes(reaction.unlocks_clue) ? reaction.unlocks_clue : null };
     this.state.view = { name: 'sospechosos', id: suspect };
     return this._done({ text: reaction.text, clue: got ? reaction.unlocks_clue : null });
   }
 
+  // Fijar / quitar del tablon (id de pista descubierta, u 'obj:<id>' de un objeto examinado)
+  do_pin({ id }) {
+    const s = this.state;
+    const ok = typeof id === 'string' && (id.startsWith('obj:') ? s.examined.includes(id.slice(4)) : s.clues.includes(id));
+    if (!ok) return this._fail('Eso todavia no lo has examinado');
+    if (!s.pinned.includes(id)) s.pinned.push(id);
+    s.updated = Date.now();
+    return { ok: true };
+  }
+
+  do_unpin({ id }) {
+    const s = this.state;
+    s.pinned = s.pinned.filter(x => x !== id);
+    s.ui = { presenting: false, accSel: ((s.ui && s.ui.accSel) || []).filter(x => x !== id) };
+    s.updated = Date.now();
+    return { ok: true };
+  }
+
   // Abrir una pieza del tablon en el proyector (solo cambia la vista)
   do_open_piece({ clue }) {
-    if (!this.state.clues.includes(clue)) return this._fail('No tienes esa pista');
+    if (!this.state.pinned.includes(clue)) return this._fail('Esa pista no esta en el tablon');
     this.state.view = { name: 'tablon', id: clue };
     this.state.updated = Date.now();
     return { ok: true };
@@ -223,7 +249,7 @@ class Engine {
     if (!st) return this._fail('Paso desconocido');
     if (st.kind === 'evidence') {
       if (!Array.isArray(value) || new Set(value).size !== st.pick || value.length !== st.pick) return this._fail(`Elige exactamente ${st.pick} pruebas`);
-      if (!value.every(id => this.state.clues.includes(id))) return this._fail('Solo puedes presentar pruebas que ya tengas');
+      if (!value.every(id => this.state.pinned.includes(id))) return this._fail('Solo puedes presentar pruebas fijadas en el tablon');
     }
     acc.answers[step] = value;
     this.state.ui = { presenting: false, accSel: [] };
@@ -269,10 +295,10 @@ class Engine {
     return {
       meta: c.meta, dossier: c.dossier, intro: c.intro, hypotheses: c.hypotheses,
       map: {
-        grid: c.map.grid, doors: c.map.doors,
+        grid: c.map.grid, doors: c.map.doors, entrance: c.map.entrance || null,
         rooms: c.map.rooms.map(r => ({
           id: r.id, name: r.name, x: r.x, y: r.y, w: r.w, h: r.h, description: r.description, unlock_phase: r.unlock_phase,
-          decor: r.decor || [], windows: r.windows || [], corridor: !!r.corridor,
+          decor: r.decor || [], marks: r.marks || [], windows: r.windows || [], corridor: !!r.corridor,
           objects: (r.objects || []).map(o => ({ id: o.id, name: o.name, icon: o.icon, furniture: o.furniture })),
         })),
       },
@@ -293,7 +319,12 @@ class Engine {
     const s = this.state;
     const ix = this.ix;
     const out = { ...s };
-    out.cluesData = s.clues.map(id => { const c = ix.clues.get(id); return strip2(c); });
+    out.guided = this._guided();
+    out.cluesData = s.pinned.map(id => {
+      if (id.startsWith('obj:')) { const o = ix.objects.get(id.slice(4)); return { id, title: o.name, text: o.examine_text, kind: 'evidence', type: 'physical', phase: 1, points_to: [], is_key: false, obj: true }; }
+      return strip2(ix.clues.get(id));
+    });
+    out.unpinnedData = s.clues.filter(id => !s.pinned.includes(id)).map(id => ({ id, title: ix.clues.get(id).title }));
     out.filesData = s.files.map(id => ix.files.get(id));
     out.examinedData = s.examined.map(id => { const o = ix.objects.get(id); return { id, room: o.room, name: o.name, text: o.examine_text }; });
     out.askedData = s.asked.map(id => { const q = ix.questions.get(id); return { id, suspect: q.suspect, text: q.text, answer: q.answer }; });

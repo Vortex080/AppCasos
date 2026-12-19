@@ -77,7 +77,54 @@
       return `${lim(x + w * .3, cy - h * .12, x + w * .62, y + h * .08, h * .06)}${lim(x + w * .3, cy + h * .12, x + w * .58, y + h * .92, h * .06)}${lim(x + w * .62, cy - h * .05, x + w * .98, cy - h * .2, h * .07)}${lim(x + w * .62, cy + h * .05, x + w * .98, cy + h * .2, h * .07)}<ellipse cx="${x + w * .42}" cy="${cy}" rx="${w * .3}" ry="${h * .22}" fill="${C.red}" fill-opacity=".16" stroke="${C.red}" stroke-width="2" stroke-dasharray="6 4"/><circle cx="${x + hr}" cy="${cy}" r="${hr * 1.15}" fill="#f4ead2" stroke="${C.red}" stroke-width="2" stroke-dasharray="6 4"/>`;
     },
   };
-  const furnSvg = (f, rx, ry, rw, rh) => (FURN[f.type] || FURN.generic)(rx + f.x * rw, ry + f.y * rh, f.w * rw, f.h * rh);
+
+  // ---------- Atrezo especifico y marcas (se dibuja lo que dice el texto) ----------
+  Object.assign(FURN, {
+    butacas: (x, y, w, h) => { const cols = Math.max(4, Math.round(w / 26)), rows = Math.max(2, Math.round(h / 28)), cw = w / cols, rh = h / rows, gap = cols > 6 ? Math.floor(cols / 2) : -1; let o = ''; for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { if (c === gap) continue; const sx = x + c * cw + 2, sy = y + r * rh + 2; o += RR(sx, sy + 5, cw - 4, rh - 8, 3, C.sepia, 1.3) + RR(sx + 1, sy, cw - 6, 5, 2, C.sepia, 1.3); } return o; },
+    contrabajo: (x, y, w, h) => `<ellipse cx="${x + w / 2}" cy="${y + h * .72}" rx="${w * .46}" ry="${h * .2}" fill="none" stroke="${C.ink}" stroke-width="2"/><ellipse cx="${x + w / 2}" cy="${y + h * .46}" rx="${w * .34}" ry="${h * .13}" fill="none" stroke="${C.ink}" stroke-width="2"/>${LN(x + w / 2, y + h * .06, x + w / 2, y + h * .4, C.ink, 2.4)}${CI(x + w / 2, y + h * .04, w * .09, C.ink, 1.6)}${P(`M${x + w * .34} ${y + h * .66} q${w * .05} ${h * .08} 0 ${h * .16} M${x + w * .66} ${y + h * .66} q-${w * .05} ${h * .08} 0 ${h * .16}`, C.sepia, 1.3)}`,
+    trofeo: (x, y, w, h) => `${P(`M${x + w * .5} ${y + h * .55} l-${w * .12} -${h * .5} M${x + w * .5} ${y + h * .55} l${w * .12} -${h * .5} M${x + w * .38} ${y + h * .3} l-${w * .18} -${h * .1} M${x + w * .62} ${y + h * .3} l${w * .18} -${h * .1}`, C.ink, 2)}<ellipse cx="${x + w / 2}" cy="${y + h * .72}" rx="${w * .17}" ry="${h * .22}" fill="none" stroke="${C.ink}" stroke-width="2"/>${RR(x + w * .3, y + h * .9, w * .4, h * .1, 1, C.sepia, 1.3)}`,
+    rack: (x, y, w, h) => `${RR(x, y, w, h, 2)}${Array.from({ length: 6 }, (_, i) => LN(x + w * (.08 + i * .16), y + h * .15, x + w * (.14 + i * .16), y + h * .85, C.sepia, 2.4)).join('')}`,
+    estufa: (x, y, w, h) => `${CI(x + w / 2, y + h / 2, Math.min(w, h) * .42)}${CI(x + w / 2, y + h / 2, Math.min(w, h) * .16, C.sepia, 1.5)}${LN(x + w / 2, y + h / 2 - Math.min(w, h) * .42, x + w / 2, y, C.ink, 3)}`,
+    vitrina: (x, y, w, h) => `${RR(x, y, w, h, 2)}${RR(x + 4, y + 4, w - 8, h - 8, 1, C.sepia, 1.2)}${LN(x + 4, y + 4, x + w - 4, y + h - 4, C.sepia, .8)}${LN(x + w - 4, y + 4, x + 4, y + h - 4, C.sepia, .8)}${Array.from({ length: 3 }, (_, i) => LN(x + w * (.2 + i * .28), y + h * .35, x + w * (.28 + i * .28), y + h * .65, C.ink, 2)).join('')}`,
+    banco: (x, y, w, h) => `${RR(x, y, w, h, 2)}${Array.from({ length: Math.max(2, Math.round(w / 20)) }, (_, i) => LN(x + w * (i + 1) / (Math.max(2, Math.round(w / 20)) + 1), y + 2, x + w * (i + 1) / (Math.max(2, Math.round(w / 20)) + 1), y + h - 2, C.sepia, 1.2)).join('')}`,
+    baul: (x, y, w, h) => `${RR(x, y, w, h, 3)}${LN(x, y + h * .35, x + w, y + h * .35, C.sepia, 1.6)}${RR(x + w / 2 - 5, y + h * .28, 10, 10, 2, C.sepia, 1.5)}`,
+    barril: (x, y, w, h) => `${CI(x + w / 2, y + h / 2, Math.min(w, h) / 2)}${CI(x + w / 2, y + h / 2, Math.min(w, h) * .32, C.sepia, 1.4)}${CI(x + w / 2, y + h / 2, Math.min(w, h) * .12, C.sepia, 1.2)}`,
+    maquina: (x, y, w, h) => `${RR(x, y + h * .3, w, h * .7, 3)}${RR(x + w * .15, y, w * .7, h * .32, 1, C.sepia, 1.3)}${Array.from({ length: 3 }, (_, i) => LN(x + w * .12, y + h * (.5 + i * .15), x + w * .88, y + h * (.5 + i * .15), C.sepia, 1.4)).join('')}`,
+    escopeta: (x, y, w, h) => `${LN(x, y + h / 2, x + w * .72, y + h / 2, C.ink, 3)}${LN(x, y + h / 2 + 4, x + w * .72, y + h / 2 + 4, C.ink, 3)}${P(`M${x + w * .72} ${y + h / 2} l${w * .28} ${h * .3} l-${w * .04} ${h * .2} l-${w * .26} -${h * .1}`, C.ink, 2)}`,
+    cuna: (x, y, w, h) => `<ellipse cx="${x + w / 2}" cy="${y + h / 2}" rx="${w / 2}" ry="${h / 2}" fill="none" stroke="${C.ink}" stroke-width="2"/><ellipse cx="${x + w / 2}" cy="${y + h / 2}" rx="${w * .33}" ry="${h * .33}" fill="none" stroke="${C.sepia}" stroke-width="1.4"/>`,
+    cuadro: (x, y, w, h) => `${RR(x, y, w, h, 1)}${RR(x + 3, y + 3, w - 6, h - 6, 1, C.sepia, 1.2)}${P(`M${x + 5} ${y + h - 5} l${w * .3} -${h * .4} l${w * .2} ${h * .25} l${w * .2} -${h * .35}`, C.sepia, 1.2)}`,
+    mesilla: (x, y, w, h) => `${RR(x, y, w, h, 2)}${CI(x + w * .35, y + h * .5, Math.min(w, h) * .22, C.sepia, 1.4)}${RR(x + w * .6, y + h * .3, w * .28, h * .4, 1, C.sepia, 1.2)}`,
+    cajonera: (x, y, w, h) => `${RR(x, y, w, h, 2)}${[.33, .66].map(t => LN(x + 2, y + h * t, x + w - 2, y + h * t, C.sepia, 1.4)).join('')}${[.17, .5, .83].map(t => CI(x + w / 2, y + h * t, 1.8, C.sepia, 1.2)).join('')}`,
+    perchero: (x, y, w, h) => `${CI(x + w / 2, y + h / 2, Math.min(w, h) * .12)}${[0, 60, 120, 180, 240, 300].map(a => LN(x + w / 2, y + h / 2, x + w / 2 + Math.cos(a * Math.PI / 180) * Math.min(w, h) * .45, y + h / 2 + Math.sin(a * Math.PI / 180) * Math.min(w, h) * .45, C.sepia, 1.6)).join('')}`,
+    lampara: (x, y, w, h) => `${CI(x + w / 2, y + h / 2, Math.min(w, h) * .26)}${[0, 45, 90, 135, 180, 225, 270, 315].map(a => LN(x + w / 2 + Math.cos(a * Math.PI / 180) * Math.min(w, h) * .32, y + h / 2 + Math.sin(a * Math.PI / 180) * Math.min(w, h) * .32, x + w / 2 + Math.cos(a * Math.PI / 180) * Math.min(w, h) * .48, y + h / 2 + Math.sin(a * Math.PI / 180) * Math.min(w, h) * .48, C.sepia, 1.4)).join('')}`,
+    caja: (x, y, w, h) => `${RR(x, y, w, h, 2)}${Array.from({ length: 6 }, (_, i) => CI(x + w * (.2 + (i % 3) * .3), y + h * (.32 + Math.floor(i / 3) * .36), 2.4, C.sepia, 1.2)).join('')}`,
+    reclinatorio: (x, y, w, h) => `${RR(x, y, w, h, 2)}${RR(x + w * .1, y + h * .1, w * .8, h * .3, 2, C.sepia, 1.3)}`,
+    altar: (x, y, w, h) => `${RR(x, y, w, h, 2)}${LN(x + w / 2, y + h * .15, x + w / 2, y + h * .85, C.ink, 2.2)}${LN(x + w * .38, y + h * .35, x + w * .62, y + h * .35, C.ink, 2.2)}`,
+    cocina: (x, y, w, h) => FURN.counter(x, y, w, h),
+    capa: (x, y, w, h) => `<path d="M${x + w * .5} ${y} q${w * .55} ${h * .15} ${w * .5} ${h * .6} q-${w * .25} ${h * .45} -${w * .5} ${h * .4} q-${w * .25} ${h * .05} -${w * .5} -${h * .4} q-${w * .05} -${h * .45} ${w * .5} -${h * .6}Z" fill="#c9a2a2" fill-opacity=".5" stroke="${C.ink}" stroke-width="2"/>${P(`M${x + w * .3} ${y + h * .3} q${w * .2} ${h * .25} ${w * .4} 0`, C.sepia, 1.3)}`,
+    telon: (x, y, w, h) => `${RR(x, y, w, h, 1)}${Array.from({ length: Math.max(6, Math.round(w / 14)) }, (_, i) => P(`M${x + w * (i + .5) / Math.max(6, Math.round(w / 14))} ${y} q${3} ${h / 2} 0 ${h}`, C.red, 1.6)).join('')}`,
+    concha: (x, y, w, h) => `${P(`M${x} ${y + h} a${w / 2} ${h} 0 0 1 ${w} 0 Z`)}${P(`M${x + w * .2} ${y + h} a${w * .3} ${h * .6} 0 0 1 ${w * .6} 0`, C.sepia, 1.3)}`,
+    daga: (x, y, w, h) => `${P(`M${x} ${y + h / 2} L${x + w * .7} ${y + h * .2} L${x + w * .7} ${y + h * .8} Z`, C.ink, 2)}${LN(x + w * .7, y, x + w * .7, y + h, C.ink, 3)}${LN(x + w * .7, y + h / 2, x + w, y + h / 2, C.ink, 3)}`,
+  });
+  // Marcas sobre el suelo o sobre un mueble: sangre, tiza, sombrero, copa, papel, huellas...
+  const MARK = {
+    sangre: (x, y, s) => `<path d="M${x - s * .5} ${y} q${s * .1} -${s * .5} ${s * .5} -${s * .4} q${s * .5} -${s * .1} ${s * .5} ${s * .4} q-${s * .05} ${s * .5} -${s * .5} ${s * .45} q-${s * .5} ${s * .05} -${s * .5} -${s * .45}Z" fill="${C.red}" fill-opacity=".55" stroke="${C.red}" stroke-width="1.5"/>${CI(x + s * .7, y + s * .3, s * .1, C.red, 1, C.red)}${CI(x - s * .6, y - s * .35, s * .07, C.red, 1, C.red)}`,
+    tiza: (x, y, s) => `<ellipse cx="${x}" cy="${y}" rx="${s}" ry="${s * .6}" fill="none" stroke="${C.red}" stroke-width="3" stroke-dasharray="9 6"/>`,
+    sombrero: (x, y, s) => `<ellipse cx="${x}" cy="${y}" rx="${s}" ry="${s * .85}" fill="#e9dcb8" stroke="${C.ink}" stroke-width="2"/>${CI(x, y, s * .5, C.ink, 2, '#cdbb8c')}`,
+    copa: (x, y, s) => `${CI(x, y, s * .6, C.ink, 2, '#f4ead2')}${CI(x, y, s * .3, C.sepia, 1.3)}`,
+    papel: (x, y, s) => `<g transform="rotate(-12 ${x} ${y})">${RR(x - s * .6, y - s * .45, s * 1.2, s * .9, 1, C.ink, 1.6, '#fbf4de')}${LN(x - s * .4, y - s * .1, x + s * .4, y - s * .1, C.sepia, 1)}${LN(x - s * .4, y + s * .15, x + s * .25, y + s * .15, C.sepia, 1)}</g>`,
+    huella: (x, y, s) => `<ellipse cx="${x}" cy="${y}" rx="${s * .35}" ry="${s * .7}" fill="${C.sepia}" fill-opacity=".45" stroke="${C.sepia}" stroke-width="1.2"/><ellipse cx="${x + s * .9}" cy="${y + s * .5}" rx="${s * .35}" ry="${s * .7}" fill="${C.sepia}" fill-opacity=".45" stroke="${C.sepia}" stroke-width="1.2"/>`,
+    cartucho: (x, y, s) => `${RR(x - s * .5, y - s * .22, s, s * .44, 2, C.ink, 1.8, '#d9b45a')}${LN(x + s * .25, y - s * .22, x + s * .25, y + s * .22, C.ink, 1.4)}`,
+    barro: (x, y, s) => `<ellipse cx="${x}" cy="${y}" rx="${s}" ry="${s * .55}" fill="#8a6a3a" fill-opacity=".45" stroke="#8a6a3a" stroke-width="1.2"/>`,
+    llave: (x, y, s) => `${CI(x - s * .5, y, s * .3, C.ink, 2)}${LN(x - s * .2, y, x + s * .6, y, C.ink, 2)}${LN(x + s * .4, y, x + s * .4, y + s * .3, C.ink, 2)}`,
+    vela: (x, y, s) => `${CI(x, y, s * .4, C.ink, 1.8, '#f4ead2')}${CI(x, y, s * .12, C.gold, 1.2, C.gold)}`,
+    medalla: (x, y, s) => `${CI(x, y, s * .45, C.gold, 2, '#e8c86a')}${CI(x, y, s * .2, C.sepia, 1.2)}`,
+    daga: (x, y, s) => `${P(`M${x - s * .9} ${y} L${x + s * .35} ${y - s * .18} L${x + s * .35} ${y + s * .18} Z`, C.ink, 2)}${LN(x + s * .35, y - s * .38, x + s * .35, y + s * .38, C.ink, 3)}${LN(x + s * .35, y, x + s * 1.0, y, C.ink, 3)}`,
+    mancha: (x, y, s) => `<ellipse cx="${x}" cy="${y}" rx="${s}" ry="${s * .7}" fill="${C.sepia}" fill-opacity=".3" stroke="none"/>`,
+  };
+  const markSvg = (m, rx, ry, rw, rh) => (MARK[m.type] || MARK.mancha)(rx + m.x * rw, ry + m.y * rh, (m.s || .12) * Math.min(rw, rh));
+  const marksOf = (f, rx, ry, rw, rh) => (f.marks || []).map(m => markSvg(m, rx + f.x * rw, ry + f.y * rh, f.w * rw, f.h * rh)).join('');
+  const furnSvg = (f, rx, ry, rw, rh) => (FURN[f.type] || FURN.generic)(rx + f.x * rw, ry + f.y * rh, f.w * rw, f.h * rh) + marksOf(f, rx, ry, rw, rh);
 
   // Ventana en la pared de una sala: side n|s|e|w, at (0-1) centro, len (0-1) largo relativo
   function winSvg(win, x, y, w, h) {
@@ -87,6 +134,15 @@
     else { rw = t; rh = Math.min(h * len, 120); rx = (win.side === 'w' ? x : x + w) - t / 2; ry = y + h * at - rh / 2; }
     const mid = (win.side === 'n' || win.side === 's') ? LN(rx, ry + t / 2, rx + rw, ry + t / 2, C.sepia, 1.2) : LN(rx + t / 2, ry, rx + t / 2, ry + rh, C.sepia, 1.2);
     return `<rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="#bcd4dc" stroke="${C.ink}" stroke-width="2"/>${mid}`;
+  }
+
+  // Entrada real del lugar: puerta en el borde exterior de una sala + rotulo
+  function entranceSvg(en, x, y, w, h) {
+    const at = en.at == null ? .5 : en.at, hz = en.side === 'n' || en.side === 's';
+    const px = hz ? x + w * at : (en.side === 'w' ? x : x + w), py = hz ? (en.side === 'n' ? y : y + h) : y + h * at;
+    const gap = hz ? `<rect x="${px - 38}" y="${py - 6}" width="76" height="12" fill="#f4ead2"/>${P(`M${px - 38} ${py} a38 38 0 0 ${en.side === 'n' ? 1 : 0} 76 0`, C.red, 2)}` : `<rect x="${px - 6}" y="${py - 38}" width="12" height="76" fill="#f4ead2"/>${P(`M${px} ${py - 38} a38 38 0 0 ${en.side === 'w' ? 0 : 1} 0 76`, C.red, 2)}`;
+    const tx = hz ? px : (en.side === 'w' ? px + 52 : px - 52), ty = hz ? (en.side === 'n' ? py + 58 : py - 48) : py + 4;
+    return gap + `<text x="${tx}" y="${ty}" text-anchor="middle" font-family="'Courier New',monospace" font-size="14" font-weight="bold" letter-spacing="3" fill="${C.red}">ENTRADA</text>`;
   }
   // Puertas de una sala (en pixeles de la sala ampliada)
   function doorsOfRoom(caso, room, W, H) {
@@ -120,11 +176,13 @@
       if (!locked) {
         (r.decor || []).forEach(d => { s += furnSvg(d, x, y, w, h); });
         (r.objects || []).forEach(o => { if (o.furniture) s += furnSvg(o.furniture, x, y, w, h); });
+        (r.marks || []).forEach(m => { s += markSvg(m, x, y, w, h); });
       } else {
         s += `<g transform="translate(${x + w / 2 - 14} ${y + h / 2 - 14}) scale(1.2)">${icon('lock', 24, C.sepia)}</g>`;
       }
       (r.windows || []).forEach(wn => { s += winSvg(wn, x, y, w, h); });
-      s += `<text x="${x + 10}" y="${y + 20}" font-family="'Courier New',monospace" font-size="13" letter-spacing="2" fill="${C.sepia}">${esc(r.name.toUpperCase())}</text>`;
+      if (caso.map.entrance && caso.map.entrance.room === r.id) s += entranceSvg(caso.map.entrance, x, y, w, h);
+      s += `<text x="${x + 10}" y="${y + 20}" font-family="'Courier New',monospace" font-size="13" letter-spacing="2" fill="${C.sepia}" stroke="#f4ead2" stroke-width="5" paint-order="stroke" stroke-linejoin="round">${esc(r.name.toUpperCase())}</text>`;
       if (rs.visited && !here) s += `<circle cx="${x + w - 16}" cy="${y + 16}" r="7" fill="${C.green}"/>`;
       if (here) s += `<circle cx="${x + w - 16}" cy="${y + 16}" r="7" fill="${C.gold}"/>`;
       s += '</g>';
@@ -171,8 +229,10 @@
       const done = (st.examined || []).includes(o.id);
       s += `<g class="tag"><circle cx="${cx}" cy="${cy}" r="16" fill="${done ? C.green : C.gold}"/><text x="${cx}" y="${cy + 6}" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="17" fill="#fff">${i + 1}</text></g>`;
     });
+    (room.marks || []).forEach(m => { s += markSvg(m, 0, 0, W, H); });
     (room.windows || []).forEach(wn => { s += winSvg(wn, 0, 0, W, H); });
     s += doorsOfRoom(caso, room, W, H);
+    if (caso.map.entrance && caso.map.entrance.room === room.id) s += entranceSvg(caso.map.entrance, 0, 0, W, H);
     return s + '</svg>';
   }
 

@@ -9,7 +9,11 @@ if (!file) { console.error('Uso: node tools/playtest.js cases/<id>/case.json'); 
 const caso = JSON.parse(fs.readFileSync(file, 'utf8'));
 const e = new Engine(caso);
 const errors = [];
-const act = a => { const r = e.apply(a); if (!r.ok) errors.push(`${a.type}: ${r.error}`); return r; };
+{ const t = new Engine(caso); const g = t._guided(); const o0 = caso.map.rooms.flatMap(r => (r.objects || []).map(o => ({ ...o, room: r.id }))).find(o => o.gives_clue && caso.clues.find(c => c.id === o.gives_clue).phase === 1);
+  if (o0) { t.apply({ type: 'examine', object: o0.id }); const n = t.publicState().cluesData.length; if (!g && n !== 0) errors.push('En medio/dificil el hallazgo no debe ir solo al tablon'); if (g && n !== 1) errors.push('En facil el hallazgo debe ir solo al tablon');
+    if (!g) { const bad = t.apply({ type: 'present', suspect: caso.suspects[0].id, clue: o0.gives_clue }); if (bad.ok) errors.push('Presentar una pista sin fijarla no debe funcionar'); if (!t.apply({ type: 'pin', id: o0.gives_clue }).ok || t.publicState().cluesData.length !== 1) errors.push('Fijar una pista no funciona'); const ob = caso.map.rooms.flatMap(r => r.objects || []).find(o => !o.gives_clue && t.ix.rooms.get(t.ix.objects.get(o.id).room).unlock_phase === 1); if (ob) { t.apply({ type: 'examine', object: ob.id }); if (!t.apply({ type: 'pin', id: 'obj:' + ob.id }).ok || t.publicState().cluesData.length !== 2) errors.push('Fijar un objeto sin pista no funciona'); } } } }
+const act = a => { const r = e.apply(a); if (!r.ok) errors.push(`${a.type}: ${r.error}`); e.state.clues.forEach(id => { if (!e.state.pinned.includes(id)) e.apply({ type: 'pin', id }); }); return r; };
+// El jugador elige que fijar: aqui simula que fija todo lo que halla
 
 // Estado inicial y vista publica sin secretos
 const pub = JSON.stringify(e.publicCase());
