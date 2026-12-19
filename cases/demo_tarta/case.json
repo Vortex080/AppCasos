@@ -778,7 +778,8 @@
           "text": "Varios vecinos se presentan a concursos."
         }
       ],
-      "gives_clue": "c_recorte"
+      "gives_clue": "c_recorte",
+      "unlock_text": "Llega la gaceta del pueblo: ya está en los archivos."
     }
   ],
   "timeline": [

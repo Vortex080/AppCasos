@@ -302,3 +302,19 @@ objeto o pregunta puede llevar `"timeline_entry": {"time": "22:30", "text": "Fra
 Si no lo lleva, el motor toma las frases del texto descubierto que mencionen una hora ("22:30", "a las diez y media").
 Recomendacion: pon `timeline_entry` en las pistas clave para que la cronologia quede limpia. Nunca reveles la solucion en `text`.
 La `timeline` del caso (secreta, con los movimientos reales) NO se muestra a los jugadores.
+
+## REGLA: cuando se abre cada cosa (archivos, salas, rondas) y por que
+
+Nada puede abrirse sin que la historia lo haya justificado ya ante los jugadores.
+
+1. **Coherencia con lo narrado.** Si un texto (acta, narracion, declaracion) dice que algo ocurrira
+   "cuando se pueda" (llega el forense, se abre el camino, vuelve el telefono), el archivo o la sala
+   asociados NO pueden abrirse antes de ese momento, y el momento debe estar narrado.
+2. **`unlock_text` obligatorio.** Todo archivo con `unlock_phase` mayor que 1 lleva `unlock_text`:
+   una frase corta que cuenta por que llega o aparece ahora ("Se despeja el camino y llega el forense: su informe ya esta en los archivos.").
+   El motor la anade a la narracion de la fase y avisa con un aviso "NUEVO ARCHIVO". El validador lo exige.
+3. **No filtrar nada antes de tiempo.** Ninguna pista, archivo ni objeto puede nombrar a un personaje, un hecho o un
+   resultado (forense, analisis, cuentas) que los jugadores aun no saben que existe.
+4. **Rondas de interrogatorio y salas:** la narracion de la fase que las abre debe decirlo explicitamente
+   ("empieza la segunda ronda", "la glorieta ya puede registrarse"). Nunca se abren "por sorpresa".
+5. **Cronologia:** solo muestra lo ya descubierto; las pistas clave llevan `timeline_entry` y nunca desvelan la solucion.

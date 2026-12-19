@@ -90,7 +90,10 @@ class Engine {
       const ph = this.caso.phases.find(p => p.id === s.phase);
       this._releaseDeferred();
       this._notify('phase', ph ? ph.name : `Fase ${s.phase}`);
-      s.pendingNarration = ph ? { phase: s.phase, name: ph.name, text: ph.enter_narration } : null;
+      const newFiles = this.caso.files.filter(f => f.unlock_phase === s.phase);
+      newFiles.forEach(f => this._notify('file', f.title));
+      const extra = newFiles.map(f => f.unlock_text).filter(Boolean).join(' ');
+      s.pendingNarration = ph ? { phase: s.phase, name: ph.name, text: ph.enter_narration + (extra ? ' ' + extra : '') } : null;
     }
     return moved;
   }

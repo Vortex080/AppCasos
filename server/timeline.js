@@ -47,12 +47,19 @@ function sentences(text) { return String(text || '').split(/(?<=[.!?…])\s+/).m
 function build(caso, state, ix) {
   const win = windowOf(JSON.stringify(caso));
   const items = []; // {key, source, texts[], entry}
-  for (const id of state.clues) { const c = ix.clues.get(id); if (c) items.push({ key: 'c:' + id, source: c.title, texts: [c.text, c.body], entry: c.timeline_entry }); }
-  for (const id of state.examined) { const o = ix.objects.get(id); if (o) items.push({ key: 'o:' + id, source: o.name, texts: [o.examine_text], entry: o.timeline_entry }); }
-  for (const id of state.files) { const f = ix.files.get(id); if (f) items.push({ key: 'f:' + id, source: f.title, texts: (f.sections || []).map(s => s.text), entry: f.timeline_entry }); }
-  for (const id of state.asked) { const q = ix.questions.get(id); if (q) { const s = ix.suspects.get(q.suspect); items.push({ key: 'q:' + id, source: s ? s.name : '', texts: [q.answer], entry: q.timeline_entry }); } }
-  const seen = new Set(), ev = [];
-  const push = (key, time, text, source) => { const k = time + '|' + text.toLowerCase().slice(0, 60); if (seen.has(k)) return; seen.add(k); ev.push({ id: key + '#' + ev.length, time, text, source }); };
+  for (const id of state.clues) { const c = ix.clues.get(id); if (c) items.push({ key: 'c:' + id, source: 'Pista: ' + c.title, texts: [c.text, c.body], entry: c.timeline_entry }); }
+  for (const id of state.examined) { const o = ix.objects.get(id); if (o) items.push({ key: 'o:' + id, source: 'Examinado: ' + o.name, texts: [o.examine_text], entry: o.timeline_entry }); }
+  for (const id of state.files) { const f = ix.files.get(id); if (f) items.push({ key: 'f:' + id, source: 'Archivo: ' + f.title, texts: (f.sections || []).map(s => s.text), entry: f.timeline_entry }); }
+  for (const id of state.asked) { const q = ix.questions.get(id); if (q) { const s = ix.suspects.get(q.suspect); items.push({ key: 'q:' + id, source: s ? 'Respuesta de ' + s.name : '', texts: [q.answer], entry: q.timeline_entry }); } }
+  // un solo momento por hora: si varias fuentes cuentan lo mismo se junta; si cuentan cosas distintas, se suman (max. 2 frases)
+  const tok = t => new Set(String(t).toLowerCase().replace(/[^a-záéíóúñü0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 3));
+  const sim = (a, b) => { const A = tok(a), B = tok(b); let i = 0; A.forEach(w => { if (B.has(w)) i++; }); return i / Math.max(1, Math.min(A.size, B.size)); };
+  const byTime = new Map();
+  const push = (key, time, text, source) => {
+    const g = byTime.get(time) || byTime.set(time, { time, id: key, parts: [], sources: [] }).get(time);
+    if (g.parts.some(p => sim(p, text) >= 0.45)) { if (!g.sources.includes(source)) g.sources.push(source); return; }
+    if (g.parts.length < 2) { g.parts.push(text); if (!g.sources.includes(source)) g.sources.push(source); }
+  };
   for (const it of items) {
     if (it.entry && it.entry.time && it.entry.text) { const m = /^(\d{1,2})[:h](\d{2})$/.exec(it.entry.time); if (m) push(it.key, (+m[1]) * 60 + (+m[2]), it.entry.text, it.source); continue; }
     for (const t of it.texts) for (const s of sentences(t)) {
@@ -60,6 +67,7 @@ function build(caso, state, ix) {
       push(it.key, ts[0], s.length > 230 ? s.slice(0, 227).replace(/\s+\S*$/, '') + '…' : s, it.source);
     }
   }
+  const ev = [...byTime.values()].map(g => ({ id: 't' + g.time, time: g.time, text: g.parts.join(' '), source: g.sources.slice(0, 2).join(' · ') }));
   const late = ev.some(e => e.time >= 18 * 60), early = ev.some(e => e.time < 6 * 60);
   const key = e => (late && early && e.time < 6 * 60 ? e.time + 1440 : e.time);
   ev.sort((a, b) => key(a) - key(b));

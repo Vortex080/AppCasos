@@ -1807,7 +1807,8 @@
           "text": "No hay heridas, forcejeo ni signos de defensa. Una antigua lesión de cadera le impedía agacharse y subir escaleras. El cuerpo no decide el modo de la muerte: lo decide la habitación."
         }
       ],
-      "gives_clue": "informe_forense"
+      "gives_clue": "informe_forense",
+      "unlock_text": "El camino se despeja y por fin llega el forense: su informe ya está en los archivos."
     },
     {
       "id": "archivo_plano",
@@ -1851,7 +1852,8 @@
           "text": "En el margen, con letra de don Evaristo: «Esta mentira nos ha dado de comer cinco años. No puedo más»."
         }
       ],
-      "gives_clue": "libro_aportaciones"
+      "gives_clue": "libro_aportaciones",
+      "unlock_text": "Nuevo archivo disponible: Libro de aportaciones."
     },
     {
       "id": "archivo_analisis",
@@ -1873,7 +1875,8 @@
           "text": "El lunes por la mañana, un químico independiente de Madrid repetirá el análisis. Si coincide con el de 1923, el precio pactado quedará sin base."
         }
       ],
-      "gives_clue": "analisis_oficial"
+      "gives_clue": "analisis_oficial",
+      "unlock_text": "Nuevo archivo disponible: Los dos análisis del agua."
     }
   ],
   "timeline": [

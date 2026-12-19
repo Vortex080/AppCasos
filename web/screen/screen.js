@@ -153,7 +153,7 @@
       const key = n.at + n.text; if (seen.has(key)) continue; seen.add(key);
       if (!window.__primed) continue;
       const el = document.createElement('div'); el.className = 'toast';
-      el.innerHTML = `<small>${n.kind === 'phase' ? 'NUEVA FASE' : 'NUEVA PISTA'}</small>${esc(n.text)}`;
+      el.innerHTML = `<small>${n.kind === 'phase' ? 'NUEVA FASE' : n.kind === 'file' ? 'NUEVO ARCHIVO' : 'NUEVA PISTA'}</small>${esc(n.text)}`;
       box.appendChild(el); setTimeout(() => el.remove(), 5000);
     }
     window.__primed = true;

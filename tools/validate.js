@@ -115,6 +115,8 @@ phases.forEach(p => {
   arr(a.required_presentations).forEach(r => { refClue(r.clue, `fase ${p.id} presentacion`); need(suspectIds.has(r.suspect), `fase ${p.id}: sospechoso inexistente "${r.suspect}"`); });
 });
 arr(c.solution.key_clue_chain).forEach(id => refClue(id, 'solution.key_clue_chain'));
+// Archivos: todo archivo que no esta desde la fase 1 debe explicar en la historia por que aparece ahora
+arr(c.files).forEach(f => { if (f.unlock_phase > 1 && !(typeof f.unlock_text === 'string' && f.unlock_text.length > 10)) err(`El archivo "${f.id}" se abre en la fase ${f.unlock_phase}: falta unlock_text (frase que cuenta por que llega o aparece ahora)`); });
 // timeline_entry opcional (pistas, archivos, objetos, preguntas): {time:"HH:MM", text:"..."}
 { const all = [...arr(c.clues), ...arr(c.files), ...arr(c.suspects).flatMap(x => arr(x.questions)), ...arr(c.map && c.map.rooms).flatMap(r => arr(r.objects))];
   all.forEach(x => { if (x.timeline_entry && !(/^\d{1,2}[:h]\d{2}$/.test(x.timeline_entry.time) && typeof x.timeline_entry.text === 'string' && x.timeline_entry.text.length > 5)) err(`timeline_entry invalido en ${x.id}`); }); }

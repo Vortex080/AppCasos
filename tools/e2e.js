@@ -61,6 +61,7 @@ const ok = (cond, msg) => { if (cond) passed.push(msg); else problems.push(msg);
     await fits('expediente'); await noClip('expediente demo');
     await mc('text=Leer la historia'); await sleep(300); ok(await screen.locator('.story').count() === 1, 'Proyector: pantalla de la historia'); await fits('historia'); await noClip('historia demo');
 
+    { const r = await act({ type: 'read_file', file: 'f_gaceta' }); ok(r.ok === false, 'Un archivo de fase posterior no se puede abrir antes de tiempo'); }
     // 2. Plano y salas (con el movil)
     await mc('[data-tab="plano"]'); await sleep(400);
     ok(await screen.locator('svg.plano').count() === 1, 'Proyector: muestra el plano');
@@ -117,10 +118,12 @@ const ok = (cond, msg) => { if (cond) passed.push(msg); else problems.push(msg);
     ok(s.phase === 2, 'Fase 2 al llegar a 3 pistas y 3 preguntas');
     ok(await screen.locator('#narration.on').count() === 1, 'Proyector: narracion de la nueva fase');
     ok(await mando.locator('#modal.on').count() === 1, 'Movil: narracion de la nueva fase');
+    ok((await txt(mando)).includes('gaceta') && (await txt(screen)).includes('gaceta'), 'La narracion de la fase anuncia por que llega el archivo nuevo');
     await mando.locator('#modal button').click(); await sleep(300);
     ok(await screen.locator('#narration.on').count() === 0, 'La narracion se cierra desde el movil');
     // 5. Archivos
     await mc('[data-tab="archivos"]'); await sleep(300);
+    ok(await mando.locator('text=TODAVÍA NO DISPONIBLE').count() === 0 && await mando.locator('[data-file="f_gaceta"]').count() === 1, 'Movil: el archivo nuevo ya esta disponible tras el aviso');
     await mc('[data-file="f_carta"]'); await sleep(400);
     ok((await txt(screen)).toUpperCase().includes('LLAVE') || (await txt(screen)).length > 200, 'Proyector: muestra el archivo leido');
     await fits('archivos');
