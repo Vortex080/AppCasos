@@ -148,3 +148,10 @@
 .room-int.presenting .qpanel { top: 30px; bottom: 30px; border-top: 0; padding-top: 0; display: flex; flex-direction: column; }
 .room-int.presenting .qgrid { flex: 1; min-height: 0; overflow: hidden; grid-template-columns: repeat(3, 1fr); align-content: start; font-size: 21px; }
 .room-int.presenting .qi { font-size: 1em; min-height: 0; }
+
+.accbox .opt small { font: 14px 'Courier New', monospace; color: var(--sepia); letter-spacing: 2px; margin-right: 10px; }
+.accbox .given { margin-top: 22px; padding-top: 14px; border-top: 2px dashed var(--line); display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 19px; color: var(--sepia); } .accbox .given small { font: 13px 'Courier New', monospace; letter-spacing: 2px; margin-right: 6px; }
+
+.accbox .selcount { font: 20px 'Courier New', monospace; color: var(--red); letter-spacing: 2px; margin: -6px 0 14px; }
+.accbox .evid { height: 520px; overflow: hidden; grid-template-columns: repeat(3, 1fr); align-content: start; font-size: 21px; }
+.accbox .qi { background: #3a2d20; }

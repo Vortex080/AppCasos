@@ -318,3 +318,19 @@ Nada puede abrirse sin que la historia lo haya justificado ya ante los jugadores
 4. **Rondas de interrogatorio y salas:** la narracion de la fase que las abre debe decirlo explicitamente
    ("empieza la segunda ronda", "la glorieta ya puede registrarse"). Nunca se abren "por sorpresa".
 5. **Cronologia:** solo muestra lo ya descubierto; las pistas clave llevan `timeline_entry` y nunca desvelan la solucion.
+
+## NIVELES DE DIFICULTAD (`meta.difficulty`: facil | medio | dificil)
+
+Obligatorio. Se muestra como etiqueta en los selectores. `duration_min` debe ser realista: un caso facil marcado en 150 min se resolvio en ~70 min, asi que calibra a la baja.
+
+- facil: 1-2 sospechosos plausibles desde la fase 2. Pocas pruebas en la acusacion.
+- medio: 3 sospechosos viables hasta la fase 3. Coartadas con agujeros.
+- dificil: 3 sospechosos viables HASTA LA ULTIMA FASE. Solo un detalle pequeno, escondido en una pista o en una respuesta de interrogatorio, senala al culpable real. Ninguna pista de fase 1-2 puede senalarlo de forma obvia. Todos los sospechosos tienen motivo, oportunidad y una pista que los incrimina que luego se explica. Mas pasos `pruebas_*` en la acusacion, con `valid` amplio y distractores creibles.
+
+## REGLA: reacciones y preguntas cerradas
+
+Si una pregunta de un interrogatorio esta cerrada hasta la ronda N, cualquier `reaction` que diga lo mismo debe llevar `min_phase: N`. Si no, presentar una pista a un sospechoso responde la pregunta cerrada por la puerta de atras. El validador lo comprueba (similitud >= 0.3).
+
+## Pasos de acusacion por pruebas
+
+`kind: "evidence"` con `pick` (cuantas pruebas hay que elegir) y `valid` (ids de pistas aceptadas). Solo se pueden elegir pistas ya descubiertas. Pon al menos 3 pasos `pruebas_*` (culpable, metodo, motivo) en casos medio y dificil.

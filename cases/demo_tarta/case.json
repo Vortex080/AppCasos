@@ -11,7 +11,8 @@
     "players": [
       "Antonio",
       "Andrea"
-    ]
+    ],
+    "difficulty": "facil"
   },
   "dossier": {
     "case_number": "DEMO-001",
@@ -919,6 +920,18 @@
           "Oyó un ruido"
         ],
         "correct": "Sabía dónde estaba la llave"
+      },
+      {
+        "id": "pruebas_culpable",
+        "kind": "evidence",
+        "prompt": "Presentad las dos pruebas que demuestran quién fue",
+        "pick": 2,
+        "valid": [
+          "c_glaseado",
+          "c_llave",
+          "c_resbalon",
+          "c_huella"
+        ]
       }
     ]
   }

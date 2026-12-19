@@ -210,12 +210,28 @@ phases.forEach((p, i) => {
   if (p.id === 2 || p.id === 3) need(arr(a.required_presentations).length >= 1, `Fase ${p.id}: debe exigir al menos una presentacion de prueba`);
 });
 
+if (!DEMO && !['facil', 'medio', 'dificil'].includes(c.meta.difficulty)) err('meta.difficulty debe ser facil, medio o dificil');
 // ---- Acusacion
 const steps = arr(c.accusation.steps);
-need(steps.map(s => s.id).join(',') === 'modo,culpable,metodo,motivo,delata', 'accusation.steps: ids y orden deben ser modo,culpable,metodo,motivo,delata');
+need(steps.slice(0, 5).map(s => s.id).join(',') === 'modo,culpable,metodo,motivo,delata', 'accusation.steps: los 5 primeros pasos deben ser modo,culpable,metodo,motivo,delata');
+steps.slice(5).forEach(s => {
+  need(s.kind === 'evidence' && /^pruebas_/.test(s.id), `Paso extra ${s.id}: debe ser kind "evidence" con id pruebas_*`);
+  need(Number.isInteger(s.pick) && s.pick >= 1 && arr(s.valid).length >= s.pick, `Paso ${s.id}: pick y valid (al menos pick pruebas validas)`);
+  arr(s.valid).forEach(id => need(clueIds.has(id), `Paso ${s.id}: la prueba "${id}" no existe`));
+  need(arr(s.valid).length <= s.pick + 4, `Paso ${s.id}: demasiadas pruebas validas (maximo pick+4)`);
+});
 steps.forEach(s => {
   if (s.kind === 'options') { need(arr(s.options).length === 4, `Paso ${s.id}: 4 opciones`); need(arr(s.options).includes(s.correct), `Paso ${s.id}: correct no coincide exacto con una opcion`); }
 });
+
+// ---- Reacciones que duplican preguntas de rondas aun cerradas (se podria saltar el bloqueo presentando pruebas)
+{ const tok = t => new Set(String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 3));
+  const sim = (a, b) => { const A = tok(a), B = tok(b); let i = 0; A.forEach(w => { if (B.has(w)) i++; }); return i / Math.max(1, Math.min(A.size, B.size)); };
+  const roundPhase = new Map(arr(c.interrogation_rounds).map(r => [r.id, r.unlock_phase]));
+  suspects.forEach(s => arr(s.reactions).forEach(r => {
+    const cl = arr(c.clues).find(x => x.id === r.trigger_clue); const from = Math.max(cl ? cl.phase : 1, r.min_phase || 1);
+    arr(s.questions).forEach(q => { const rp = roundPhase.get(q.round) || 1; if (!DEMO && rp > from && sim(r.text, q.answer) >= 0.3) err(`${s.id}: la reaccion a "${r.trigger_clue}" se parece a la respuesta de "${q.id}" (ronda ${q.round}, fase ${rp}) pero se puede obtener antes: pon reactions[].min_phase >= ${rp} o reescribela`); });
+  })); }
 
 // ---- Longitudes
 arr(c.intro.paragraphs).forEach((p, i) => range(p, 40, 70, `intro.paragraphs[${i}]`));

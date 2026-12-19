@@ -16,7 +16,7 @@
   // ---------- pantallas ----------
   function selector() {
     return `<div class="hd"><span>MISTERIO EN CASA</span></div><div class="pad"><h2 class="t">Elige un caso</h2><p class="sub">Se verá en el proyector.</p>
-      ${cases.map(c => `<div class="card case"><h4>${esc(c.title)}</h4><p class="tag">${c.duration_min || '?'} MIN${c.progress ? ` · FASE ${c.progress.phase} · ${c.progress.clues} PISTAS${c.progress.finished ? ' · RESUELTO' : ''}` : ''}</p>
+      ${cases.map(c => `<div class="card case"><h4>${esc(c.title)}</h4><p class="tag">${c.difficulty ? ({facil:'FÁCIL',medio:'MEDIO',dificil:'DIFÍCIL'}[c.difficulty] || '') + ' · ' : ''}${c.duration_min || '?'} MIN${c.progress ? ` · FASE ${c.progress.phase} · ${c.progress.clues} PISTAS${c.progress.finished ? ' · RESUELTO' : ''}` : ''}</p>
         <button class="btn gold" data-start="${c.id}">${c.progress ? 'Continuar' : 'Empezar'}</button>${c.progress ? `<button class="btn ghost" data-start="${c.id}" data-reset="1">Empezar de cero</button>` : ''}</div>`).join('')}</div>`;
   }
 
@@ -103,11 +103,16 @@
     if (st.phase < caso.phases.length) return `<div class="pad"><h2 class="t">Acusación</h2><p class="sub">Todavía no podéis acusar. Seguid investigando.</p><div class="card">${icon('lock', 34, '#8c2f23')}<p>Se abre en la última fase.</p></div></div>`;
     const answered = steps.filter(s => a.answers[s.id] != null).length, cs = steps[Math.min(answered, steps.length - 1)];
     const allDone = answered === steps.length;
-    const opts = cs.kind === 'hypothesis' ? caso.hypotheses.map(h => ({ v: h.id, t: h.text })) : cs.kind === 'suspect' ? caso.suspects.map(s => ({ v: s.id, t: `${s.name} · ${s.role}` })) : cs.options.map(o => ({ v: o, t: o }));
-    return `<div class="pad"><h2 class="t">Acusación formal</h2><p class="sub">Paso ${Math.min(answered + 1, steps.length)} de ${steps.length}</p>
-      ${a.result && !a.result.all ? `<div class="res"><b>INTENTO ${a.attempts}</b>${a.result.correct} de ${a.result.total} respuestas correctas. Repasad las pruebas.</div>` : ''}
-      ${allDone ? `<div class="card"><p>Habéis respondido todo. ¿Presentáis la acusación?</p></div><button class="btn red" data-act='{"type":"accuse_submit"}'>Presentar acusación</button>` :
-        `<h4 style="font-size:20px">${esc(cs.prompt)}</h4>${opts.map(o => `<button class="opt" data-accuse='${esc(JSON.stringify({ step: cs.id, value: o.v }))}'>${esc(o.t)}</button>`).join('')}`}</div>`;
+    const head = `<h2 class="t">Acusación formal</h2><p class="sub">Paso ${Math.min(answered + 1, steps.length)} de ${steps.length}</p>${a.result && !a.result.all ? `<div class="res"><b>INTENTO ${a.attempts}</b>${a.result.correct} de ${a.result.total} respuestas correctas. Repasad las pruebas.</div>` : ''}`;
+    if (allDone) return `<div class="pad">${head}<div class="card"><p>Habéis respondido todo. ¿Presentáis la acusación?</p></div><button class="btn red" data-act='{"type":"accuse_submit"}'>Presentar acusación</button></div>`;
+    if (cs.kind === 'evidence') {
+      const sel = (st.ui && st.ui.accSel) || [], { all, list } = filtered();
+      return `<div class="pad">${head}<h4 style="font-size:20px;margin:6px 0">${esc(cs.prompt)}</h4><div class="selbar"><b>${sel.length}</b> de ${cs.pick} elegidas</div>
+        <button class="btn red" ${sel.length === cs.pick ? `data-accuse='${esc(JSON.stringify({ step: cs.id, value: sel }))}'` : 'disabled'}>Confirmar estas ${cs.pick} pruebas</button>
+        ${filterBar(all)}${list.map(c => `<div class="card row piece-row ${sel.includes(c.id) ? 'picked' : ''}" data-sel="${c.id}">${icon(sel.includes(c.id) ? 'check' : kindIcon(c.kind), 28, sel.includes(c.id) ? '#3f5b3a' : '#2b2118')}<div class="grow"><h4>${esc(c.title)}</h4><span class="tag">${esc((KIND_LABEL[c.kind] || 'Nota').toUpperCase())}</span></div></div>`).join('') || '<p class="sub">Ninguna pista coincide.</p>'}</div>`;
+    }
+    const opts = UI.accOptions(caso, cs, st);
+    return `<div class="pad">${head}<h4 style="font-size:20px">${esc(cs.prompt)}</h4>${opts.map(o => `<button class="opt" data-accuse='${esc(JSON.stringify({ step: cs.id, value: o.v }))}'>${esc(o.t)}</button>`).join('')}</div>`;
   }
 
   function tFinal() {
@@ -145,11 +150,12 @@
 
   // ---------- eventos ----------
   document.addEventListener('click', async e => {
-    const t = e.target.closest('[data-filter],[data-start],[data-exit],[data-act],[data-tab],[data-room],[data-examine],[data-piece],[data-suspect],[data-ask],[data-present],[data-file],[data-accuse],[data-ui]');
+    const t = e.target.closest('[data-sel],[data-filter],[data-start],[data-exit],[data-act],[data-tab],[data-room],[data-examine],[data-piece],[data-suspect],[data-ask],[data-present],[data-file],[data-accuse],[data-ui]');
     const g = e.target.closest('#planom g.room');
     if (g && !t) { const r = g.dataset.room; if (r) await goRoom(r); return; }
     if (!t) return;
     const d = t.dataset;
+    if (d.sel) { const cur = (st.ui && st.ui.accSel) || [], nx = cur.includes(d.sel) ? cur.filter(x => x !== d.sel) : [...cur, d.sel]; const cs = caso.accusation.steps.find(x => x.kind === 'evidence' && st.accusation.answers[x.id] == null); if (cs && nx.length > cs.pick) { ui.result = null; return; } await run({ type: 'set_ui', accSel: nx }); return; }
     if (d.filter) { ui.filter = d.filter; render(); return; }
     if (d.start) { await API.post('/api/start', { id: d.start, reset: !!d.reset }); ui.tab = 'caso'; ui.room = ui.suspect = ui.file = null; ui.result = null; return; }
     if (d.exit) { await API.post('/api/exit'); return; }

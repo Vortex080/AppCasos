@@ -38,7 +38,7 @@ if (missing.length) errors.push(`Pistas inalcanzables: ${missing.join(', ')}`);
 // Acusacion: primero una respuesta mala, luego la buena
 const steps = caso.accusation.steps;
 const good = {};
-steps.forEach(s => { good[s.id] = s.id === 'modo' ? caso.solution.mode : s.id === 'culpable' ? caso.solution.culprit : s.correct; });
+steps.forEach(s => { good[s.id] = s.id === 'modo' ? caso.solution.mode : s.id === 'culpable' ? caso.solution.culprit : s.kind === 'evidence' ? s.valid.slice(0, s.pick) : s.correct; });
 const bad = { ...good, metodo: steps.find(s => s.id === 'metodo').options.find(o => o !== good.metodo) };
 steps.forEach(s => act({ type: 'accuse_answer', step: s.id, value: bad[s.id] }));
 let r = act({ type: 'accuse_submit' });

@@ -113,6 +113,17 @@
     return s + '</svg>';
   }
 
+  // Barajado determinista (mismo orden en movil y proyector; cambia en cada intento)
+  function shuffled(list, seed) {
+    let h = 1779033703 ^ String(seed).length; for (const ch of String(seed)) { h = Math.imul(h ^ ch.charCodeAt(0), 3432918353); h = (h << 13) | (h >>> 19); }
+    const rnd = () => { h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+    const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a;
+  }
+  function accOptions(caso, step, st) {
+    const o = step.kind === 'hypothesis' ? caso.hypotheses.map(h => ({ v: h.id, t: h.text })) : step.kind === 'suspect' ? caso.suspects.map(x => ({ v: x.id, t: x.name + ' · ' + x.role })) : step.options.map(x => ({ v: x, t: x }));
+    return shuffled(o, st.started + '|' + step.id + '|' + st.accusation.attempts);
+  }
+
   // Miniatura del plano de un caso (sin nombres de salas)
   function thumbSvg(thumb) {
     const st = { rooms: thumb.map.rooms.map(r => ({ id: r.id, unlocked: true })), room: null };
@@ -167,5 +178,5 @@
     return `<div class="full docfull ${k}"><div class="sheet"><div class="kicker">${esc((KIND_LABEL[k] || '').toUpperCase())}</div><h2>${esc(c.title)}</h2><hr>${paras}</div></div>`;
   }
 
-  window.UI = { C, API, live, esc, icon, ICON, planoSvg, thumbSvg, salaSvg, pieceHtml, pieceFull, KIND_LABEL, FURN };
+  window.UI = { C, API, live, esc, icon, ICON, planoSvg, thumbSvg, shuffled, accOptions, salaSvg, pieceHtml, pieceFull, KIND_LABEL, FURN };
 })();

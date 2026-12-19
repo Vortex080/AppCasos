@@ -163,13 +163,29 @@ const ok = (cond, msg) => { if (cond) passed.push(msg); else problems.push(msg);
     // 7. Acusacion: una mala y una buena
     await mc('[data-tab="acusar"]'); await sleep(300);
     await fits('acusacion');
-    const pick = async (txtOpt) => { await mando.locator('.opt', { hasText: txtOpt }).first().click(); await sleep(250); };
-    await pick('llave escondida'); await pick('Hugo'); await pick('Rompió el cerrojo'); await pick('No pudo resistirse'); await pick('Sabía dónde');
+    const pick = async (txtOpt) => { await mando.locator('.opt', { hasText: txtOpt }).first().click(); await sleep(350); };
+    // el orden de opciones es aleatorio pero igual en movil y proyector
+    const optsM = await mando.locator('.opt').allInnerTexts(), optsS = await screen.locator('.accbox .opt').allInnerTexts();
+    ok(optsM.length >= 3 && JSON.stringify(optsM.map(x => x.trim())) === JSON.stringify(optsS.map(x => x.trim())), 'Acusacion: movil y proyector muestran las opciones en el mismo orden');
+    ok(await screen.evaluate(() => { const firsts = new Set(); for (let i = 0; i < 40; i++) firsts.add(UI.shuffled(['a', 'b', 'c', 'd'], 'semilla' + i)[0]); return firsts.size >= 3; }), 'Acusacion: la respuesta correcta no esta siempre en la misma posicion (barajado)');
+    await pick('llave escondida');
+    ok((await txt(screen)).includes('¿Quién lo hizo?'), 'Proyector: tras responder, muestra el paso nuevo (no va un paso por detras)');
+    ok((await txt(mando)).includes('¿Quién lo hizo?'), 'Movil: muestra el mismo paso que el proyector');
+    await pick('Hugo'); await pick('Rompió el cerrojo'); await pick('No pudo resistirse'); await pick('Sabía dónde');
+    ok((await txt(mando)).includes('Presentad las dos pruebas') && await screen.locator('.accbox .evid').count() === 1, 'Acusacion: paso de pruebas en movil y proyector');
+    await mc('[data-sel="c_glaseado"]'); await sleep(350);
+    ok((await txt(screen)).includes('1 de 2 elegidas') && await screen.locator('.accbox .qi.now').count() === 1, 'Proyector: muestra la prueba que se esta eligiendo en el movil');
+    ok(await mando.locator('button.btn.red[disabled]').count() === 1, 'Movil: no se puede confirmar hasta elegir todas las pruebas');
+    await mc('[data-sel="c_glaseado"]'); await sleep(250); ok((await txt(screen)).includes('0 de 2 elegidas'), 'Proyector: deseleccionar se refleja');
+    await mc('[data-sel="c_migas"]'); await mc('[data-sel="c_lista"]'); await mc('[data-sel="c_ruido"]'); await sleep(350);
+    ok((await txt(mando)).includes('2 de 2 elegidas'), 'Movil: no deja elegir mas pruebas de las pedidas');
+    await mc('text=Confirmar estas 2 pruebas'); await sleep(400);
     await mc('text=Presentar acusación'); await sleep(500);
     ok((await txt(mando)).includes('respuestas correctas'), 'Movil: avisa de cuantas respuestas son correctas sin decir cuales');
-    ok(!(await state()).finished, 'Una acusacion con un error no cierra el caso');
+    ok(!(await state()).finished, 'Una acusacion con errores no cierra el caso');
     await sleep(200);
-    const answers = [['modo', 'h_llave'], ['culpable', 'hugo'], ['metodo', 'Con la llave del escondite'], ['motivo', 'No pudo resistirse al dulce'], ['delata', 'Sabía dónde estaba la llave']];
+    const answers = [['modo', 'h_llave'], ['culpable', 'hugo'], ['metodo', 'Con la llave del escondite'], ['motivo', 'No pudo resistirse al dulce'], ['delata', 'Sabía dónde estaba la llave'], ['pruebas_culpable', ['c_glaseado', 'c_llave']]];
+    ok((await act({ type: 'accuse_answer', step: 'pruebas_culpable', value: ['c_glaseado'] })).ok === false, 'Motor: rechaza un numero incorrecto de pruebas');
     for (const [step, value] of answers) await act({ type: 'accuse_answer', step, value });
     await mc('[data-tab="acusar"]').catch(() => {}); await sleep(300);
     await mc('text=Presentar acusación'); await sleep(500);
@@ -200,6 +216,8 @@ const ok = (cond, msg) => { if (cond) passed.push(msg); else problems.push(msg);
     {
       const { Engine, newState } = require('../server/engine');
       const full = JSON.parse(fs.readFileSync(path.join(__dirname, '../cases/balneario_las_nieves/case.json'), 'utf8'));
+      { const t = new Engine(full, newState(full)); t.state.phase = 2; const rx = full.suspects.flatMap(x => (x.reactions || []).filter(r => r.min_phase > 2).map(r => [x.id, r.trigger_clue]));
+        ok(rx.length > 0, 'Caso real: hay reacciones retenidas hasta su ronda'); for (const [su, cl] of rx) { t.state.clues.push(cl); const r = t.apply({ type: 'present', suspect: su, clue: cl }); ok(r.ok && r.later && !t.state.presented.some(p => p.clue === cl), `Presentar ${cl} a ${su} antes de tiempo no desvela nada de una pregunta cerrada`); } }
       const e = new Engine(full, newState(full)); const S = e.state;
       S.clues = full.clues.map(c => c.id); S.phase = 4; S.files = full.files.map(f => f.id);
       S.examined = full.map.rooms.flatMap(r => r.objects.map(o => o.id)); S.asked = full.suspects.flatMap(x => x.questions.map(q => q.id));

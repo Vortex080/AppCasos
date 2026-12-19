@@ -58,3 +58,6 @@ body { overscroll-behavior: none; -webkit-user-select: none; user-select: none; 
 .chip { flex: none; border: 1.5px solid var(--sepia); background: #f4ead2; color: var(--ink); border-radius: 18px; padding: 8px 14px; font: 14px 'Courier New', monospace; } .chip b { color: var(--sepia); } .chip.on { background: var(--dark); color: var(--gold); border-color: var(--dark); } .chip.on b { color: var(--paper); }
 .piece-row { cursor: pointer; padding: 10px 14px; margin-bottom: 8px; } .piece-row h4 { font-size: 17px; }
 .newtag { background: var(--gold); color: var(--dark); font: bold 11px 'Courier New', monospace; border-radius: 10px; padding: 4px 9px; letter-spacing: 1px; }
+
+.selbar { font: 15px 'Courier New', monospace; letter-spacing: 1px; color: var(--sepia); margin: 4px 0 6px; } .selbar b { font-size: 22px; color: var(--red); }
+.piece-row.picked { background: #e3edcf; border-color: var(--green); border-width: 2.5px; }

@@ -5,12 +5,13 @@
     "tagline": "Una gala de despedida, una puerta cerrada por dentro y seis sonrisas.",
     "setting": "Gran Hotel Balneario de Las Nieves, sierra de Cazorla (Jaén), enero de 1932.",
     "tone": "clasico",
-    "duration_min": 150,
+    "duration_min": 90,
     "version": 2,
     "players": [
       "Antonio",
       "Andrea"
-    ]
+    ],
+    "difficulty": "facil"
   },
   "dossier": {
     "case_number": "BIC-JAEN-1932/017",
@@ -787,7 +788,8 @@
           "trigger_clue": "deuda_leandro",
           "text": "La firma es mía y lo confieso. Él lo supo el viernes y me dio hasta el lunes. No necesitaba matarlo para salvarme; ya me había perdonado el plazo.",
           "unlocks_clue": null,
-          "sets_flag": null
+          "sets_flag": null,
+          "min_phase": 3
         },
         {
           "trigger_clue": "carta_confesion",
@@ -894,7 +896,8 @@
           "trigger_clue": "taburete_tacon",
           "text": "¿Un tacón? Todas las señoras llevábamos tacón en una gala. Yo no subí a ningún taburete, y Clotilde tampoco, que yo sepa. Esto no demuestra nada.",
           "unlocks_clue": null,
-          "sets_flag": null
+          "sets_flag": null,
+          "min_phase": 3
         },
         {
           "trigger_clue": "carta_confesion",
@@ -1215,7 +1218,8 @@
           "trigger_clue": "pastillas_faltan",
           "text": "El doctor me dio seis tabletas para mi insomnio, y lo apuntó. Están en mi mesilla. No las toqué para otra cosa que dormir.",
           "unlocks_clue": null,
-          "sets_flag": null
+          "sets_flag": null,
+          "min_phase": 3
         }
       ]
     },
@@ -1316,7 +1320,8 @@
           "trigger_clue": "veronal_recetado",
           "text": "Sí, tomo veronal por mis nervios. Y don Evaristo también. No sé qué insinúa, pero cualquiera pudo hacerse con ese frasco.",
           "unlocks_clue": null,
-          "sets_flag": null
+          "sets_flag": null,
+          "min_phase": 3
         },
         {
           "trigger_clue": "pasado_enfermera",
@@ -2071,6 +2076,46 @@
           "Dijo que la rejilla estaba cerrada cuando Tomasa encendió el brasero"
         ],
         "correct": "Nombró el tapete del billar sin que nadie le hubiera dicho de dónde salía el trapo"
+      },
+      {
+        "id": "pruebas_culpable",
+        "kind": "evidence",
+        "prompt": "Presentad las tres pruebas que demuestran quién fue",
+        "pick": 3,
+        "valid": [
+          "llave_hilo",
+          "costurero_seda",
+          "pasado_enfermera",
+          "discusion_glorieta",
+          "slip_tapete",
+          "veronal_recetado",
+          "panuelo_bordado"
+        ]
+      },
+      {
+        "id": "pruebas_metodo",
+        "kind": "evidence",
+        "prompt": "Presentad las tres pruebas que demuestran cómo lo hizo",
+        "pick": 3,
+        "valid": [
+          "taza_veronal",
+          "rejilla_taponada",
+          "llave_hilo",
+          "taburete_tacon",
+          "tapete_cortado",
+          "veronal_recetado"
+        ]
+      },
+      {
+        "id": "pruebas_motivo",
+        "kind": "evidence",
+        "prompt": "Presentad las dos pruebas que demuestran por qué lo hizo",
+        "pick": 2,
+        "valid": [
+          "libro_aportaciones",
+          "carta_confesion",
+          "analisis_oficial"
+        ]
       }
     ]
   }

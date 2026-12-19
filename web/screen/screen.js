@@ -124,13 +124,15 @@
 
   function vAcusacion(st) {
     const steps = caso.accusation.steps, a = st.accusation;
-    const idx = Math.min(a.step, steps.length - 1), cur = steps[Math.max(0, Math.min(a.step, steps.length - 1))];
-    const cs = st.view.id ? steps.find(x => x.id === st.view.id) || cur : cur;
-    const opts = cs.kind === 'hypothesis' ? caso.hypotheses.map(h => ({ v: h.id, t: h.text })) : cs.kind === 'suspect' ? caso.suspects.map(s => ({ v: s.id, t: s.name + ' · ' + s.role })) : cs.options.map(o => ({ v: o, t: o }));
-    const done = steps.filter(s => a.answers[s.id] != null).length;
+    const answered = steps.filter(x => a.answers[x.id] != null).length, allDone = answered === steps.length;
+    const cs = steps[Math.min(answered, steps.length - 1)];
+    const optsOf = step => UI.accOptions(caso, step, st);
+    const label = (step, v) => step.kind === 'evidence' ? '' : (optsOf(step).find(o => o.v === v) || {}).t || v;
     return `<div class="view"><div class="acc"><div class="mono" style="text-align:center;font-size:30px;letter-spacing:10px;color:var(--red)">ACUSACIÓN FORMAL</div>
-      <div class="steps">${steps.map((s, i) => `<div class="step ${a.answers[s.id] != null ? 'done' : s.id === cs.id ? 'on' : ''}"><i>${i + 1}</i>${esc(s.id.toUpperCase())}</div>`).join('')}</div>
-      <div class="accbox paper"><h2>${esc(cs.prompt)}</h2>${opts.map(o => `<div class="opt ${a.answers[cs.id] === o.v ? 'sel' : ''}">${esc(o.t)}</div>`).join('')}
+      <div class="steps">${steps.map((x, i) => `<div class="step ${a.answers[x.id] != null ? 'done' : (!allDone && x.id === cs.id) ? 'on' : ''}"><i>${i + 1}</i>${esc(x.id.toUpperCase())}</div>`).join('')}</div>
+      <div class="accbox paper">${allDone ? `<h2>Vuestra acusación</h2>${steps.map(x => `<div class="opt sel"><small>${esc(x.id.toUpperCase())}</small> ${esc(Array.isArray(a.answers[x.id]) ? a.answers[x.id].map(id => (st.cluesData.find(c => c.id === id) || {}).title || id).join(' · ') : label(x, a.answers[x.id]))}</div>`).join('')}<div class="note">Presentadla desde el móvil cuando estéis de acuerdo.</div>`
+        : cs.kind === 'evidence' ? (() => { const sel = (st.ui && st.ui.accSel) || []; return `<h2>${esc(cs.prompt)}</h2><div class="selcount">${sel.length} de ${cs.pick} elegidas</div><div class="qgrid evid" data-fitbox="1" data-max="21">${st.cluesData.map(c => `<div class="qi ${sel.includes(c.id) ? 'now' : ''}">${icon(sel.includes(c.id) ? 'check' : 'pin', 20, sel.includes(c.id) ? '#1d1611' : '#d9a441')}${esc(c.title)}</div>`).join('')}</div>${answered ? `<div class="given">${steps.filter(x => a.answers[x.id] != null).map(x => `<span><small>${esc(x.id.toUpperCase())}</small> ${esc(Array.isArray(a.answers[x.id]) ? a.answers[x.id].length + ' pruebas' : label(x, a.answers[x.id]))}</span>`).join('')}</div>` : ''}`; })()
+        : `<h2>${esc(cs.prompt)}</h2>${optsOf(cs).map(o => `<div class="opt">${esc(o.t)}</div>`).join('')}${answered ? `<div class="given">${steps.filter(x => a.answers[x.id] != null).map(x => `<span><small>${esc(x.id.toUpperCase())}</small> ${esc(label(x, a.answers[x.id]))}</span>`).join('')}</div>` : ''}`}
       ${a.result && !a.result.all ? `<div class="note">Intento ${a.attempts}: ${a.result.correct} de ${a.result.total} respuestas correctas. Repasad las pruebas.</div>` : ''}</div></div></div>`;
   }
 
@@ -142,7 +144,7 @@
   function vSelector() {
     return `<div class="center"><div><div class="mono" style="font-size:26px;letter-spacing:14px">MISTERIO</div><h1 class="big">en casa</h1>
       <p style="font-size:28px;font-style:italic;color:var(--sepia);margin:18px 0 34px">Elige un caso en el móvil para empezar.</p>
-      <div class="cases">${cases.map(c => `<div class="ccard paper"><div class="cthumb">${UI.thumbSvg(c.thumb)}</div><h4>${esc(c.title)}</h4><div class="mono">${c.duration_min || '?'} MIN${c.progress ? ' · EN CURSO' : ''}</div></div>`).join('')}</div></div></div>`;
+      <div class="cases">${cases.map(c => `<div class="ccard paper"><div class="cthumb">${UI.thumbSvg(c.thumb)}</div><h4>${esc(c.title)}</h4><div class="mono">${c.difficulty ? ({facil:'FÁCIL',medio:'MEDIO',dificil:'DIFÍCIL'}[c.difficulty] || '') + ' · ' : ''}${c.duration_min || '?'} MIN${c.progress ? ' · EN CURSO' : ''}</div></div>`).join('')}</div></div></div>`;
   }
 
   const VIEWS = { expediente: vExpediente, plano: vPlano, historia: vHistoria, cronologia: vCronologia, sala: vSala, tablon: vTablon, sospechosos: vSospechosos, archivos: vArchivos, acusacion: vAcusacion, final: vFinal };

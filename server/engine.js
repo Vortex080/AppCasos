@@ -122,8 +122,8 @@ class Engine {
     return { ok: true };
   }
 
-  do_set_ui({ presenting }) {
-    this.state.ui = { presenting: !!presenting };
+  do_set_ui({ presenting, accSel }) {
+    this.state.ui = { presenting: !!presenting, accSel: Array.isArray(accSel) ? accSel.filter(x => this.state.clues.includes(x)).slice(0, 12) : [] };
     this.state.updated = Date.now();
     return { ok: true };
   }
@@ -188,8 +188,10 @@ class Engine {
     if (!s) return this._fail('Sospechoso desconocido');
     if (!this.state.clues.includes(clue)) return this._fail('No tienes esa pista');
     this.state.ui = { presenting: false };
-    if (!this.state.presented.some(p => p.clue === clue && p.suspect === suspect)) this.state.presented.push({ clue, suspect });
     const reaction = (s.reactions || []).find(r => r.trigger_clue === clue);
+    // reaccion que todavia no toca (su contenido equivale a una pregunta de una ronda cerrada): no responde y no cuenta como presentada
+    if (reaction && reaction.min_phase > this.state.phase) { const t = 'No quiere hablar de eso ahora. Quizá más adelante, cuando haya más confianza.'; this.state.last = { type: 'present', suspect, clue, text: t }; this.state.view = { name: 'sospechosos', id: suspect }; return this._done({ text: t, generic: true, later: true }); }
+    if (!this.state.presented.some(p => p.clue === clue && p.suspect === suspect)) this.state.presented.push({ clue, suspect });
     if (!reaction) { const t = 'No parece reconocer eso. Se encoge de hombros y no dice nada util.'; this.state.last = { type: 'present', suspect, clue, text: t }; this.state.view = { name: 'sospechosos', id: suspect }; return this._done({ text: t, generic: true }); }
     if (reaction.sets_flag && !this.state.flags.includes(reaction.sets_flag)) this.state.flags.push(reaction.sets_flag);
     const got = this._grant(reaction.unlocks_clue);
@@ -219,7 +221,12 @@ class Engine {
     if (this.state.phase < this.caso.phases.length) return this._fail('Todavia no puedes acusar');
     const st = steps.find(x => x.id === step);
     if (!st) return this._fail('Paso desconocido');
+    if (st.kind === 'evidence') {
+      if (!Array.isArray(value) || new Set(value).size !== st.pick || value.length !== st.pick) return this._fail(`Elige exactamente ${st.pick} pruebas`);
+      if (!value.every(id => this.state.clues.includes(id))) return this._fail('Solo puedes presentar pruebas que ya tengas');
+    }
     acc.answers[step] = value;
+    this.state.ui = { presenting: false, accSel: [] };
     acc.step = Math.max(acc.step, steps.findIndex(x => x.id === step) + 1);
     this.state.view = { name: 'acusacion', id: step };
     this.state.updated = Date.now();
@@ -235,6 +242,7 @@ class Engine {
     for (const st of steps) {
       if (st.id === 'modo') check.modo = acc.answers.modo === sol.mode;
       else if (st.id === 'culpable') check.culpable = acc.answers.culpable === sol.culprit;
+      else if (st.kind === 'evidence') { const v = acc.answers[st.id]; check[st.id] = Array.isArray(v) && v.length === st.pick && v.every(id => st.valid.includes(id)); }
       else check[st.id] = acc.answers[st.id] === st.correct;
     }
     const correct = Object.values(check).filter(Boolean).length;
@@ -275,7 +283,7 @@ class Engine {
       })),
       interrogation_rounds: c.interrogation_rounds,
       phases: c.phases.map(p => ({ id: p.id, name: p.name })),
-      accusation: { steps: c.accusation.steps.map(s => strip(s, ['correct'])) },
+      accusation: { steps: c.accusation.steps.map(s => strip(s, ['correct', 'valid'])) },
       clueCount: c.clues.length,
     };
   }
