@@ -1,0 +1,118 @@
+// Pantalla grande (proyector). Solo muestra: todo se controla desde el movil.
+(function () {
+  const { API, live, esc, icon, planoSvg, salaSvg, pieceHtml, pieceFull, KIND_LABEL } = UI;
+  const app = document.getElementById('app'), stage = document.getElementById('stage');
+  let caso = null, activeId = null, last = null, cases = [];
+  const seen = new Set();
+
+  function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `scale(${s})`; stage.style.left = (innerWidth - 1920 * s) / 2 + 'px'; stage.style.top = (innerHeight - 1080 * s) / 2 + 'px'; }
+  addEventListener('resize', fit); fit();
+
+  const TABS = [['expediente', 'Expediente'], ['plano', 'Plano'], ['sala', 'Sala'], ['tablon', 'Tablón'], ['sospechosos', 'Sospechosos'], ['archivos', 'Archivos'], ['acusacion', 'Acusación']];
+  const top = st => {
+    const ph = (caso.phases.find(p => p.id === st.phase) || {}).name || '';
+    return `<div class="top"><span>FASE ${st.phase} DE ${caso.phases.length} · ${esc(ph.toUpperCase())}</span><div class="tabs">${TABS.map(([k, n]) => `<span class="${st.view.name === k ? 'on' : ''}">${n.toUpperCase()}</span>`).join('')}</div><span>PISTAS ${st.clues.length} / ${caso.clueCount}</span></div>`;
+  };
+  const suspect = id => caso.suspects.find(s => s.id === id);
+  const portrait = (s, size) => `<div class="pt" style="color:${esc((s.portrait || {}).color || '#6b4e2e')}">${icon('person', size, '#2b2118', 1)}</div>`;
+
+  function vExpediente(st) {
+    const d = caso.dossier, i = caso.intro;
+    return `<div class="view"><div class="exp paper"><div class="mono" style="text-align:center;font-size:22px;color:var(--red)">EXPEDIENTE ${esc(d.case_number)}</div><hr>
+      <h1>${esc(caso.meta.title)}</h1><div class="sub">${esc(caso.meta.setting)}</div><div class="stamp">${esc((d.status || 'ABIERTO').toUpperCase())}</div>
+      <div class="meta"><b>Víctima</b><span>${esc(d.victim)}</span><b>Lugar</b><span>${esc(d.place)}</span><b>Investigan</b><span>${esc((caso.meta.players || []).join(' y '))}</span></div>
+      ${(d.synopsis || []).map(p => `<p>${esc(p)}</p>`).join('')}</div></div>`;
+  }
+
+  function vPlano(st) {
+    const rooms = caso.map.rooms;
+    return `<div class="view"><div class="planowrap">${planoSvg(caso, st)}</div>
+      <div class="side paper"><h3>LEYENDA</h3><ul style="padding:0;margin:0"><li><i class="dot" style="background:var(--gold)"></i>Vosotros</li><li><i class="dot" style="background:var(--green)"></i>Sala visitada</li><li><i class="dot" style="background:#d9ccaa"></i>Sala cerrada</li></ul>
+      <h3 style="margin-top:30px">SALAS</h3><ul style="padding:0;margin:0">${rooms.map(r => { const rs = st.rooms.find(x => x.id === r.id); return `<li style="opacity:${rs.unlocked ? 1 : .45}">${icon(rs.unlocked ? 'door' : 'lock', 22, '#6b4e2e')}${esc(r.name)}</li>`; }).join('')}</ul></div></div>`;
+  }
+
+  function vSala(st) {
+    const room = caso.map.rooms.find(r => r.id === (st.view.id || st.room)) || caso.map.rooms[0];
+    const l = st.last && st.last.type === 'examine' ? st.last : null;
+    return `<div class="view"><div class="salawrap"><div class="roomtitle">${esc(room.name.toUpperCase())}</div>${salaSvg(room, st, caso)}</div>
+      <div class="panel paper"><h3>${l ? 'EXAMINANDO: ' + esc(l.name.toUpperCase()) : esc(room.name.toUpperCase())}</h3>
+      ${l ? `<p>${esc(l.text)}</p>${l.clue ? `<div class="cluebox">Pista añadida al tablón: ${esc(l.clue)}</div>` : ''}` : `<p>${esc(room.description)}</p>`}
+      <h3 style="margin-top:30px">OBJETOS</h3><ul class="objlist" style="padding:0;margin:0">${room.objects.map((o, i) => `<li><span class="n ${st.examined.includes(o.id) ? 'done' : ''}">${i + 1}</span>${esc(o.name)}</li>`).join('')}</ul></div></div>`;
+  }
+
+  function vTablon(st) {
+    if (st.view.id) { const c = st.cluesData.find(x => x.id === st.view.id); if (c) return `<div class="view" style="top:0">${pieceFull(c)}</div>`; }
+    return `<div class="view"><div class="cork"><div class="grid">${st.cluesData.length ? st.cluesData.map((c, i) => pieceHtml(c, i)).join('') : '<div class="empty">Todavía no hay pistas en el tablón.</div>'}</div><div class="hint">ELIGE UNA PIEZA EN EL MÓVIL</div></div></div>`;
+  }
+
+  function vSospechosos(st) {
+    const id = st.view.id;
+    if (!id) {
+      return `<div class="view"><div class="sgrid">${caso.suspects.map(s => { const n = st.askedData.filter(a => a.suspect === s.id).length, t = s.questions.length; return `<div class="scard paper">${portrait(s, 110)}<div><h4>${esc(s.name)}</h4><div class="role">${esc(s.role)}${s.age ? ' · ' + s.age + ' años' : ''}</div><div class="desc">${esc(s.description)}</div></div><div class="prog">Interrogatorio: ${n} / ${t}<div class="bar"><i style="width:${t ? 100 * n / t : 0}%"></i></div></div></div>`; }).join('')}</div></div>`;
+    }
+    const s = suspect(id), qa = st.askedData.filter(a => a.suspect === id);
+    const lastPresent = st.last && st.last.type === 'present' && st.last.suspect === id ? st.last : null;
+    const stmt = s.statement && qa.length === 0 && !lastPresent ? `<div class="bub them"><span class="who">DECLARACIÓN</span>${esc(s.statement.text)}</div>` : '';
+    return `<div class="view"><div class="ficha paper">${portrait(s, 190)}<h2>${esc(s.name)}</h2><div class="role">${esc(s.role)}${s.age ? ' · ' + s.age + ' años' : ''}</div><p>${esc(s.description)}</p><p><b>Relación:</b> ${esc(s.relation_to_victim)}</p></div>
+      <div class="room-int"><h3>SALA DE INTERROGATORIOS</h3>${stmt}${qa.slice(lastPresent ? -1 : -2).map(a => `<div class="bub you"><span class="who">VOSOTROS</span>${esc(a.text)}</div><div class="bub them"><span class="who">${esc(s.name.toUpperCase())}</span>${esc(a.answer)}</div>`).join('')}
+      ${lastPresent ? `<div class="bub you"><span class="who">VOSOTROS PRESENTÁIS UNA PRUEBA</span>${esc((st.cluesData.find(c => c.id === lastPresent.clue) || {}).title || '')}</div><div class="bub them"><span class="who">${esc(s.name.toUpperCase())}</span>${esc(lastPresent.text)}</div>` : ''}</div></div>`;
+  }
+
+  function vArchivos(st) {
+    const f = st.view.id ? st.filesData.find(x => x.id === st.view.id) : null;
+    return `<div class="view"><div class="flist">${caso.files.map(x => { const open = st.phase >= x.unlock_phase; return `<div class="fitem paper ${f && f.id === x.id ? 'on' : ''}" style="opacity:${open ? 1 : .5}"><h4>${esc(x.title)}</h4><div class="st">${open ? (st.files.includes(x.id) ? 'LEÍDO' : 'DISPONIBLE') : 'BLOQUEADO · FASE ' + x.unlock_phase}</div></div>`; }).join('')}</div>
+      <div class="fdoc paper">${f ? `<h2>${esc(f.title)}</h2><div class="st2">${esc(f.subtitle)}</div><hr>${f.sections.map(s => `<h4>${esc(s.heading.toUpperCase())}</h4><p>${esc(s.text)}</p>`).join('')}` : '<div class="center" style="font-style:italic;font-size:32px;color:var(--sepia)">Elige un archivo en el móvil.</div>'}</div></div>`;
+  }
+
+  function vAcusacion(st) {
+    const steps = caso.accusation.steps, a = st.accusation;
+    const idx = Math.min(a.step, steps.length - 1), cur = steps[Math.max(0, Math.min(a.step, steps.length - 1))];
+    const cs = st.view.id ? steps.find(x => x.id === st.view.id) || cur : cur;
+    const opts = cs.kind === 'hypothesis' ? caso.hypotheses.map(h => ({ v: h.id, t: h.text })) : cs.kind === 'suspect' ? caso.suspects.map(s => ({ v: s.id, t: s.name + ' · ' + s.role })) : cs.options.map(o => ({ v: o, t: o }));
+    const done = steps.filter(s => a.answers[s.id] != null).length;
+    return `<div class="view"><div class="acc"><div class="mono" style="text-align:center;font-size:30px;letter-spacing:10px;color:var(--red)">ACUSACIÓN FORMAL</div>
+      <div class="steps">${steps.map((s, i) => `<div class="step ${a.answers[s.id] != null ? 'done' : s.id === cs.id ? 'on' : ''}"><i>${i + 1}</i>${esc(s.id.toUpperCase())}</div>`).join('')}</div>
+      <div class="accbox paper"><h2>${esc(cs.prompt)}</h2>${opts.map(o => `<div class="opt ${a.answers[cs.id] === o.v ? 'sel' : ''}">${esc(o.t)}</div>`).join('')}
+      ${a.result && !a.result.all ? `<div class="note">Intento ${a.attempts}: ${a.result.correct} de ${a.result.total} respuestas correctas. Repasad las pruebas.</div>` : ''}</div></div></div>`;
+  }
+
+  function vFinal(st) {
+    const e = st.ending || {};
+    return `<div class="view"><div class="final paper"><div class="stamp2">CASO CERRADO</div><p>${esc(e.text)}</p><hr><p>${esc(e.explanation)}</p><p class="mono">${esc(e.prize)}</p></div></div>`;
+  }
+
+  function vSelector() {
+    return `<div class="center"><div><div class="mono" style="font-size:26px;letter-spacing:14px">MISTERIO</div><h1 class="big">en casa</h1><p style="font-size:30px;font-style:italic;color:var(--sepia);margin-top:30px">Elige un caso en el móvil para empezar.</p>
+      <div style="margin-top:26px;font-size:24px">${cases.map(c => `<div style="margin:8px 0">${icon('folder', 22, '#6b4e2e')} ${esc(c.title)}</div>`).join('')}</div></div></div>`;
+  }
+
+  const VIEWS = { expediente: vExpediente, plano: vPlano, sala: vSala, tablon: vTablon, sospechosos: vSospechosos, archivos: vArchivos, acusacion: vAcusacion, final: vFinal };
+
+  function toasts(st) {
+    const box = document.getElementById('toasts');
+    for (const n of st.notifications || []) {
+      const key = n.at + n.text; if (seen.has(key)) continue; seen.add(key);
+      if (!window.__primed) continue;
+      const el = document.createElement('div'); el.className = 'toast';
+      el.innerHTML = `<small>${n.kind === 'phase' ? 'NUEVA FASE' : 'NUEVA PISTA'}</small>${esc(n.text)}`;
+      box.appendChild(el); setTimeout(() => el.remove(), 5000);
+    }
+    window.__primed = true;
+  }
+
+  function narration(st) {
+    const n = document.getElementById('narration'), p = st.pendingNarration;
+    if (p) { n.className = 'on'; n.innerHTML = `<div><h2>FASE ${p.phase} · ${esc((p.name || '').toUpperCase())}</h2><p>${esc(p.text)}</p><small>PULSA CONTINUAR EN EL MÓVIL</small></div>`; } else n.className = '';
+  }
+
+  async function render(msg) {
+    if (!msg.active) { caso = null; activeId = null; try { cases = await API.get('/api/cases'); } catch (e) {} app.innerHTML = vSelector(); document.getElementById('narration').className = ''; return; }
+    if (msg.active !== activeId || !caso) { caso = await API.get('/api/case'); activeId = msg.active; }
+    const st = msg.state;
+    document.body.dataset.view = st.view.name;
+    app.innerHTML = (st.view.name === 'tablon' && st.view.id ? '' : top(st)) + (VIEWS[st.view.name] || vExpediente)(st);
+    toasts(st); narration(st);
+  }
+
+  live(m => render(m).catch(e => { console.error(e); }));
+})();

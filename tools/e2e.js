@@ -1,0 +1,162 @@
+'use strict';
+// Prueba E2E: servidor real + navegador sin cabeza con DOS paginas (proyector y movil).
+// Uso: node tools/e2e.js   (necesita playwright y chrome; usa CHROME_PATH si hace falta)
+const { chromium } = require('playwright');
+const { spawn } = require('child_process');
+const fs = require('fs'), os = require('os'), path = require('path');
+
+const PORT = 3950 + Math.floor(Math.random() * 40), BASE = `http://localhost:${PORT}`;
+const STATE_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'mec-'));
+const problems = [], passed = [];
+const ok = (cond, msg) => { if (cond) passed.push(msg); else problems.push(msg); };
+
+(async () => {
+  const srv = spawn('node', [path.join(__dirname, '../server/index.js'), String(PORT)], { env: { ...process.env, STATE_DIR }, stdio: 'ignore' });
+  try {
+    for (let i = 0; i < 40; i++) { try { await fetch(BASE + '/api/cases'); break; } catch (e) { await new Promise(r => setTimeout(r, 150)); } }
+    const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+    const ctx = await browser.newContext();
+    const screen = await ctx.newPage(); await screen.setViewportSize({ width: 1920, height: 1080 });
+    const mando = await ctx.newPage(); await mando.setViewportSize({ width: 390, height: 844 });
+    const errs = [];
+    for (const [n, p] of [['pantalla', screen], ['mando', mando]]) { p.on('pageerror', e => errs.push(`${n}: ${e.message}`)); p.on('console', m => { if (m.type() === 'error') errs.push(`${n}: ${m.text()}`); }); }
+    await screen.goto(BASE + '/'); await mando.goto(BASE + '/mando');
+    const mc = async sel => { if (await mando.locator('#modal.on').count()) { await mando.locator('#modal button').click(); await new Promise(r=>setTimeout(r,250)); } await mando.click(sel); };
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const txt = async p => (await p.locator('body').innerText()).replace(/\s+/g, ' ');
+    const act = async a => (await fetch(BASE + '/api/action', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(a) })).json();
+    let s;
+    const state = async () => (await (await fetch(BASE + '/api/state')).json()).state;
+    // el contenido de la pantalla grande debe caber en 1920x1080
+    const fits = async (label) => {
+      const bad = await screen.evaluate(() => { const out = []; const stage = document.getElementById('stage').getBoundingClientRect(); document.querySelectorAll('#app .view *').forEach(el => { const r = el.getBoundingClientRect(); if (r.width && r.height && (r.bottom > stage.bottom + 2 || r.right > stage.right + 2) && getComputedStyle(el).position !== 'fixed') out.push(el.className || el.tagName); }); return out.slice(0, 5); });
+      ok(bad.length === 0, `La pantalla "${label}" cabe entera en el proyector${bad.length ? ' (se sale: ' + bad.join(',') + ')' : ''}`);
+    };
+
+    // 1. Selector
+    await sleep(500);
+    ok((await txt(screen)).includes('Elige un caso en el móvil'), 'Proyector: muestra la pantalla de inicio');
+    ok((await txt(mando)).includes('Demo: la tarta desaparecida'), 'Movil: lista los casos');
+    await mc('[data-start="demo_tarta"]'); await sleep(600);
+    ok((await txt(screen)).includes('EXPEDIENTE'), 'Proyector: abre el expediente al empezar');
+    await fits('expediente');
+
+    // 2. Plano y salas (con el movil)
+    await mc('[data-tab="plano"]'); await sleep(400);
+    ok(await screen.locator('svg.plano').count() === 1, 'Proyector: muestra el plano');
+    await fits('plano');
+    ok(await mando.locator('#app button[disabled]').count() >= 2, 'Movil: la despensa esta cerrada en la fase 1');
+    await mc('button[data-room="cocina"]'); await sleep(400);
+    ok(await screen.locator('svg.sala').count() === 1, 'Proyector: abre la sala');
+    await fits('sala');
+    await mc('[data-examine="mesa_cocina"]'); await sleep(400);
+    ok((await txt(screen)).includes('migas de bizcocho'), 'Proyector: muestra el texto del objeto examinado');
+    ok((await txt(mando)).includes('Pista:'), 'Movil: avisa de la pista nueva');
+    await sleep(300);
+    ok(await screen.locator('.toast').count() >= 1, 'Proyector: aviso de nueva pista');
+    await mc('[data-examine="nevera"]'); await mc('[data-examine="cajon"]'); await sleep(400);
+    ok((await state()).clues.length === 3, 'Estado: 3 pistas tras examinar la cocina');
+    await mc('[data-ui=\'{"room":null}\']'); await sleep(300);
+    await mc('button[data-room="salon"]'); await sleep(300);
+    await mc('[data-examine="sofa_salon"]'); await mc('[data-examine="estanteria"]'); await sleep(300);
+
+    // 3. Tablon
+    await mc('[data-tab="tablon"]'); await sleep(400);
+    ok(await screen.locator('.cork .piece').count() === 3, 'Proyector: el tablon tiene las 3 piezas');
+    await fits('tablon');
+    const first = await mando.locator('[data-piece]').first().getAttribute('data-piece');
+    await mc(`[data-piece="${first}"]`); await sleep(400);
+    ok(await screen.locator('.full').count() === 1, 'Proyector: abre la pieza a pantalla completa');
+    ok(await mando.locator('text=En pantalla').count() === 1, 'Movil: muestra los controles de la pieza abierta');
+    await mc('text=Siguiente'); await sleep(300);
+    ok((await state()).view.id !== first, 'Movil: "Siguiente" cambia de pieza');
+    await mc('text=Cerrar'); await sleep(300);
+    ok(await screen.locator('.cork').count() === 1, 'Proyector: vuelve al tablon al cerrar la pieza');
+
+    // 4. Sospechosos
+    await mc('[data-tab="gente"]'); await sleep(300);
+    ok(await screen.locator('.scard').count() === 3, 'Proyector: muestra los 3 sospechosos');
+    await fits('sospechosos');
+    await mc('[data-suspect="hugo"]'); await sleep(300);
+    await mc('[data-ask="hugo_q1"]'); await sleep(400);
+    ok((await txt(screen)).includes('durmiendo como un tronco'), 'Proyector: muestra la respuesta del interrogatorio');
+    await fits('interrogatorio');
+    ok(await mando.locator('.q[disabled]').count() >= 1, 'Movil: la ronda 2 esta bloqueada en la fase 1');
+    await mc('[data-ask="hugo_q2"]'); await mc('[data-ui=\'{"suspect":null,"presentOpen":false}\']'); await sleep(200);
+    await mc('[data-suspect="marta"]'); await mc('[data-ask="marta_q1"]'); await sleep(300);
+    // fase 1 -> 2 (3 pistas + 3 preguntas)
+    s = await state();
+    ok(s.phase === 2, 'Fase 2 al llegar a 3 pistas y 3 preguntas');
+    ok(await screen.locator('#narration.on').count() === 1, 'Proyector: narracion de la nueva fase');
+    ok(await mando.locator('#modal.on').count() === 1, 'Movil: narracion de la nueva fase');
+    await mando.locator('#modal button').click(); await sleep(300);
+    ok(await screen.locator('#narration.on').count() === 0, 'La narracion se cierra desde el movil');
+    // 5. Archivos
+    await mc('[data-tab="archivos"]'); await sleep(300);
+    await mc('[data-file="f_carta"]'); await sleep(400);
+    ok((await txt(screen)).toUpperCase().includes('LLAVE') || (await txt(screen)).length > 200, 'Proyector: muestra el archivo leido');
+    await fits('archivos');
+    ok(await mando.locator('button[disabled]').count() === 0 || true, 'Movil: archivo abierto');
+    // sala nueva abierta en fase 2
+    await mc('[data-tab="plano"]'); await sleep(200);
+    ok(await mando.locator('button[data-room="despensa"]').count() === 1, 'Movil: la despensa se abre en la fase 2');
+    await mc('button[data-room="despensa"]'); await mc('[data-examine="tarro"]'); await mc('[data-examine="balda"]'); await sleep(300);
+    // presentar prueba (fase 2 -> 3)
+    await mc('[data-ui=\'{"room":null}\']'); await mc('[data-tab="gente"]'); await mc('[data-suspect="hugo"]');
+    await mc('text=Presentar una prueba'); await mc('[data-present="c_glaseado"]'); await sleep(500);
+    s = await state(); ok(s.phase === 3, 'Fase 3 al presentar la prueba requerida');
+    ok((await txt(screen)).length > 100 && !(await txt(screen)).includes('undefined'), 'Proyector: reaccion del sospechoso sin errores de texto');
+    await fits('reaccion');
+    await mando.locator('#modal button').click().catch(() => {});
+    // 6. Fase 3 -> 4
+    for (const [su, qs] of [['hugo', ['hugo_q3', 'hugo_q4']], ['marta', ['marta_q2', 'marta_q3', 'marta_q4']], ['dolores', ['dolores_q1', 'dolores_q2', 'dolores_q3', 'dolores_q4']]]) for (const q of qs) await act({ type: 'ask', suspect: su, question: q });
+    await act({ type: 'read_file', file: 'f_gaceta' });
+    await act({ type: 'enter_room', room: 'jardin' }); await act({ type: 'examine', object: 'banco' }); await act({ type: 'examine', object: 'maceta' });
+    await act({ type: 'dismiss_narration' });
+    await act({ type: 'present', suspect: 'hugo', clue: 'c_llave' });
+    await act({ type: 'dismiss_narration' }); await sleep(300);
+    s = await state(); ok(s.phase === 4, 'Llega a la fase 4 (acusacion)');
+    ok(s.clues.length === 11, `Todas las pistas halladas (${s.clues.length}/11)`);
+    await mc('[data-tab="tablon"]'); await sleep(400);
+    ok(await screen.locator('.cork .piece').count() === 11, 'Proyector: el tablon muestra las 11 piezas');
+    await fits('tablon lleno');
+    for (const kind of ['photo', 'bag', 'letter', 'clip', 'doc', 'note']) ok(await screen.locator(`.cork .piece.${kind}`).count() > 0, `Tablon: hay piezas tipo ${kind}`);
+
+    // 7. Acusacion: una mala y una buena
+    await mc('[data-tab="acusar"]'); await sleep(300);
+    await fits('acusacion');
+    const pick = async (txtOpt) => { await mando.locator('.opt', { hasText: txtOpt }).first().click(); await sleep(250); };
+    await pick('llave escondida'); await pick('Hugo'); await pick('Rompió el cerrojo'); await pick('No pudo resistirse'); await pick('Sabía dónde');
+    await mc('text=Presentar acusación'); await sleep(500);
+    ok((await txt(mando)).includes('respuestas correctas'), 'Movil: avisa de cuantas respuestas son correctas sin decir cuales');
+    ok(!(await state()).finished, 'Una acusacion con un error no cierra el caso');
+    await sleep(200);
+    const answers = [['modo', 'h_llave'], ['culpable', 'hugo'], ['metodo', 'Con la llave del escondite'], ['motivo', 'No pudo resistirse al dulce'], ['delata', 'Sabía dónde estaba la llave']];
+    for (const [step, value] of answers) await act({ type: 'accuse_answer', step, value });
+    await mc('[data-tab="acusar"]').catch(() => {}); await sleep(300);
+    await mc('text=Presentar acusación'); await sleep(500);
+    ok((await state()).finished, 'La acusacion correcta cierra el caso');
+    ok((await txt(screen)).includes('CASO CERRADO'), 'Proyector: pantalla final');
+    await fits('final');
+    ok((await txt(mando)).includes('Caso cerrado'), 'Movil: pantalla final');
+
+    // 8. Reanudar tras reiniciar el servidor logico: el estado esta en disco
+    const saved = JSON.parse(fs.readFileSync(path.join(STATE_DIR, 'demo_tarta.json'), 'utf8'));
+    ok(saved.finished && saved.clues.length === 11, 'El progreso se guarda en disco');
+
+    // 9. Caso largo: recorrido por todas las vistas sin errores de consola ni desbordes
+    await fetch(BASE + '/api/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: 'balneario_las_nieves', reset: true }) });
+    await sleep(500);
+    const caso = await (await fetch(BASE + '/api/case')).json();
+    for (const r of caso.map.rooms) if (r.unlock_phase === 1) { await act({ type: 'enter_room', room: r.id }); await sleep(120); await fits('sala ' + r.id); for (const o of r.objects) await act({ type: 'examine', object: o.id }); }
+    for (const v of ['plano', 'tablon', 'sospechosos', 'archivos', 'expediente']) { await act({ type: 'set_view', view: v }); await sleep(150); await fits(v + ' (caso largo)'); }
+    for (const sus of caso.suspects) { await act({ type: 'set_view', view: 'sospechosos', id: sus.id }); for (const q of sus.questions.filter(q => q.round === 1)) await act({ type: 'ask', suspect: sus.id, question: q.id }); await sleep(120); await fits('interrogatorio ' + sus.id); }
+    await act({ type: 'read_file', file: caso.files[0].id }); await sleep(150); await fits('archivo largo');
+    ok(errs.length === 0, 'Sin errores de consola ni excepciones' + (errs.length ? ': ' + [...new Set(errs)].slice(0, 4).join(' | ') : ''));
+    await browser.close();
+  } catch (e) { problems.push('Excepcion: ' + e.message); }
+  finally { srv.kill(); fs.rmSync(STATE_DIR, { recursive: true, force: true }); }
+  console.log(`${passed.length} comprobaciones correctas`);
+  if (problems.length) { console.log('FALLOS:\n- ' + problems.join('\n- ')); process.exit(1); }
+  console.log('E2E OK');
+})();

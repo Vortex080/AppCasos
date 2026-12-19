@@ -1,0 +1,900 @@
+{
+  "meta": {
+    "id": "demo_tarta",
+    "title": "Demo: la tarta desaparecida",
+    "tagline": "Un caso corto para probar todo",
+    "setting": "Una casa de pueblo, hoy",
+    "tone": "ligero",
+    "duration_min": 15,
+    "version": 2,
+    "demo": true,
+    "players": [
+      "Antonio",
+      "Andrea"
+    ]
+  },
+  "dossier": {
+    "case_number": "DEMO-001",
+    "victim": "La tarta de cumpleaños",
+    "date_of_death": "Esta madrugada",
+    "place": "Cocina de la casa",
+    "cause_of_death": "Devorada",
+    "lead_investigator": "Inspector Antonio",
+    "support": "Inspectora Andrea",
+    "status": "Abierto",
+    "case_note": "Caso de prueba para comprobar que todo funciona.",
+    "synopsis": [
+      "La tarta del cumpleaños ha desaparecido durante la noche.",
+      "Solo tres personas durmieron en la casa.",
+      "Hay que averiguar quién se la comió y cómo entró en la despensa."
+    ],
+    "background": [
+      {
+        "title": "La casa",
+        "text": "Una casa antigua con cocina, salón, despensa y jardín."
+      },
+      {
+        "title": "La fiesta",
+        "text": "La tarta era para el cumpleaños de la abuela."
+      }
+    ]
+  },
+  "intro": {
+    "title": "Una mañana sin tarta",
+    "paragraphs": [
+      "Amanece en la casa y la tarta ya no está.",
+      "La abuela espera su regalo y nadie sabe nada.",
+      "Os toca investigar antes de que se enfríe el café."
+    ],
+    "found_in_room": "cocina"
+  },
+  "hypotheses": [
+    {
+      "id": "h_ventana",
+      "text": "Alguien entró por la ventana de la despensa."
+    },
+    {
+      "id": "h_llave",
+      "text": "Alguien abrió la despensa con una llave escondida."
+    },
+    {
+      "id": "h_regalo",
+      "text": "La tarta fue regalada antes de la fiesta."
+    }
+  ],
+  "map": {
+    "grid": {
+      "cols": 12,
+      "rows": 8
+    },
+    "rooms": [
+      {
+        "id": "cocina",
+        "name": "Cocina",
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 3,
+        "description": "Cocina de azulejos con la mesa aún manchada de migas.",
+        "unlock_phase": 1,
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.03,
+            "y": 0.09,
+            "w": 0.405,
+            "h": 0.367
+          }
+        ],
+        "objects": [
+          {
+            "id": "mesa_cocina",
+            "name": "Mesa de la cocina",
+            "icon": "table",
+            "examine_text": "Hay migas de bizcocho sobre el mantel.",
+            "gives_clue": "c_migas",
+            "furniture": {
+              "type": "table",
+              "x": 0.03,
+              "y": 0.14,
+              "w": 0.325,
+              "h": 0.217
+            }
+          },
+          {
+            "id": "nevera",
+            "name": "Nevera",
+            "icon": "cabinet",
+            "examine_text": "En la puerta de la nevera quedó una marca pegajosa de glaseado.",
+            "gives_clue": "c_glaseado",
+            "furniture": {
+              "type": "wardrobe",
+              "x": 0.605,
+              "y": 0.04,
+              "w": 0.25,
+              "h": 0.133
+            }
+          },
+          {
+            "id": "cajon",
+            "name": "Cajón de los papeles",
+            "icon": "folder",
+            "examine_text": "Un cajón con una lista de la compra arrugada.",
+            "gives_clue": "c_lista",
+            "furniture": {
+              "type": "desk",
+              "x": 0.355,
+              "y": 0.04,
+              "w": 0.25,
+              "h": 0.167
+            }
+          }
+        ]
+      },
+      {
+        "id": "salon",
+        "name": "Salón",
+        "x": 4,
+        "y": 0,
+        "w": 4,
+        "h": 3,
+        "description": "Salón con sofá, chimenea y estanterías.",
+        "unlock_phase": 1,
+        "decor": [],
+        "objects": [
+          {
+            "id": "sofa_salon",
+            "name": "Sofá",
+            "icon": "sofa",
+            "examine_text": "Un cojín aplastado y una servilleta bajo el cojín.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "sofa",
+              "x": 0.03,
+              "y": 0.04,
+              "w": 0.375,
+              "h": 0.233
+            }
+          },
+          {
+            "id": "estanteria",
+            "name": "Estantería",
+            "icon": "book",
+            "examine_text": "Entre los libros asoma una carta doblada.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "shelf",
+              "x": 0.405,
+              "y": 0.04,
+              "w": 0.4,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "chimenea",
+            "name": "Chimenea",
+            "icon": "fire",
+            "examine_text": "Cenizas frías. Nada que ver aquí.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "fire",
+              "x": 0.405,
+              "y": 0.14,
+              "w": 0.2,
+              "h": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "despensa",
+        "name": "Despensa",
+        "x": 0,
+        "y": 3,
+        "w": 3,
+        "h": 3,
+        "description": "Despensa estrecha con estantes hasta el techo.",
+        "unlock_phase": 2,
+        "decor": [],
+        "objects": [
+          {
+            "id": "tarro",
+            "name": "Tarro de harina",
+            "icon": "glass",
+            "examine_text": "Detrás del tarro hay una llave pequeña.",
+            "gives_clue": "c_llave",
+            "furniture": {
+              "type": "generic",
+              "x": 0.573,
+              "y": 0.04,
+              "w": 0.117,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "balda",
+            "name": "Balda de latas",
+            "icon": "cabinet",
+            "examine_text": "Un recibo de la panadería sobresale entre las latas.",
+            "gives_clue": "c_recibo",
+            "furniture": {
+              "type": "shelf",
+              "x": 0.04,
+              "y": 0.04,
+              "w": 0.533,
+              "h": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "jardin",
+        "name": "Jardín",
+        "x": 4,
+        "y": 3,
+        "w": 5,
+        "h": 3,
+        "description": "Jardín con banco, barro y la ventana de la despensa.",
+        "unlock_phase": 3,
+        "decor": [],
+        "objects": [
+          {
+            "id": "banco",
+            "name": "Banco del jardín",
+            "icon": "sofa",
+            "examine_text": "Sobre el banco hay una foto tomada por la vecina.",
+            "gives_clue": "c_huella",
+            "furniture": {
+              "type": "sofa",
+              "x": 0.024,
+              "y": 0.04,
+              "w": 0.3,
+              "h": 0.233
+            }
+          },
+          {
+            "id": "maceta",
+            "name": "Maceta",
+            "icon": "pin",
+            "examine_text": "Tierra revuelta junto a la ventana.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "plant",
+              "x": 0.324,
+              "y": 0.04,
+              "w": 0.06,
+              "h": 0.1
+            }
+          }
+        ]
+      }
+    ],
+    "doors": [
+      {
+        "from": "cocina",
+        "to": "salon"
+      },
+      {
+        "from": "cocina",
+        "to": "despensa"
+      },
+      {
+        "from": "salon",
+        "to": "jardin"
+      }
+    ]
+  },
+  "suspects": [
+    {
+      "id": "hugo",
+      "name": "Hugo",
+      "role": "Sobrino",
+      "age": 12,
+      "description": "Un chaval inquieto y muy goloso que siempre anda por la cocina.",
+      "personality": "travieso, simpático, nervioso",
+      "relation_to_victim": "Se moría por probarla.",
+      "apparent_motive": "Le encanta el dulce.",
+      "secret": "Esconde un dibujo que no quiere enseñar.",
+      "hidden_background": "De pequeño se escondía en la despensa y sabe dónde guarda la abuela la llave.",
+      "is_culprit": true,
+      "portrait": {
+        "emoji": "",
+        "color": "#b8893a"
+      },
+      "statement": {
+        "summary": "Dice que durmió toda la noche.",
+        "text": "Yo me acosté pronto y no oí nada. Me desperté con el olor a café."
+      },
+      "chats": [
+        {
+          "with": "marta",
+          "messages": [
+            {
+              "from": "hugo",
+              "when": "ayer 21:40",
+              "text": "¿Mañana hay tarta, verdad?"
+            },
+            {
+              "from": "marta",
+              "when": "ayer 21:41",
+              "text": "Sí, pero no te acerques antes de tiempo."
+            },
+            {
+              "from": "hugo",
+              "when": "ayer 21:42",
+              "text": "Qué va, yo no soy de esos."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "hugo_q1",
+          "round": 1,
+          "text": "¿Dónde estabas anoche?",
+          "answer": "En mi cuarto, durmiendo como un tronco.",
+          "gives_clue": null
+        },
+        {
+          "id": "hugo_q2",
+          "round": 1,
+          "text": "¿Te gusta la tarta?",
+          "answer": "Claro, ¿a quién no?",
+          "gives_clue": null
+        },
+        {
+          "id": "hugo_q3",
+          "round": 2,
+          "text": "¿Cómo se abre la despensa?",
+          "answer": "Pues... con la llave, supongo. La de detrás del tarro, creo.",
+          "gives_clue": "c_resbalon"
+        },
+        {
+          "id": "hugo_q4",
+          "round": 2,
+          "text": "¿Te comiste la tarta?",
+          "answer": "Yo no. Tengo la conciencia limpia.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_glaseado",
+          "text": "Se mira las manos y se las limpia en el pantalón. «Eso ya estaba ahí».",
+          "unlocks_clue": "c_servilleta",
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_llave",
+          "text": "Traga saliva. «No sé de quién es esa llave».",
+          "unlocks_clue": null,
+          "sets_flag": "hugo_nervioso"
+        }
+      ]
+    },
+    {
+      "id": "marta",
+      "name": "Marta",
+      "role": "Vecina",
+      "age": 45,
+      "description": "Vecina repostera que presume de sus tartas y de su ojo para los detalles.",
+      "personality": "orgullosa, charlatana, observadora",
+      "relation_to_victim": "Ayudó a hornearla.",
+      "apparent_motive": "Competía con la abuela en repostería.",
+      "secret": "Se presentó a un concurso sin decírselo a nadie.",
+      "hidden_background": null,
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "",
+        "color": "#6b4e2e"
+      },
+      "statement": {
+        "summary": "Oyó un ruido, pero no salió.",
+        "text": "Oí un golpe hacia medianoche, pero pensé que era el gato."
+      },
+      "chats": [
+        {
+          "with": "dolores",
+          "messages": [
+            {
+              "from": "marta",
+              "when": "ayer 20:10",
+              "text": "La tarta queda perfecta."
+            },
+            {
+              "from": "dolores",
+              "when": "ayer 20:12",
+              "text": "Gracias por ayudarme."
+            },
+            {
+              "from": "marta",
+              "when": "ayer 20:13",
+              "text": "Para eso están las vecinas."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "marta_q1",
+          "round": 1,
+          "text": "¿Oíste algo anoche?",
+          "answer": "Un golpe a medianoche, creía que era el gato.",
+          "gives_clue": "c_ruido"
+        },
+        {
+          "id": "marta_q2",
+          "round": 1,
+          "text": "¿Cómo era la tarta?",
+          "answer": "Tres pisos de bizcocho con glaseado de limón.",
+          "gives_clue": null
+        },
+        {
+          "id": "marta_q3",
+          "round": 2,
+          "text": "¿Por qué el concurso?",
+          "answer": "Era una sorpresa, nada más.",
+          "gives_clue": null
+        },
+        {
+          "id": "marta_q4",
+          "round": 2,
+          "text": "¿Quién crees que fue?",
+          "answer": "Alguien que conoce bien la casa.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_recorte",
+          "text": "Se ruboriza. «Sí, me apunté. Pero estaba fuera esa noche».",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_lista",
+          "text": "Sonríe. «Es mi lista, la dejé anoche».",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    },
+    {
+      "id": "dolores",
+      "name": "Dolores",
+      "role": "Tía",
+      "age": 58,
+      "description": "Tía de Hugo, organizadora de todo y dueña de la despensa y sus llaves.",
+      "personality": "mandona, cariñosa, cansada",
+      "relation_to_victim": "Organizó la fiesta.",
+      "apparent_motive": "Quería sorprender a la abuela.",
+      "secret": "Había encargado otra tarta por si acaso.",
+      "hidden_background": null,
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "",
+        "color": "#8c2f23"
+      },
+      "statement": {
+        "summary": "Cerró la despensa a las once.",
+        "text": "La cerré yo misma a las once y guardé la llave en su sitio."
+      },
+      "chats": [
+        {
+          "with": "hugo",
+          "messages": [
+            {
+              "from": "dolores",
+              "when": "ayer 19:00",
+              "text": "Ni se te ocurra tocar nada."
+            },
+            {
+              "from": "hugo",
+              "when": "ayer 19:02",
+              "text": "Que no, tía."
+            },
+            {
+              "from": "dolores",
+              "when": "ayer 19:03",
+              "text": "Te vigilo."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "dolores_q1",
+          "round": 1,
+          "text": "¿Quién tiene la llave?",
+          "answer": "Solo yo, y la escondo bien.",
+          "gives_clue": null
+        },
+        {
+          "id": "dolores_q2",
+          "round": 1,
+          "text": "¿Por qué la panadería?",
+          "answer": "Encargué otra tarta, ya que estábamos.",
+          "gives_clue": null
+        },
+        {
+          "id": "dolores_q3",
+          "round": 2,
+          "text": "¿Cerraste con llave?",
+          "answer": "Siempre. Es una manía mía.",
+          "gives_clue": null
+        },
+        {
+          "id": "dolores_q4",
+          "round": 2,
+          "text": "¿Sospechas de alguien?",
+          "answer": "De nadie. Aunque alguien vació el plato.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_recibo",
+          "text": "Suspira. «Sí, era mi tarta de repuesto. Nadie debía saberlo».",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_servilleta",
+          "text": "Se queda pensativa. «Ese glaseado es de limón, el de mi tarta».",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    }
+  ],
+  "interrogation_rounds": [
+    {
+      "id": 1,
+      "name": "Primera ronda",
+      "unlock_phase": 1
+    },
+    {
+      "id": 2,
+      "name": "Segunda ronda",
+      "unlock_phase": 3
+    }
+  ],
+  "clues": [
+    {
+      "id": "c_migas",
+      "title": "Migas de bizcocho",
+      "text": "Migas sobre la mesa de la cocina, aún frescas.",
+      "type": "physical",
+      "kind": "evidence",
+      "phase": 1,
+      "points_to": [
+        "hugo"
+      ],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null
+    },
+    {
+      "id": "c_glaseado",
+      "title": "Marca de glaseado",
+      "text": "Una marca pegajosa de glaseado en la nevera, a la altura de un niño.",
+      "type": "physical",
+      "kind": "photo",
+      "phase": 1,
+      "points_to": [
+        "hugo"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null
+    },
+    {
+      "id": "c_lista",
+      "title": "Lista de la compra",
+      "text": "Una lista con limones y nata, escrita a toda prisa.",
+      "type": "document",
+      "kind": "document",
+      "phase": 1,
+      "points_to": [
+        "marta"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "Es de Marta, que compraba ingredientes para ayudar con la tarta.",
+      "body": "Lista de la compra: limones, nata, azúcar glas, huevos. Ojo: no olvidar las velas."
+    },
+    {
+      "id": "c_ruido",
+      "title": "Ruido a medianoche",
+      "text": "Marta oyó un golpe cerca de medianoche.",
+      "type": "testimony",
+      "kind": "note",
+      "phase": 1,
+      "points_to": [
+        "dolores"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "Era el gato de la casa tirando una maceta."
+    },
+    {
+      "id": "c_carta",
+      "title": "Carta de la abuela",
+      "text": "Una carta que menciona dónde guarda la llave.",
+      "type": "document",
+      "kind": "letter",
+      "phase": 1,
+      "points_to": [
+        "hugo"
+      ],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "body": "Querida Dolores: la llave de la despensa la dejo, como siempre, detrás del tarro de harina. Así los pequeños no la encuentran. Un beso, mamá."
+    },
+    {
+      "id": "c_recorte",
+      "title": "Recorte del concurso",
+      "text": "Marta aparece en un anuncio de concurso de repostería.",
+      "type": "document",
+      "kind": "clipping",
+      "phase": 2,
+      "points_to": [
+        "marta"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "Marta se apuntó al concurso, pero estaba fuera del pueblo esa noche.",
+      "body": "GACETA DEL PUEBLO. Concurso de repostería: entre las participantes, la vecina Marta, con su tarta de limón."
+    },
+    {
+      "id": "c_llave",
+      "title": "Llave pequeña",
+      "text": "Una llave pequeña, la de la despensa.",
+      "type": "physical",
+      "kind": "evidence",
+      "phase": 2,
+      "points_to": [
+        "hugo"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null
+    },
+    {
+      "id": "c_recibo",
+      "title": "Recibo de panadería",
+      "text": "Un recibo por una tarta encargada ayer.",
+      "type": "document",
+      "kind": "document",
+      "phase": 2,
+      "points_to": [
+        "dolores"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "Dolores encargó una tarta de repuesto, por eso el recibo.",
+      "body": "Panadería Moreno. Tarta de limón de repuesto. Pagado. Recoger mañana."
+    },
+    {
+      "id": "c_huella",
+      "title": "Huella en el jardín",
+      "text": "Una huella de zapatilla pequeña junto a la ventana.",
+      "type": "physical",
+      "kind": "photo",
+      "phase": 3,
+      "points_to": [
+        "hugo"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null
+    },
+    {
+      "id": "c_resbalon",
+      "title": "Hugo sabía dónde",
+      "text": "Hugo sabía que la llave estaba detrás del tarro de harina.",
+      "type": "testimony",
+      "kind": "note",
+      "phase": 3,
+      "points_to": [
+        "hugo"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null
+    },
+    {
+      "id": "c_servilleta",
+      "title": "Servilleta con glaseado",
+      "text": "Una servilleta con restos de glaseado de limón.",
+      "type": "physical",
+      "kind": "evidence",
+      "phase": 3,
+      "points_to": [
+        "hugo"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null
+    }
+  ],
+  "files": [
+    {
+      "id": "f_carta",
+      "icon": "doc",
+      "title": "Cartas de la casa",
+      "subtitle": "Correspondencia familiar",
+      "unlock_phase": 1,
+      "sections": [
+        {
+          "heading": "Carta",
+          "text": "La abuela escribe sobre dónde guarda la llave."
+        },
+        {
+          "heading": "Nota",
+          "text": "Nadie más debería conocer ese escondite."
+        }
+      ],
+      "gives_clue": "c_carta"
+    },
+    {
+      "id": "f_gaceta",
+      "icon": "doc",
+      "title": "Prensa local",
+      "subtitle": "Recortes",
+      "unlock_phase": 2,
+      "sections": [
+        {
+          "heading": "Concurso",
+          "text": "Un anuncio de un concurso de repostería."
+        },
+        {
+          "heading": "Vecinos",
+          "text": "Varios vecinos se presentan a concursos."
+        }
+      ],
+      "gives_clue": "c_recorte"
+    }
+  ],
+  "timeline": [
+    {
+      "time": "19:00",
+      "who": "dolores",
+      "event": "Dolores recuerda a Hugo que no toque nada."
+    },
+    {
+      "time": "20:10",
+      "who": "marta",
+      "event": "Marta ayuda a terminar la tarta."
+    },
+    {
+      "time": "23:00",
+      "who": "dolores",
+      "event": "Dolores cierra la despensa con llave."
+    },
+    {
+      "time": "00:00",
+      "who": "hugo",
+      "event": "Se oye un golpe en la casa."
+    },
+    {
+      "time": "06:00",
+      "who": "victim",
+      "event": "Se descubre la desaparición."
+    }
+  ],
+  "phases": [
+    {
+      "id": 1,
+      "name": "La cocina",
+      "enter_narration": "Empieza la investigación en la cocina.",
+      "advance_when": {
+        "min_clues_found": 3,
+        "min_questions_asked": 3
+      }
+    },
+    {
+      "id": 2,
+      "name": "La despensa",
+      "enter_narration": "La despensa se abre y trae nuevas pistas.",
+      "advance_when": {
+        "min_clues_found": 5,
+        "required_presentations": [
+          {
+            "clue": "c_glaseado",
+            "suspect": "hugo"
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "name": "El jardín",
+      "enter_narration": "Afuera hay huellas que seguir.",
+      "advance_when": {
+        "min_clues_found": 8,
+        "min_questions_asked": 8,
+        "required_presentations": [
+          {
+            "clue": "c_llave",
+            "suspect": "hugo"
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "name": "La acusación",
+      "enter_narration": "Es hora de acusar.",
+      "advance_when": {}
+    }
+  ],
+  "solution": {
+    "culprit": "hugo",
+    "mode": "h_llave",
+    "method": "Abrió la despensa con la llave de detrás del tarro.",
+    "motive": "Era goloso y no pudo esperar.",
+    "opportunity": "Durante la noche, cuando todos dormían.",
+    "knowledge_slip": "c_resbalon",
+    "key_clue_chain": [
+      "c_glaseado",
+      "c_carta",
+      "c_llave",
+      "c_resbalon"
+    ],
+    "explanation": "Hugo cogió la llave del escondite, abrió la despensa y se comió la tarta.",
+    "final_scene_text": "Hugo confiesa con la boca todavía manchada de limón.",
+    "prize_text": "Premio: una porción de la tarta de repuesto."
+  },
+  "accusation": {
+    "steps": [
+      {
+        "id": "modo",
+        "prompt": "¿Cómo ocurrió?",
+        "kind": "hypothesis"
+      },
+      {
+        "id": "culpable",
+        "prompt": "¿Quién lo hizo?",
+        "kind": "suspect"
+      },
+      {
+        "id": "metodo",
+        "prompt": "¿Cómo entró en la despensa?",
+        "kind": "options",
+        "options": [
+          "Con la llave del escondite",
+          "Por la ventana del jardín",
+          "Rompió el cerrojo",
+          "Se la dio Dolores"
+        ],
+        "correct": "Con la llave del escondite"
+      },
+      {
+        "id": "motivo",
+        "prompt": "¿Por qué lo hizo?",
+        "kind": "options",
+        "options": [
+          "No pudo resistirse al dulce",
+          "Quería arruinar la fiesta",
+          "Quería ganar un concurso",
+          "Le pagaron por ello"
+        ],
+        "correct": "No pudo resistirse al dulce"
+      },
+      {
+        "id": "delata",
+        "prompt": "¿Qué lo delató?",
+        "kind": "options",
+        "options": [
+          "Sabía dónde estaba la llave",
+          "Tenía barro en la ropa",
+          "Llevaba un recibo",
+          "Oyó un ruido"
+        ],
+        "correct": "Sabía dónde estaba la llave"
+      }
+    ]
+  }
+}

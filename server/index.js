@@ -7,7 +7,7 @@ const { Engine, newState } = require('./engine');
 
 const ROOT = path.join(__dirname, '..');
 const CASES = path.join(ROOT, 'cases');
-const STATE = path.join(ROOT, 'state');
+const STATE = process.env.STATE_DIR || path.join(ROOT, 'state');
 const WEB = path.join(ROOT, 'web');
 const PORT = Number(process.argv[2] || process.env.PORT || 3000);
 

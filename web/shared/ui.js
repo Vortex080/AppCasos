@@ -1,0 +1,165 @@
+// Utilidades comunes: API, estado en vivo, iconos, mobiliario (vista cenital) y piezas del tablon.
+(function () {
+  const C = { paper: '#efe3c8', paper2: '#e6d5b0', ink: '#2b2118', sepia: '#6b4e2e', red: '#8c2f23', gold: '#b8893a', green: '#3f5b3a', line: '#c9b68a', dark: '#1d1611' };
+
+  // ---------- API + estado en vivo ----------
+  const API = {
+    async get(p) { const r = await fetch(p, { cache: 'no-store' }); return r.json(); },
+    async post(p, b) { const r = await fetch(p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b || {}) }); return r.json(); },
+    act(a) { return API.post('/api/action', a); },
+  };
+
+  function live(onState) {
+    let es;
+    const open = () => {
+      es = new EventSource('/api/events');
+      es.onmessage = e => onState(JSON.parse(e.data));
+      es.onerror = () => { es.close(); setTimeout(open, 1500); };
+    };
+    open();
+  }
+
+  const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  // ---------- Iconos de trazo (24x24) ----------
+  const ICON = {
+    person: '<circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/>',
+    doc: '<path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 15.5h6"/>',
+    map: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2Z"/><path d="M9 4v14M15 6v14"/>',
+    door: '<path d="M6 21V4h12v17M3 21h18"/><circle cx="15" cy="12.5" r=".9"/>',
+    pin: '<path d="M9 3h6l-1 6 3 3H7l3-3Z"/><path d="M12 12v8"/>',
+    folder: '<path d="M3 7a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/>',
+    scale: '<path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7l-3 7a3.5 3 0 0 0 6 0ZM19 7l-3 7a3.5 3 0 0 0 6 0Z"/>',
+    search: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l6 6"/>',
+    clock: '<circle cx="12" cy="13" r="7.5"/><path d="M12 8.5V13l3 2M6 4l-2 2M18 4l2 2"/>',
+    cabinet: '<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M5 9h14M5 15h14M10.5 6h3M10.5 12h3M10.5 18h3"/>',
+    book: '<path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2ZM12 6v14"/>',
+    sofa: '<rect x="3" y="10" width="18" height="7" rx="2"/><path d="M5 10V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2M6 17v2M18 17v2"/>',
+    glass: '<path d="M7 3h10l-1 6a4 4 0 0 1-8 0Z"/><path d="M12 13v7M8.5 20h7"/>',
+    lens: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l6 6"/>',
+    knife: '<path d="M4 20L15 9c2-2 4-3 5-4-1 2-2 4-4 6L7 21Z"/><path d="M4 20l3 1"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    generic: '<rect x="5" y="7" width="14" height="11" rx="1.5"/><path d="M5 11h14"/>',
+    lock: '<rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    check: '<path d="M5 12l4 4 10-10"/>',
+  };
+  const icon = (name, size = 24, color = C.ink, sw = 1.6) =>
+    `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${ICON[name] || ICON.generic}</svg>`;
+
+  // ---------- Mobiliario visto desde arriba ----------
+  const P = (d, c = C.ink, w = 2, extra = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
+  const RR = (x, y, w, h, r = 3, c = C.ink, sw = 2, fill = 'none') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${c}" stroke-width="${sw}"/>`;
+  const CI = (x, y, r, c = C.ink, sw = 2, fill = 'none') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${c}" stroke-width="${sw}"/>`;
+  const LN = (x1, y1, x2, y2, c = C.sepia, w = 1.5) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"/>`;
+  const CH = (x, y, s = 20, up = true) => `${RR(x, y, s, s, 5, C.sepia, 1.5)}${up ? RR(x + 2, y - 5, s - 4, 6, 3, C.sepia, 1.5) : RR(x + 2, y + s - 1, s - 4, 6, 3, C.sepia, 1.5)}`;
+  const FURN = {
+    sofa: (x, y, w, h) => { const a = Math.min(w * .12, 20), bk = h * .28, n = w > 130 ? 3 : 2, cw = (w - 2 * a) / n; return `${RR(x, y, w, h, 9)}${RR(x + 3, y + 3, w - 6, bk, 6, C.sepia, 1.5)}${RR(x, y + bk * .5, a, h - bk * .5, 6)}${RR(x + w - a, y + bk * .5, a, h - bk * .5, 6)}${Array.from({ length: n }, (_, i) => RR(x + a + i * cw + 3, y + bk + 4, cw - 6, h - bk - 9, 5, C.sepia, 1.5)).join('')}`; },
+    armchair: (x, y, w, h) => { const a = w * .18, bk = h * .28; return `${RR(x, y, w, h, 9)}${RR(x + 3, y + 3, w - 6, bk, 6, C.sepia, 1.5)}${RR(x, y + bk * .5, a, h - bk * .5, 6)}${RR(x + w - a, y + bk * .5, a, h - bk * .5, 6)}${RR(x + a + 3, y + bk + 4, w - 2 * a - 6, h - bk - 9, 5, C.sepia, 1.5)}`; },
+    bed: (x, y, w, h) => `${RR(x, y, w, h, 4)}${RR(x + w * .08, y + h * .06, w * .38, h * .15, 6, C.sepia, 1.5)}${RR(x + w * .54, y + h * .06, w * .38, h * .15, 6, C.sepia, 1.5)}${RR(x + 4, y + h * .32, w - 8, h * .64, 3, C.sepia, 1.5)}${P(`M${x + 4} ${y + h * .4} q${w * .25} 7 ${w * .5} 0 t${w * .5 - 8} 0`, C.sepia, 1.5)}`,
+    table: (x, y, w, h) => { const n = Math.max(2, Math.round(w / 70)); return `${RR(x, y, w, h, 5)}${RR(x + 5, y + 5, w - 10, h - 10, 3, C.sepia, 1)}${Array.from({ length: n }, (_, i) => { const cx = x + w * (i + .5) / n - 9; return CH(cx, y - 20, 18, false) + CH(cx, y + h + 2, 18, true); }).join('')}`; },
+    round: (x, y, w) => `${CI(x + w / 2, y + w / 2, w / 2)}${CI(x + w / 2, y + w / 2, w / 2 - 6, C.sepia, 1.5)}${[0, 72, 144, 216, 288].map(a => { const r = w / 2 + 13, cx = x + w / 2 + Math.cos((a - 90) * Math.PI / 180) * r, cy = y + w / 2 + Math.sin((a - 90) * Math.PI / 180) * r; return `<g transform="rotate(${a} ${cx} ${cy})">${CH(cx - 9, cy - 9, 18, false)}</g>`; }).join('')}`,
+    desk: (x, y, w, h) => `${RR(x, y, w, h, 3)}${RR(x + w * .06, y + h * .15, w * .3, h * .6, 2, C.sepia, 1.5)}${P(`M${x + w * .45} ${y + h * .3} h${w * .4} M${x + w * .45} ${y + h * .5} h${w * .3}`, C.sepia, 1.5)}${RR(x + w / 2 - 12, y + h + 5, 24, 18, 6, C.sepia, 1.5)}`,
+    shelf: (x, y, w, h) => { const v = h > w, n = Math.max(4, Math.floor((v ? h : w) / 9)); return `${RR(x, y, w, h, 1)}${Array.from({ length: n }, (_, i) => { const t = (i + .5) / n; return v ? LN(x + 3, y + h * t, x + w - 3, y + h * t, C.sepia, 1.5 + (i % 3) * .5) : LN(x + w * t, y + 3, x + w * t, y + h - 3, C.sepia, 1.5 + (i % 3) * .5); }).join('')}`; },
+    fire: (x, y, w, h) => `${RR(x, y, w, h, 2)}${RR(x + w * .2, y + h * .18, w * .6, h * .64, 2, C.sepia, 1.5)}${P(`M${x + w * .38} ${y + h * .78} q${w * .05} -${h * .45} ${w * .12} -${h * .3} q${w * .05} -${h * .2} ${w * .12} ${h * .3}`, C.red, 1.8)}`,
+    tub: (x, y, w, h) => `${RR(x, y, w, h, h * .4)}${RR(x + 6, y + 6, w - 12, h - 12, h * .32, C.sepia, 1.5)}${CI(x + 16, y + h / 2, 3.5, C.sepia, 1.5)}`,
+    counter: (x, y, w, h) => { const v = h > w; return v ? `${RR(x, y, w, h, 2)}${RR(x + w * .2, y + h * .08, w * .6, h * .26, 4, C.sepia, 1.5)}${[0, 1, 2, 3].map(i => CI(x + w * (.32 + (i % 2) * .36), y + h * (.5 + Math.floor(i / 2) * .22), Math.max(w * .1, 3.5), C.sepia, 1.5)).join('')}` : `${RR(x, y, w, h, 2)}${RR(x + w * .08, y + h * .2, w * .26, h * .6, 4, C.sepia, 1.5)}${[0, 1, 2, 3].map(i => CI(x + w * (.5 + (i % 2) * .14), y + h * (.32 + Math.floor(i / 2) * .36), Math.max(h * .12, 3.5), C.sepia, 1.5)).join('')}${RR(x + w * .82, y + h * .2, w * .12, h * .6, 2, C.sepia, 1.5)}`; },
+    piano: (x, y, w, h) => `${P(`M${x} ${y} h${w} v${h * .55} q-${w * .05} ${h * .45} -${w * .5} ${h * .45} q-${w * .45} 0 -${w * .5} -${h * .45} Z`)}${RR(x + w * .06, y + h * .05, w * .88, h * .16, 1, C.sepia, 1.2)}${Array.from({ length: 12 }, (_, i) => LN(x + w * (.06 + .88 * (i + 1) / 13), y + h * .05, x + w * (.06 + .88 * (i + 1) / 13), y + h * .21, C.sepia, 1)).join('')}${CH(x + w * .4, y + h + 3, 20, true)}`,
+    tv: (x, y, w, h) => `${RR(x - 3, y + h, w + 6, h * 1.4, 2, C.sepia, 1.5)}${RR(x, y, w, h, 2)}`,
+    wardrobe: (x, y, w, h) => `${RR(x, y, w, h, 2)}${P(`M${x + w / 2} ${y} v${h} M${x + w * .45} ${y + h * .45} v${h * .1} M${x + w * .55} ${y + h * .45} v${h * .1}`, C.sepia, 1.5)}`,
+    rug: (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#e0c892" fill-opacity=".45" stroke="${C.sepia}" stroke-width="1.5"/>${RR(x + 6, y + 6, w - 12, h - 12, 4, C.sepia, 1)}`,
+    clock: (x, y, w, h) => `${RR(x, y, w, h, 2)}${CI(x + w / 2, y + h / 2, Math.min(w, h) * .25, C.sepia, 1.5)}`,
+    chair: (x, y, w, h) => `${RR(x, y + 4, w, h - 4, 5, C.sepia, 1.5)}${RR(x + 2, y, w - 4, 6, 3, C.sepia, 1.5)}`,
+    plant: (x, y, w, h) => `${CI(x + w / 2, y + h / 2, Math.min(w, h) / 2, C.green, 1.8)}${CI(x + w / 2, y + h / 2, Math.min(w, h) / 5, C.green, 1.2)}`,
+    generic: (x, y, w, h) => `${RR(x, y, w, h, 3)}${LN(x, y, x + w, y + h, C.sepia, 1)}${LN(x + w, y, x, y + h, C.sepia, 1)}`,
+    body: (x, y, w, h) => {
+      const cy = y + h / 2, hr = h * .17, lim = (x1, y1, x2, y2, t) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${C.red}" stroke-width="${t}" stroke-linecap="round" opacity=".9"/>`;
+      return `${lim(x + w * .3, cy - h * .12, x + w * .62, y + h * .08, h * .06)}${lim(x + w * .3, cy + h * .12, x + w * .58, y + h * .92, h * .06)}${lim(x + w * .62, cy - h * .05, x + w * .98, cy - h * .2, h * .07)}${lim(x + w * .62, cy + h * .05, x + w * .98, cy + h * .2, h * .07)}<ellipse cx="${x + w * .42}" cy="${cy}" rx="${w * .3}" ry="${h * .22}" fill="${C.red}" fill-opacity=".16" stroke="${C.red}" stroke-width="2" stroke-dasharray="6 4"/><circle cx="${x + hr}" cy="${cy}" r="${hr * 1.15}" fill="#f4ead2" stroke="${C.red}" stroke-width="2" stroke-dasharray="6 4"/>`;
+    },
+  };
+  const furnSvg = (f, rx, ry, rw, rh) => (FURN[f.type] || FURN.generic)(rx + f.x * rw, ry + f.y * rh, f.w * rw, f.h * rh);
+
+  // Plano completo (cuadricula 12x8). selected = sala resaltada; state.rooms indica desbloqueadas/visitadas.
+  function planoSvg(caso, st, opts = {}) {
+    const cell = opts.cell || 100, g = caso.map.grid, W = g.cols * cell, H = g.rows * cell;
+    const roomState = id => (st.rooms || []).find(r => r.id === id) || {};
+    let s = `<svg viewBox="-14 -14 ${W + 28} ${H + 28}" xmlns="http://www.w3.org/2000/svg" class="plano">`;
+    s += `<rect x="-10" y="-10" width="${W + 20}" height="${H + 20}" fill="#f4ead2" stroke="${C.sepia}" stroke-width="3"/>`;
+    for (const r of caso.map.rooms) {
+      const rs = roomState(r.id), x = r.x * cell, y = r.y * cell, w = r.w * cell, h = r.h * cell;
+      const here = st.room === r.id, locked = !rs.unlocked;
+      s += `<g data-room="${r.id}" class="room${locked ? ' locked' : ''}">`;
+      s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${here ? '#ecd49b' : locked ? '#d9ccaa' : 'none'}" stroke="${C.ink}" stroke-width="4"/>`;
+      if (!locked) {
+        (r.decor || []).forEach(d => { s += furnSvg(d, x, y, w, h); });
+        (r.objects || []).forEach(o => { if (o.furniture) s += furnSvg(o.furniture, x, y, w, h); });
+      } else {
+        s += `<g transform="translate(${x + w / 2 - 14} ${y + h / 2 - 14}) scale(1.2)">${icon('lock', 24, C.sepia)}</g>`;
+      }
+      s += `<text x="${x + 10}" y="${y + 20}" font-family="'Courier New',monospace" font-size="13" letter-spacing="2" fill="${C.sepia}">${esc(r.name.toUpperCase())}</text>`;
+      if (rs.visited && !here) s += `<circle cx="${x + w - 16}" cy="${y + 16}" r="7" fill="${C.green}"/>`;
+      if (here) s += `<circle cx="${x + w - 16}" cy="${y + 16}" r="7" fill="${C.gold}"/>`;
+      s += '</g>';
+    }
+    // puertas
+    const byId = new Map(caso.map.rooms.map(r => [r.id, r]));
+    for (const d of caso.map.doors) {
+      const a = byId.get(d.from), b = byId.get(d.to); if (!a || !b) continue;
+      // lado compartido
+      const x1 = Math.max(a.x, b.x), x2 = Math.min(a.x + a.w, b.x + b.w), y1 = Math.max(a.y, b.y), y2 = Math.min(a.y + a.h, b.y + b.h);
+      if (a.x + a.w === b.x || b.x + b.w === a.x) { const x = (a.x + a.w === b.x ? b.x : a.x) * cell, y = ((y1 + y2) / 2) * cell; s += `<rect x="${x - 6}" y="${y - 22}" width="12" height="44" fill="#f4ead2"/>${P(`M${x} ${y - 22} a44 44 0 0 1 0 44`, C.sepia, 1.5)}`; }
+      else if (a.y + a.h === b.y || b.y + b.h === a.y) { const y = (a.y + a.h === b.y ? b.y : a.y) * cell, x = ((x1 + x2) / 2) * cell; s += `<rect x="${x - 22}" y="${y - 6}" width="44" height="12" fill="#f4ead2"/>${P(`M${x - 22} ${y} a44 44 0 0 1 44 0`, C.sepia, 1.5)}`; }
+    }
+    return s + '</svg>';
+  }
+
+  // Sala ampliada: muebles numerados (los examinados se marcan)
+  function salaSvg(room, st, caso) {
+    const W = 760, H = Math.round(W * room.h / room.w), pad = 0;
+    let s = `<svg viewBox="-8 -8 ${W + 16} ${H + 16}" xmlns="http://www.w3.org/2000/svg" class="sala">`;
+    s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#f4ead2" stroke="${C.ink}" stroke-width="7"/>`;
+    (room.decor || []).forEach(d => { s += furnSvg(d, 0, 0, W, H); });
+    (room.objects || []).forEach((o, i) => {
+      if (!o.furniture) return;
+      s += furnSvg(o.furniture, 0, 0, W, H);
+      const cx = (o.furniture.x + o.furniture.w / 2) * W, cy = (o.furniture.y + o.furniture.h / 2) * H;
+      const done = (st.examined || []).includes(o.id);
+      s += `<g class="tag"><circle cx="${cx}" cy="${cy}" r="16" fill="${done ? C.green : C.gold}"/><text x="${cx}" y="${cy + 6}" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="17" fill="#fff">${i + 1}</text></g>`;
+    });
+    return s + '</svg>';
+  }
+
+  // ---------- Piezas del tablon ----------
+  const KIND_ICON = (c) => {
+    if (c.icon) return c.icon;
+    const t = (c.title || '').toLowerCase();
+    if (/llave/.test(t)) return 'key'; if (/arma|cuchillo|navaja/.test(t)) return 'knife';
+    return 'lens';
+  };
+  const KIND_LABEL = { note: 'Nota', document: 'Documento', letter: 'Carta', clipping: 'Recorte', photo: 'Foto', evidence: 'Prueba' };
+
+  function pieceHtml(c, idx) {
+    const rot = [-3, 2, -2, 3, -1, 2.5][idx % 6];
+    const k = c.kind || 'note';
+    const style = `--r:${rot}deg`;
+    if (k === 'photo') return `<div class="piece photo" style="${style}"><div class="img">${icon(KIND_ICON(c), 72, '#efe3c8', 1.1)}</div><div class="cap">${esc(c.title)}</div><i class="tape"></i></div>`;
+    if (k === 'evidence') return `<div class="piece bag" style="${style}"><div class="bagtop">PRUEBA</div><div class="bagicon">${icon(KIND_ICON(c), 64, C.ink, 1.2)}</div><div class="cap">${esc(c.title)}</div></div>`;
+    if (k === 'letter') return `<div class="piece letter" style="${style}"><svg viewBox="0 0 230 90" class="env"><path d="M0 0L115 80L230 0" fill="none" stroke="${C.sepia}" stroke-width="2"/></svg><div class="cap">${esc(c.title)}</div><i class="pin"></i></div>`;
+    if (k === 'clipping') return `<div class="piece clip" style="${style}"><div class="h">${esc(c.title.toUpperCase())}</div><div class="cols"><b></b><b></b></div><i class="pin"></i></div>`;
+    if (k === 'document') return `<div class="piece doc" style="${style}"><div class="t">${esc(c.title.toUpperCase())}</div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln short"></div><i class="pin"></i></div>`;
+    return `<div class="piece note" style="${style}"><span>${esc(c.title)}</span><i class="pin"></i></div>`;
+  }
+
+  // Pieza a pantalla completa (proyector)
+  function pieceFull(c) {
+    const k = c.kind || 'note';
+    const body = c.body || c.text || '';
+    const paras = esc(body).split(/\n+/).map(p => `<p>${p}</p>`).join('');
+    if (k === 'photo' || k === 'evidence') {
+      return `<div class="full photofull"><div class="frame"><div class="img">${icon(KIND_ICON(c), 280, '#efe3c8', .7)}</div><h2>${esc(c.title)}</h2><p class="mono">${esc(KIND_LABEL[k])}</p><p>${esc(c.text)}</p></div></div>`;
+    }
+    return `<div class="full docfull ${k}"><div class="sheet"><div class="kicker">${esc((KIND_LABEL[k] || '').toUpperCase())}</div><h2>${esc(c.title)}</h2><hr>${paras}</div></div>`;
+  }
+
+  window.UI = { C, API, live, esc, icon, ICON, planoSvg, salaSvg, pieceHtml, pieceFull, KIND_LABEL, FURN };
+})();

@@ -1,0 +1,42 @@
+:root { --paper:#efe3c8; --paper2:#e6d5b0; --ink:#2b2118; --sepia:#6b4e2e; --red:#8c2f23; --gold:#b8893a; --green:#3f5b3a; --line:#c9b68a; --dark:#1d1611; --cork:#b98b57; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #120d09; color: var(--ink); font-family: Georgia, 'Times New Roman', serif; overflow: hidden; }
+button { font: inherit; cursor: pointer; }
+.mono { font-family: 'Courier New', monospace; letter-spacing: 2px; color: var(--sepia); }
+.paper { background: #f4ead2 radial-gradient(ellipse at 50% 40%, #f6edd7 60%, #e3d2a8 100%); border: 2px solid var(--sepia); box-shadow: 3px 5px 14px rgba(0,0,0,.35); }
+hr { border: 0; border-top: 2px solid var(--sepia); }
+
+/* ---- Piezas del tablon ---- */
+.piece { position: relative; transform: rotate(var(--r)); filter: drop-shadow(3px 5px 4px rgba(0,0,0,.35)); }
+.pin { position: absolute; top: -7px; left: 50%; width: 15px; height: 15px; margin-left: -7px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #e8a090, var(--red) 60%); }
+.piece.doc { width: 190px; height: 240px; background: #f9f1dc; padding: 20px 18px; }
+.piece.doc .t { font: 13px 'Courier New', monospace; color: var(--red); letter-spacing: 1px; margin-bottom: 14px; }
+.piece .ln { height: 1.5px; background: var(--line); margin: 15px 0; }
+.piece .ln.short { width: 60%; }
+.piece.photo { width: 200px; background: #fbf6ea; padding: 12px 12px 36px; }
+.piece.photo .img { height: 150px; background: #8a7556; display: grid; place-items: center; box-shadow: inset 0 0 30px rgba(0,0,0,.25); }
+.piece .cap { text-align: center; font-style: italic; margin-top: 10px; font-size: 17px; }
+.piece.photo .cap { position: absolute; left: 0; right: 0; bottom: 8px; margin: 0; }
+.piece .tape { position: absolute; top: -10px; left: 50%; width: 70px; height: 20px; margin-left: -35px; background: rgba(232,217,168,.85); }
+.piece.bag { width: 190px; height: 190px; background: rgba(255,255,255,.5); border: 1.5px solid #d8cdb0; }
+.piece.bag .bagtop { background: #c9b68a; font: 12px 'Courier New', monospace; text-align: center; padding: 4px; letter-spacing: 2px; }
+.piece.bag .bagicon { display: grid; place-items: center; height: 110px; }
+.piece.letter { width: 220px; height: 150px; background: #f4ead2; border: 1.5px solid var(--sepia); padding: 0; overflow: hidden; }
+.piece.letter .env { width: 100%; }
+.piece.letter .cap { position: absolute; bottom: 12px; left: 16px; margin: 0; text-align: left; }
+.piece.clip { width: 210px; height: 190px; background: #e9dfc4; padding: 18px 14px; }
+.piece.clip .h { font-weight: bold; font-size: 19px; text-align: center; border-bottom: 2px solid var(--ink); padding-bottom: 6px; }
+.piece.clip .cols { display: flex; gap: 8px; margin-top: 10px; height: 100px; }
+.piece.clip .cols b { flex: 1; background: repeating-linear-gradient(#6b4e2e 0 2px, transparent 2px 12px); }
+.piece.note { width: 170px; height: 150px; background: #fff3b8; padding: 22px 14px; font-style: italic; font-size: 18px; }
+
+/* ---- Pieza a pantalla completa ---- */
+.full { position: absolute; inset: 0; background: #2a2018; display: grid; place-items: center; }
+.docfull .sheet { width: 880px; max-height: 960px; overflow: hidden; background: #f9f1dc; padding: 56px 70px; box-shadow: 0 10px 40px rgba(0,0,0,.6); border: 2px solid var(--line); }
+.docfull .kicker { text-align: center; font: 22px 'Courier New', monospace; color: var(--red); letter-spacing: 6px; }
+.docfull h2 { text-align: center; font-weight: normal; font-style: italic; color: var(--sepia); font-size: 28px; margin: 8px 0 14px; }
+.docfull p { font-size: 29px; line-height: 1.5; margin: 0 0 18px; }
+.photofull .frame { width: 980px; background: #fbf6ea; padding: 40px 40px 34px; box-shadow: 0 10px 40px rgba(0,0,0,.6); text-align: center; }
+.photofull .img { height: 560px; background: #8a7556; display: grid; place-items: center; box-shadow: inset 0 0 80px rgba(0,0,0,.3); }
+.photofull h2 { font-style: italic; font-weight: normal; font-size: 40px; margin: 24px 0 4px; }
+.photofull p { font-size: 25px; margin: 6px 0; }

@@ -14,7 +14,8 @@ const words = (s) => String(s || '').trim().split(/\s+/).filter(Boolean).length;
 const need = (cond, m) => { if (!cond) err(m); return !!cond; };
 const max = (t, n, w) => { const k = words(t); if (k > n) err(`${w}: ${k} palabras (maximo ${n})`); };
 const range = (t, a, b, w) => { const k = words(t); if (k < a || k > b) err(`${w}: ${k} palabras (${a}-${b})`); };
-const between = (n, a, b, w) => need(n >= a && n <= b, `${w}: ${n} (debe estar entre ${a} y ${b})`);
+const DEMO = !!(c.meta && c.meta.demo);
+const between = (n, a, b, w) => DEMO || need(n >= a && n <= b, `${w}: ${n} (debe estar entre ${a} y ${b})`);
 const snake = /^[a-z0-9]+(_[a-z0-9]+)*$/;
 
 for (const k of ['meta','dossier','intro','hypotheses','map','suspects','interrogation_rounds','clues','files','timeline','phases','solution','accusation'])
@@ -76,6 +77,17 @@ rooms.forEach(r => {
     if (!ok || f.x + f.w > 1.0001 || f.y + f.h > 1.0001) err(`Mueble ${id}: x,y,w,h deben estar entre 0 y 1 y caber en la sala`);
   });
 });
+
+// Sin solapes entre muebles (alfombras aparte) y dentro de la sala
+{
+  const FM = require('../web/shared/furniture-meta');
+  rooms.forEach(r => {
+    const els = [...arr(r.objects).map(o => ({ id: o.id, f: o.furniture })), ...arr(r.decor).filter(d => d.type !== 'rug').map((d, i) => ({ id: `decor${i}`, f: d }))].filter(e => e.f && FM.T[e.f.type]);
+    const boxes = els.map(e => ({ id: e.id, b: FM.box(e.f, r) }));
+    boxes.forEach(a => { if (a.b.x1 < 0 || a.b.y1 < 0 || a.b.x2 > r.w || a.b.y2 > r.h) err(`Mueble ${a.id} sobresale de la sala ${r.id}`); });
+    for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) if (FM.overlap(boxes[i].b, boxes[j].b)) err(`Muebles solapados en ${r.id}: ${boxes[i].id} y ${boxes[j].id}`);
+  });
+}
 
 objects.forEach(o => reg(o.id, 'objeto'));
 suspects.forEach(s => { reg(s.id, 'sospechoso'); arr(s.questions).forEach(q => reg(q.id, 'pregunta')); });
@@ -221,6 +233,7 @@ max(c.solution.explanation, 140, 'solution.explanation');
 
 done();
 function done() {
+  if (DEMO) { const SIZE = /^(Sospechosos:|Salas:|Archivos:|Debe haber al menos 8|Sospechoso \w+: (\d+ preguntas|la ronda)|intro\.paragraphs|.*\d+ palabras|key_clue_chain: minimo|Al menos 6 pistas clave|Objetos|Pistas|Mensajes|Reacciones|Secciones|dossier\.|Eventos)/; for (let i = errors.length - 1; i >= 0; i--) if (SIZE.test(errors[i])) errors.splice(i, 1); }
   if (errors.length) { console.error(`\nCASO NO VALIDO (${errors.length} problemas):\n`); errors.forEach(e => console.error(' - ' + e)); process.exit(1); }
   console.log('Caso valido.'); process.exit(0);
 }

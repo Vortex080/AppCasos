@@ -46,7 +46,7 @@ class Engine {
   }
 
   // ---- utilidades ----
-  _notify(kind, text) { this.state.notifications.push({ kind, text, at: Date.now() }); }
+  _notify(kind, text) { const n = this.state.notifications; n.push({ kind, text, at: Date.now() }); if (n.length > 20) n.splice(0, n.length - 20); }
 
   _grant(clueId) {
     const s = this.state;
@@ -134,6 +134,7 @@ class Engine {
     this.state.room = room;
     if (!this.state.visitedRooms.includes(room)) this.state.visitedRooms.push(room);
     this.state.view = { name: 'sala', id: room };
+    this.state.last = null;
     return this._done();
   }
 
@@ -144,6 +145,7 @@ class Engine {
     if (r.unlock_phase > this.state.phase) return this._fail('Sala todavia cerrada');
     if (!this.state.examined.includes(object)) this.state.examined.push(object);
     const got = this._grant(o.gives_clue);
+    this.state.last = { type: 'examine', object, name: o.name, text: o.examine_text, clue: got ? this.ix.clues.get(o.gives_clue).title : null };
     return this._done({ text: o.examine_text, clue: got ? o.gives_clue : null });
   }
 
@@ -165,6 +167,7 @@ class Engine {
     if (!this.state.asked.includes(question)) this.state.asked.push(question);
     const got = this._grant(q.gives_clue);
     this.state.view = { name: 'sospechosos', id: suspect };
+    this.state.last = { type: 'ask', suspect, question, text: q.text, answer: q.answer };
     return this._done({ answer: q.answer, clue: got ? q.gives_clue : null });
   }
 
@@ -174,9 +177,11 @@ class Engine {
     if (!this.state.clues.includes(clue)) return this._fail('No tienes esa pista');
     if (!this.state.presented.some(p => p.clue === clue && p.suspect === suspect)) this.state.presented.push({ clue, suspect });
     const reaction = (s.reactions || []).find(r => r.trigger_clue === clue);
-    if (!reaction) return this._done({ text: 'No parece reconocer eso. Se encoge de hombros y no dice nada util.', generic: true });
+    if (!reaction) { const t = 'No parece reconocer eso. Se encoge de hombros y no dice nada util.'; this.state.last = { type: 'present', suspect, clue, text: t }; this.state.view = { name: 'sospechosos', id: suspect }; return this._done({ text: t, generic: true }); }
     if (reaction.sets_flag && !this.state.flags.includes(reaction.sets_flag)) this.state.flags.push(reaction.sets_flag);
     const got = this._grant(reaction.unlocks_clue);
+    this.state.last = { type: 'present', suspect, clue, text: reaction.text };
+    this.state.view = { name: 'sospechosos', id: suspect };
     return this._done({ text: reaction.text, clue: got ? reaction.unlocks_clue : null });
   }
 
