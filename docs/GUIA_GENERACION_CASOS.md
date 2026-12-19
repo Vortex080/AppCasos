@@ -350,3 +350,15 @@ Los objetos de relleno (`gives_clue: null`) son creibles, con `examine_text` nor
 - Preguntas por sospechoso: entre 3 y 10, distintas por persona; ronda 1 con al menos 2.
 - Archivos bloqueados no se muestran. `dossier.victim` es un objeto y `dossier.background` tiene 2-3 entradas.
 - `explained_by` es un texto, no un id. No ejecutar `tools/layout.js` sobre casos generados.
+
+## Proceso de generación por fases (obligatorio desde ahora)
+Se genera en este orden y no se pasa a la siguiente fase sin cerrar la anterior:
+1. **Historia**: lugar, víctima, culpable, móvil, método, sospechosos. Sin plano todavía.
+2. **Plano**: nº de salas aleatorio según nivel (de 1 hasta 20; fácil pocas, difícil muchas). Se deduce de la historia qué salas hacen falta y cómo se conectan.
+   - Debe haber una **entrada real** del lugar (puerta de calle / acceso exterior dibujado) y todas las salas deben ser alcanzables desde ella.
+   - Coherencia espacial: lo que la historia dice (ventana del despacho, pasillo, patio) aparece en el plano. Nada de salas sueltas con puertas solo entre sí.
+3. **Contenido de cada sala**, diseñado desde la historia: el mobiliario ha de ser el de ese lugar real. Un patio de butacas se ve como muchas filas de butacas (una cantidad grande, no las 400 literales); un teatro no lleva «2 sofás, un sillón, 3 sillas y una mesa». Prohibido rellenar con muebles genéricos que no encajen con la sala.
+4. **Personajes y pistas**: se colocan una vez el plano está cerrado, usando las salas ya diseñadas.
+5. Validar, jugar de prueba y revisar capturas del plano y de las salas antes de entregar.
+
+Pendiente de implementar en el motor: mueble `butacas` (filas repetidas) y entrada exterior en el plano. El caso `ultimo_ensayo` incumple esto (patio de butacas con sofás y mesa, sin entrada real) y debe rehacerse con este proceso.
