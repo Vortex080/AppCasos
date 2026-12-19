@@ -16,7 +16,7 @@
   // ---------- pantallas ----------
   function selector() {
     return `<div class="hd"><span>MISTERIO EN CASA</span></div><div class="pad"><h2 class="t">Elige un caso</h2><p class="sub">Se verá en el proyector.</p>
-      ${cases.map(c => `<div class="card case"><div class="thumbwrap">${thumbSvg(c.thumb)}</div><h4>${esc(c.title)}</h4><p class="tag">${c.duration_min || '?'} MIN${c.progress ? ` · FASE ${c.progress.phase} · ${c.progress.clues} PISTAS${c.progress.finished ? ' · RESUELTO' : ''}` : ''}</p>
+      ${cases.map(c => `<div class="card case"><h4>${esc(c.title)}</h4><p class="tag">${c.duration_min || '?'} MIN${c.progress ? ` · FASE ${c.progress.phase} · ${c.progress.clues} PISTAS${c.progress.finished ? ' · RESUELTO' : ''}` : ''}</p>
         <button class="btn gold" data-start="${c.id}">${c.progress ? 'Continuar' : 'Empezar'}</button>${c.progress ? `<button class="btn ghost" data-start="${c.id}" data-reset="1">Empezar de cero</button>` : ''}</div>`).join('')}</div>`;
   }
 

@@ -1,4 +1,4 @@
-html, body { background: #eadcb8; min-height: 100%; touch-action: manipulation; -webkit-text-size-adjust: 100%; overscroll-behavior-y: none; }
+html, body { height: auto; min-height: 100%; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; background: #eadcb8; touch-action: manipulation; -webkit-text-size-adjust: 100%; overscroll-behavior-y: none; }
 button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .thumbwrap { background: #f4ead2; border: 1.5px solid var(--sepia); border-radius: 6px; padding: 6px; margin-bottom: 10px; } .thumb { width: 100%; display: block; }
 #app { max-width: 520px; margin: 0 auto; min-height: 100vh; padding: 0 0 92px; }
