@@ -113,6 +113,12 @@
     return s + '</svg>';
   }
 
+  // Miniatura del plano de un caso (sin nombres de salas)
+  function thumbSvg(thumb) {
+    const st = { rooms: thumb.map.rooms.map(r => ({ id: r.id, unlocked: true })), room: null };
+    return planoSvg(thumb, st, { cell: 100 }).replace('class="plano"', 'class="thumb"');
+  }
+
   // Sala ampliada: muebles numerados (los examinados se marcan)
   function salaSvg(room, st, caso) {
     const W = 760, H = Math.round(W * room.h / room.w), pad = 0;
@@ -161,5 +167,5 @@
     return `<div class="full docfull ${k}"><div class="sheet"><div class="kicker">${esc((KIND_LABEL[k] || '').toUpperCase())}</div><h2>${esc(c.title)}</h2><hr>${paras}</div></div>`;
   }
 
-  window.UI = { C, API, live, esc, icon, ICON, planoSvg, salaSvg, pieceHtml, pieceFull, KIND_LABEL, FURN };
+  window.UI = { C, API, live, esc, icon, ICON, planoSvg, thumbSvg, salaSvg, pieceHtml, pieceFull, KIND_LABEL, FURN };
 })();

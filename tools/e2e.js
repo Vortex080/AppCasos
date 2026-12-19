@@ -29,6 +29,8 @@ const ok = (cond, msg) => { if (cond) passed.push(msg); else problems.push(msg);
     const state = async () => (await (await fetch(BASE + '/api/state')).json()).state;
     // el contenido de la pantalla grande debe caber en 1920x1080
     const fits = async (label) => {
+      await screen.waitForFunction(() => !document.getElementById('app').classList.contains('enter'), null, { timeout: 4000 }).catch(() => {});
+      await sleep(150);
       const bad = await screen.evaluate(() => { const out = []; const stage = document.getElementById('stage').getBoundingClientRect(); document.querySelectorAll('#app .view *').forEach(el => { const r = el.getBoundingClientRect(); if (r.width && r.height && (r.bottom > stage.bottom + 2 || r.right > stage.right + 2) && getComputedStyle(el).position !== 'fixed') out.push(el.className || el.tagName); }); return out.slice(0, 5); });
       ok(bad.length === 0, `La pantalla "${label}" cabe entera en el proyector${bad.length ? ' (se sale: ' + bad.join(',') + ')' : ''}`);
     };
@@ -78,10 +80,17 @@ const ok = (cond, msg) => { if (cond) passed.push(msg); else problems.push(msg);
     ok(await screen.locator('.scard').count() === 3, 'Proyector: muestra los 3 sospechosos');
     await fits('sospechosos');
     await mc('[data-suspect="hugo"]'); await sleep(300);
+    ok(await screen.locator('.qpanel .qi').count() >= 2, 'Proyector: muestra las preguntas disponibles');
     await mc('[data-ask="hugo_q1"]'); await sleep(400);
     ok((await txt(screen)).includes('durmiendo como un tronco'), 'Proyector: muestra la respuesta del interrogatorio');
     await fits('interrogatorio');
+    ok(await screen.evaluate(() => { const p = document.querySelector('.qpanel'), c = document.querySelector('.chat'); return p.getBoundingClientRect().top >= c.getBoundingClientRect().bottom - 1 && c.scrollHeight <= c.clientHeight + 2; }), 'Proyector: el chat no pisa la lista de preguntas');
     ok(await mando.locator('.q[disabled]').count() >= 1, 'Movil: la ronda 2 esta bloqueada en la fase 1');
+    await mc('text=Presentar una prueba'); await sleep(400);
+    ok(await screen.locator('.qpanel .qi.clue').count() >= 1, 'Proyector: muestra la lista de pruebas al presentar');
+    ok((await state()).ui.presenting === true, 'Estado: presentando');
+    await mc('text=Presentar una prueba'); await sleep(300);
+    ok(await screen.locator('.qpanel .qi.clue').count() === 0, 'Proyector: oculta la lista al cerrar');
     await mc('[data-ask="hugo_q2"]'); await mc('[data-ui=\'{"suspect":null,"presentOpen":false}\']'); await sleep(200);
     await mc('[data-suspect="marta"]'); await mc('[data-ask="marta_q1"]'); await sleep(300);
     // fase 1 -> 2 (3 pistas + 3 preguntas)
@@ -150,7 +159,8 @@ const ok = (cond, msg) => { if (cond) passed.push(msg); else problems.push(msg);
     const caso = await (await fetch(BASE + '/api/case')).json();
     for (const r of caso.map.rooms) if (r.unlock_phase === 1) { await act({ type: 'enter_room', room: r.id }); await sleep(120); await fits('sala ' + r.id); for (const o of r.objects) await act({ type: 'examine', object: o.id }); }
     for (const v of ['plano', 'tablon', 'sospechosos', 'archivos', 'expediente']) { await act({ type: 'set_view', view: v }); await sleep(150); await fits(v + ' (caso largo)'); }
-    for (const sus of caso.suspects) { await act({ type: 'set_view', view: 'sospechosos', id: sus.id }); for (const q of sus.questions.filter(q => q.round === 1)) await act({ type: 'ask', suspect: sus.id, question: q.id }); await sleep(120); await fits('interrogatorio ' + sus.id); }
+    for (const sus of caso.suspects) { await act({ type: 'set_view', view: 'sospechosos', id: sus.id }); for (const q of sus.questions.filter(q => q.round === 1)) await act({ type: 'ask', suspect: sus.id, question: q.id }); await sleep(120); await fits('interrogatorio ' + sus.id);
+      ok(await screen.evaluate(() => { const p = document.querySelector('.qpanel'), c = document.querySelector('.chat'); return p.getBoundingClientRect().top >= c.getBoundingClientRect().bottom - 1 && p.getBoundingClientRect().top > 330; }), 'Caso largo: la lista de preguntas de ' + sus.id + ' no pisa el chat'); }
     await act({ type: 'read_file', file: caso.files[0].id }); await sleep(150); await fits('archivo largo');
     ok(errs.length === 0, 'Sin errores de consola ni excepciones' + (errs.length ? ': ' + [...new Set(errs)].slice(0, 4).join(' | ') : ''));
     await browser.close();

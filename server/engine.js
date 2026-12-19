@@ -113,6 +113,13 @@ class Engine {
     if (!PUBLIC_VIEWS.includes(view)) return this._fail('Vista desconocida');
     if (view === 'final' && !this.state.finished) return this._fail('El caso aun no esta resuelto');
     this.state.view = { name: view, id: id || null };
+    this.state.ui = { presenting: false };
+    this.state.updated = Date.now();
+    return { ok: true };
+  }
+
+  do_set_ui({ presenting }) {
+    this.state.ui = { presenting: !!presenting };
     this.state.updated = Date.now();
     return { ok: true };
   }
@@ -167,6 +174,7 @@ class Engine {
     if (!this.state.asked.includes(question)) this.state.asked.push(question);
     const got = this._grant(q.gives_clue);
     this.state.view = { name: 'sospechosos', id: suspect };
+    this.state.ui = { presenting: false };
     this.state.last = { type: 'ask', suspect, question, text: q.text, answer: q.answer };
     return this._done({ answer: q.answer, clue: got ? q.gives_clue : null });
   }
@@ -175,6 +183,7 @@ class Engine {
     const s = this.ix.suspects.get(suspect);
     if (!s) return this._fail('Sospechoso desconocido');
     if (!this.state.clues.includes(clue)) return this._fail('No tienes esa pista');
+    this.state.ui = { presenting: false };
     if (!this.state.presented.some(p => p.clue === clue && p.suspect === suspect)) this.state.presented.push({ clue, suspect });
     const reaction = (s.reactions || []).find(r => r.trigger_clue === clue);
     if (!reaction) { const t = 'No parece reconocer eso. Se encoge de hombros y no dice nada util.'; this.state.last = { type: 'present', suspect, clue, text: t }; this.state.view = { name: 'sospechosos', id: suspect }; return this._done({ text: t, generic: true }); }

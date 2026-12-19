@@ -2,7 +2,7 @@
 (function () {
   const { API, live, esc, icon, planoSvg, salaSvg, pieceHtml, pieceFull, KIND_LABEL } = UI;
   const app = document.getElementById('app'), stage = document.getElementById('stage');
-  let caso = null, activeId = null, last = null, cases = [];
+  let lastHtml = '', lastKey = '', caso = null, activeId = null, last = null, cases = [];
   const seen = new Set();
 
   function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `scale(${s})`; stage.style.left = (innerWidth - 1920 * s) / 2 + 'px'; stage.style.top = (innerHeight - 1080 * s) / 2 + 'px'; }
@@ -53,9 +53,19 @@
     const s = suspect(id), qa = st.askedData.filter(a => a.suspect === id);
     const lastPresent = st.last && st.last.type === 'present' && st.last.suspect === id ? st.last : null;
     const stmt = s.statement && qa.length === 0 && !lastPresent ? `<div class="bub them"><span class="who">DECLARACIÓN</span>${esc(s.statement.text)}</div>` : '';
-    return `<div class="view"><div class="ficha paper">${portrait(s, 190)}<h2>${esc(s.name)}</h2><div class="role">${esc(s.role)}${s.age ? ' · ' + s.age + ' años' : ''}</div><p>${esc(s.description)}</p><p><b>Relación:</b> ${esc(s.relation_to_victim)}</p></div>
-      <div class="room-int"><h3>SALA DE INTERROGATORIOS</h3>${stmt}${qa.slice(lastPresent ? -1 : -2).map(a => `<div class="bub you"><span class="who">VOSOTROS</span>${esc(a.text)}</div><div class="bub them"><span class="who">${esc(s.name.toUpperCase())}</span>${esc(a.answer)}</div>`).join('')}
-      ${lastPresent ? `<div class="bub you"><span class="who">VOSOTROS PRESENTÁIS UNA PRUEBA</span>${esc((st.cluesData.find(c => c.id === lastPresent.clue) || {}).title || '')}</div><div class="bub them"><span class="who">${esc(s.name.toUpperCase())}</span>${esc(lastPresent.text)}</div>` : ''}</div></div>`;
+    const open = new Set(caso.interrogation_rounds.filter(r => r.unlock_phase <= st.phase).map(r => r.id));
+    const lastAsk = st.last && st.last.type === 'ask' && st.last.suspect === id ? st.last.question : null;
+    const presenting = st.ui && st.ui.presenting;
+    const qs = s.questions.filter(q => open.has(q.round));
+    const lockedN = s.questions.length - qs.length;
+    const panel = presenting
+      ? `<h3>PRESENTAR UNA PRUEBA</h3><div class="qgrid">${st.cluesData.length ? st.cluesData.map(c => `<div class="qi clue">${icon('pin', 20, '#d9a441')}${esc(c.title)}</div>`).join('') : '<div class="qi">Aún no tenéis pistas.</div>'}</div>`
+      : `<h3>PREGUNTAS</h3><div class="qgrid">${qs.map(q => `<div class="qi ${st.asked.includes(q.id) ? 'done' : ''} ${q.id === lastAsk ? 'now' : ''}">${st.asked.includes(q.id) ? icon('check', 20, '#6e8b4e') : icon('search', 20, '#d9a441')}${esc(q.text)}</div>`).join('')}</div>${lockedN ? `<div class="qlock">${icon('lock', 18, '#9a8667')} ${lockedN} pregunta${lockedN > 1 ? 's' : ''} más en próximas fases</div>` : ''}`;
+    const exch = lastPresent ? [] : qa.slice(-1);
+    return `<div class="view"><div class="ficha paper">${portrait(s, 150)}<h2>${esc(s.name)}</h2><div class="role">${esc(s.role)}${s.age ? ' · ' + s.age + ' años' : ''}</div><p>${esc(s.description)}</p><p><b>Relación:</b> ${esc(s.relation_to_victim)}</p></div>
+      <div class="room-int"><div class="chat"><h3>SALA DE INTERROGATORIOS</h3>${stmt}${exch.map(a => `<div class="bub you"><span class="who">VOSOTROS</span>${esc(a.text)}</div><div class="bub them"><span class="who">${esc(s.name.toUpperCase())}</span>${esc(a.answer)}</div>`).join('')}
+      ${lastPresent ? `<div class="bub you"><span class="who">VOSOTROS PRESENTÁIS UNA PRUEBA</span>${esc((st.cluesData.find(c => c.id === lastPresent.clue) || {}).title || '')}</div><div class="bub them"><span class="who">${esc(s.name.toUpperCase())}</span>${esc(lastPresent.text)}</div>` : ''}</div>
+      <div class="qpanel">${panel}</div></div></div>`;
   }
 
   function vArchivos(st) {
@@ -82,8 +92,9 @@
   }
 
   function vSelector() {
-    return `<div class="center"><div><div class="mono" style="font-size:26px;letter-spacing:14px">MISTERIO</div><h1 class="big">en casa</h1><p style="font-size:30px;font-style:italic;color:var(--sepia);margin-top:30px">Elige un caso en el móvil para empezar.</p>
-      <div style="margin-top:26px;font-size:24px">${cases.map(c => `<div style="margin:8px 0">${icon('folder', 22, '#6b4e2e')} ${esc(c.title)}</div>`).join('')}</div></div></div>`;
+    return `<div class="center"><div><div class="mono" style="font-size:26px;letter-spacing:14px">MISTERIO</div><h1 class="big">en casa</h1>
+      <p style="font-size:28px;font-style:italic;color:var(--sepia);margin:18px 0 34px">Elige un caso en el móvil para empezar.</p>
+      <div class="cases">${cases.map(c => `<div class="ccard paper"><div class="cthumb">${UI.thumbSvg(c.thumb)}</div><h4>${esc(c.title)}</h4><div class="mono">${c.duration_min || '?'} MIN${c.progress ? ' · EN CURSO' : ''}</div></div>`).join('')}</div></div></div>`;
   }
 
   const VIEWS = { expediente: vExpediente, plano: vPlano, sala: vSala, tablon: vTablon, sospechosos: vSospechosos, archivos: vArchivos, acusacion: vAcusacion, final: vFinal };
@@ -106,11 +117,14 @@
   }
 
   async function render(msg) {
-    if (!msg.active) { caso = null; activeId = null; try { cases = await API.get('/api/cases'); } catch (e) {} app.innerHTML = vSelector(); document.getElementById('narration').className = ''; return; }
+    if (!msg.active) { caso = null; activeId = null; try { cases = await API.get('/api/cases'); } catch (e) {} { const h = vSelector(); if (h !== lastHtml) { lastHtml = h; lastKey = 'sel'; app.innerHTML = h; app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter'); clearTimeout(window.__t); window.__t = setTimeout(() => app.classList.remove('enter'), 1200); } } document.getElementById('narration').className = ''; return; }
     if (msg.active !== activeId || !caso) { caso = await API.get('/api/case'); activeId = msg.active; }
     const st = msg.state;
     document.body.dataset.view = st.view.name;
-    app.innerHTML = (st.view.name === 'tablon' && st.view.id ? '' : top(st)) + (VIEWS[st.view.name] || vExpediente)(st);
+    const html = (st.view.name === 'tablon' && st.view.id ? '' : top(st)) + (VIEWS[st.view.name] || vExpediente)(st);
+    const key = st.view.name + '|' + (st.view.id || '') + '|' + (st.phase >= 0 ? activeId : '');
+    if (html !== lastHtml) { lastHtml = html; app.innerHTML = html; if (key !== lastKey) { lastKey = key; app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter'); clearTimeout(window.__t); window.__t = setTimeout(() => app.classList.remove('enter'), 1200); } }
+    app.querySelectorAll('.piece,.scard,.fitem,.ccard,.qi,.objlist li,.opt').forEach((el, i) => el.style.setProperty('--i', Math.min(i, 14)));
     toasts(st); narration(st);
   }
 

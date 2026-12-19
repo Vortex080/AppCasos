@@ -89,8 +89,35 @@
 .toast { background: var(--dark); color: var(--paper); border-left: 8px solid var(--gold); padding: 18px 24px; margin-bottom: 14px; font-size: 24px; box-shadow: 3px 5px 14px rgba(0,0,0,.4); animation: in .3s; }
 .toast small { display: block; font: 14px 'Courier New', monospace; letter-spacing: 3px; color: var(--gold); margin-bottom: 4px; }
 @keyframes in { from { transform: translateX(60px); opacity: 0; } }
-#narration { position: absolute; inset: 0; z-index: 30; display: none; background: rgba(15,10,6,.9); place-items: center; text-align: center; color: var(--paper); }
-#narration.on { display: grid; }
+#narration { position: absolute; inset: 0; z-index: 30; display: grid; visibility: hidden; opacity: 0; transition: opacity .7s ease, visibility 0s .7s; background: rgba(15,10,6,.92); place-items: center; text-align: center; color: var(--paper); }
+#narration.on { visibility: visible; opacity: 1; transition: opacity .7s ease; } #narration.on > div { animation: rise .9s cubic-bezier(.2,.7,.2,1) both .15s; }
 #narration h2 { font: 26px 'Courier New', monospace; letter-spacing: 8px; color: var(--gold); margin-bottom: 24px; }
 #narration p { font-size: 40px; line-height: 1.45; max-width: 1200px; font-style: italic; }
 #narration small { display: block; margin-top: 40px; font: 18px 'Courier New', monospace; color: #8f7d62; letter-spacing: 2px; }
+
+/* ---- transiciones ---- */
+@keyframes rise { from { opacity: 0; transform: translateY(26px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop { from { opacity: 0; transform: scale(.92) rotate(var(--r, 0deg)); } to { opacity: 1; transform: scale(1) rotate(var(--r, 0deg)); } }
+@keyframes slideR { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+@keyframes glow { 0% { box-shadow: 0 0 0 0 rgba(217,164,65,.8); } 100% { box-shadow: 0 0 0 26px rgba(217,164,65,0); } }
+#app.enter .view { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
+#app.enter .top { animation: fade .5s both; }
+#app.enter .center > div { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+#app.enter .piece, #app.enter .scard, #app.enter .fitem, #app.enter .ccard { animation: pop .55s cubic-bezier(.2,.8,.3,1.1) both; animation-delay: calc(var(--i, 0) * 70ms + 120ms); }
+#app.enter .qi, #app.enter .objlist li, #app.enter .opt { animation: slideR .45s ease both; animation-delay: calc(var(--i, 0) * 45ms + 150ms); }
+#app.enter .ficha { animation: slideR .6s cubic-bezier(.2,.7,.2,1) both; }
+#app.enter .room-int { animation: rise .7s cubic-bezier(.2,.7,.2,1) both .1s; }
+.bub { animation: rise .45s cubic-bezier(.2,.7,.2,1) both; }
+.top .tabs span { transition: color .4s, border-color .4s, background .4s; }
+.toast { animation: slideR .5s cubic-bezier(.2,.7,.2,1) both !important; }
+.cases { display: flex; gap: 30px; justify-content: center; }
+.ccard { width: 380px; padding: 18px; } .ccard h4 { margin: 12px 0 4px; font-size: 28px; }
+.cthumb { background: #f4ead2; border: 2px solid var(--sepia); padding: 8px; } .cthumb svg { width: 100%; display: block; }
+.chat { height: 470px; overflow: hidden; }
+.qpanel { position: absolute; left: 40px; right: 40px; bottom: 26px; border-top: 2px solid #5a4630; padding-top: 14px; }
+.qpanel h3 { margin: 0 0 10px; } .qgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+.qi { display: flex; gap: 10px; align-items: center; background: #3a2d20; color: var(--paper); border-radius: 10px; padding: 8px 14px; font-size: 19px; line-height: 1.2; min-height: 44px; transition: background .5s, transform .5s, opacity .5s; }
+.qi svg { flex: none; } .qi.done { opacity: .5; } .qi.now { background: var(--gold); color: var(--dark); transform: scale(1.02); animation: glow 1.4s ease-out 1; }
+.qlock { margin-top: 8px; font: 15px 'Courier New', monospace; color: #9a8667; letter-spacing: 1px; }
+.ficha .pt { height: 220px; }

@@ -22,7 +22,9 @@ function listCases() {
       const sf = path.join(STATE, d.name + '.json');
       let progress = null;
       if (fs.existsSync(sf)) { const s = JSON.parse(fs.readFileSync(sf, 'utf8')); progress = { phase: s.phase, clues: s.clues.length, finished: s.finished }; }
-      return { id: d.name, title: c.meta.title, tagline: c.meta.tagline, setting: c.meta.setting, duration_min: c.meta.duration_min, progress };
+      return { id: d.name, title: c.meta.title, tagline: c.meta.tagline, setting: c.meta.setting, duration_min: c.meta.duration_min, progress,
+        thumb: { map: { grid: c.map.grid, doors: c.map.doors, rooms: c.map.rooms.map(r => ({ id: r.id, name: '', x: r.x, y: r.y, w: r.w, h: r.h,
+          decor: (r.decor || []).filter(d => d.type !== 'body'), objects: (r.objects || []).map(o => ({ id: o.id, furniture: o.furniture })) })) } } };
     });
 }
 
@@ -57,7 +59,7 @@ function broadcast() {
 }
 
 // ---- HTTP ----
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.webmanifest': 'application/manifest+json' };
 
 function json(res, code, obj) {
   res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });

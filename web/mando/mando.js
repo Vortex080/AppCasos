@@ -1,6 +1,6 @@
 // Mando del movil: elige que se ve en el proyector y hace todas las acciones.
 (function () {
-  const { API, live, esc, icon, planoSvg, KIND_LABEL } = UI;
+  const { API, live, esc, icon, planoSvg, thumbSvg, KIND_LABEL } = UI;
   const app = document.getElementById('app'), modal = document.getElementById('modal');
   let caso = null, activeId = null, st = null, cases = [];
   const ui = { tab: 'caso', room: null, suspect: null, file: null, result: null, presentOpen: false, confirmReset: false };
@@ -16,7 +16,7 @@
   // ---------- pantallas ----------
   function selector() {
     return `<div class="hd"><span>MISTERIO EN CASA</span></div><div class="pad"><h2 class="t">Elige un caso</h2><p class="sub">Se verá en el proyector.</p>
-      ${cases.map(c => `<div class="card"><h4>${esc(c.title)}</h4><p>${esc(c.tagline || '')}</p><p class="tag">${c.duration_min || '?'} MIN${c.progress ? ` · FASE ${c.progress.phase} · ${c.progress.clues} PISTAS${c.progress.finished ? ' · RESUELTO' : ''}` : ''}</p>
+      ${cases.map(c => `<div class="card case"><div class="thumbwrap">${thumbSvg(c.thumb)}</div><h4>${esc(c.title)}</h4><p class="tag">${c.duration_min || '?'} MIN${c.progress ? ` · FASE ${c.progress.phase} · ${c.progress.clues} PISTAS${c.progress.finished ? ' · RESUELTO' : ''}` : ''}</p>
         <button class="btn gold" data-start="${c.id}">${c.progress ? 'Continuar' : 'Empezar'}</button>${c.progress ? `<button class="btn ghost" data-start="${c.id}" data-reset="1">Empezar de cero</button>` : ''}</div>`).join('')}</div>`;
   }
 
@@ -104,12 +104,21 @@
       const p = st.pendingNarration; modal.className = 'on';
       modal.innerHTML = `<h2>FASE ${p.phase} · ${esc((p.name || '').toUpperCase())}</h2><p>${esc(p.text)}</p><button class="btn gold" data-act='{"type":"dismiss_narration"}'>Continuar</button>`;
     } else modal.className = '';
-    if (!st) { app.innerHTML = selector(); return; }
+    if (!st) { paint(selector()); return; }
     let body;
     if (st.finished && st.view.name === 'final') body = tFinal();
     else body = ({ caso: tCaso, plano: ui.room ? tSala : tPlano, tablon: tTablon, gente: tGente, archivos: tArchivos, acusar: tAcusar })[ui.tab]();
-    app.innerHTML = header() + body + (st.finished ? '' : nav());
+    paint(header() + body + (st.finished ? '' : nav()));
   }
+  let lastHtml = '';
+  function paint(html) {
+    if (html === lastHtml) return;
+    const key = ui.tab + '|' + ui.room + '|' + ui.suspect + '|' + ui.file + '|' + (st ? st.finished : '') + '|' + (st ? st.view.name === 'tablon' && st.view.id : '') + '|' + !!ui.presentOpen + '|' + (st ? st.accusation.answers && Object.keys(st.accusation.answers).length : '');
+    const y = window.scrollY, changed = key !== lastKey; lastHtml = html; lastKey = key; app.innerHTML = html;
+    app.querySelectorAll('.card,.q,.opt,.btn').forEach((el, i) => el.style.setProperty('--i', Math.min(i, 10)));
+    if (changed) { window.scrollTo(0, ui.keepScroll ? y : 0); app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter'); clearTimeout(window.__t); window.__t = setTimeout(() => app.classList.remove('enter'), 900); } else window.scrollTo(0, y);
+  }
+  let lastKey = '';
 
   // ---------- eventos ----------
   document.addEventListener('click', async e => {
@@ -120,15 +129,15 @@
     const d = t.dataset;
     if (d.start) { await API.post('/api/start', { id: d.start, reset: !!d.reset }); ui.tab = 'caso'; ui.room = ui.suspect = ui.file = null; ui.result = null; return; }
     if (d.exit) { await API.post('/api/exit'); return; }
-    if (d.tab) { ui.tab = d.tab; ui.result = null; ui.suspect = null; ui.file = null; ui.presentOpen = false; ui.room = ui.tab === 'plano' ? ui.room : null; const v = { caso: 'expediente', plano: 'plano', tablon: 'tablon', gente: 'sospechosos', archivos: 'archivos', acusar: 'acusacion' }[d.tab]; if (!(d.tab === 'plano' && ui.room)) await run({ type: 'set_view', view: v }); render(); return; }
-    if (d.ui) { Object.assign(ui, JSON.parse(d.ui)); ui.result = null; if (ui.room === null && ui.tab === 'plano') await run({ type: 'set_view', view: 'plano' }); render(); return; }
+    if (d.tab) { if (ui.presentOpen) run({ type: 'set_ui', presenting: false }); ui.tab = d.tab; ui.result = null; ui.suspect = null; ui.file = null; ui.presentOpen = false; ui.room = ui.tab === 'plano' ? ui.room : null; const v = { caso: 'expediente', plano: 'plano', tablon: 'tablon', gente: 'sospechosos', archivos: 'archivos', acusar: 'acusacion' }[d.tab]; if (!(d.tab === 'plano' && ui.room)) await run({ type: 'set_view', view: v }); render(); return; }
+    if (d.ui) { Object.assign(ui, JSON.parse(d.ui)); ui.result = null; run({ type: 'set_ui', presenting: !!(ui.presentOpen && ui.suspect) }); if (ui.room === null && ui.tab === 'plano') await run({ type: 'set_view', view: 'plano' }); render(); return; }
     if (d.act) { ui.result = null; await run(JSON.parse(d.act)); return; }
     if (d.room) return goRoom(d.room);
     if (d.examine) { const r = await run({ type: 'examine', object: d.examine }); ui.result = r.ok ? { title: 'EXAMINANDO', text: r.text, clue: r.clue ? (st.cluesData.concat([]).find(c => c.id === r.clue) || {}).title || 'nueva pista' : null } : { error: r.error }; render(); return; }
     if (d.piece) { ui.result = null; await run({ type: 'open_piece', clue: d.piece }); return; }
     if (d.suspect) { ui.suspect = d.suspect; ui.result = null; await run({ type: 'set_view', view: 'sospechosos', id: d.suspect }); render(); return; }
     if (d.ask) { ui.result = null; await run({ type: 'ask', suspect: ui.suspect, question: d.ask }); return; }
-    if (d.present) { ui.result = null; await run({ type: 'present', suspect: ui.suspect, clue: d.present }); ui.presentOpen = false; return; }
+    if (d.present) { ui.result = null; ui.presentOpen = false; await run({ type: 'present', suspect: ui.suspect, clue: d.present }); return; }
     if (d.file) { ui.file = d.file; ui.result = null; await run({ type: 'read_file', file: d.file }); render(); return; }
     if (d.accuse) { const a = JSON.parse(d.accuse); ui.result = null; await run({ type: 'accuse_answer', step: a.step, value: a.value }); return; }
   });
@@ -145,3 +154,6 @@
     st = msg.state; render();
   });
 })();
+
+document.addEventListener('gesturestart', e => e.preventDefault());
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('/sw.js').catch(() => {});
