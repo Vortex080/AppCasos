@@ -272,7 +272,7 @@ class Engine {
         grid: c.map.grid, doors: c.map.doors,
         rooms: c.map.rooms.map(r => ({
           id: r.id, name: r.name, x: r.x, y: r.y, w: r.w, h: r.h, description: r.description, unlock_phase: r.unlock_phase,
-          decor: r.decor || [],
+          decor: r.decor || [], windows: r.windows || [], corridor: !!r.corridor,
           objects: (r.objects || []).map(o => ({ id: o.id, name: o.name, icon: o.icon, furniture: o.furniture })),
         })),
       },

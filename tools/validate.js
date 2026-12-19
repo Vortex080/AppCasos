@@ -29,7 +29,7 @@ const files = arr(c.files), phases = arr(c.phases), rounds = arr(c.interrogation
 need(c.meta.version === 2, 'meta.version debe ser 2');
 need(suspects.length === 6, `Sospechosos: ${suspects.length} (6)`);
 need(hyps.length === 3, `Hipotesis: ${hyps.length} (3)`);
-need(rooms.length === 9, `Salas: ${rooms.length} (9)`);
+need(rooms.length >= 9 && rooms.length <= 12, `Salas: ${rooms.length} (9-12; los pasillos cuentan como sala)`);
 need(phases.length === 4, `Fases: ${phases.length} (4)`);
 need(rounds.length === 2, `Rondas: ${rounds.length} (2)`);
 need(files.length === 5, `Archivos: ${files.length} (5)`);
@@ -41,7 +41,8 @@ between(objects.length, DENS.tot[0], DENS.tot[1], 'Objetos totales');
 if (RICH) need(objects.filter(o => !o.gives_clue).length >= objects.length * 0.5, 'Al menos la mitad de los objetos deben ser de relleno (gives_clue null) para que el jugador decida que es pista');
 rooms.forEach(r => {
   const n = arr(r.objects).length;
-  if (r.id === c.intro.found_in_room) between(n, DENS.scene[0], DENS.scene[1], `Objetos en sala de la escena ${r.id}`);
+  if (r.corridor) between(n, 2, 4, `Objetos en el pasillo ${r.id}`);
+  else if (r.id === c.intro.found_in_room) between(n, DENS.scene[0], DENS.scene[1], `Objetos en sala de la escena ${r.id}`);
   else between(n, DENS.room[0], DENS.room[1], `Objetos en sala ${r.id}`);
 });
 between(clues.length, 28, 34, 'Pistas');
@@ -52,8 +53,8 @@ need(clues.length - keyClues.length - reds.length >= 8, 'Debe haber al menos 8 p
 files.forEach(f => between(arr(f.sections).length, 2, 3, `Secciones del archivo ${f.id}`));
 suspects.forEach(s => {
   const qs = arr(s.questions);
-  need(qs.length === 6, `Sospechoso ${s.id}: ${qs.length} preguntas (6)`);
-  [1, 2].forEach(r => need(qs.filter(q => q.round === r).length === 3, `Sospechoso ${s.id}: la ronda ${r} debe tener 3 preguntas`));
+  need(qs.length >= 3 && qs.length <= 10, `Sospechoso ${s.id}: ${qs.length} preguntas (3-10; cada uno distinto segun lo que sepa)`);
+  need(qs.filter(q => q.round === 1).length >= 2, `Sospechoso ${s.id}: la ronda 1 debe tener al menos 2 preguntas`);
   between(arr(s.reactions).length, 2, 3, `Reacciones de ${s.id}`);
   need(arr(s.chats).length === 1, `Sospechoso ${s.id}: debe tener 1 hilo de chat`);
   arr(s.chats).forEach(ch => between(arr(ch.messages).length, 3, 5, `Mensajes del chat de ${s.id}`));
@@ -62,6 +63,16 @@ between(arr(c.dossier.synopsis).length, 3, 4, 'dossier.synopsis');
 between(arr(c.dossier.background).length, 2, 3, 'dossier.background');
 need(arr(c.intro.paragraphs).length === 4, 'intro.paragraphs debe tener 4');
 
+// Pasillos, ventanas y decorado (sensacion de sala llena)
+{ const SIDES = ['n', 's', 'e', 'w'];
+  rooms.forEach(r => {
+    arr(r.windows).forEach((w, i) => { if (!SIDES.includes(w.side) || typeof w.at !== 'number' || w.at < 0 || w.at > 1) err(`Ventana ${i} de ${r.id}: side n|s|e|w y at entre 0 y 1`); });
+    if (RICH && !r.corridor) need(arr(r.decor).length >= 3, `Sala ${r.id}: al menos 3 elementos de decorado (alfombra, reloj, planta, sillas...) para que se vea llena`);
+  });
+  if (!DEMO && ['medio', 'dificil'].includes(c.meta.difficulty)) need(rooms.filter(r => arr(r.windows).length).length >= Math.ceil(rooms.length / 2), 'Al menos la mitad de las salas deben tener ventana');
+  const sx = new Set(rooms.map(r => r.w + 'x' + r.h)); if (!DEMO && ['medio', 'dificil'].includes(c.meta.difficulty)) need(sx.size >= 4, 'El plano debe tener salas de tamaños variados (al menos 4 tamaños distintos), no una cuadricula uniforme');
+  if (!DEMO && ['medio', 'dificil'].includes(c.meta.difficulty)) need(rooms.some(r => r.corridor), 'Debe haber al menos un pasillo (room.corridor: true)');
+}
 // ---- Ids
 const seen = new Map();
 const reg = (id, kind) => {

@@ -79,6 +79,33 @@
   };
   const furnSvg = (f, rx, ry, rw, rh) => (FURN[f.type] || FURN.generic)(rx + f.x * rw, ry + f.y * rh, f.w * rw, f.h * rh);
 
+  // Ventana en la pared de una sala: side n|s|e|w, at (0-1) centro, len (0-1) largo relativo
+  function winSvg(win, x, y, w, h) {
+    const len = (win.len || .28), t = 9, at = win.at == null ? .5 : win.at;
+    let rx, ry, rw, rh;
+    if (win.side === 'n' || win.side === 's') { rw = Math.min(w * len, 120); rh = t; rx = x + w * at - rw / 2; ry = (win.side === 'n' ? y : y + h) - t / 2; }
+    else { rw = t; rh = Math.min(h * len, 120); rx = (win.side === 'w' ? x : x + w) - t / 2; ry = y + h * at - rh / 2; }
+    const mid = (win.side === 'n' || win.side === 's') ? LN(rx, ry + t / 2, rx + rw, ry + t / 2, C.sepia, 1.2) : LN(rx + t / 2, ry, rx + t / 2, ry + rh, C.sepia, 1.2);
+    return `<rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="#bcd4dc" stroke="${C.ink}" stroke-width="2"/>${mid}`;
+  }
+  // Puertas de una sala (en pixeles de la sala ampliada)
+  function doorsOfRoom(caso, room, W, H) {
+    const byId = new Map(caso.map.rooms.map(r => [r.id, r])); let s = '';
+    for (const d of caso.map.doors) {
+      const o = d.from === room.id ? byId.get(d.to) : d.to === room.id ? byId.get(d.from) : null; if (!o) continue;
+      const x1 = Math.max(room.x, o.x), x2 = Math.min(room.x + room.w, o.x + o.w), y1 = Math.max(room.y, o.y), y2 = Math.min(room.y + room.h, o.y + o.h);
+      const sx = W / room.w, sy = H / room.h;
+      let dx, dy, vert;
+      if (room.x + room.w === o.x) { dx = W; dy = ((y1 + y2) / 2 - room.y) * sy; vert = true; }
+      else if (o.x + o.w === room.x) { dx = 0; dy = ((y1 + y2) / 2 - room.y) * sy; vert = true; }
+      else if (room.y + room.h === o.y) { dy = H; dx = ((x1 + x2) / 2 - room.x) * sx; vert = false; }
+      else if (o.y + o.h === room.y) { dy = 0; dx = ((x1 + x2) / 2 - room.x) * sx; vert = false; }
+      else continue;
+      s += vert ? `<rect x="${dx - 5}" y="${dy - 34}" width="10" height="68" fill="#f4ead2"/>${P(`M${dx} ${dy - 34} a34 34 0 0 ${dx ? 0 : 1} 0 68`, C.sepia, 1.6)}` : `<rect x="${dx - 34}" y="${dy - 5}" width="68" height="10" fill="#f4ead2"/>${P(`M${dx - 34} ${dy} a34 34 0 0 ${dy ? 1 : 0} 68 0`, C.sepia, 1.6)}`;
+    }
+    return s;
+  }
+
   // Plano completo (cuadricula 12x8). selected = sala resaltada; state.rooms indica desbloqueadas/visitadas.
   function planoSvg(caso, st, opts = {}) {
     const cell = opts.cell || 100, g = caso.map.grid, W = g.cols * cell, H = g.rows * cell;
@@ -96,6 +123,7 @@
       } else {
         s += `<g transform="translate(${x + w / 2 - 14} ${y + h / 2 - 14}) scale(1.2)">${icon('lock', 24, C.sepia)}</g>`;
       }
+      (r.windows || []).forEach(wn => { s += winSvg(wn, x, y, w, h); });
       s += `<text x="${x + 10}" y="${y + 20}" font-family="'Courier New',monospace" font-size="13" letter-spacing="2" fill="${C.sepia}">${esc(r.name.toUpperCase())}</text>`;
       if (rs.visited && !here) s += `<circle cx="${x + w - 16}" cy="${y + 16}" r="7" fill="${C.green}"/>`;
       if (here) s += `<circle cx="${x + w - 16}" cy="${y + 16}" r="7" fill="${C.gold}"/>`;
@@ -143,6 +171,8 @@
       const done = (st.examined || []).includes(o.id);
       s += `<g class="tag"><circle cx="${cx}" cy="${cy}" r="16" fill="${done ? C.green : C.gold}"/><text x="${cx}" y="${cy + 6}" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="17" fill="#fff">${i + 1}</text></g>`;
     });
+    (room.windows || []).forEach(wn => { s += winSvg(wn, 0, 0, W, H); });
+    s += doorsOfRoom(caso, room, W, H);
     return s + '</svg>';
   }
 

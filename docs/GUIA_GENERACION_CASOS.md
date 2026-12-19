@@ -342,3 +342,11 @@ Cuantos sitios hay donde mirar depende de `meta.difficulty`:
 - medio: 4-6 por sala (escena 6-8), 36-50 en total; al menos la mitad sin pista.
 - dificil: el jugador se pierde. 6-9 por sala (escena 9-12), 52-75 en total; al menos la mitad sin pista.
 Los objetos de relleno (`gives_clue: null`) son creibles, con `examine_text` normal, a veces tentador. Las pistas verdaderas no se distinguen por nombre ni icono.
+
+## Reglas añadidas (variedad y plano)
+- Variedad entre casos: no repetir mecanismo de muerte, ambientación ni móvil (nada de brasero/gas ni fraude otra vez). Casos usados: balneario (veneno/gas), almazara (asfixia, archivado), teatro (puñalada, autoría).
+- Plano asimétrico: salas de al menos 4 tamaños distintos, un pasillo (`corridor:true`, 2-4 objetos), ventanas (`windows:[{side,at}]`) en la mitad de las salas, y la escena del crimen NO en la sala central.
+- Decorado: al menos 3 `decor` por sala (alfombra, reloj, planta, sillas...) en medio/difícil.
+- Preguntas por sospechoso: entre 3 y 10, distintas por persona; ronda 1 con al menos 2.
+- Archivos bloqueados no se muestran. `dossier.victim` es un objeto y `dossier.background` tiene 2-3 entradas.
+- `explained_by` es un texto, no un id. No ejecutar `tools/layout.js` sobre casos generados.

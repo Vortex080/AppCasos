@@ -20,7 +20,7 @@
     const d = caso.dossier, i = caso.intro;
     return `<div class="view"><div class="exp paper" data-fit="p" data-max="26"><div class="exphead"><div class="mono">EXPEDIENTE ${esc(d.case_number)}</div><div class="stamp">${esc((d.status || 'ABIERTO').toUpperCase())}</div></div><hr>
       <h1>${esc(caso.meta.title)}</h1><div class="sub">${esc(caso.meta.setting)}</div>
-      <div class="meta"><b>Víctima</b><span>${esc(d.victim)}</span><b>Lugar</b><span>${esc(d.place)}</span><b>Investigan</b><span>${esc((caso.meta.players || []).join(' y '))}</span></div>
+      <div class="meta"><b>Víctima</b><span>${esc(typeof d.victim === 'object' && d.victim ? [d.victim.name, d.victim.age ? d.victim.age + ' años' : '', d.victim.profession].filter(Boolean).join(', ') + (d.victim.description ? '. ' + d.victim.description : '') : d.victim)}</span><b>Lugar</b><span>${esc(d.place)}</span><b>Investigan</b><span>${esc((caso.meta.players || []).join(' y '))}</span></div>
       ${(d.synopsis || []).map(p => `<p>${esc(p)}</p>`).join('')}</div></div>`;
   }
 
@@ -118,7 +118,7 @@
 
   function vArchivos(st) {
     const f = st.view.id ? st.filesData.find(x => x.id === st.view.id) : null;
-    return `<div class="view"><div class="flist">${caso.files.map(x => { const open = st.phase >= x.unlock_phase; return `<div class="fitem paper ${f && f.id === x.id ? 'on' : ''}" style="opacity:${open ? 1 : .5}"><h4>${esc(x.title)}</h4><div class="st">${open ? (st.files.includes(x.id) ? 'LEÍDO' : 'DISPONIBLE') : 'BLOQUEADO · FASE ' + x.unlock_phase}</div></div>`; }).join('')}</div>
+    return `<div class="view"><div class="flist">${caso.files.filter(x => st.phase >= x.unlock_phase).map(x => { const open = true; return `<div class="fitem paper ${f && f.id === x.id ? 'on' : ''}" style="opacity:${open ? 1 : .5}"><h4>${esc(x.title)}</h4><div class="st">${open ? (st.files.includes(x.id) ? 'LEÍDO' : 'DISPONIBLE') : 'BLOQUEADO · FASE ' + x.unlock_phase}</div></div>`; }).join('')}</div>
       <div class="fdoc paper">${f ? `<h2>${esc(f.title)}</h2><div class="st2">${esc(f.subtitle)}</div><hr>${f.sections.map(s => `<h4>${esc(s.heading.toUpperCase())}</h4><p>${esc(s.text)}</p>`).join('')}` : '<div class="center" style="font-style:italic;font-size:32px;color:var(--sepia)">Elige un archivo en el móvil.</div>'}</div></div>`;
   }
 

@@ -95,7 +95,7 @@
   function tArchivos() {
     const f = ui.file ? st.filesData.find(x => x.id === ui.file) : null;
     if (f) return `<div class="pad"><button class="bk" data-ui='{"file":null}'>← Archivos</button><h2 class="t">${esc(f.title)}</h2><p class="sub">${esc(f.subtitle)}</p>${f.sections.map(s => `<div class="card"><h4>${esc(s.heading)}</h4><p>${esc(s.text)}</p></div>`).join('')}</div>`;
-    return `<div class="pad"><h2 class="t">Archivos</h2><p class="sub">Se leen en el proyector.</p>${resBox()}${caso.files.map(x => { const open = st.phase >= x.unlock_phase; return `<div class="card row" ${open ? `data-file="${x.id}" style="cursor:pointer"` : 'style="opacity:.5"'}><div>${icon(open ? 'folder' : 'lock', 32, '#2b2118')}</div><div class="grow"><h4>${esc(x.title)}</h4><span class="tag ${open ? 'ok' : 'lock'}">${open ? (st.files.includes(x.id) ? 'LEÍDO' : 'DISPONIBLE') : 'TODAVÍA NO DISPONIBLE'}</span></div></div>`; }).join('')}</div>`;
+    return `<div class="pad"><h2 class="t">Archivos</h2><p class="sub">Se leen en el proyector.</p>${resBox()}${caso.files.filter(x => st.phase >= x.unlock_phase).map(x => { const open = true; return `<div class="card row" ${open ? `data-file="${x.id}" style="cursor:pointer"` : 'style="opacity:.5"'}><div>${icon(open ? 'folder' : 'lock', 32, '#2b2118')}</div><div class="grow"><h4>${esc(x.title)}</h4><span class="tag ${open ? 'ok' : 'lock'}">${open ? (st.files.includes(x.id) ? 'LEÍDO' : 'DISPONIBLE') : 'TODAVÍA NO DISPONIBLE'}</span></div></div>`; }).join('')}</div>`;
   }
 
   function tAcusar() {

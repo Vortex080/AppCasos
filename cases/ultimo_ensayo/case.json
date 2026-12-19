@@ -1,0 +1,3107 @@
+{
+  "meta": {
+    "id": "ultimo_ensayo",
+    "title": "El último ensayo",
+    "tagline": "Un puñal que debía ser de madera, un teatro lleno de secretos y un estreno que nadie quiere perder.",
+    "setting": "Teatro Cervantes, Úbeda (Jaén), diciembre de 1952",
+    "tone": "clasico",
+    "duration_min": 150,
+    "version": 2,
+    "players": [
+      "Antonio",
+      "Andrea"
+    ],
+    "difficulty": "dificil"
+  },
+  "dossier": {
+    "case_number": "JAEN-1952/131",
+    "victim": {
+      "name": "Aurelio Vidal Cano",
+      "age": 61,
+      "profession": "Director y empresario de la Compañía de Comedias Vidal",
+      "description": "Autoritario y encantador a partes iguales. Llevaba treinta años mandando sobre actores y tramoyistas, y estaba a punto de estrenar en Madrid."
+    },
+    "date_of_death": "Sábado 13 de diciembre de 1952, 22:10",
+    "place": "Escenario del Teatro Cervantes, Úbeda (Jaén)",
+    "cause_of_death": "Por determinar. Cayó herido en escena durante el ensayo general; murió a los pocos minutos.",
+    "lead_investigator": "Capitán Joaquín Marín, Guardia Civil de Úbeda",
+    "support": [
+      {
+        "name": "Cabo Lorenzo Pareja",
+        "role": "Atestado y custodia del escenario"
+      },
+      {
+        "name": "Dr. Hilario Cáceres",
+        "role": "Médico forense de Úbeda"
+      }
+    ],
+    "status": "Teatro cerrado por la Guardia Civil. Nadie de la compañía puede abandonar el edificio.",
+    "case_note": "Se sabe que don Aurelio cayó en escena durante la escena de la daga del tercer acto. No se sabe si fue un accidente ni quién pudo tocar la daga.",
+    "background": [
+      {
+        "title": "El teatro",
+        "text": "El Teatro Cervantes es el más antiguo de Úbeda. Su propietario, don Julián Santos, lo alquila a la Compañía de Comedias Vidal desde hace diez años."
+      },
+      {
+        "title": "La compañía",
+        "text": "Seis personas viven del escenario: el director, la primera actriz, el galán, la utilera, el maquinista y el apuntador. Esa noche ensayaban el estreno de Madrid."
+      }
+    ],
+    "synopsis": [
+      "La noche del sábado la Compañía de Comedias Vidal celebraba el ensayo general de «La daga del conde», que se estrenaría en Madrid al día siguiente con un crítico entre el público.",
+      "En el tercer acto, durante la escena de la daga, don Aurelio cayó al suelo con la capa manchada de sangre. El puñal de utilería, de madera y muelle, no aparecía por ninguna parte.",
+      "El teatro ha quedado cerrado y vosotros tenéis las salas, la compañía y la noche entera por delante."
+    ]
+  },
+  "intro": {
+    "title": "Cae el telón",
+    "paragraphs": [
+      "Habéis llegado al Teatro Cervantes con la última luz del sábado. La Guardia Civil de Úbeda os ha pedido ayuda: don Aurelio Vidal, director de la compañía, ha muerto en pleno ensayo general. Antonio y Andrea, el expediente es vuestro.",
+      "El teatro huele a polvos de arroz, a cera y a miedo. Seis personas lo habitan esta noche y ninguna puede marcharse. Fuera, el estreno de Madrid se tambalea por completo; dentro, cada uno calla algo y nadie dice del todo lo que sabe.",
+      "Sobre las tablas hay un corro de tiza roja donde cayó don Aurelio. El cabo dice que fue un accidente de utilería. Quienes lo conocían dicen que don Aurelio, tan meticuloso con cada detalle de su escenario, jamás habría permitido un accidente semejante.",
+      "Tenéis el teatro entero por delante. Hay mucho que mirar y no todo importa. Decidid vosotros qué es una pista y qué no lo es, preguntad a quien haga falta y no os fiéis de nadie: a todos les conviene que el caso se cierre pronto."
+    ],
+    "found_in_room": "escenario"
+  },
+  "hypotheses": [
+    {
+      "id": "h_punal",
+      "text": "Murió apuñalado: alguien cambió el puñal de utilería por una daga de verdad."
+    },
+    {
+      "id": "h_veneno",
+      "text": "Lo envenenaron en el brindis de la escena segunda y la herida fue posterior."
+    },
+    {
+      "id": "h_corazon",
+      "text": "Sufrió un ataque al corazón en escena y la herida se la hicieron después."
+    }
+  ],
+  "map": {
+    "grid": {
+      "cols": 12,
+      "rows": 8
+    },
+    "rooms": [
+      {
+        "id": "vestibulo",
+        "name": "Vestíbulo y taquilla",
+        "x": 0,
+        "y": 5,
+        "w": 3,
+        "h": 3,
+        "description": "Entrada del teatro, con la taquilla y la escalera a la platea. Huele a madera vieja y a cera de suelo.",
+        "unlock_phase": 1,
+        "objects": [
+          {
+            "id": "o_taquilla",
+            "name": "Taquilla con la lista de invitados",
+            "icon": "book",
+            "examine_text": "La ventanilla de la taquilla guarda una lista mecanografiada de los invitados al ensayo general, con una cruz junto a cada nombre que ya entró.",
+            "gives_clue": "c_lista_invitados",
+            "furniture": {
+              "type": "counter",
+              "x": 0.017,
+              "y": 0.017,
+              "w": 0.6,
+              "h": 0.133
+            }
+          },
+          {
+            "id": "o_cartel_func",
+            "name": "Cartel de la función",
+            "icon": "doc",
+            "examine_text": "Un cartel de «La daga del conde», estreno el domingo en Madrid y ensayo general esta noche. Alguien ha pegado encima un trozo de papel con la hora.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "shelf",
+              "x": 0.017,
+              "y": 0.15,
+              "w": 0.533,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_buzon",
+            "name": "Buzón de sugerencias",
+            "icon": "generic",
+            "examine_text": "Un buzón de hojalata abollado. Dentro, un papel de caramelo y una postal de una admiradora.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.617,
+              "y": 0.017,
+              "w": 0.117,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_reloj_vest",
+            "name": "Reloj de la taquilla",
+            "icon": "clock",
+            "examine_text": "Un reloj de pared que adelanta cinco minutos, según el taquillero. Marca las diez y veinte de la mañana.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.75,
+              "y": 0.017,
+              "w": 0.117,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_paraguas",
+            "name": "Paragüero de hierro",
+            "icon": "generic",
+            "examine_text": "Dos paraguas negros y un bastón con empuñadura de nácar. Gotean sobre las baldosas.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.617,
+              "y": 0.117,
+              "w": 0.117,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_cuadros",
+            "name": "Fotografías de funciones pasadas",
+            "icon": "generic",
+            "examine_text": "Una pared de fotografías enmarcadas con funciones de otros años. En varias aparece don Aurelio, siempre en el centro.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "shelf",
+              "x": 0.017,
+              "y": 0.25,
+              "w": 0.533,
+              "h": 0.1
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.25,
+            "y": 0.333,
+            "w": 0.5,
+            "h": 0.333
+          },
+          {
+            "type": "clock",
+            "x": 0.583,
+            "y": 0.583,
+            "w": 0.083,
+            "h": 0.1
+          },
+          {
+            "type": "plant",
+            "x": 0.25,
+            "y": 0.383,
+            "w": 0.1,
+            "h": 0.1
+          },
+          {
+            "type": "plant",
+            "x": 0.017,
+            "y": 0.85,
+            "w": 0.1,
+            "h": 0.1
+          },
+          {
+            "type": "chair",
+            "x": 0.517,
+            "y": 0.717,
+            "w": 0.1,
+            "h": 0.1
+          },
+          {
+            "type": "chair",
+            "x": 0.85,
+            "y": 0.15,
+            "w": 0.1,
+            "h": 0.1
+          }
+        ],
+        "windows": [
+          {
+            "side": "s",
+            "at": 0.3
+          },
+          {
+            "side": "w",
+            "at": 0.5
+          }
+        ]
+      },
+      {
+        "id": "foyer",
+        "name": "Café del foyer",
+        "x": 3,
+        "y": 6,
+        "w": 4,
+        "h": 2,
+        "description": "El café donde se tomaba una copa en los descansos. Todavía huele a anís y a café requemado.",
+        "unlock_phase": 1,
+        "objects": [
+          {
+            "id": "o_bandeja",
+            "name": "Bandeja de copas del brindis",
+            "icon": "glass",
+            "examine_text": "Una bandeja con las copas del brindis de la escena segunda. En el fondo de una queda un resto blanquecino y espeso.",
+            "gives_clue": "c_copa_vino",
+            "furniture": {
+              "type": "round",
+              "x": 0.413,
+              "y": 0.375,
+              "w": 0.2,
+              "h": 0.4
+            }
+          },
+          {
+            "id": "o_barra",
+            "name": "Barra del café",
+            "icon": "generic",
+            "examine_text": "Una barra de zinc con la plancha apagada. Las tazas del intermedio siguen sin lavar.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "counter",
+              "x": 0.338,
+              "y": 0.025,
+              "w": 0.45,
+              "h": 0.2
+            }
+          },
+          {
+            "id": "o_cafetera",
+            "name": "Cafetera italiana",
+            "icon": "generic",
+            "examine_text": "Una cafetera enorme, todavía tibia. Alguien se llevó el último café del intermedio.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.788,
+              "y": 0.175,
+              "w": 0.087,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_mesa_foyer",
+            "name": "Mesa de los críticos",
+            "icon": "generic",
+            "examine_text": "Una mesita con tres sillas y un cenicero lleno. Hay una tarjeta de visita doblada: «Sr. Moncada, Madrid».",
+            "gives_clue": null,
+            "furniture": {
+              "type": "table",
+              "x": 0.013,
+              "y": 0.165,
+              "w": 0.325,
+              "h": 0.325
+            }
+          },
+          {
+            "id": "o_cartel_cafe",
+            "name": "Cartel de precios",
+            "icon": "doc",
+            "examine_text": "Un cartel con los precios del anís y el café. Lo han tachado con lápiz para el ensayo.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.888,
+              "y": 0.175,
+              "w": 0.087,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_estufa_foyer",
+            "name": "Estufa de hierro",
+            "icon": "generic",
+            "examine_text": "Una estufa de leña con la puerta entreabierta. Está apagada desde hace horas.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "fire",
+              "x": 0.788,
+              "y": 0.025,
+              "w": 0.2,
+              "h": 0.15
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.312,
+            "y": 0.25,
+            "w": 0.375,
+            "h": 0.5
+          },
+          {
+            "type": "clock",
+            "x": 0.137,
+            "y": 0.775,
+            "w": 0.062,
+            "h": 0.15
+          },
+          {
+            "type": "plant",
+            "x": 0.788,
+            "y": 0.725,
+            "w": 0.075,
+            "h": 0.15
+          },
+          {
+            "type": "chair",
+            "x": 0.013,
+            "y": 0.675,
+            "w": 0.075,
+            "h": 0.15
+          },
+          {
+            "type": "chair",
+            "x": 0.913,
+            "y": 0.425,
+            "w": 0.075,
+            "h": 0.15
+          },
+          {
+            "type": "chair",
+            "x": 0.262,
+            "y": 0.675,
+            "w": 0.075,
+            "h": 0.15
+          }
+        ],
+        "windows": [
+          {
+            "side": "s",
+            "at": 0.5
+          }
+        ]
+      },
+      {
+        "id": "platea",
+        "name": "Patio de butacas",
+        "x": 1,
+        "y": 2,
+        "w": 5,
+        "h": 3,
+        "description": "La sala de espectadores, con cuatrocientas butacas de terciopelo gastado. Desde aquí se ve el escenario entero.",
+        "unlock_phase": 1,
+        "objects": [
+          {
+            "id": "o_palco",
+            "name": "Palco del crítico",
+            "icon": "doc",
+            "examine_text": "Una butaca con tarjeta reservada: «Sr. Moncada, crítico de Madrid». Bajo el asiento hay un telegrama doblado.",
+            "gives_clue": "c_critico_madrid",
+            "furniture": {
+              "type": "sofa",
+              "x": 0.01,
+              "y": 0.017,
+              "w": 0.3,
+              "h": 0.233
+            }
+          },
+          {
+            "id": "o_butacas",
+            "name": "Primera fila de butacas",
+            "icon": "generic",
+            "examine_text": "Butacas de terciopelo granate. En una hay una bufanda olvidada y un programa de mano con anotaciones.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "sofa",
+              "x": 0.31,
+              "y": 0.017,
+              "w": 0.3,
+              "h": 0.233
+            }
+          },
+          {
+            "id": "o_pasamanos",
+            "name": "Pasamanos de la platea",
+            "icon": "generic",
+            "examine_text": "Un pasamanos de latón pulido por décadas de manos. Está frío y limpio.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "shelf",
+              "x": 0.15,
+              "y": 0.25,
+              "w": 0.32,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_foso",
+            "name": "Foso de la orquesta",
+            "icon": "generic",
+            "examine_text": "Un foso con atriles vacíos. Alguien se ha dejado un sombrero de copa sobre un contrabajo.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "table",
+              "x": 0.61,
+              "y": 0.11,
+              "w": 0.26,
+              "h": 0.217
+            }
+          },
+          {
+            "id": "o_programas",
+            "name": "Programas de mano",
+            "icon": "doc",
+            "examine_text": "Un montón de programas de mano impresos, con el reparto y el título. El nombre del autor ocupa la línea más grande.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.87,
+              "y": 0.017,
+              "w": 0.07,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_lampara_sala",
+            "name": "Lámpara de la sala",
+            "icon": "generic",
+            "examine_text": "Una araña de bombillas con un cristal roto. Se apagó y se encendió dos veces durante el ensayo.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.87,
+              "y": 0.117,
+              "w": 0.07,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_abrigos",
+            "name": "Abrigos olvidados en las butacas",
+            "icon": "generic",
+            "examine_text": "Dos abrigos, un chal y un sombrero de señora. Nadie ha vuelto a por ellos.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "armchair",
+              "x": 0.01,
+              "y": 0.25,
+              "w": 0.14,
+              "h": 0.233
+            }
+          },
+          {
+            "id": "o_candilejas",
+            "name": "Candilejas del proscenio",
+            "icon": "generic",
+            "examine_text": "Una hilera de bombillas a ras de escenario. Los cristales están ennegrecidos por el humo del ensayo.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "shelf",
+              "x": 0.15,
+              "y": 0.35,
+              "w": 0.32,
+              "h": 0.1
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.35,
+            "y": 0.333,
+            "w": 0.3,
+            "h": 0.333
+          },
+          {
+            "type": "clock",
+            "x": 0.91,
+            "y": 0.35,
+            "w": 0.05,
+            "h": 0.1
+          },
+          {
+            "type": "plant",
+            "x": 0.35,
+            "y": 0.45,
+            "w": 0.06,
+            "h": 0.1
+          },
+          {
+            "type": "plant",
+            "x": 0.45,
+            "y": 0.75,
+            "w": 0.06,
+            "h": 0.1
+          },
+          {
+            "type": "chair",
+            "x": 0.45,
+            "y": 0.483,
+            "w": 0.06,
+            "h": 0.1
+          },
+          {
+            "type": "chair",
+            "x": 0.57,
+            "y": 0.483,
+            "w": 0.06,
+            "h": 0.1
+          },
+          {
+            "type": "chair",
+            "x": 0.15,
+            "y": 0.617,
+            "w": 0.06,
+            "h": 0.1
+          }
+        ],
+        "windows": [
+          {
+            "side": "w",
+            "at": 0.5
+          },
+          {
+            "side": "n",
+            "at": 0.8
+          }
+        ]
+      },
+      {
+        "id": "escenario",
+        "name": "Escenario",
+        "x": 6,
+        "y": 0,
+        "w": 5,
+        "h": 3,
+        "description": "El escenario, con el decorado del salón del conde. En el suelo hay una marca de tiza roja donde cayó don Aurelio.",
+        "unlock_phase": 1,
+        "objects": [
+          {
+            "id": "o_daga",
+            "name": "Daga clavada en la capa",
+            "icon": "knife",
+            "examine_text": "Una daga de hoja larga con la empuñadura de plata, clavada en el costado de la capa. Es antigua, de coleccionista, y brilla recién afilada.",
+            "gives_clue": "c_daga_real",
+            "furniture": {
+              "type": "generic",
+              "x": 0.81,
+              "y": 0.117,
+              "w": 0.07,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_concha",
+            "name": "Concha del apuntador",
+            "icon": "book",
+            "examine_text": "La concha donde se esconde el apuntador. Dentro, un libreto abierto con anotaciones a lápiz azul.",
+            "gives_clue": "c_libreto_apuntado",
+            "furniture": {
+              "type": "desk",
+              "x": 0.27,
+              "y": 0.017,
+              "w": 0.2,
+              "h": 0.167
+            }
+          },
+          {
+            "id": "o_tablas",
+            "name": "Tablas del escenario",
+            "icon": "generic",
+            "examine_text": "Las tablas están manchadas de sangre en un corro grande, con un arrastre hacia el telón. Alguien intentó incorporarlo.",
+            "gives_clue": "c_mancha_tablas",
+            "furniture": {
+              "type": "generic",
+              "x": 0.89,
+              "y": 0.117,
+              "w": 0.07,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_telon",
+            "name": "Telón de boca",
+            "icon": "generic",
+            "examine_text": "El telón rojo, medio corrido. Hay una huella de bota grande en la parte baja, sobre el terciopelo.",
+            "gives_clue": "c_huella_telon",
+            "furniture": {
+              "type": "shelf",
+              "x": 0.61,
+              "y": 0.017,
+              "w": 0.32,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_sangre_falsa",
+            "name": "Bolsita de sangre falsa",
+            "icon": "generic",
+            "examine_text": "Una bolsita de gelatina roja, intacta, escondida en la manga de la capa para la escena. Ni se rompió ni se usó.",
+            "gives_clue": "c_sangre_falsa",
+            "furniture": {
+              "type": "generic",
+              "x": 0.81,
+              "y": 0.217,
+              "w": 0.07,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_reparto",
+            "name": "Cartel del reparto",
+            "icon": "doc",
+            "examine_text": "Un cartel clavado en un bastidor con los papeles de cada actor: don Aurelio, el conde; Ramón, el hijo; Clementina, la condesa.",
+            "gives_clue": "c_reparto",
+            "furniture": {
+              "type": "generic",
+              "x": 0.89,
+              "y": 0.217,
+              "w": 0.07,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_sillon",
+            "name": "Sillón del conde",
+            "icon": "generic",
+            "examine_text": "Un sillón de terciopelo con un hundimiento en el asiento. Lleva el escudo del conde bordado en el respaldo.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "armchair",
+              "x": 0.47,
+              "y": 0.017,
+              "w": 0.14,
+              "h": 0.233
+            }
+          },
+          {
+            "id": "o_candelabros",
+            "name": "Candelabros de atrezo",
+            "icon": "generic",
+            "examine_text": "Candelabros de latón con velas eléctricas. Funcionan y están apagados, a falta de que alguien los encienda.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.47,
+              "y": 0.25,
+              "w": 0.07,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_ventanal",
+            "name": "Ventanal de cartón piedra",
+            "icon": "generic",
+            "examine_text": "Un ventanal pintado con una luna dibujada. Del otro lado sale un cable que va hasta el telar.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "wardrobe",
+              "x": 0.61,
+              "y": 0.117,
+              "w": 0.2,
+              "h": 0.133
+            }
+          },
+          {
+            "id": "o_tarima",
+            "name": "Tarima del trono",
+            "icon": "generic",
+            "examine_text": "Una tarima de dos peldaños con el trono encima. La alfombra roja está arrugada por el forcejeo.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "table",
+              "x": 0.01,
+              "y": 0.11,
+              "w": 0.26,
+              "h": 0.217
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "body",
+            "x": 0.55,
+            "y": 0.5,
+            "w": 0.24,
+            "h": 0.267
+          },
+          {
+            "type": "rug",
+            "x": 0.35,
+            "y": 0.333,
+            "w": 0.3,
+            "h": 0.333
+          },
+          {
+            "type": "clock",
+            "x": 0.35,
+            "y": 0.65,
+            "w": 0.05,
+            "h": 0.1
+          },
+          {
+            "type": "plant",
+            "x": 0.03,
+            "y": 0.817,
+            "w": 0.06,
+            "h": 0.1
+          },
+          {
+            "type": "chair",
+            "x": 0.27,
+            "y": 0.55,
+            "w": 0.06,
+            "h": 0.1
+          },
+          {
+            "type": "chair",
+            "x": 0.39,
+            "y": 0.883,
+            "w": 0.06,
+            "h": 0.1
+          }
+        ],
+        "windows": [
+          {
+            "side": "n",
+            "at": 0.3
+          },
+          {
+            "side": "n",
+            "at": 0.75
+          },
+          {
+            "side": "e",
+            "at": 0.5
+          }
+        ]
+      },
+      {
+        "id": "pasillo",
+        "name": "Pasillo de bastidores",
+        "x": 6,
+        "y": 3,
+        "w": 3,
+        "h": 1,
+        "description": "Un pasillo estrecho que une el escenario con los camerinos. Huele a polvos de arroz y a sudor.",
+        "unlock_phase": 1,
+        "objects": [
+          {
+            "id": "o_fusibles",
+            "name": "Cuadro de fusibles",
+            "icon": "generic",
+            "examine_text": "Una caja de fusibles con la puerta abierta. Está toda en orden y nadie ha tocado nada.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.55,
+              "y": 0.05,
+              "w": 0.117,
+              "h": 0.3
+            }
+          },
+          {
+            "id": "o_extintor",
+            "name": "Extintor",
+            "icon": "generic",
+            "examine_text": "Un extintor rojo colgado de un clavo. Tiene el precinto intacto y una pegatina de 1950.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.683,
+              "y": 0.05,
+              "w": 0.117,
+              "h": 0.3
+            }
+          },
+          {
+            "id": "o_avisos",
+            "name": "Tablón de avisos",
+            "icon": "doc",
+            "examine_text": "Un tablón con avisos de ensayo y una lista de multas por llegar tarde. Está lleno de chinchetas.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "shelf",
+              "x": 0.017,
+              "y": 0.05,
+              "w": 0.533,
+              "h": 0.3
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "clock",
+            "x": 0.617,
+            "y": 0.45,
+            "w": 0.083,
+            "h": 0.3
+          },
+          {
+            "type": "plant",
+            "x": 0.883,
+            "y": 0.35,
+            "w": 0.1,
+            "h": 0.3
+          }
+        ],
+        "windows": [],
+        "corridor": true
+      },
+      {
+        "id": "camerinos",
+        "name": "Camerinos",
+        "x": 6,
+        "y": 4,
+        "w": 3,
+        "h": 2,
+        "description": "Los camerinos de la compañía, divididos con biombos. Espejos con bombillas, frascos de maquillaje y flores marchitas.",
+        "unlock_phase": 2,
+        "objects": [
+          {
+            "id": "o_cam_ramon",
+            "name": "Camerino de Ramón",
+            "icon": "generic",
+            "examine_text": "El tocador de Ramón, con un frasco de pastillas abierto y un guión subrayado en rojo.",
+            "gives_clue": "c_luminal_ramon",
+            "furniture": {
+              "type": "desk",
+              "x": 0.45,
+              "y": 0.025,
+              "w": 0.333,
+              "h": 0.25
+            }
+          },
+          {
+            "id": "o_cam_clementina",
+            "name": "Camerino de Clementina",
+            "icon": "generic",
+            "examine_text": "El tocador de Clementina, lleno de flores. En el cajón hay una carta con su letra, sin enviar.",
+            "gives_clue": "c_carta_clementina",
+            "furniture": {
+              "type": "generic",
+              "x": 0.783,
+              "y": 0.025,
+              "w": 0.117,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_espejo_nota",
+            "name": "Espejo con una nota",
+            "icon": "generic",
+            "examine_text": "Una nota pegada al espejo del camerino de la primera actriz, con la letra de don Aurelio.",
+            "gives_clue": "c_nota_ruptura",
+            "furniture": {
+              "type": "generic",
+              "x": 0.783,
+              "y": 0.175,
+              "w": 0.117,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_fotos_comp",
+            "name": "Fotografías de la compañía",
+            "icon": "generic",
+            "examine_text": "Fotos de la compañía en gira. En una de 1946 aparecen todos con trajes de época, y el apuntador sujeta un cuaderno.",
+            "gives_clue": "c_foto_compania",
+            "furniture": {
+              "type": "generic",
+              "x": 0.783,
+              "y": 0.325,
+              "w": 0.117,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_tocador",
+            "name": "Tocador de las comparsas",
+            "icon": "generic",
+            "examine_text": "Un tocador compartido con pelucas, barras de labios y dos plumas de avestruz.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "table",
+              "x": 0.017,
+              "y": 0.165,
+              "w": 0.433,
+              "h": 0.325
+            }
+          },
+          {
+            "id": "o_percha_cam",
+            "name": "Percha de los vestidos",
+            "icon": "generic",
+            "examine_text": "Una percha con vestidos de época y un abrigo de piel. Todo huele a alcanfor.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.45,
+              "y": 0.475,
+              "w": 0.117,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_baul_maq",
+            "name": "Baúl de maquillaje",
+            "icon": "generic",
+            "examine_text": "Un baúl con barras de maquillaje y pelucas. Está revuelto, como si hubieran buscado algo.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.583,
+              "y": 0.475,
+              "w": 0.117,
+              "h": 0.15
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.25,
+            "y": 0.25,
+            "w": 0.5,
+            "h": 0.5
+          },
+          {
+            "type": "clock",
+            "x": 0.883,
+            "y": 0.725,
+            "w": 0.083,
+            "h": 0.15
+          },
+          {
+            "type": "plant",
+            "x": 0.55,
+            "y": 0.675,
+            "w": 0.1,
+            "h": 0.15
+          },
+          {
+            "type": "chair",
+            "x": 0.75,
+            "y": 0.675,
+            "w": 0.1,
+            "h": 0.15
+          },
+          {
+            "type": "chair",
+            "x": 0.083,
+            "y": 0.725,
+            "w": 0.1,
+            "h": 0.15
+          }
+        ],
+        "windows": []
+      },
+      {
+        "id": "utileria",
+        "name": "Utilería y bastidores",
+        "x": 9,
+        "y": 3,
+        "w": 3,
+        "h": 3,
+        "description": "La sala de utilería, con la mesa de objetos de escena, armeros de madera y bastidores apilados. Todo tiene su ficha.",
+        "unlock_phase": 2,
+        "objects": [
+          {
+            "id": "o_ficha",
+            "name": "Ficha de utilería firmada",
+            "icon": "doc",
+            "examine_text": "La ficha de la escena de la daga, firmada por Matilde: «puñal ✓». Debajo hay otra marca, a lápiz azul, con una hora.",
+            "gives_clue": "c_ficha_utileria",
+            "furniture": {
+              "type": "generic",
+              "x": 0.783,
+              "y": 0.017,
+              "w": 0.117,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_fichas_sueltas",
+            "name": "Fichas sueltas de utilería",
+            "icon": "doc",
+            "examine_text": "Un taco de fichas de utilería, todas con la misma letra, que no es la de la utilera.",
+            "gives_clue": "c_fichas_dictadas",
+            "furniture": {
+              "type": "generic",
+              "x": 0.783,
+              "y": 0.117,
+              "w": 0.117,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_banco",
+            "name": "Banco de trabajo con piedra de afilar",
+            "icon": "generic",
+            "examine_text": "Una piedra de afilar con polvo fresco de acero y una lata de aceite. Es la de Eladio, el tramoyista.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "desk",
+              "x": 0.45,
+              "y": 0.017,
+              "w": 0.333,
+              "h": 0.167
+            }
+          },
+          {
+            "id": "o_mesa_util",
+            "name": "Mesa de utilería",
+            "icon": "table",
+            "examine_text": "Una mesa larga con las etiquetas de cada objeto. Falta el hueco del puñal, marcado con tiza en el tablero.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "table",
+              "x": 0.017,
+              "y": 0.11,
+              "w": 0.433,
+              "h": 0.217
+            }
+          },
+          {
+            "id": "o_armero",
+            "name": "Armero de utilería",
+            "icon": "generic",
+            "examine_text": "Un armero con espadas de madera pintadas, un trabuco y dos cimitarras sin filo.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "wardrobe",
+              "x": 0.45,
+              "y": 0.317,
+              "w": 0.333,
+              "h": 0.133
+            }
+          },
+          {
+            "id": "o_cuerdas_ut",
+            "name": "Madejas de cuerda",
+            "icon": "generic",
+            "examine_text": "Madejas de cuerda de cáñamo y poleas viejas. Huelen a alquitrán.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.783,
+              "y": 0.217,
+              "w": 0.117,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_cajas",
+            "name": "Cajas de atrezo",
+            "icon": "generic",
+            "examine_text": "Cajas con copas de latón, candelabros y una calavera de escayola.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.783,
+              "y": 0.317,
+              "w": 0.117,
+              "h": 0.1
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.25,
+            "y": 0.333,
+            "w": 0.5,
+            "h": 0.333
+          },
+          {
+            "type": "clock",
+            "x": 0.417,
+            "y": 0.45,
+            "w": 0.083,
+            "h": 0.1
+          },
+          {
+            "type": "plant",
+            "x": 0.55,
+            "y": 0.55,
+            "w": 0.1,
+            "h": 0.1
+          },
+          {
+            "type": "chair",
+            "x": 0.65,
+            "y": 0.65,
+            "w": 0.1,
+            "h": 0.1
+          }
+        ],
+        "windows": [
+          {
+            "side": "e",
+            "at": 0.3
+          }
+        ]
+      },
+      {
+        "id": "despacho",
+        "name": "Despacho de don Aurelio",
+        "x": 0,
+        "y": 0,
+        "w": 3,
+        "h": 2,
+        "description": "El despacho del empresario, tapizado de carteles y con una vitrina de armas antiguas. Hay luz de lámpara y olor a tabaco.",
+        "unlock_phase": 2,
+        "objects": [
+          {
+            "id": "o_vitrina",
+            "name": "Vitrina de armas antiguas",
+            "icon": "lock",
+            "examine_text": "Una vitrina con puñales y dagas sobre terciopelo azul. Falta una daga: el hueco sigue marcado en el terciopelo.",
+            "gives_clue": "c_vitrina_abierta",
+            "furniture": {
+              "type": "wardrobe",
+              "x": 0.35,
+              "y": 0.025,
+              "w": 0.333,
+              "h": 0.2
+            }
+          },
+          {
+            "id": "o_cajon",
+            "name": "Cajón del escritorio",
+            "icon": "folder",
+            "examine_text": "Un cajón con un manuscrito original a máquina y con correcciones a mano, atado con una cinta.",
+            "gives_clue": "c_manuscrito_original",
+            "furniture": {
+              "type": "generic",
+              "x": 0.683,
+              "y": 0.025,
+              "w": 0.117,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_telegramas",
+            "name": "Telegramas sobre el escritorio",
+            "icon": "doc",
+            "examine_text": "Un telegrama de la cadena Cines Ideal ofreciendo comprar el teatro. Está arrugado.",
+            "gives_clue": "c_telegrama_cines",
+            "furniture": {
+              "type": "generic",
+              "x": 0.817,
+              "y": 0.025,
+              "w": 0.117,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_escritorio_d",
+            "name": "Escritorio del director",
+            "icon": "generic",
+            "examine_text": "Un escritorio de caoba con una lámpara y un cenicero. El cenicero tiene tres colillas del mismo cigarro.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "desk",
+              "x": 0.017,
+              "y": 0.025,
+              "w": 0.333,
+              "h": 0.25
+            }
+          },
+          {
+            "id": "o_licorera",
+            "name": "Licorera de coñac",
+            "icon": "glass",
+            "examine_text": "Una licorera de cristal con un dedo de coñac. Hay dos copas usadas.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.683,
+              "y": 0.175,
+              "w": 0.117,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_retrato",
+            "name": "Retrato del director joven",
+            "icon": "generic",
+            "examine_text": "Un retrato al óleo de don Aurelio en su juventud, con bigote y capa. Alguien ha puesto un lazo negro en una esquina.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.817,
+              "y": 0.175,
+              "w": 0.117,
+              "h": 0.15
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.25,
+            "y": 0.25,
+            "w": 0.5,
+            "h": 0.5
+          },
+          {
+            "type": "clock",
+            "x": 0.15,
+            "y": 0.725,
+            "w": 0.083,
+            "h": 0.15
+          },
+          {
+            "type": "plant",
+            "x": 0.383,
+            "y": 0.325,
+            "w": 0.1,
+            "h": 0.15
+          },
+          {
+            "type": "chair",
+            "x": 0.55,
+            "y": 0.675,
+            "w": 0.1,
+            "h": 0.15
+          },
+          {
+            "type": "chair",
+            "x": 0.45,
+            "y": 0.775,
+            "w": 0.1,
+            "h": 0.15
+          },
+          {
+            "type": "shelf",
+            "x": 0.017,
+            "y": 0.525,
+            "w": 0.533,
+            "h": 0.15
+          }
+        ],
+        "windows": [
+          {
+            "side": "n",
+            "at": 0.3
+          },
+          {
+            "side": "w",
+            "at": 0.5
+          }
+        ]
+      },
+      {
+        "id": "telar",
+        "name": "Telar y pasarela",
+        "x": 3,
+        "y": 0,
+        "w": 3,
+        "h": 2,
+        "description": "El telar del teatro, con la pasarela alta y los contrapesos. Se ve el escenario desde arriba.",
+        "unlock_phase": 3,
+        "objects": [
+          {
+            "id": "o_navaja",
+            "name": "Navaja de Eladio",
+            "icon": "knife",
+            "examine_text": "Una navaja de monte sobre una caja, con restos de cuerda en la hoja. Es del tramoyista, para cortar sogas.",
+            "gives_clue": "c_navaja_eladio",
+            "furniture": {
+              "type": "generic",
+              "x": 0.55,
+              "y": 0.025,
+              "w": 0.117,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_baul_apuntador",
+            "name": "Baúl del apuntador",
+            "icon": "generic",
+            "examine_text": "Un baúl con las cosas de Anselmo: dos libretos, un termo, y una medalla de sanidad militar envuelta en un pañuelo.",
+            "gives_clue": "c_practicante_ebro",
+            "furniture": {
+              "type": "generic",
+              "x": 0.683,
+              "y": 0.025,
+              "w": 0.117,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_cuaderno_apuntes",
+            "name": "Cuaderno de apuntes del apuntador",
+            "icon": "book",
+            "examine_text": "Un cuaderno de ensayo con anotaciones a lápiz azul y la letra pulcra y redondeada del apuntador.",
+            "gives_clue": "c_letra_apuntador",
+            "furniture": {
+              "type": "generic",
+              "x": 0.817,
+              "y": 0.025,
+              "w": 0.117,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_poleas",
+            "name": "Poleas del telar",
+            "icon": "generic",
+            "examine_text": "Poleas de hierro con sus cuerdas. Una está recién engrasada y desliza sin ruido.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.017,
+              "y": 0.175,
+              "w": 0.117,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_sacos_arena",
+            "name": "Sacos de arena",
+            "icon": "generic",
+            "examine_text": "Sacos de arena de contrapeso, de lona cruda. Están perfectamente atados.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.15,
+              "y": 0.175,
+              "w": 0.117,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_cuerdas_telar",
+            "name": "Cuerdas de los decorados",
+            "icon": "generic",
+            "examine_text": "Cuerdas gruesas con nudos marineros. Una cuelga suelta, sin atar.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.283,
+              "y": 0.175,
+              "w": 0.117,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_pasarela",
+            "name": "Barandilla de la pasarela",
+            "icon": "generic",
+            "examine_text": "Una barandilla de hierro que cruza sobre el escenario. Desde aquí se ve la marca de tiza, minúscula.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "shelf",
+              "x": 0.017,
+              "y": 0.025,
+              "w": 0.533,
+              "h": 0.15
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.25,
+            "y": 0.25,
+            "w": 0.5,
+            "h": 0.5
+          },
+          {
+            "type": "clock",
+            "x": 0.65,
+            "y": 0.525,
+            "w": 0.083,
+            "h": 0.15
+          },
+          {
+            "type": "chair",
+            "x": 0.017,
+            "y": 0.575,
+            "w": 0.1,
+            "h": 0.15
+          },
+          {
+            "type": "plant",
+            "x": 0.35,
+            "y": 0.725,
+            "w": 0.1,
+            "h": 0.15
+          }
+        ],
+        "windows": [
+          {
+            "side": "n",
+            "at": 0.5
+          }
+        ]
+      },
+      {
+        "id": "vestuario",
+        "name": "Sastrería y vestuario",
+        "x": 9,
+        "y": 6,
+        "w": 3,
+        "h": 2,
+        "description": "La sastrería, con maniquíes, percheros y baúles de capas. Huele a naftalina y a tela mojada.",
+        "unlock_phase": 3,
+        "objects": [
+          {
+            "id": "o_baul_capas",
+            "name": "Baúl de las capas del segundo acto",
+            "icon": "generic",
+            "examine_text": "Un baúl con las capas del segundo acto. Entre ellas, envuelto en papel de seda con trazos azules, hay un puñal de madera pintada.",
+            "gives_clue": "c_punal_baul",
+            "furniture": {
+              "type": "generic",
+              "x": 0.35,
+              "y": 0.025,
+              "w": 0.117,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_alfileres",
+            "name": "Alfileres y dedales",
+            "icon": "generic",
+            "examine_text": "Una caja de alfileres y un dedal de plata. No hay nada fuera de su sitio.",
+            "gives_clue": "c_alfileres",
+            "furniture": {
+              "type": "generic",
+              "x": 0.483,
+              "y": 0.025,
+              "w": 0.117,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_percheros",
+            "name": "Percheros de la sastrería",
+            "icon": "generic",
+            "examine_text": "Percheros con trajes de época. Todos con su etiqueta numerada.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "wardrobe",
+              "x": 0.017,
+              "y": 0.025,
+              "w": 0.333,
+              "h": 0.2
+            }
+          },
+          {
+            "id": "o_maniqui",
+            "name": "Maniquí con la capa del conde",
+            "icon": "generic",
+            "examine_text": "Un maniquí con una réplica de la capa del conde. Tiene un jirón cosido a toda prisa.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.617,
+              "y": 0.025,
+              "w": 0.117,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_costurero",
+            "name": "Costurero de la sastra",
+            "icon": "generic",
+            "examine_text": "Un costurero con carretes de hilo de todos los colores y un metro de sastre.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.75,
+              "y": 0.025,
+              "w": 0.117,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_botas",
+            "name": "Botas de época",
+            "icon": "generic",
+            "examine_text": "Un par de botas altas de cuero, embetunadas. Alguien las usó anoche y las dejó sin limpiar.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.35,
+              "y": 0.175,
+              "w": 0.117,
+              "h": 0.15
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.25,
+            "y": 0.25,
+            "w": 0.5,
+            "h": 0.5
+          },
+          {
+            "type": "clock",
+            "x": 0.217,
+            "y": 0.575,
+            "w": 0.083,
+            "h": 0.15
+          },
+          {
+            "type": "plant",
+            "x": 0.383,
+            "y": 0.525,
+            "w": 0.1,
+            "h": 0.15
+          },
+          {
+            "type": "chair",
+            "x": 0.683,
+            "y": 0.825,
+            "w": 0.1,
+            "h": 0.15
+          }
+        ],
+        "windows": [
+          {
+            "side": "s",
+            "at": 0.5
+          },
+          {
+            "side": "e",
+            "at": 0.5
+          }
+        ]
+      }
+    ],
+    "doors": [
+      {
+        "from": "vestibulo",
+        "to": "foyer"
+      },
+      {
+        "from": "vestibulo",
+        "to": "platea"
+      },
+      {
+        "from": "foyer",
+        "to": "camerinos"
+      },
+      {
+        "from": "platea",
+        "to": "escenario"
+      },
+      {
+        "from": "platea",
+        "to": "pasillo"
+      },
+      {
+        "from": "escenario",
+        "to": "pasillo"
+      },
+      {
+        "from": "pasillo",
+        "to": "camerinos"
+      },
+      {
+        "from": "pasillo",
+        "to": "utileria"
+      },
+      {
+        "from": "escenario",
+        "to": "telar"
+      },
+      {
+        "from": "telar",
+        "to": "despacho"
+      },
+      {
+        "from": "despacho",
+        "to": "platea"
+      },
+      {
+        "from": "utileria",
+        "to": "vestuario"
+      }
+    ]
+  },
+  "suspects": [
+    {
+      "id": "julian",
+      "name": "Julián Santos Oña",
+      "role": "Propietario del teatro",
+      "age": 55,
+      "description": "Grueso, atildado y de bigote cuidado. Heredó el teatro de su padre y lo sostiene a duras penas. Lleva siempre un reloj de bolsillo y cuenta cada entrada vendida.",
+      "personality": "prudente, calculador, cordial",
+      "relation_to_victim": "Dueño del teatro e inquilino de don Aurelio",
+      "apparent_motive": "Quería vender el teatro",
+      "secret": "Negocia en secreto vender el teatro a una cadena de cines y mantiene un amor oculto con la primera actriz.",
+      "hidden_background": null,
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "J",
+        "color": "#5b4a6e"
+      },
+      "statement": {
+        "summary": "Estuvo en el foyer con el crítico y subió a ver el final desde la platea.",
+        "text": "Atendí al crítico de Madrid en el foyer durante el descanso y buena parte del segundo acto. Después subí a la platea para ver el tercer acto. Vi caer a Aurelio y creí que era el efecto. Cuando vi la sangre llamé al cabo y no moví nada."
+      },
+      "chats": [
+        {
+          "with": "Sr. Gallardo, Cines Ideal",
+          "messages": [
+            {
+              "from": "Gallardo",
+              "when": "8 de diciembre",
+              "text": "Don Julián, la oferta por el teatro sigue en pie hasta el lunes. Necesitamos la conformidad del inquilino."
+            },
+            {
+              "from": "Julián",
+              "when": "9 de diciembre",
+              "text": "Aurelio no se avendrá fácilmente. Dejadme tiempo hasta después del estreno de Madrid."
+            },
+            {
+              "from": "Gallardo",
+              "when": "10 de diciembre",
+              "text": "Tiempo tenéis, pero poco. El lunes cierra el plazo."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_ju_1",
+          "round": 1,
+          "text": "¿Qué había entre vos y don Aurelio?",
+          "answer": "Era mi inquilino y mi amigo. Yo quería vender el teatro a una cadena de cines y él se negaba. Discutíamos, pero hacía días que habíamos hecho las paces.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ju_2",
+          "round": 1,
+          "text": "¿Dónde estabais durante la escena?",
+          "answer": "En el foyer con el crítico de Madrid hasta las diez. Luego subí a la platea a ver el final. Vi caer a Aurelio y pensé que era lo mejor del ensayo.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ju_3",
+          "round": 2,
+          "text": "¿Quién tiene llave de la vitrina de armas?",
+          "answer": "Tres: Aurelio, yo y Matilde, que limpia. La mía va siempre en el chaleco y no la he prestado. Que alguien hiciera una copia es posible, claro.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ju_4",
+          "round": 2,
+          "text": "¿Qué pensáis de la obra que se estrena?",
+          "answer": "Aurelio decía que la escribió en una noche de inspiración. Siempre me pareció demasiado buena para él. Pero quién soy yo para juzgar a un autor.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_telegrama_cines",
+          "text": "Es la oferta de los cines. Aurelio ya había aceptado dejar el teatro a fin de temporada, así que no había nada que impedir. Su muerte no me conviene.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_carta_clementina",
+          "text": "Clementina y yo… sí. Pensábamos marcharnos juntos tras el estreno. Lo sabía hasta Aurelio. Es una liberación, no un motivo.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_vitrina_abierta",
+          "text": "Esa vitrina la cerré yo con llave a las ocho, cuando le enseñé las armas al crítico. Alguien la abrió después, y no fui yo.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    },
+    {
+      "id": "clementina",
+      "name": "Clementina Soler Vega",
+      "role": "Primera actriz",
+      "age": 52,
+      "description": "Elegante, de voz grave y mirada fría. Treinta años sobre las tablas, compañera de don Aurelio dentro y fuera del escenario. Nunca sale del camerino sin sus guantes.",
+      "personality": "orgullosa, serena, teatral",
+      "relation_to_victim": "Su compañera de escena y antigua pareja",
+      "apparent_motive": "Celos y un amor roto",
+      "secret": "Planeaba dejar la compañía al terminar la temporada para irse con Julián.",
+      "hidden_background": null,
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "C",
+        "color": "#8a3a5a"
+      },
+      "statement": {
+        "summary": "Estaba en escena, vio caer a Aurelio y fue la primera en gritar.",
+        "text": "Estaba en escena con Ramón y Aurelio. Vi el golpe de la daga y pensé que era el efecto de siempre. Al ver la sangre bajo la capa grité y corrí hacia él. Murió sin decir palabra. Antes del acto habíamos charlado en el camerino."
+      },
+      "chats": [
+        {
+          "with": "Julián Santos",
+          "messages": [
+            {
+              "from": "Clementina",
+              "when": "9 de diciembre",
+              "text": "Julián, he decidido que me voy al terminar la temporada. No aguanto más sus caprichos."
+            },
+            {
+              "from": "Julián",
+              "when": "9 de diciembre",
+              "text": "Aurelio no lo tomará bien. Hablemos tras el estreno de Madrid, con calma."
+            },
+            {
+              "from": "Clementina",
+              "when": "10 de diciembre",
+              "text": "Mejor así. Cuanto menos lo sepa, menos nos hará sufrir."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_cl_1",
+          "round": 1,
+          "text": "¿Qué visteis desde la escena?",
+          "answer": "Vi caer a Aurelio y pensé que era el efecto. Luego vi la sangre corriendo bajo la capa y grité. Ramón se quedó blanco, con la mano aún extendida.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_cl_2",
+          "round": 1,
+          "text": "¿Cómo era vuestra relación con él?",
+          "answer": "Treinta años de teatro y quince de algo más. Me pedía que lo dejara todo por la compañía. Era un tirano encantador, y yo estaba cansada.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_cl_3",
+          "round": 1,
+          "text": "¿Qué os dijo antes de salir a escena?",
+          "answer": "Dijo: «Esta noche se sabrá todo». No sé a qué se refería. Estaba de buen humor, extrañamente, como quien ha tomado una decisión.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_cl_4",
+          "round": 2,
+          "text": "¿Qué planes teníais para después?",
+          "answer": "Marcharme al acabar la temporada con Julián. Aurelio lo sabía y me dejó una nota. No lo maté: ya me iba, ¿para qué iba a matarlo?",
+          "gives_clue": null
+        },
+        {
+          "id": "q_cl_5",
+          "round": 2,
+          "text": "¿Quién entraba en el despacho de don Aurelio?",
+          "answer": "Pocos. Julián, que es el dueño; la utilera, que limpia con su llavero; y de vez en cuando el apuntador, a por papeles del director.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_cl_6",
+          "round": 2,
+          "text": "¿Visteis algo raro en el descanso?",
+          "answer": "Crucé el pasillo hacia el camerino. Al fondo, junto a la utilería, vi una luz de linterna y a alguien agachado. Pensé que era el maquinista.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_copa_vino",
+          "text": "Es talco: lo uso en los guantes, para el sudor. Se me cayó en la copa al brindar. Menuda sospecha.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_carta_clementina",
+          "text": "Esa carta es privada y no debió salir del cajón. Me iba, sí, pero con la cabeza alta y sin hacer daño a nadie. Una despedida no es un delito, capitán.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_nota_ruptura",
+          "text": "La dejó él antes del ensayo: «Se acabó, y que cada cual siga su camino». Para mí fue un alivio.",
+          "unlocks_clue": null,
+          "sets_flag": null,
+          "min_phase": 3
+        }
+      ]
+    },
+    {
+      "id": "ramon",
+      "name": "Ramón Ibáñez Pozo",
+      "role": "Primer galán",
+      "age": 36,
+      "description": "Alto, de perfil clásico y carácter nervioso. Interpreta al hijo del conde y fue quien asestó el golpe en la escena. Se ha quedado lívido y no deja de lavarse las manos.",
+      "personality": "sensible, inseguro, apasionado",
+      "relation_to_victim": "Actor de su compañía",
+      "apparent_motive": "Temía perder el papel",
+      "secret": "Hizo una prueba para el cine, a escondidas, y pensaba abandonar la compañía.",
+      "hidden_background": null,
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "R",
+        "color": "#3f6b84"
+      },
+      "statement": {
+        "summary": "Dio el golpe en la escena sin saber que el puñal era de verdad.",
+        "text": "En la escena del puñal hice el gesto ensayado cien veces: golpe al costado, bajo la capa. Esta vez la hoja entró. Don Aurelio cayó y pensé que fingía. Cuando vi la sangre se me cayó el puñal de la mano. Juro que creía que era de madera."
+      },
+      "chats": [
+        {
+          "with": "Productora Atlántida, Madrid",
+          "messages": [
+            {
+              "from": "Atlántida",
+              "when": "5 de diciembre",
+              "text": "Sr. Ibáñez, la prueba de cámara fue satisfactoria. Podemos ofrecerle un contrato de dos años."
+            },
+            {
+              "from": "Ramón",
+              "when": "6 de diciembre",
+              "text": "Os lo agradezco. Debo cerrar antes mis asuntos con la compañía. Ni una palabra a mi director."
+            },
+            {
+              "from": "Atlántida",
+              "when": "7 de diciembre",
+              "text": "Descuide. Esperamos su respuesta tras el estreno."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_ra_1",
+          "round": 1,
+          "text": "¿Qué pasó en la escena de la daga?",
+          "answer": "Hicimos el gesto de siempre: yo avanzaba, él me miraba y le golpeaba bajo el brazo, tapado por la capa. Esta vez la hoja entró y él cayó de verdad.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ra_2",
+          "round": 1,
+          "text": "¿Revisasteis el puñal antes de la escena?",
+          "answer": "Nunca. Matilde lo deja en la mesa y yo lo cojo sin mirar. En los ensayos era de madera y muelle. ¿Quién va a sospechar que lo cambiarían?",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ra_3",
+          "round": 1,
+          "text": "¿Cómo os llevabais con don Aurelio?",
+          "answer": "Con respeto y con miedo. Decía que yo no tenía alma para el hijo y esta semana me amenazó con quitarme el papel. Aun así, le debía mucho.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ra_4",
+          "round": 1,
+          "text": "¿Qué se murmura de vuestro futuro?",
+          "answer": "Que me voy a Madrid. Pues sí, hice una prueba de cine sin avisar a nadie. Aquí tenéis el telegrama que me citaba.",
+          "gives_clue": "c_prueba_cine"
+        },
+        {
+          "id": "q_ra_5",
+          "round": 2,
+          "text": "¿Por qué tomáis pastillas?",
+          "answer": "Es cosa del médico: un sedante que tomo desde la guerra. Con el pulso temblando no podría ni sostener una copa, y don Aurelio se burlaba de ello a menudo.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ra_6",
+          "round": 2,
+          "text": "¿Visteis a alguien cerca de la mesa de utilería?",
+          "answer": "En el segundo acto estaba en escena. Al salir, a las nueve y media, la mesa parecía normal. Solo recuerdo a Matilde, nerviosa, mirando su ficha.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ra_7",
+          "round": 2,
+          "text": "¿Qué habríais hecho con un puñal de madera?",
+          "answer": "Lo mismo, claro. Lo que me desvela es que no lo era. Si hubiera sabido que era de acero no habría tocado a don Aurelio ni en broma.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_luminal_ramon",
+          "text": "Ese frasco es mío, sí, pero no vale para lo que pensáis. Me lo recetaron hace años y nadie más lo toca. Miradlo bien: ni siquiera está abierto del todo.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_daga_real",
+          "text": "Nunca la había visto. Sé que don Aurelio coleccionaba armas, pero jamás pensé que una de ellas acabaría en mi mano.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_libreto_apuntado",
+          "text": "El apuntador anota cada gesto. Sabía de sobra adónde iba el golpe, igual que yo.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    },
+    {
+      "id": "matilde",
+      "name": "Matilde Peña Gil",
+      "role": "Utilera",
+      "age": 44,
+      "description": "Menuda, fuerte y siempre con la bata llena de alfileres. Cuida cada objeto de escena como si fuera suyo. Desconfía de los de fuera y se fía de los de la casa.",
+      "personality": "leal, orgullosa, desconfiada",
+      "relation_to_victim": "Su utilera desde hace veinte años",
+      "apparent_motive": "Responsable del puñal",
+      "secret": "No sabe leer bien: alguien le lee en voz alta sus fichas de utilería antes de firmarlas.",
+      "hidden_background": null,
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "M",
+        "color": "#a0522d"
+      },
+      "statement": {
+        "summary": "Dejó el puñal en su hueco a las 20:30 y subió a coser al vestuario.",
+        "text": "A las ocho y media dejé el puñal de madera en su hueco de la mesa, tras comprobar mi ficha. Durante el segundo acto estuve cosiendo en el vestuario. A las diez bajé a por el puñal para entregárselo a Ramón y ya no estaba. Pensé que él lo había cogido antes."
+      },
+      "chats": [
+        {
+          "with": "Paca, su hermana",
+          "messages": [
+            {
+              "from": "Paca",
+              "when": "10 de diciembre",
+              "text": "Matilde, ¿cómo llevas el trabajo? Dicen que el estreno de Madrid es muy importante."
+            },
+            {
+              "from": "Matilde",
+              "when": "10 de diciembre",
+              "text": "Bien. Un compañero me ayuda con las listas. Mejor que nadie sepa que se me hacen largas."
+            },
+            {
+              "from": "Paca",
+              "when": "11 de diciembre",
+              "text": "Ya sabes que nadie te lo reprochará. Eres la mejor utilera de Jaén."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_ma_1",
+          "round": 1,
+          "text": "¿Cuándo dejasteis el puñal en la mesa?",
+          "answer": "A las ocho y media, como siempre, tras mirar mi ficha. Lo dejé en su hueco marcado con tiza. Nadie más lo toca: es mi obligación.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ma_2",
+          "round": 1,
+          "text": "¿Quién podía acercarse a la mesa de utilería?",
+          "answer": "Cualquiera de la compañía. En el segundo acto yo cosía en el vestuario y la mesa quedó sola un buen rato, como todas las noches.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ma_3",
+          "round": 1,
+          "text": "¿Dónde guardáis vuestras llaves?",
+          "answer": "En mi llavero, colgado de la cintura. Abre camerinos, utilería y el despacho de don Aurelio, que me lo confió para limpiar.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ma_4",
+          "round": 2,
+          "text": "¿Por qué no leéis vos misma las fichas?",
+          "answer": "Las firmo, sí. Pero me las lee un compañero antes: yo con las letras no me llevo bien. No se lo digáis a nadie, que me da vergüenza.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ma_5",
+          "round": 2,
+          "text": "¿Qué hicisteis tras el descanso?",
+          "answer": "Subí al vestuario a coser una capa. A las diez y cinco bajé a la mesa a por el puñal y ya no estaba. Creí que Ramón lo había cogido antes.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_vitrina_abierta",
+          "text": "La vitrina se abre con mi llavero. Esa tarde se lo presté a Anselmo para traer un frasco del despacho. Me lo devolvió a las diez y media.",
+          "unlocks_clue": "c_llavero_prestado",
+          "sets_flag": null,
+          "min_phase": 3
+        },
+        {
+          "trigger_clue": "c_punal_baul",
+          "text": "Ese papel de seda es de la sastrería, pero los trazos azules no son míos: yo no uso lápiz azul. Lo usan el apuntador y el director.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_ficha_utileria",
+          "text": "La primera marca es mía, de las ocho y media. La segunda, a lápiz azul, no: yo no comprobé nada a esa hora.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    },
+    {
+      "id": "eladio",
+      "name": "Eladio Cobo Rus",
+      "role": "Maquinista",
+      "age": 49,
+      "description": "Robusto y de manos grandes, con un lápiz detrás de la oreja. Manda el telón, las luces y los decorados desde hace veinte años. Habla a gritos porque oye poco.",
+      "personality": "brusco, trabajador, sincero",
+      "relation_to_victim": "Su maquinista desde hace veinte años",
+      "apparent_motive": "Disputa por su sueldo",
+      "secret": "Duerme en el telar porque ya no puede pagar la pensión y teme que lo despidan.",
+      "hidden_background": null,
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "E",
+        "color": "#6b7a3f"
+      },
+      "statement": {
+        "summary": "Estaba en el telar con las cuerdas durante la escena.",
+        "text": "Durante el tercer acto estuve en el telar, atento a las cuerdas del decorado. Desde arriba vi la marca de tiza y a don Aurelio caer. Tardé en entender que era de verdad. Bajé corriendo y no toqué la daga. Avisé al cabo con el dueño."
+      },
+      "chats": [
+        {
+          "with": "Doña Remedios, casera",
+          "messages": [
+            {
+              "from": "Remedios",
+              "when": "4 de diciembre",
+              "text": "Eladio, llevas dos meses sin pagar. Tendrás que buscarte otro sitio, hijo."
+            },
+            {
+              "from": "Eladio",
+              "when": "4 de diciembre",
+              "text": "Os pagaré el sábado, doña Remedios. Dejadme las cosas en el trastero."
+            },
+            {
+              "from": "Remedios",
+              "when": "6 de diciembre",
+              "text": "Ya están en el trastero. Que Dios te ayude, Eladio."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_el_1",
+          "round": 1,
+          "text": "¿Qué hacíais durante la escena?",
+          "answer": "En el telar, al cuidado de las cuerdas. Desde arriba vi la marca de tiza y al conde caer. Tardé en entender que no era parte del ensayo.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_el_2",
+          "round": 1,
+          "text": "¿Qué tenéis que ver con el filo de las cosas?",
+          "answer": "Afilo mis herramientas en el banco de utilería: hachas, formones, la navaja de cortar sogas. Dagas, no. Quien afilase una, lo hizo con mi piedra a escondidas.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_el_3",
+          "round": 1,
+          "text": "¿Visteis a alguien merodeando?",
+          "answer": "A las nueve y veinticinco, al bajar a por una polea, vi una sombra con linterna junto a la mesa de utilería. No le vi la cara; llevaba algo que brillaba.",
+          "gives_clue": "c_testigo_sombra"
+        },
+        {
+          "id": "q_el_4",
+          "round": 1,
+          "text": "¿Dormís en el teatro?",
+          "answer": "En el telar, sí. Me echaron de la pensión por no pagar. No lo cuento para que no me despidan. Por eso lo oigo todo de noche.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_el_5",
+          "round": 2,
+          "text": "¿Con quién discutió don Aurelio esa semana?",
+          "answer": "Con todos. Con Julián por el teatro, con Ramón por el papel, con Clementina… y con Anselmo, a voces, el jueves, por un cuaderno.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_el_6",
+          "round": 2,
+          "text": "¿De qué cuaderno hablaban?",
+          "answer": "No lo sé. Oí «mi obra» y «no te he pagado para esto». Anselmo salió pálido; yo me retiré para no oír más.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_el_7",
+          "round": 2,
+          "text": "¿Qué sabéis del baúl del vestuario?",
+          "answer": "Que está en el vestuario y que allí solo suben Matilde y la sastra. Está lleno de capas del segundo acto. Más no sé.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_el_8",
+          "round": 2,
+          "text": "¿Tocasteis la daga de la vitrina?",
+          "answer": "¿Yo? Si ni sé abrir esa vitrina. Mi oficio es subir y bajar telones. Si quisieran culparme, sería por mi piedra de afilar.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_navaja_eladio",
+          "text": "Es mía, para cortar sogas. Mirad la hoja: gruesa y roma. Con eso no se mata a nadie con limpieza, y menos con un solo golpe.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_huella_telon",
+          "text": "Esa huella es mía. El telón lo manejo yo a diario y subo y bajo con estas botas.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_daga_real",
+          "text": "Brilla de recién afilada. Lo harían con mi piedra y mi aceite, seguro. Pero yo no fui, os lo juro por mis hijos.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    },
+    {
+      "id": "anselmo",
+      "name": "Anselmo Quiles Gómez",
+      "role": "Apuntador",
+      "age": 57,
+      "description": "Delgado, de gafas de alambre y voz suave. Lleva diez años susurrando el texto a los actores desde la concha. Todos lo tienen por un hombre amable, casi invisible.",
+      "personality": "amable, discreto, paciente",
+      "relation_to_victim": "Su apuntador desde hace diez años",
+      "apparent_motive": "Ninguno aparente",
+      "secret": "Escribió él «La daga del conde» en 1946 y se la vendió a don Aurelio por quinientas pesetas.",
+      "hidden_background": "De joven fue practicante de sanidad militar en el frente del Ebro. Sabe exactamente dónde se clava un cuchillo para que ya no haya remedio.",
+      "is_culprit": true,
+      "portrait": {
+        "emoji": "A",
+        "color": "#7a5a3a"
+      },
+      "statement": {
+        "summary": "Estuvo en la concha, salvo diez minutos en el descanso para avisar a Matilde.",
+        "text": "Estuve en mi concha toda la función, con el libreto, dando pie a los actores. Solo salí en el descanso, a por agua y a avisar a Matilde de un cambio de ficha. Vi caer a don Aurelio y creí que era parte de la escena. Pasé el resto de la noche con el cabo."
+      },
+      "chats": [
+        {
+          "with": "Hermana Dolores, convento de Úbeda",
+          "messages": [
+            {
+              "from": "Dolores",
+              "when": "1 de diciembre",
+              "text": "Anselmo, ¿cómo va la obra? ¿Ya tienes fecha de estreno en Madrid?"
+            },
+            {
+              "from": "Anselmo",
+              "when": "2 de diciembre",
+              "text": "Mañana en Madrid. Cuando suba el telón, a mí me tocará quedarme en la concha, como siempre."
+            },
+            {
+              "from": "Dolores",
+              "when": "3 de diciembre",
+              "text": "Hermano, tú sabes lo que escribiste. Eso nadie te lo quita, aunque otro firme."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_an_1",
+          "round": 1,
+          "text": "¿Cuál es vuestro trabajo en la función?",
+          "answer": "Doy pie a los actores desde la concha y anoto las entradas. Conozco el texto de memoria. Si alguien falla, yo lo susurro. Nadie me mira, y así me gusta.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_an_2",
+          "round": 1,
+          "text": "¿Qué hacíais durante el descanso?",
+          "answer": "Fui a por agua y a avisar a Matilde de un cambio de ficha. Estuve diez minutos fuera de la concha. Luego volví al libreto, sin moverme.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_an_3",
+          "round": 1,
+          "text": "¿Cómo era vuestra relación con don Aurelio?",
+          "answer": "De respeto. Me trataba como a un mueble, pero me pagaba. Llevo diez años a sus órdenes. Era un gran director, eso nadie lo discute.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_an_4",
+          "round": 1,
+          "text": "¿Qué visteis de la escena?",
+          "answer": "Desde la concha, todo. Vi el golpe y vi caer a don Aurelio. Pensé que era el final de la escena. Cuando salió la sangre, comprendí que algo iba muy mal.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_an_5",
+          "round": 2,
+          "text": "¿Escribisteis alguna vez teatro?",
+          "answer": "Cuando era joven, como todos. Nada que valga la pena. Hoy solo cuido las palabras de otros.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_an_6",
+          "round": 2,
+          "text": "¿Quién ha podido cambiar el puñal?",
+          "answer": "Cualquiera con acceso a la mesa. El de utilería era de madera y pesaba poco; el de acero vino de otro sitio. Y el falso… yo lo buscaría entre las capas del baúl del segundo acto.",
+          "gives_clue": "c_resbalon_baul"
+        },
+        {
+          "id": "q_an_7",
+          "round": 2,
+          "text": "¿Sabéis atender a un herido?",
+          "answer": "Lo justo, como cualquiera que haya vivido una guerra. Vendé a don Aurelio nada más caer; ya no había nada que hacer.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_an_8",
+          "round": 2,
+          "text": "¿Qué opináis de la obra que se estrena?",
+          "answer": "Es buena. Demasiado buena para el que la firma, a veces pienso. Pero el teatro es así: unos escriben y otros se llevan los aplausos.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_an_9",
+          "round": 2,
+          "text": "¿Dónde estabais a las nueve y veinticinco?",
+          "answer": "En la concha, repasando el libreto del tercer acto. Si alguien dice lo contrario, que lo demuestre. Estaba solo, claro: el apuntador siempre está solo.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_libreto_apuntado",
+          "text": "Es mi libreto. Anoto cada gesto del director, incluida la comprobación de la mesa. Es mi costumbre desde que empecé.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_ficha_utileria",
+          "text": "Marqué la ficha a las nueve y veinticinco, cumplo con mi oficio. Matilde no lee bien y la ayudo. No hay más que decir.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_manuscrito_original",
+          "text": "Nunca he visto este manuscrito. Será de don Aurelio; yo solo conozco la copia de apuntar.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    }
+  ],
+  "interrogation_rounds": [
+    {
+      "id": 1,
+      "name": "Primeras impresiones",
+      "unlock_phase": 1
+    },
+    {
+      "id": 2,
+      "name": "Cara a cara",
+      "unlock_phase": 3
+    }
+  ],
+  "clues": [
+    {
+      "id": "c_daga_real",
+      "title": "Daga de acero afilada",
+      "text": "La daga clavada en la capa no es de atrezo: es una pieza de coleccionista, de hoja toledana, con el filo recién pasado por la piedra. Habría que ver cómo llegó a la mesa de utilería.",
+      "type": "physical",
+      "phase": 1,
+      "points_to": [
+        "eladio",
+        "anselmo",
+        "julian"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence"
+    },
+    {
+      "id": "c_libreto_apuntado",
+      "title": "Libreto con anotaciones a lápiz azul",
+      "text": "El libreto de la concha lleva anotadas a lápiz azul las salidas, los gestos y una marca sobre la escena de la daga. Quien lo anotó sabía exactamente cuándo se daría el golpe.",
+      "type": "physical",
+      "phase": 1,
+      "points_to": [
+        "anselmo"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence"
+    },
+    {
+      "id": "c_atestado_ensayo",
+      "title": "Atestado del ensayo general",
+      "text": "El atestado fija la hora de la muerte a las 22:10, en el tercer acto, y recoge que el puñal de utilería no aparece en la mesa ni en escena.",
+      "type": "document",
+      "phase": 1,
+      "points_to": [],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "ATESTADO. Teatro Cervantes, Úbeda, sábado 13 de diciembre de 1952.\n\nA las 22:10, durante el ensayo general del tercer acto, cae herido don Aurelio Vidal Cano, director de la compañía. Fallece en escena a los pocos minutos. Arma: daga de acero con empuñadura de plata, hallada clavada en la capa. El puñal de utilería, de madera y muelle, no aparece. La mesa de utilería presenta un hueco marcado con tiza.",
+      "timeline_entry": {
+        "time": "22:10",
+        "text": "Don Aurelio cae herido en escena durante el tercer acto."
+      }
+    },
+    {
+      "id": "c_lista_invitados",
+      "title": "Lista de invitados del ensayo",
+      "text": "Los invitados del ensayo: el crítico de Madrid, Julián Santos y la plantilla. Junto a «A. Quiles» hay una cruz y la anotación «sin entrada».",
+      "type": "document",
+      "phase": 1,
+      "points_to": [],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "LISTA DE INVITADOS, ensayo general del 13 de diciembre.\n\nSr. Moncada (crítico, Madrid) ✓\nD. Julián Santos (propietario) ✓\nCompañía completa (entrada por el escenario)\nA. Quiles — sin entrada, por escenario."
+    },
+    {
+      "id": "c_copa_vino",
+      "title": "Resto blanquecino en una copa",
+      "text": "En el fondo de una copa del brindis queda un polvo blanco y espeso. Parece una pista de veneno, pero huele a polvos de tocador.",
+      "type": "physical",
+      "phase": 1,
+      "points_to": [
+        "clementina"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "Es talco de los guantes de Clementina, que se le cayó en la copa al brindar. No es ningún veneno.",
+      "kind": "evidence"
+    },
+    {
+      "id": "c_critico_madrid",
+      "title": "Telegrama del crítico",
+      "text": "El crítico de Madrid viene a ver «la mejor obra de la temporada» y pregunta quién es el verdadero autor: ha oído rumores en Madrid.",
+      "type": "document",
+      "phase": 1,
+      "points_to": [
+        "anselmo"
+      ],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "TELEGRAMA. Madrid a Úbeda.\n\nLlegaré sábado para ensayo general. Me aseguran que «La daga del conde» es lo mejor del año y que su autor no es quien la firma. Quiero comprobarlo antes de escribir. Moncada."
+    },
+    {
+      "id": "c_mancha_tablas",
+      "title": "Arrastre de sangre sobre las tablas",
+      "text": "La sangre dibuja un corro y un arrastre hacia el telón: alguien intentó mover al herido, pero las gotas muestran que el golpe fue limpio y seguro, de quien sabe dónde clavar.",
+      "type": "physical",
+      "phase": 1,
+      "points_to": [
+        "anselmo"
+      ],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence"
+    },
+    {
+      "id": "c_huella_telon",
+      "title": "Huella de bota en el telón",
+      "text": "Una bota grande dejó su huella en la parte baja del telón. Parece de un hombre corpulento que se movió rápido por el escenario.",
+      "type": "physical",
+      "phase": 1,
+      "points_to": [
+        "eladio"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "Eladio maneja el telón a diario y deja esa huella con sus botas cada noche.",
+      "kind": "evidence"
+    },
+    {
+      "id": "c_sangre_falsa",
+      "title": "Bolsita de sangre falsa intacta",
+      "text": "La bolsita de gelatina roja preparada para la escena está intacta en la manga de la capa: la sangre del suelo es real y no vino del efecto.",
+      "type": "physical",
+      "phase": 1,
+      "points_to": [],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence"
+    },
+    {
+      "id": "c_reparto",
+      "title": "Reparto de la función",
+      "text": "Los papeles de la función: don Aurelio, el conde; Ramón, el hijo; Clementina, la condesa. El golpe lo da Ramón; el autor figura como A. Vidal.",
+      "type": "document",
+      "phase": 1,
+      "points_to": [],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "LA DAGA DEL CONDE. Drama en tres actos.\n\nEl conde: D. Aurelio Vidal.\nEl hijo: D. Ramón Ibáñez.\nLa condesa: Dña. Clementina Soler.\nApuntador: A. Quiles.\nAutor: Aurelio Vidal Cano."
+    },
+    {
+      "id": "c_prueba_cine",
+      "title": "Telegrama de una productora",
+      "text": "Una productora madrileña cita a Ramón para una prueba de cámara. Ramón pensaba dejar la compañía y no quería que don Aurelio lo supiera.",
+      "type": "testimony",
+      "phase": 1,
+      "points_to": [
+        "ramon"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "Ramón hizo una prueba de cámara a escondidas y teme que don Aurelio lo sepa. No tiene relación con la muerte.",
+      "kind": "note"
+    },
+    {
+      "id": "c_testigo_sombra",
+      "title": "Sombra con linterna junto a la utilería",
+      "text": "Eladio vio a las 21:25 una sombra con linterna junto a la mesa de utilería, con algo que brillaba. No distinguió la cara.",
+      "type": "testimony",
+      "phase": 1,
+      "points_to": [],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "note",
+      "timeline_entry": {
+        "time": "21:25",
+        "text": "Eladio ve una sombra con linterna junto a la mesa de utilería."
+      }
+    },
+    {
+      "id": "c_luminal_ramon",
+      "title": "Frasco de Luminal de Ramón",
+      "text": "Un frasco de Luminal sin tapa en el tocador de Ramón. Parece una pista de sedante, pero los nervios de Ramón son conocidos.",
+      "type": "physical",
+      "phase": 2,
+      "points_to": [
+        "ramon"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "Es un sedante para los nervios que Ramón toma desde la guerra. Nada que ver con el puñal.",
+      "kind": "evidence"
+    },
+    {
+      "id": "c_carta_clementina",
+      "title": "Carta de Clementina sin enviar",
+      "text": "Una carta de Clementina a Julián en la que dice que lo deja todo y se va con él al terminar la temporada. No habla de matar a nadie.",
+      "type": "document",
+      "phase": 2,
+      "points_to": [
+        "clementina",
+        "julian"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "Clementina pensaba marcharse con Julián al acabar la temporada. Una despedida, no un móvil.",
+      "kind": "letter",
+      "body": "Julián: he decidido marcharme al terminar la temporada. Aurelio lo sabe y no me dirige la palabra. Ya no puedo seguir así. Pasado el estreno de Madrid, nos vamos. C."
+    },
+    {
+      "id": "c_nota_ruptura",
+      "title": "Nota de ruptura de Aurelio",
+      "text": "Nota de don Aurelio a Clementina: «Se acabó. Que cada cual siga su camino». Parece una ruptura de amantes, no una amenaza.",
+      "type": "testimony",
+      "phase": 2,
+      "points_to": [
+        "clementina"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "Aurelio rompió con Clementina antes del ensayo y ella lo tomó como un alivio, ya se marchaba.",
+      "kind": "note"
+    },
+    {
+      "id": "c_foto_compania",
+      "title": "Fotografía de la compañía en 1946",
+      "text": "Foto de la compañía en 1946. Don Aurelio al centro con un manuscrito en la mano; al fondo, el apuntador mirándolo fijamente.",
+      "type": "physical",
+      "phase": 2,
+      "points_to": [
+        "anselmo"
+      ],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "photo"
+    },
+    {
+      "id": "c_ficha_utileria",
+      "title": "Ficha de utilería con marca azul",
+      "text": "La ficha del puñal está firmada por Matilde a las 20:30; debajo hay otra marca a lápiz azul, a las 21:25, de una letra que no es la suya.",
+      "type": "document",
+      "phase": 2,
+      "points_to": [
+        "anselmo"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "FICHA DE UTILERÍA. Escena III, acto 3.\n\nPuñal de madera con muelle: en su hueco. Matilde Peña, 20:30. ✓\n— marca a lápiz azul: «21:25 ✓» (otra letra).",
+      "timeline_entry": {
+        "time": "21:25",
+        "text": "Una segunda marca a lápiz azul, hecha en la ficha del puñal de utilería."
+      }
+    },
+    {
+      "id": "c_fichas_dictadas",
+      "title": "Fichas con la misma letra",
+      "text": "Varias fichas de utilería firmadas por Matilde tienen el cuerpo escrito con una letra distinta de la suya, pulcra y redondeada. Alguien se las escribe.",
+      "type": "document",
+      "phase": 2,
+      "points_to": [
+        "anselmo"
+      ],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document"
+    },
+    {
+      "id": "c_vitrina_abierta",
+      "title": "Vitrina de armas sin forzar",
+      "text": "La vitrina no está forzada: se abrió con llave. Falta la daga toledana de don Aurelio. Quien la abrió tenía acceso al llavero de la utilera, del dueño o del director.",
+      "type": "physical",
+      "phase": 2,
+      "points_to": [
+        "julian",
+        "matilde",
+        "anselmo"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence"
+    },
+    {
+      "id": "c_manuscrito_original",
+      "title": "Manuscrito original de la obra",
+      "text": "El manuscrito original, a máquina, con correcciones a mano y un nombre tachado en la portada: «A. Quiles». Sobre él, la firma de don Aurelio.",
+      "type": "document",
+      "phase": 2,
+      "points_to": [
+        "anselmo"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "LA DAGA DEL CONDE. Drama en tres actos. Por Anselmo Quiles Gómez. (tachado)\nPor Aurelio Vidal Cano.\n\nCorrecciones a mano de dos letras distintas. Recibo adjunto: «Recibí quinientas pesetas por el original. A. Quiles, 1946»."
+    },
+    {
+      "id": "c_telegrama_cines",
+      "title": "Telegrama de Cines Ideal",
+      "text": "Oferta de una cadena de cines por el teatro: Julián tenía motivos para vender, y Aurelio se oponía. Parece un móvil, pero la oferta no vence hasta el lunes.",
+      "type": "document",
+      "phase": 2,
+      "points_to": [
+        "julian"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "La oferta no vence hasta el lunes y Aurelio ya había aceptado dejar el teatro a fin de temporada.",
+      "kind": "document",
+      "body": "TELEGRAMA. Cines Ideal, Madrid.\n\nOferta por el Teatro Cervantes sigue en pie hasta el lunes. Imprescindible conformidad del inquilino, don Aurelio Vidal."
+    },
+    {
+      "id": "c_navaja_eladio",
+      "title": "Navaja de Eladio",
+      "text": "Una navaja de monte con restos de cuerda. Puede cortar sogas, pero la hoja es gruesa y roma. No pudo hacer una herida tan limpia.",
+      "type": "physical",
+      "phase": 3,
+      "points_to": [
+        "eladio"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "Es la navaja de cortar sogas de Eladio, de hoja gruesa y roma: no pudo hacer una herida tan limpia.",
+      "kind": "evidence"
+    },
+    {
+      "id": "c_practicante_ebro",
+      "title": "Medalla de sanidad militar",
+      "text": "Una medalla de sanidad militar en el baúl del apuntador: sirvió como practicante en el frente del Ebro. Sabe de heridas y de dónde se clava un cuchillo.",
+      "type": "physical",
+      "phase": 3,
+      "points_to": [
+        "anselmo"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence"
+    },
+    {
+      "id": "c_letra_apuntador",
+      "title": "Letra del apuntador",
+      "text": "El cuaderno de apuntes tiene la misma letra pulcra y redondeada que las fichas de utilería y la segunda marca azul de la ficha del puñal.",
+      "type": "document",
+      "phase": 3,
+      "points_to": [
+        "anselmo"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document"
+    },
+    {
+      "id": "c_punal_baul",
+      "title": "Puñal de madera en el baúl de capas",
+      "text": "En el baúl de las capas del segundo acto, envuelto en papel de seda con trazos azules, aparece el puñal de madera de utilería: el verdadero fue cambiado por el de acero.",
+      "type": "physical",
+      "phase": 3,
+      "points_to": [
+        "anselmo"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence",
+      "timeline_entry": {
+        "time": "21:30",
+        "text": "El puñal de utilería queda escondido envuelto en papel de seda entre las capas del baúl."
+      }
+    },
+    {
+      "id": "c_alfileres",
+      "title": "Alfileres de la sastrería",
+      "text": "Una caja de alfileres y un dedal de plata. Sin nada raro: la sastra los revisa cada noche.",
+      "type": "physical",
+      "phase": 3,
+      "points_to": [],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence"
+    },
+    {
+      "id": "c_resbalon_baul",
+      "title": "Anselmo sabe dónde está el puñal",
+      "text": "Anselmo dijo que buscáramos el puñal «entre las capas del baúl del segundo acto» antes de que nadie lo hubiera encontrado. Solo quien lo escondió podía saberlo.",
+      "type": "testimony",
+      "phase": 3,
+      "points_to": [
+        "anselmo"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "note"
+    },
+    {
+      "id": "c_llavero_prestado",
+      "title": "Llavero prestado a Anselmo",
+      "text": "Matilde prestó su llavero a Anselmo esa tarde, para traer un frasco del despacho. Con él se abre la vitrina de armas y el despacho.",
+      "type": "testimony",
+      "phase": 3,
+      "points_to": [
+        "anselmo",
+        "matilde"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "note",
+      "timeline_entry": {
+        "time": "20:55",
+        "text": "Anselmo toma prestado el llavero de Matilde durante el descanso."
+      }
+    },
+    {
+      "id": "c_forense",
+      "title": "Herida certera entre las costillas",
+      "text": "El forense describe una sola puñalada limpia, entre la quinta y la sexta costilla, hacia el corazón. Quien la dio sabía exactamente dónde clavar.",
+      "type": "document",
+      "phase": 3,
+      "points_to": [
+        "anselmo"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "INFORME. Una puñalada, entre quinta y sexta costilla izquierda, hacia el corazón. Sin tóxicos. Herida letal en segundos, propia de quien conoce la anatomía."
+    },
+    {
+      "id": "c_programa_funcion",
+      "title": "Programa de mano",
+      "text": "El programa de la función: reparto, horas y el nombre del autor, impreso en letra grande: Aurelio Vidal Cano.",
+      "type": "document",
+      "phase": 1,
+      "points_to": [],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "LA DAGA DEL CONDE.\nPor Aurelio Vidal Cano.\nCompañía de Comedias Vidal. Teatro Cervantes, Úbeda.\nEstreno en Madrid: domingo 14 de diciembre."
+    },
+    {
+      "id": "c_carta_madrid",
+      "title": "Contrato con el teatro de Madrid",
+      "text": "Contrato del estreno en Madrid. Aurelio figura como autor único, con derechos de representación y un adelanto considerable.",
+      "type": "document",
+      "phase": 2,
+      "points_to": [
+        "anselmo"
+      ],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "CONTRATO. Teatro de la Comedia, Madrid.\n\nSe contrata «La daga del conde», de Aurelio Vidal Cano, único autor, para una temporada. Adelanto: veinte mil pesetas. Derechos de autor íntegros a su favor."
+    },
+    {
+      "id": "c_ultimas_palabras",
+      "title": "Últimas palabras de don Aurelio",
+      "text": "Antes de salir a escena dijo a Clementina: «Esta noche se sabrá todo». Aurelio preparaba algo, pero nadie sabe qué.",
+      "type": "testimony",
+      "phase": 2,
+      "points_to": [],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "note"
+    }
+  ],
+  "files": [
+    {
+      "id": "f_atestado",
+      "icon": "doc",
+      "title": "Atestado del ensayo general",
+      "subtitle": "Guardia Civil, Úbeda, 23:00",
+      "unlock_phase": 1,
+      "sections": [
+        {
+          "heading": "Hallazgo",
+          "text": "A las 22:10 cae herido don Aurelio Vidal durante la escena de la daga del tercer acto. Se avisa al cabo de Úbeda."
+        },
+        {
+          "heading": "Estado del escenario",
+          "text": "La daga de acero está clavada en la capa. El puñal de utilería no aparece. La mesa presenta un hueco marcado con tiza."
+        }
+      ],
+      "gives_clue": "c_atestado_ensayo"
+    },
+    {
+      "id": "f_programa",
+      "icon": "doc",
+      "title": "Programa de mano de la función",
+      "subtitle": "Compañía de Comedias Vidal",
+      "unlock_phase": 1,
+      "sections": [
+        {
+          "heading": "Reparto",
+          "text": "El conde: Aurelio Vidal. El hijo: Ramón Ibáñez. La condesa: Clementina Soler."
+        },
+        {
+          "heading": "Autor",
+          "text": "Impreso en letra grande: Aurelio Vidal Cano. Estreno en Madrid el domingo."
+        }
+      ],
+      "gives_clue": "c_programa_funcion"
+    },
+    {
+      "id": "f_contrato",
+      "icon": "doc",
+      "title": "Contrato del estreno en Madrid",
+      "subtitle": "Teatro de la Comedia",
+      "unlock_phase": 2,
+      "unlock_text": "Julián os entrega la carpeta del despacho: el contrato de Madrid ya está en los archivos.",
+      "sections": [
+        {
+          "heading": "Condiciones",
+          "text": "Aurelio figura como único autor, con derechos de representación íntegros a su favor."
+        },
+        {
+          "heading": "Cláusula",
+          "text": "El autor garantiza la originalidad de la obra y su exclusiva autoría."
+        }
+      ],
+      "gives_clue": "c_carta_madrid"
+    },
+    {
+      "id": "f_declaraciones",
+      "icon": "folder",
+      "title": "Declaraciones de la compañía",
+      "subtitle": "Recogidas por el cabo",
+      "unlock_phase": 2,
+      "unlock_text": "El cabo os pasa las declaraciones tomadas a la compañía: ya están en los archivos.",
+      "sections": [
+        {
+          "heading": "Último momento",
+          "text": "Clementina afirma que don Aurelio dijo antes de salir: «Esta noche se sabrá todo»."
+        },
+        {
+          "heading": "Quién estaba dónde",
+          "text": "Todos sitúan a Anselmo en la concha durante el tercer acto. Nadie lo vio durante el descanso, salvo Matilde."
+        }
+      ],
+      "gives_clue": "c_ultimas_palabras"
+    },
+    {
+      "id": "f_forense",
+      "icon": "doc",
+      "title": "Informe del médico forense",
+      "subtitle": "Dr. Cáceres, Úbeda",
+      "unlock_phase": 3,
+      "unlock_text": "Llega el médico forense de Úbeda: su informe ya está en los archivos.",
+      "sections": [
+        {
+          "heading": "Herida",
+          "text": "Una única puñalada limpia, entre la quinta y la sexta costilla, hacia el corazón. Profundidad y ángulo de quien conoce la anatomía."
+        },
+        {
+          "heading": "Conclusión",
+          "text": "Muerte por herida penetrante en el tórax. No hay tóxicos. El golpe fue certero y no pudo ser casual."
+        }
+      ],
+      "gives_clue": "c_forense"
+    }
+  ],
+  "timeline": [
+    {
+      "time": "Sábado, 20:30",
+      "who": "matilde",
+      "event": "Deja el puñal de madera en su hueco de la mesa de utilería y firma la ficha."
+    },
+    {
+      "time": "Sábado, 20:55",
+      "who": "anselmo",
+      "event": "En el descanso, toma prestado el llavero de Matilde con el pretexto de traer un frasco."
+    },
+    {
+      "time": "Sábado, 21:00",
+      "who": "julian",
+      "event": "Atiende al crítico de Madrid en el foyer hasta las diez."
+    },
+    {
+      "time": "Sábado, 21:10",
+      "who": "anselmo",
+      "event": "Abre la vitrina del despacho, toma la daga toledana y la afila en el banco de utilería."
+    },
+    {
+      "time": "Sábado, 21:25",
+      "who": "anselmo",
+      "event": "Cambia el puñal de utilería por la daga y esconde el de madera en el baúl de capas."
+    },
+    {
+      "time": "Sábado, 21:25",
+      "who": "eladio",
+      "event": "Ve una sombra con linterna junto a la mesa de utilería."
+    },
+    {
+      "time": "Sábado, 21:30",
+      "who": "ramon",
+      "event": "Sale a escena en el segundo acto, sin pasar por la mesa de utilería."
+    },
+    {
+      "time": "Sábado, 22:00",
+      "who": "clementina",
+      "event": "Entra en escena para el tercer acto."
+    },
+    {
+      "time": "Sábado, 22:10",
+      "who": "ramon",
+      "event": "Asesta el golpe de la escena de la daga sin saber que el puñal es de acero."
+    },
+    {
+      "time": "Sábado, 22:10",
+      "who": "victim",
+      "event": "Cae herido en escena y muere a los pocos minutos."
+    },
+    {
+      "time": "Sábado, 22:30",
+      "who": "anselmo",
+      "event": "Devuelve el llavero a Matilde y se queda con el cabo."
+    }
+  ],
+  "phases": [
+    {
+      "id": 1,
+      "name": "La noche del ensayo",
+      "enter_narration": "Sábado, once menos cuarto de la noche. El telón sigue medio corrido y la marca de tiza brilla bajo las candilejas. Tenéis el teatro por delante: mirad en todas partes y decidid qué cuenta.",
+      "advance_when": {
+        "min_clues_found": 9,
+        "min_questions_asked": 10,
+        "required_clues": [
+          "c_daga_real",
+          "c_libreto_apuntado",
+          "c_atestado_ensayo"
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "name": "Entre bastidores",
+      "enter_narration": "Medianoche pasada. El cabo abre los camerinos, la utilería y el despacho de don Aurelio. Los contratos y las declaraciones ya están en los archivos.",
+      "advance_when": {
+        "min_clues_found": 20,
+        "min_questions_asked": 15,
+        "required_clues": [
+          "c_ficha_utileria",
+          "c_vitrina_abierta",
+          "c_manuscrito_original"
+        ],
+        "required_presentations": [
+          {
+            "clue": "c_luminal_ramon",
+            "suspect": "ramon"
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "name": "Cara a cara",
+      "enter_narration": "Amanece sobre Úbeda. Llega el forense y su informe ya está en los archivos. Se abren el telar y la sastrería. Empieza la segunda ronda de interrogatorios.",
+      "advance_when": {
+        "min_clues_found": 28,
+        "min_questions_asked": 28,
+        "required_clues": [
+          "c_forense",
+          "c_punal_baul",
+          "c_practicante_ebro",
+          "c_resbalon_baul"
+        ],
+        "required_presentations": [
+          {
+            "clue": "c_punal_baul",
+            "suspect": "matilde"
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "name": "La acusación",
+      "enter_narration": "Todo está sobre la mesa. Solo falta decidir quién lo hizo, cómo y por qué, y demostrarlo con lo que habéis reunido.",
+      "advance_when": {}
+    }
+  ],
+  "solution": {
+    "culprit": "anselmo",
+    "mode": "h_punal",
+    "method": "Tomó prestado el llavero de la utilera, sacó la daga toledana de la vitrina y la afiló. A las 21:25 la cambió por el puñal de utilería, que escondió en el baúl de capas, para que Ramón la clavase sin saberlo en la escena.",
+    "motive": "Don Aurelio le compró la obra por quinientas pesetas en 1946 y la firmó como suya; con el estreno de Madrid, Anselmo perdería para siempre su autoría.",
+    "opportunity": "En el descanso, con el llavero prestado, abrió la vitrina y tuvo veinte minutos a solas junto a la mesa de utilería mientras el resto estaba en escena.",
+    "knowledge_slip": "c_resbalon_baul",
+    "key_clue_chain": [
+      "c_daga_real",
+      "c_atestado_ensayo",
+      "c_vitrina_abierta",
+      "c_llavero_prestado",
+      "c_ficha_utileria",
+      "c_letra_apuntador",
+      "c_punal_baul",
+      "c_resbalon_baul",
+      "c_manuscrito_original",
+      "c_forense",
+      "c_practicante_ebro"
+    ],
+    "explanation": "Anselmo Quiles escribió «La daga del conde» y Aurelio la firmó como propia. Con un estreno en Madrid a la vista, tomó prestado el llavero de Matilde, sacó la daga toledana de la vitrina, la afiló y la cambió por el puñal de utilería, escondiendo este en el baúl de capas. Su letra en la ficha y su pasado de practicante lo delatan. Su error fue indicar dónde estaba el puñal antes de que nadie lo hubiera encontrado.",
+    "final_scene_text": "Anselmo se quita las gafas despacio cuando le enseñáis el manuscrito con su nombre tachado y la medalla del Ebro. No grita ni niega. Dice que lo escribió despacio durante tres inviernos, y que nadie sabe lo que cuesta ver tu nombre tachado. En el escenario, Clementina llora en silencio, Ramón se deja caer en una butaca con las manos temblando y Matilde cierra su llavero. El cabo se lo lleva por el patio de butacas, entre cuatrocientas butacas vacías. Antonio y Andrea, el telón puede caer por fin sobre la última función de don Aurelio.",
+    "prize_text": "Dos entradas para el teatro de Úbeda y una cena para dos en Jaén, por cortesía de la compañía."
+  },
+  "accusation": {
+    "steps": [
+      {
+        "id": "modo",
+        "prompt": "¿Cómo murió don Aurelio?",
+        "kind": "hypothesis"
+      },
+      {
+        "id": "culpable",
+        "prompt": "¿Quién lo hizo?",
+        "kind": "suspect"
+      },
+      {
+        "id": "metodo",
+        "prompt": "¿Cómo lo hizo?",
+        "kind": "options",
+        "options": [
+          "Cambió el puñal de utilería por una daga de acero afilada",
+          "Envenenó la copa del brindis de la escena segunda",
+          "Cortó la cuerda de un decorado para que le cayera encima",
+          "Lo apuñaló directamente entre bastidores"
+        ],
+        "correct": "Cambió el puñal de utilería por una daga de acero afilada"
+      },
+      {
+        "id": "motivo",
+        "prompt": "¿Por qué lo hizo?",
+        "kind": "options",
+        "options": [
+          "Evitar perder la autoría de su obra en el estreno de Madrid",
+          "Impedir la venta del teatro a una cadena de cines",
+          "Quedarse con el papel protagonista de la obra",
+          "Vengar una antigua traición amorosa"
+        ],
+        "correct": "Evitar perder la autoría de su obra en el estreno de Madrid"
+      },
+      {
+        "id": "delata",
+        "prompt": "¿Qué dato lo delató?",
+        "kind": "options",
+        "options": [
+          "Dijo dónde estaba escondido el puñal antes de que nadie lo hallara",
+          "Citó la hora exacta de la muerte sin que se la dijeran",
+          "Habló de la medalla del Ebro sin que nadie la mencionara",
+          "Sabía que la vitrina no estaba forzada"
+        ],
+        "correct": "Dijo dónde estaba escondido el puñal antes de que nadie lo hallara"
+      },
+      {
+        "id": "pruebas_culpable",
+        "prompt": "Presentad tres pruebas que señalen al culpable.",
+        "kind": "evidence",
+        "pick": 3,
+        "valid": [
+          "c_resbalon_baul",
+          "c_punal_baul",
+          "c_letra_apuntador",
+          "c_practicante_ebro",
+          "c_llavero_prestado",
+          "c_ficha_utileria",
+          "c_libreto_apuntado"
+        ]
+      },
+      {
+        "id": "pruebas_metodo",
+        "prompt": "Presentad tres pruebas del método empleado.",
+        "kind": "evidence",
+        "pick": 3,
+        "valid": [
+          "c_daga_real",
+          "c_vitrina_abierta",
+          "c_punal_baul",
+          "c_forense",
+          "c_atestado_ensayo",
+          "c_ficha_utileria"
+        ]
+      },
+      {
+        "id": "pruebas_motivo",
+        "prompt": "Presentad dos pruebas del motivo.",
+        "kind": "evidence",
+        "pick": 2,
+        "valid": [
+          "c_manuscrito_original",
+          "c_letra_apuntador",
+          "c_critico_madrid",
+          "c_carta_madrid"
+        ]
+      }
+    ]
+  }
+}
