@@ -32,10 +32,14 @@
       ? `<div class="pinbox"><span class="pinned">&#10003; En el tablón</span><button class="btn sm ghost" data-unpin="${id}">Quitar</button></div>`
       : `<div class="pinbox"><button class="btn sm gold" data-pin="${id}">Coger como pista</button><button class="btn sm ghost" data-dismiss="1">No coger</button></div>`;
   }
+  // Panel fijo abajo: el texto se lee sin subir y los botones de pista siempre a la vista
+  function dock(title, text, pin) {
+    return `<div class="res dock"><b>${esc(title)}</b><div class="rtext">${esc(text)}</div>${pin || ''}</div>`;
+  }
   function resBox() {
     const r = ui.result; if (!r) return '';
     if (r.error) return `<div class="res"><b>AVISO</b>${esc(r.error)}</div>`;
-    return `<div class="res"><b>${esc(r.title || 'RESULTADO')}</b>${esc(r.text || '')}${pinBox(r.clueId || (r.objectId ? 'obj:' + r.objectId : null))}</div>`;
+    return dock(r.title || 'RESULTADO', r.text || '', pinBox(r.clueId || (r.objectId ? 'obj:' + r.objectId : null)));
   }
 
   function tCaso() {
@@ -94,7 +98,7 @@
     const last = st.last && st.last.suspect === s.id && (st.last.type === 'ask' || st.last.type === 'present') ? st.last : null;
     return `<div class="pad"><button class="bk" data-ui='{"suspect":null,"presentOpen":false}'>← Sospechosos</button><h2 class="t">${esc(s.name)}</h2><p class="sub">${esc(s.role)}</p>
       <div class="card"><p>${esc(s.description)}</p>${s.statement ? `<p><b>Declaración:</b> ${esc(s.statement.text)}</p>` : ''}</div>
-      ${last ? `<div class="res"><b>${last.type === 'ask' ? 'RESPUESTA' : 'REACCIÓN'}</b>${esc(last.type === 'ask' ? last.answer : last.text)}${pinBox(last.clueId)}</div>` : ''}${ui.result && ui.result.error ? resBox() : ''}
+      ${last ? dock(last.type === 'ask' ? 'RESPUESTA' : 'REACCIÓN', last.type === 'ask' ? last.answer : last.text, pinBox(last.clueId)) : ''}${ui.result && ui.result.error ? resBox() : ''}
       ${caso.interrogation_rounds.filter(r => unlockedRounds.includes(r.id)).map(r => { const qs = s.questions.filter(q => q.round === r.id); return `<div class="tag" style="margin:14px 0 4px">${esc(r.name.toUpperCase())}</div>${qs.map(q => `<button class="q ${st.asked.includes(q.id) ? 'done' : ''}" data-ask="${q.id}">${st.asked.includes(q.id) ? '✓ ' : ''}${esc(q.text)}</button>`).join('')}`; }).join('')}
       <div class="sep"></div><button class="btn gold" data-ui='{"presentOpen":${!ui.presentOpen}}'>Presentar una prueba</button>
       ${ui.presentOpen ? (st.cluesData.length ? (() => { const f = filtered(); return filterBar(f.all) + (f.list.length ? f.list.map(c => `<button class="q" data-present="${c.id}">${esc(c.title)}</button>`).join('') : '<p class="sub">Ninguna pista coincide.</p>'); })() : '<p class="sub">Aún no tenéis pistas.</p>') : ''}</div>`;
@@ -102,7 +106,7 @@
 
   function tArchivos() {
     const f = ui.file ? st.filesData.find(x => x.id === ui.file) : null;
-    if (f) return `<div class="pad"><button class="bk" data-ui='{"file":null}'>← Archivos</button><h2 class="t">${esc(f.title)}</h2><p class="sub">${esc(f.subtitle)}</p>${f.sections.map(s => `<div class="card"><h4>${esc(s.heading)}</h4><p>${esc(s.text)}</p></div>`).join('')}${st.last && st.last.type === 'file' && st.last.file === f.id && st.last.clueId ? `<div class="res"><b>ARCHIVO</b>¿Esto os sirve como pista?${pinBox(st.last.clueId)}</div>` : ''}</div>`;
+    if (f) return `<div class="pad"><button class="bk" data-ui='{"file":null}'>← Archivos</button><h2 class="t">${esc(f.title)}</h2><p class="sub">${esc(f.subtitle)}</p>${f.sections.map(s => `<div class="card"><h4>${esc(s.heading)}</h4><p>${esc(s.text)}</p></div>`).join('')}${st.last && st.last.type === 'file' && st.last.file === f.id && st.last.clueId ? dock('ARCHIVO', '¿Esto os sirve como pista?', pinBox(st.last.clueId)) : ''}</div>`;
     return `<div class="pad"><h2 class="t">Archivos</h2><p class="sub">Se leen en el proyector.</p>${resBox()}${caso.files.filter(x => st.phase >= x.unlock_phase).map(x => { const open = true; return `<div class="card row" ${open ? `data-file="${x.id}" style="cursor:pointer"` : 'style="opacity:.5"'}><div>${icon(open ? 'folder' : 'lock', 32, '#2b2118')}</div><div class="grow"><h4>${esc(x.title)}</h4><span class="tag ${open ? 'ok' : 'lock'}">${open ? (st.files.includes(x.id) ? 'LEÍDO' : 'DISPONIBLE') : 'TODAVÍA NO DISPONIBLE'}</span></div></div>`; }).join('')}</div>`;
   }
 
@@ -149,7 +153,7 @@
     if (html === lastHtml) return;
     const key = ui.tab + '|' + ui.room + '|' + ui.suspect + '|' + ui.file + '|' + (st ? st.finished : '') + '|' + (st ? st.view.name === 'tablon' && st.view.id : '') + '|' + !!ui.presentOpen + '|' + (st ? st.accusation.answers && Object.keys(st.accusation.answers).length : '');
     const ae = document.activeElement, keepQ = ae && ae.id === 'q', caret = keepQ ? ae.selectionStart : 0;
-    const y = window.scrollY, changed = key !== lastKey; lastHtml = html; lastKey = key; app.innerHTML = html;
+    const y = window.scrollY, changed = key !== lastKey; lastHtml = html; lastKey = key; app.innerHTML = html; document.body.classList.toggle('hasdock', !!app.querySelector('.res.dock'));
     app.querySelectorAll('.card,.q,.opt,.btn').forEach((el, i) => el.style.setProperty('--i', Math.min(i, 10)));
     if (changed) { window.scrollTo(0, ui.keepScroll ? y : 0); app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter'); clearTimeout(window.__t); window.__t = setTimeout(() => app.classList.remove('enter'), 900); } else window.scrollTo(0, y);
     if (keepQ) { const q = document.getElementById('q'); if (q) { q.focus(); try { q.setSelectionRange(caret, caret); } catch (e) {} } }
