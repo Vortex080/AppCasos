@@ -31,7 +31,16 @@
   }
 
   // Reduce la letra hasta que el texto cabe entero: nada se corta nunca
+  function fitBoard() {
+    const g = document.querySelector('.cork .grid'); if (!g) return;
+    const W = g.clientWidth, H = g.clientHeight; g.style.bottom = 'auto'; g.style.right = 'auto'; g.style.height = 'auto'; g.style.transformOrigin = 'top left';
+    let sc = 1; for (; sc >= 0.45; sc -= 0.03) { g.style.width = (W / sc) + 'px'; if (g.scrollHeight * sc <= H) break; }
+    sc = Math.max(sc, 0.45); g.style.width = (W / sc) + 'px'; g.style.transform = `scale(${sc})`;
+  }
+
   function fitText() {
+    fitBoard();
+    document.querySelectorAll('[data-fitbox]').forEach(box => { let size = parseFloat(box.dataset.max || 22), n = 0; box.style.fontSize = size + 'px'; while (box.scrollHeight > box.clientHeight + 1 && size > 11 && n++ < 40) { size -= 1; box.style.fontSize = size + 'px'; } });
     document.querySelectorAll('[data-fit]').forEach(box => {
       const sel = box.dataset.fit; let size = parseFloat(box.dataset.max || 28);
       const set = () => box.querySelectorAll(sel).forEach(p => { p.style.fontSize = size + 'px'; p.style.margin = Math.round(size * .5) + 'px 0'; });
@@ -98,11 +107,11 @@
     const qs = s.questions.filter(q => open.has(q.round));
     const lockedN = s.questions.length - qs.length;
     const panel = presenting
-      ? `<h3>PRESENTAR UNA PRUEBA</h3><div class="qgrid">${st.cluesData.length ? st.cluesData.map(c => `<div class="qi clue">${icon('pin', 20, '#d9a441')}${esc(c.title)}</div>`).join('') : '<div class="qi">Aún no tenéis pistas.</div>'}</div>`
+      ? `<h3>PRESENTAR UNA PRUEBA</h3><div class="qgrid clues" data-fitbox="1" data-max="21">${st.cluesData.length ? st.cluesData.map(c => `<div class="qi clue">${icon('pin', 20, '#d9a441')}${esc(c.title)}</div>`).join('') : '<div class="qi">Aún no tenéis pistas.</div>'}</div>`
       : `<h3>PREGUNTAS</h3><div class="qgrid">${qs.map(q => `<div class="qi ${st.asked.includes(q.id) ? 'done' : ''} ${q.id === lastAsk ? 'now' : ''}">${st.asked.includes(q.id) ? icon('check', 20, '#6e8b4e') : icon('search', 20, '#d9a441')}${esc(q.text)}</div>`).join('')}</div>${lockedN ? `<div class="qlock">${icon('lock', 18, '#9a8667')} ${lockedN} pregunta${lockedN > 1 ? 's' : ''} más en próximas fases</div>` : ''}`;
     const exch = lastPresent ? [] : qa.slice(-1);
     return `<div class="view"><div class="ficha paper">${portrait(s, 150)}<h2>${esc(s.name)}</h2><div class="role">${esc(s.role)}${s.age ? ' · ' + s.age + ' años' : ''}</div><p>${esc(s.description)}</p><p><b>Relación:</b> ${esc(s.relation_to_victim)}</p></div>
-      <div class="room-int"><div class="chat"><h3>SALA DE INTERROGATORIOS</h3>${stmt}${exch.map(a => `<div class="bub you"><span class="who">VOSOTROS</span>${esc(a.text)}</div><div class="bub them"><span class="who">${esc(s.name.toUpperCase())}</span>${esc(a.answer)}</div>`).join('')}
+      <div class="room-int ${presenting ? 'presenting' : ''}"><div class="chat"><h3>SALA DE INTERROGATORIOS</h3>${stmt}${exch.map(a => `<div class="bub you"><span class="who">VOSOTROS</span>${esc(a.text)}</div><div class="bub them"><span class="who">${esc(s.name.toUpperCase())}</span>${esc(a.answer)}</div>`).join('')}
       ${lastPresent ? `<div class="bub you"><span class="who">VOSOTROS PRESENTÁIS UNA PRUEBA</span>${esc((st.cluesData.find(c => c.id === lastPresent.clue) || {}).title || '')}</div><div class="bub them"><span class="who">${esc(s.name.toUpperCase())}</span>${esc(lastPresent.text)}</div>` : ''}</div>
       <div class="qpanel">${panel}</div></div></div>`;
   }

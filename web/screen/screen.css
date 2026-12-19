@@ -143,3 +143,8 @@
 .tlcount { position: absolute; right: 60px; bottom: 34px; background: var(--dark); color: var(--gold); font: 20px 'Courier New', monospace; padding: 14px 28px; border-radius: 8px; letter-spacing: 1px; }
 @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 #app.enter .tlcard { animation: pop .55s cubic-bezier(.2,.8,.3,1.1) both; animation-delay: calc(var(--i, 0) * 80ms + 200ms); }
+
+.room-int.presenting .chat { display: none; }
+.room-int.presenting .qpanel { top: 30px; bottom: 30px; border-top: 0; padding-top: 0; display: flex; flex-direction: column; }
+.room-int.presenting .qgrid { flex: 1; min-height: 0; overflow: hidden; grid-template-columns: repeat(3, 1fr); align-content: start; font-size: 21px; }
+.room-int.presenting .qi { font-size: 1em; min-height: 0; }

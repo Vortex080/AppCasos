@@ -196,6 +196,31 @@ const ok = (cond, msg) => { if (cond) passed.push(msg); else problems.push(msg);
     await act({ type: 'set_view', view: 'cronologia' }); await sleep(300);
     await fits('cronologia (caso largo)'); await tlOk('caso largo parcial');
     await act({ type: 'read_file', file: caso.files[0].id }); await sleep(150); await fits('archivo largo');
+    // 10. Caso largo con TODO descubierto: nada se solapa ni se sale
+    {
+      const { Engine, newState } = require('../server/engine');
+      const full = JSON.parse(fs.readFileSync(path.join(__dirname, '../cases/balneario_las_nieves/case.json'), 'utf8'));
+      const e = new Engine(full, newState(full)); const S = e.state;
+      S.clues = full.clues.map(c => c.id); S.phase = 4; S.files = full.files.map(f => f.id);
+      S.examined = full.map.rooms.flatMap(r => r.objects.map(o => o.id)); S.asked = full.suspects.flatMap(x => x.questions.map(q => q.id));
+      S.visitedRooms = full.map.rooms.map(r => r.id);
+      fs.writeFileSync(path.join(STATE_DIR, 'balneario_las_nieves.json'), JSON.stringify(S));
+      await fetch(BASE + '/api/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: 'balneario_las_nieves', reset: false }) }); await sleep(600);
+      const n = (await state()).clues.length; ok(n === full.clues.length, `Partida llena cargada (${n} pistas)`);
+      await act({ type: 'set_view', view: 'tablon' }); await sleep(300); await fits('tablon con ' + n + ' pistas');
+      const ovp = async (sel, label) => { await sleep(900); const r = await screen.evaluate(sel => { const cs = [...document.querySelectorAll(sel)].map(c => c.getBoundingClientRect()); let ov = 0; for (let i = 0; i < cs.length; i++) for (let j = i + 1; j < cs.length; j++) { const a = cs[i], b = cs[j], w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); if (w > 14 && h > 14) ov++; } return { n: cs.length, ov }; }, sel); ok(r.n > 0 && r.ov === 0, label + ' sin solapes (' + r.n + ' elementos, ' + r.ov + ' solapes)'); };
+      await ovp('.cork .piece', 'Tablon lleno');
+      { const sc = await screen.evaluate(() => { const m = /scale\(([\d.]+)\)/.exec(document.querySelector('.cork .grid').style.transform || ''); return m ? +m[1] : 1; }); console.log('  (escala del tablon con todo: ' + sc.toFixed(2) + ')'); ok(sc >= 0.55, 'Tablon lleno: las piezas siguen siendo legibles (escala ' + sc.toFixed(2) + ')'); }
+      for (const sus of full.suspects) {
+        await act({ type: 'set_view', view: 'sospechosos', id: sus.id }); await act({ type: 'set_ui', presenting: true }); await sleep(400);
+        await fits('presentar prueba ' + sus.id);
+        { const fs2 = await screen.evaluate(() => parseFloat(document.querySelector('.qpanel .qgrid').style.fontSize)); if (sus === full.suspects[0]) console.log('  (letra de la lista de pruebas: ' + fs2 + 'px)'); ok(fs2 >= 15, 'Presentar prueba (' + sus.id + '): letra legible (' + fs2 + 'px)'); }
+        ok(await screen.evaluate(n => { const p = document.querySelector('.qpanel'), g = p.querySelector('.qgrid'), box = document.querySelector('.room-int').getBoundingClientRect(), q = [...p.querySelectorAll('.qi')]; const pr = p.getBoundingClientRect(); return q.length === n && pr.top >= box.top - 1 && pr.bottom <= box.bottom + 1 && g.scrollHeight <= g.clientHeight + 2 && q.every(x => x.getBoundingClientRect().bottom <= pr.bottom + 1); }, n), 'Presentar prueba (' + sus.id + '): las ' + n + ' pruebas caben enteras en la lista');
+        await act({ type: 'set_ui', presenting: false });
+      }
+      await act({ type: 'set_view', view: 'cronologia' }); await sleep(300); await fits('cronologia llena'); await tlOk('caso completo');
+      await act({ type: 'set_view', view: 'archivos', id: full.files[0].id }); await sleep(300); await fits('archivos lleno');
+    }
     ok(errs.length === 0, 'Sin errores de consola ni excepciones' + (errs.length ? ': ' + [...new Set(errs)].slice(0, 4).join(' | ') : ''));
     await browser.close();
   } catch (e) { problems.push('Excepcion: ' + e.message); }
