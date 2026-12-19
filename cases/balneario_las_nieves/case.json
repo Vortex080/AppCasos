@@ -99,7 +99,7 @@
           {
             "id": "libro_registro",
             "name": "Libro de registro",
-            "icon": "📖",
+            "icon": "book",
             "examine_text": "El conserje anotó: «Copia de la llave del Gabinete entregada al señor Vidal para recoger el contrato, 22:00». Más tarde la línea fue tachada con tinta.",
             "gives_clue": "llave_duplicada",
             "furniture": {
@@ -113,7 +113,7 @@
           {
             "id": "buzon_telegramas",
             "name": "Buzón de telegramas",
-            "icon": "✉️",
+            "icon": "generic",
             "examine_text": "Un telegrama arrugado a nombre de Vidal: «Si no rebajan el precio, nos retiramos. Junta de Madrid».",
             "gives_clue": "telegrama_gonzalo",
             "furniture": {
@@ -148,7 +148,7 @@
           {
             "id": "mesa_billar",
             "name": "Mesa de billar",
-            "icon": "🎱",
+            "icon": "generic",
             "examine_text": "Al tapete verde le falta una tira, cortada limpiamente a tijera por un borde. Esa noche nadie jugó al billar.",
             "gives_clue": "tapete_cortado",
             "furniture": {
@@ -162,7 +162,7 @@
           {
             "id": "bolso_ines",
             "name": "Bolso de Inés",
-            "icon": "👜",
+            "icon": "generic",
             "examine_text": "En un bolso de mano hay una carta de un tal Ramón: «Si tu padre se niega, nos vamos el lunes. Necesitamos el dinero».",
             "gives_clue": "carta_novio_ines",
             "furniture": {
@@ -176,7 +176,7 @@
           {
             "id": "atril_orquesta",
             "name": "Atril de la orquesta",
-            "icon": "🎼",
+            "icon": "generic",
             "examine_text": "Un programa de la gala con una anotación a lápiz: «23:30, brindis de despedida. Retirada de la orquesta a las doce».",
             "gives_clue": null,
             "furniture": {
@@ -211,7 +211,7 @@
           {
             "id": "mesa_cena",
             "name": "Mesa de la cena",
-            "icon": "🍽️",
+            "icon": "generic",
             "examine_text": "Don Evaristo comió y bebió lo mismo que todos, sin molestia alguna. La sopa, el cabrito y el vino no pudieron ser la causa.",
             "gives_clue": "cena_normal",
             "furniture": {
@@ -225,7 +225,7 @@
           {
             "id": "vitrina_relojes",
             "name": "Vitrina de relojes",
-            "icon": "⌚",
+            "icon": "generic",
             "examine_text": "La colección de relojes de bolsillo de don Evaristo. Falta uno, el más antiguo, y el hueco está limpio de polvo.",
             "gives_clue": null,
             "furniture": {
@@ -260,7 +260,7 @@
           {
             "id": "mesa_taza",
             "name": "Taza de chocolate",
-            "icon": "☕",
+            "icon": "generic",
             "examine_text": "En el fondo de la taza queda un poso arenoso y amargo, distinto del chocolate. Huele a medicina disuelta.",
             "gives_clue": "taza_veronal",
             "furniture": {
@@ -274,7 +274,7 @@
           {
             "id": "rejilla",
             "name": "Rejilla de ventilación",
-            "icon": "🕳️",
+            "icon": "generic",
             "examine_text": "La rejilla del muro, a más de dos metros de altura, está taponada con un trapo verde empapado, metido a presión.",
             "gives_clue": "rejilla_taponada",
             "furniture": {
@@ -288,7 +288,7 @@
           {
             "id": "llave_cerradura",
             "name": "Llave en la cerradura",
-            "icon": "🔑",
+            "icon": "key",
             "examine_text": "La llave está puesta por dentro. En el ojo del mango hay enrolladas hebras de hilo de seda rojo y un arañazo de alfiler.",
             "gives_clue": "llave_hilo",
             "furniture": {
@@ -302,7 +302,7 @@
           {
             "id": "taburete",
             "name": "Taburete",
-            "icon": "🪑",
+            "icon": "generic",
             "examine_text": "Un taburete bajo la rejilla, con la marca de un tacón pequeño y fino en el asiento. Nadie del servicio usa tacón.",
             "gives_clue": "taburete_tacon",
             "furniture": {
@@ -316,7 +316,7 @@
           {
             "id": "reloj_sobremesa",
             "name": "Reloj de sobremesa",
-            "icon": "🕰️",
+            "icon": "clock",
             "examine_text": "El reloj de la mesa marca las 23:20, hora que parece la de la muerte. No se oye el tictac.",
             "gives_clue": "reloj_parado",
             "furniture": {
@@ -330,7 +330,7 @@
           {
             "id": "escritorio_vacio",
             "name": "Escritorio",
-            "icon": "📝",
+            "icon": "generic",
             "examine_text": "Papeles de relojería, lupas y un cuaderno de reparaciones. No hay ninguna carta de despedida ni nota alguna.",
             "gives_clue": "sin_nota",
             "furniture": {
@@ -365,7 +365,7 @@
           {
             "id": "escritorio_evaristo",
             "name": "Escritorio de don Evaristo",
-            "icon": "📄",
+            "icon": "doc",
             "examine_text": "Un borrador sin firmar: «El lunes, antes de firmar, declararé ante todos que el análisis de 1926 fue amañado. No cargaré con esa mentira».",
             "gives_clue": "carta_confesion",
             "furniture": {
@@ -379,7 +379,7 @@
           {
             "id": "cajon_deudas",
             "name": "Cajón de pagarés",
-            "icon": "💸",
+            "icon": "generic",
             "examine_text": "Un pagaré de Leandro por doce mil pesetas, con una firma sospechosamente parecida a la de su tío. Está sin cobrar.",
             "gives_clue": "deuda_leandro",
             "furniture": {
@@ -393,7 +393,7 @@
           {
             "id": "caja_fuerte",
             "name": "Caja fuerte",
-            "icon": "🔐",
+            "icon": "generic",
             "examine_text": "Abierta con la clave del propio don Evaristo. Contiene el testamento y las escrituras del balneario.",
             "gives_clue": "testamento",
             "furniture": {
@@ -428,7 +428,7 @@
           {
             "id": "archivador_fichas",
             "name": "Archivador de fichas",
-            "icon": "🗂️",
+            "icon": "generic",
             "examine_text": "La ficha de don Evaristo: fractura de cadera en 1927, rigidez permanente. «Prohibido subir a escaleras o taburetes».",
             "gives_clue": "cadera_evaristo",
             "furniture": {
@@ -442,7 +442,7 @@
           {
             "id": "libro_recetas",
             "name": "Libro de recetas",
-            "icon": "📕",
+            "icon": "generic",
             "examine_text": "Veronal recetado este invierno a dos personas: don Evaristo, por su insomnio, y doña Clotilde Salvatierra, por sus nervios.",
             "gives_clue": "veronal_recetado",
             "furniture": {
@@ -456,7 +456,7 @@
           {
             "id": "botiquin",
             "name": "Botiquín del doctor",
-            "icon": "💊",
+            "icon": "generic",
             "examine_text": "Al frasco de veronal del doctor le faltan seis comprimidos respecto al registro. Rueda no sabe explicarlo de inmediato.",
             "gives_clue": "pastillas_faltan",
             "furniture": {
@@ -491,7 +491,7 @@
           {
             "id": "colgador_llaves",
             "name": "Colgador de llaves",
-            "icon": "🗝️",
+            "icon": "generic",
             "examine_text": "Tomasa guarda aquí su manojo de llaves maestras, entre ellas la del Gabinete del Reloj, colgada en su gancho.",
             "gives_clue": "llavero_tomasa",
             "furniture": {
@@ -505,7 +505,7 @@
           {
             "id": "olla_chocolate",
             "name": "Olla del chocolate",
-            "icon": "🍫",
+            "icon": "generic",
             "examine_text": "Quedan restos de chocolate en la olla, sin olor ni poso extraño. El chocolate salió limpio de la cocina.",
             "gives_clue": "chocolate_limpio",
             "furniture": {
@@ -540,7 +540,7 @@
           {
             "id": "banco_glorieta",
             "name": "Banco de la glorieta",
-            "icon": "🌿",
+            "icon": "generic",
             "examine_text": "Bajo el banco, un pañuelo bordado con las iniciales «C. S.» y una hebra de seda roja prendida en el borde.",
             "gives_clue": "panuelo_bordado",
             "furniture": {
@@ -554,7 +554,7 @@
           {
             "id": "farol_roto",
             "name": "Farol apagado",
-            "icon": "🏮",
+            "icon": "generic",
             "examine_text": "El farol de la glorieta está apagado desde la víspera: alguien lo desenroscó para charlar a oscuras.",
             "gives_clue": null,
             "furniture": {
@@ -589,7 +589,7 @@
           {
             "id": "costurero",
             "name": "Costurero",
-            "icon": "🧵",
+            "icon": "generic",
             "examine_text": "Un costurero con madejas de seda de todos los colores. A la madeja roja le falta un tramo, y la hebra que queda coincide con la de la llave.",
             "gives_clue": "costurero_seda",
             "furniture": {
@@ -603,7 +603,7 @@
           {
             "id": "baul_recuerdos",
             "name": "Baúl de recuerdos",
-            "icon": "🧳",
+            "icon": "generic",
             "examine_text": "Una fotografía de 1921: una joven con cofia y brazalete de la Cruz Roja ante un hospital de campaña en Melilla. Al dorso: «Clotilde S.».",
             "gives_clue": "pasado_enfermera",
             "furniture": {
@@ -617,7 +617,7 @@
           {
             "id": "mesa_tocador",
             "name": "Tocador",
-            "icon": "💄",
+            "icon": "generic",
             "examine_text": "Frascos de perfume, un rosario y una carta sin terminar dirigida a su sobrina: «Después del lunes todo se sabrá, y Evaristo no lo comprende…».",
             "gives_clue": null,
             "furniture": {
@@ -1337,7 +1337,8 @@
       "points_to": [],
       "is_key": true,
       "is_red_herring": false,
-      "explained_by": null
+      "explained_by": null,
+      "kind": "evidence"
     },
     {
       "id": "rejilla_taponada",
@@ -1348,7 +1349,8 @@
       "points_to": [],
       "is_key": true,
       "is_red_herring": false,
-      "explained_by": null
+      "explained_by": null,
+      "kind": "evidence"
     },
     {
       "id": "llave_hilo",
@@ -1361,7 +1363,8 @@
       ],
       "is_key": true,
       "is_red_herring": false,
-      "explained_by": null
+      "explained_by": null,
+      "kind": "evidence"
     },
     {
       "id": "taburete_tacon",
@@ -1375,7 +1378,8 @@
       ],
       "is_key": true,
       "is_red_herring": false,
-      "explained_by": null
+      "explained_by": null,
+      "kind": "evidence"
     },
     {
       "id": "cadera_evaristo",
@@ -1386,7 +1390,9 @@
       "points_to": [],
       "is_key": true,
       "is_red_herring": false,
-      "explained_by": null
+      "explained_by": null,
+      "kind": "document",
+      "body": "Desde 1927 don Evaristo no podía subir a taburetes ni a escaleras. No pudo taponar él mismo la rejilla: lo hizo otra persona. El suicidio queda muy debilitado."
     },
     {
       "id": "carta_confesion",
@@ -1400,7 +1406,9 @@
       ],
       "is_key": true,
       "is_red_herring": false,
-      "explained_by": null
+      "explained_by": null,
+      "kind": "document",
+      "body": "Don Evaristo pensaba declarar el lunes que el análisis de 1926 fue amañado. Quien viviera de la fama del agua lo perdería todo."
     },
     {
       "id": "libro_aportaciones",
@@ -1414,7 +1422,9 @@
       ],
       "is_key": true,
       "is_red_herring": false,
-      "explained_by": null
+      "explained_by": null,
+      "kind": "document",
+      "body": "El libro de cuentas anota, en 1926, un pago extraordinario de «C. S.» al doctor Rueda por «trabajos de análisis». Quien pagó el análisis falso tiene esas iniciales."
     },
     {
       "id": "costurero_seda",
@@ -1427,7 +1437,8 @@
       ],
       "is_key": true,
       "is_red_herring": false,
-      "explained_by": null
+      "explained_by": null,
+      "kind": "evidence"
     },
     {
       "id": "pasado_enfermera",
@@ -1440,7 +1451,9 @@
       ],
       "is_key": true,
       "is_red_herring": false,
-      "explained_by": null
+      "explained_by": null,
+      "kind": "document",
+      "body": "Una fotografía de 1921 muestra a Clotilde como enfermera voluntaria de la Cruz Roja en Melilla. Conocía los sedantes y el peligro de los braseros."
     },
     {
       "id": "veronal_recetado",
@@ -1453,7 +1466,9 @@
       ],
       "is_key": true,
       "is_red_herring": false,
-      "explained_by": null
+      "explained_by": null,
+      "kind": "document",
+      "body": "El doctor recetó veronal este invierno a don Evaristo y a doña Clotilde. El sedante hallado en la taza pudo salir de cualquiera de los dos frascos."
     },
     {
       "id": "discusion_glorieta",
@@ -1466,7 +1481,8 @@
       ],
       "is_key": true,
       "is_red_herring": false,
-      "explained_by": null
+      "explained_by": null,
+      "kind": "note"
     },
     {
       "id": "slip_tapete",
@@ -1479,7 +1495,8 @@
       ],
       "is_key": true,
       "is_red_herring": false,
-      "explained_by": null
+      "explained_by": null,
+      "kind": "note"
     },
     {
       "id": "deuda_leandro",
@@ -1492,7 +1509,9 @@
       ],
       "is_key": false,
       "is_red_herring": true,
-      "explained_by": "Don Evaristo lo supo el viernes y dio a Leandro hasta el lunes para devolverlo con la venta de su caballo; no hubo denuncia ni urgencia."
+      "explained_by": "Don Evaristo lo supo el viernes y dio a Leandro hasta el lunes para devolverlo con la venta de su caballo; no hubo denuncia ni urgencia.",
+      "kind": "document",
+      "body": "Un pagaré de doce mil pesetas de Leandro lleva una firma muy parecida a la de su tío. Hay miedo, y hay motivo para temer."
     },
     {
       "id": "carta_novio_ines",
@@ -1505,7 +1524,9 @@
       ],
       "is_key": false,
       "is_red_herring": true,
-      "explained_by": "El viernes don Evaristo aceptó la boda y prometió su parte; Inés ya no necesitaba más."
+      "explained_by": "El viernes don Evaristo aceptó la boda y prometió su parte; Inés ya no necesitaba más.",
+      "kind": "document",
+      "body": "Ramón escribe a Inés: «Si tu padre se niega, nos vamos el lunes. Necesitamos el dinero». Un móvil de apariencia clara."
     },
     {
       "id": "llave_duplicada",
@@ -1518,7 +1539,9 @@
       ],
       "is_key": false,
       "is_red_herring": true,
-      "explained_by": "Vidal la usó para recoger el contrato con don Evaristo presente, y la devolvió a las 22:15."
+      "explained_by": "Vidal la usó para recoger el contrato con don Evaristo presente, y la devolvió a las 22:15.",
+      "kind": "document",
+      "body": "El conserje entregó al señor Vidal una copia de la llave del gabinete a las 22:00. Después se tachó la anotación."
     },
     {
       "id": "pastillas_faltan",
@@ -1531,7 +1554,8 @@
       ],
       "is_key": false,
       "is_red_herring": true,
-      "explained_by": "El doctor se las dio a Tomasa para dormir; las tiene en su mesilla y él lo anotó."
+      "explained_by": "El doctor se las dio a Tomasa para dormir; las tiene en su mesilla y él lo anotó.",
+      "kind": "evidence"
     },
     {
       "id": "llavero_tomasa",
@@ -1544,7 +1568,8 @@
       ],
       "is_key": false,
       "is_red_herring": true,
-      "explained_by": "Su llave sigue colgada en su gancho; la que cerró la puerta era la de don Evaristo, puesta por dentro."
+      "explained_by": "Su llave sigue colgada en su gancho; la que cerró la puerta era la de don Evaristo, puesta por dentro.",
+      "kind": "evidence"
     },
     {
       "id": "telegrama_gonzalo",
@@ -1557,7 +1582,9 @@
       ],
       "is_key": false,
       "is_red_herring": true,
-      "explained_by": "Era táctica de regateo habitual; la sociedad nunca pensó en retirarse y el precio ya estaba pactado."
+      "explained_by": "Era táctica de regateo habitual; la sociedad nunca pensó en retirarse y el precio ya estaba pactado.",
+      "kind": "document",
+      "body": "Vidal recibió: «Si no rebajan el precio, nos retiramos». Si don Evaristo moría, el trato podía cambiar de manos."
     },
     {
       "id": "reloj_parado",
@@ -1568,7 +1595,8 @@
       "points_to": [],
       "is_key": false,
       "is_red_herring": true,
-      "explained_by": "Estaba parado desde la víspera: don Evaristo lo estaba reparando y no le había dado cuerda."
+      "explained_by": "Estaba parado desde la víspera: don Evaristo lo estaba reparando y no le había dado cuerda.",
+      "kind": "evidence"
     },
     {
       "id": "sin_nota",
@@ -1579,7 +1607,8 @@
       "points_to": [],
       "is_key": false,
       "is_red_herring": false,
-      "explained_by": null
+      "explained_by": null,
+      "kind": "evidence"
     },
     {
       "id": "tapete_cortado",
@@ -1590,7 +1619,8 @@
       "points_to": [],
       "is_key": false,
       "is_red_herring": false,
-      "explained_by": null
+      "explained_by": null,
+      "kind": "evidence"
     },
     {
       "id": "cena_normal",
@@ -1601,7 +1631,8 @@
       "points_to": [],
       "is_key": false,
       "is_red_herring": false,
-      "explained_by": null
+      "explained_by": null,
+      "kind": "evidence"
     },
     {
       "id": "informe_forense",
@@ -1612,7 +1643,9 @@
       "points_to": [],
       "is_key": false,
       "is_red_herring": false,
-      "explained_by": null
+      "explained_by": null,
+      "kind": "document",
+      "body": "El doctor Pallarés halló en la sangre monóxido de carbono y veronal, en una dosis que provoca un sueño profundo, unas tres veces superior a la prescrita."
     },
     {
       "id": "brasero_habitual",
@@ -1623,7 +1656,9 @@
       "points_to": [],
       "is_key": false,
       "is_red_herring": false,
-      "explained_by": null
+      "explained_by": null,
+      "kind": "document",
+      "body": "El brasero del gabinete se encendía cada noche, con la rejilla abierta. Esa noche se encendió igual: el brasero no era una novedad."
     },
     {
       "id": "acta_hallazgo",
@@ -1634,7 +1669,9 @@
       "points_to": [],
       "is_key": false,
       "is_red_herring": false,
-      "explained_by": null
+      "explained_by": null,
+      "kind": "document",
+      "body": "La puerta fue forzada a las 00:20 por Tomasa y Leandro. La llave estaba puesta por dentro. El doctor habló de accidente nada más entrar."
     },
     {
       "id": "rejilla_siempre_abierta",
@@ -1645,7 +1682,8 @@
       "points_to": [],
       "is_key": false,
       "is_red_herring": false,
-      "explained_by": null
+      "explained_by": null,
+      "kind": "note"
     },
     {
       "id": "chocolate_servido",
@@ -1656,7 +1694,8 @@
       "points_to": [],
       "is_key": false,
       "is_red_herring": false,
-      "explained_by": null
+      "explained_by": null,
+      "kind": "note"
     },
     {
       "id": "testamento",
@@ -1667,7 +1706,9 @@
       "points_to": [],
       "is_key": false,
       "is_red_herring": false,
-      "explained_by": null
+      "explained_by": null,
+      "kind": "document",
+      "body": "El testamento reparte los bienes a partes iguales entre Inés y Leandro. La venta del lunes no cambia el reparto."
     },
     {
       "id": "analisis_oficial",
@@ -1680,7 +1721,9 @@
       ],
       "is_key": false,
       "is_red_herring": false,
-      "explained_by": null
+      "explained_by": null,
+      "kind": "document",
+      "body": "Un análisis oficial de 1923 describe el agua como común, sin litio. El análisis de 1926 que la hizo famosa dice lo contrario."
     },
     {
       "id": "panuelo_bordado",
@@ -1693,7 +1736,8 @@
       ],
       "is_key": false,
       "is_red_herring": false,
-      "explained_by": null
+      "explained_by": null,
+      "kind": "evidence"
     },
     {
       "id": "billete_tren",
@@ -1704,7 +1748,8 @@
       "points_to": [],
       "is_key": false,
       "is_red_herring": false,
-      "explained_by": null
+      "explained_by": null,
+      "kind": "note"
     },
     {
       "id": "chocolate_limpio",
@@ -1715,13 +1760,14 @@
       "points_to": [],
       "is_key": false,
       "is_red_herring": false,
-      "explained_by": null
+      "explained_by": null,
+      "kind": "evidence"
     }
   ],
   "files": [
     {
       "id": "archivo_acta",
-      "icon": "📜",
+      "icon": "doc",
       "title": "Acta del hallazgo",
       "subtitle": "Sargento Medina, Guardia Civil de Cazorla",
       "unlock_phase": 1,
@@ -1743,7 +1789,7 @@
     },
     {
       "id": "archivo_forense",
-      "icon": "🧪",
+      "icon": "doc",
       "title": "Informe forense",
       "subtitle": "Dr. Gil Pallarés, médico forense",
       "unlock_phase": 2,
@@ -1765,7 +1811,7 @@
     },
     {
       "id": "archivo_plano",
-      "icon": "📐",
+      "icon": "doc",
       "title": "Plano del gabinete",
       "subtitle": "Arquitecto Jerónimo Salas, 1911",
       "unlock_phase": 1,
@@ -1787,7 +1833,7 @@
     },
     {
       "id": "archivo_cuentas",
-      "icon": "📒",
+      "icon": "doc",
       "title": "Libro de aportaciones",
       "subtitle": "Cuentas privadas del balneario, 1920 a 1931",
       "unlock_phase": 2,
@@ -1809,7 +1855,7 @@
     },
     {
       "id": "archivo_analisis",
-      "icon": "⚗️",
+      "icon": "doc",
       "title": "Los dos análisis del agua",
       "subtitle": "Laboratorio Provincial, 1923; Dr. Rueda, 1926",
       "unlock_phase": 2,

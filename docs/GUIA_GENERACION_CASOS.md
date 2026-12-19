@@ -292,3 +292,5 @@ Una pista no es solo una nota. Cada `clue` lleva `kind`: `note` (post-it corto),
 - En el tablón se ve una miniatura pequeña; al pulsarla en el móvil se abre **a pantalla completa** en el proyector.
 - `document`, `letter` y `clipping` llevan `body` (el texto completo; puede ser largo y repartirse en `pages`) además del `text` breve de la miniatura.
 - `photo` y `evidence` llevan `image` (ruta, opcional) o `icon` (nombre del catalogo) y `caption`.
+
+Nota de esquema: `clues[].kind` (note|document|letter|clipping|photo|evidence) y, para documentos, `body` (texto completo) y `pages` opcional. Los `icon` de objetos y archivos son nombres de icono, no emojis.
