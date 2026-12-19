@@ -285,3 +285,10 @@ El diseño dibuja el mueble; el caso decide cuál y dónde. Cada objeto de cada 
 La interfaz usa iconos de trazo propios, nunca emojis. En los datos:
 - Objetos: `icon` es el **nombre** de un icono del catálogo del diseño (por ejemplo `cabinet, book, clock, sofa, glass, door, folder`), no un emoji.
 - Sospechosos: `portrait.image` (ruta opcional a una imagen). Si no hay imagen se muestra una silueta con `portrait.color`; `portrait.emoji` queda obsoleto.
+
+## Piezas del tablón (clues)
+
+Una pista no es solo una nota. Cada `clue` lleva `kind`: `note` (post-it corto), `document` (informe, telegrama, libro de visitas), `letter`, `clipping` (recorte de prensa), `photo` (foto de evidencia), `evidence` (bolsa de pruebas con un objeto).
+- En el tablón se ve una miniatura pequeña; al pulsarla en el móvil se abre **a pantalla completa** en el proyector.
+- `document`, `letter` y `clipping` llevan `body` (el texto completo; puede ser largo y repartirse en `pages`) además del `text` breve de la miniatura.
+- `photo` y `evidence` llevan `image` (ruta, opcional) o `icon` (nombre del catalogo) y `caption`.
