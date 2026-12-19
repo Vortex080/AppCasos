@@ -274,7 +274,7 @@ Lo que un script no puede comprobar (que el caso sea bueno y deducible) se compr
 ## Mobiliario del plano (datos, no diseño)
 
 El diseño dibuja el mueble; el caso decide cuál y dónde. Cada objeto de cada sala lleva `furniture`:
-- `type`: uno de `bed, table, round, sofa, desk, shelf, fire, rug, tub, counter, piano, clock, chair, generic`.
+- `type`: uno de `bed, table, round, sofa, armchair, wardrobe, desk, shelf, fire, rug, tub, counter, piano, clock, chair, generic`.
 - `x, y, w, h`: posición y tamaño **dentro de la sala**, como fracción de 0 a 1 (0,0 = esquina superior izquierda de la sala). Deben caber: `x+w <= 1` e `y+h <= 1`.
 - Los muebles de una sala no deben solaparse; deja libre el paso delante de las puertas.
 - `decor` (opcional, por sala): adornos no examinables (alfombras, plantas, sillas sueltas).

@@ -66,7 +66,7 @@ const reg = (id, kind) => {
 hyps.forEach(h => reg(h.id, 'hipotesis'));
 rooms.forEach(r => reg(r.id, 'sala'));
 // Mobiliario del plano
-const FURN_TYPES = ['bed','tv','body','table','round','sofa','desk','shelf','fire','rug','tub','counter','piano','clock','chair','plant','generic'];
+const FURN_TYPES = ['bed','armchair','wardrobe','tv','body','table','round','sofa','desk','shelf','fire','rug','tub','counter','piano','clock','chair','plant','generic'];
 rooms.forEach(r => {
   const items = [...arr(r.objects).map(o => [o.id, o.furniture]), ...arr(r.decor).map((d, i) => [`decor${i}`, d])];
   items.forEach(([id, f]) => {
