@@ -1,0 +1,166 @@
+{
+  "meta": {
+    "id": "balneario_las_nieves",
+    "title": "El silencio del Gabinete del Reloj",
+    "tagline": "Una gala de despedida, una puerta cerrada por dentro y seis sonrisas.",
+    "setting": "Gran Hotel Balneario de Las Nieves, sierra de Cazorla (Jaén), enero de 1932.",
+    "tone": "clasico",
+    "duration_min": 150,
+    "version": 2,
+    "players": ["Antonio", "Andrea"]
+  },
+  "dossier": {
+    "case_number": "BIC-JAEN-1932/017",
+    "victim": {
+      "name": "Don Evaristo Quintana Lara",
+      "age": 61,
+      "profession": "Propietario y director del Gran Hotel Balneario de Las Nieves",
+      "description": "Hombre severo, honrado a su manera y coleccionista de relojes de bolsillo. Las últimas semanas se le veía callado y preocupado."
+    },
+    "date_of_death": "Noche del sábado 16 al domingo 17 de enero de 1932 (hallado a las 00:20)",
+    "place": "Gabinete del Reloj, ala este del Gran Hotel Balneario de Las Nieves, sierra de Cazorla (Jaén)",
+    "cause_of_death": "Intoxicación por monóxido de carbono, con un sedante en sangre. El modo de la muerte es la cuestión del caso: accidente, suicidio u homicidio.",
+    "lead_investigator": "Inspectores Antonio y Andrea, Brigada de Investigación Criminal de Jaén",
+    "support": [
+      { "name": "Sargento Ramón Medina", "role": "Guardia Civil de Cazorla; custodia de la escena" },
+      { "name": "Dr. Gil Pallarés", "role": "Médico forense de Cazorla; informe pericial" }
+    ],
+    "status": "ABIERTO: seis personas de interés, todas alojadas en el hotel. La nevada cortó el camino a las 22:00.",
+    "case_note": "No hay arma que rastrear ni intruso que buscar: la nieve aisló el hotel antes de la cena. La habitación estaba cerrada por dentro, con la llave puesta. Hay tres respuestas posibles y solo una es un crimen. Lo que decide este caso son los rastros y lo que cada uno sabía, no la hora a la que estaba en cada sitio.",
+    "synopsis": [
+      "Don Evaristo Quintana levantó el Gran Hotel Balneario de Las Nieves en 1911, sobre un manantial al que atribuía propiedades curativas. Durante veinte años fue el corazón económico del valle. En 1931, con la clientela en declive y las deudas creciendo, aceptó vender a una sociedad madrileña.",
+      "La noche del sábado 16 de enero, último fin de semana de la temporada, ofreció una gala de despedida. La firma del contrato estaba fijada para el lunes 18. Los seis invitados principales dormían en el hotel, aislado desde las diez por una fuerte nevada.",
+      "A las 00:20, la gobernanta y el administrador forzaron la puerta del Gabinete del Reloj, el rincón privado de don Evaristo. Lo hallaron sentado ante su mesa, sin vida, con un brasero encendido a los pies. La llave estaba en la cerradura, por dentro."
+    ],
+    "background": [
+      { "title": "El manantial", "text": "La fama del agua se apoya en un análisis de 1926 que la declara rica en sales de litio. Un análisis oficial anterior, de 1923, la describía como agua común. La sociedad compradora ha pedido que un químico independiente repita las pruebas el lunes por la mañana." },
+      { "title": "La casa", "text": "El ala este es la zona privada: el Gabinete del Reloj, la administración y el consultorio. El hotel se calienta con braseros de picón. Esa noche la nieve bloqueó la carretera de Cazorla y nadie entró ni salió después de las diez." },
+      { "title": "El Gabinete del Reloj", "text": "Un cuarto pequeño, sin chimenea, con una única rejilla de ventilación en lo alto del muro y un ventanuco de postigo clavado. Don Evaristo lo usaba para trabajar y reparar sus relojes. Solo él guardaba allí la llave principal." }
+    ]
+  },
+  "intro": {
+    "title": "La última gala de Las Nieves",
+    "paragraphs": [
+      "Enero de 1932. La nieve cae sobre la sierra de Cazorla y el Gran Hotel Balneario de Las Nieves cierra su última temporada con una gala de despedida. Los inspectores Antonio y Andrea, de la Brigada de Jaén, descansan allí tras un caso difícil. Don Evaristo Quintana, el dueño, los ha invitado a la cena como a un huésped más.",
+      "Seis personas rodean la mesa: su sobrino y administrador, su hija, el médico del balneario, el representante de la sociedad compradora, la gobernanta y una viuda adinerada que veranea allí desde hace veinte años. Todos sonríen, brindan y hablan del lunes, cuando se firmará la venta que cambiará el valle para siempre.",
+      "Poco después de las diez, la nevada corta la carretera. Don Evaristo se retira a su Gabinete del Reloj, como cada noche, y la fiesta sigue sin él entre música, billar y confidencias. A las doce y veinte, un grito de la gobernanta interrumpe el baile: la puerta del gabinete no cede.",
+      "Cuando la fuerzan, lo encuentran sentado ante su mesa, inmóvil, con un brasero encendido a sus pies y la llave puesta por dentro. El doctor habla de un accidente. Pero Antonio y Andrea tienen una noche, una casa aislada y seis personas, y solo una de ellas sabe lo que ocurrió de verdad."
+    ],
+    "found_in_room": "gabinete"
+  },
+  "hypotheses": [
+    { "id": "accidente", "text": "Un accidente: don Evaristo se durmió ante el brasero en una habitación mal ventilada." },
+    { "id": "suicidio", "text": "Un suicidio: arruinado y a punto de vender, eligió morir en su gabinete." },
+    { "id": "homicidio", "text": "Un homicidio: alguien preparó la habitación para que pareciera una de las dos cosas anteriores." }
+  ],
+  "map": {
+    "grid": { "cols": 12, "rows": 8 },
+    "rooms": [
+      {
+        "id": "vestibulo", "name": "Recepción", "x": 4, "y": 5, "w": 4, "h": 3,
+        "description": "Recepción de mármol y madera con el mostrador del conserje y el libro de registro. Huele a leña y a agua de azufre.",
+        "unlock_phase": 1,
+        "objects": [
+          { "id": "libro_registro", "name": "Libro de registro", "icon": "📖", "examine_text": "El conserje anotó: «Copia de la llave del Gabinete entregada al señor Vidal para recoger el contrato, 22:00». Más tarde la línea fue tachada con tinta.", "gives_clue": "llave_duplicada" },
+          { "id": "buzon_telegramas", "name": "Buzón de telegramas", "icon": "✉️", "examine_text": "Un telegrama arrugado a nombre de Vidal: «Si no rebajan el precio, nos retiramos. Junta de Madrid».", "gives_clue": "telegrama_gonzalo" }
+        ]
+      },
+      {
+        "id": "salon", "name": "Salón de baile", "x": 0, "y": 5, "w": 4, "h": 3,
+        "description": "Salón de baile con orquesta, espejos y una mesa de billar al fondo. Aún huele a perfume y a champán.",
+        "unlock_phase": 1,
+        "objects": [
+          { "id": "mesa_billar", "name": "Mesa de billar", "icon": "🎱", "examine_text": "Al tapete verde le falta una tira, cortada limpiamente a tijera por un borde. Esa noche nadie jugó al billar.", "gives_clue": "tapete_cortado" },
+          { "id": "bolso_ines", "name": "Bolso de Inés", "icon": "👜", "examine_text": "En un bolso de mano hay una carta de un tal Ramón: «Si tu padre se niega, nos vamos el lunes. Necesitamos el dinero».", "gives_clue": "carta_novio_ines" },
+          { "id": "atril_orquesta", "name": "Atril de la orquesta", "icon": "🎼", "examine_text": "Un programa de la gala con una anotación a lápiz: «23:30, brindis de despedida. Retirada de la orquesta a las doce».", "gives_clue": null }
+        ]
+      },
+      {
+        "id": "comedor", "name": "Comedor", "x": 8, "y": 5, "w": 4, "h": 3,
+        "description": "Comedor largo con la mesa de gala aún puesta bajo lámparas de araña.",
+        "unlock_phase": 1,
+        "objects": [
+          { "id": "mesa_cena", "name": "Mesa de la cena", "icon": "🍽️", "examine_text": "Don Evaristo comió y bebió lo mismo que todos, sin molestia alguna. La sopa, el cabrito y el vino no pudieron ser la causa.", "gives_clue": "cena_normal" },
+          { "id": "vitrina_relojes", "name": "Vitrina de relojes", "icon": "⌚", "examine_text": "La colección de relojes de bolsillo de don Evaristo. Falta uno, el más antiguo, y el hueco está limpio de polvo.", "gives_clue": null }
+        ]
+      },
+      {
+        "id": "gabinete", "name": "Gabinete del Reloj", "x": 4, "y": 2, "w": 4, "h": 3,
+        "description": "Cuarto pequeño y sin ventanas practicables, con relojes en las paredes. Una rejilla de ventilación se abre bajo el techo.",
+        "unlock_phase": 1,
+        "objects": [
+          { "id": "mesa_taza", "name": "Taza de chocolate", "icon": "☕", "examine_text": "En el fondo de la taza queda un poso arenoso y amargo, distinto del chocolate. Huele a medicina disuelta.", "gives_clue": "taza_veronal" },
+          { "id": "rejilla", "name": "Rejilla de ventilación", "icon": "🕳️", "examine_text": "La rejilla del muro, a más de dos metros de altura, está taponada con un trapo verde empapado, metido a presión.", "gives_clue": "rejilla_taponada" },
+          { "id": "llave_cerradura", "name": "Llave en la cerradura", "icon": "🔑", "examine_text": "La llave está puesta por dentro. En el ojo del mango hay enrolladas hebras de hilo de seda rojo y un arañazo de alfiler.", "gives_clue": "llave_hilo" },
+          { "id": "taburete", "name": "Taburete", "icon": "🪑", "examine_text": "Un taburete bajo la rejilla, con la marca de un tacón pequeño y fino en el asiento. Nadie del servicio usa tacón.", "gives_clue": "taburete_tacon" },
+          { "id": "reloj_sobremesa", "name": "Reloj de sobremesa", "icon": "🕰️", "examine_text": "El reloj de la mesa marca las 23:20, hora que parece la de la muerte. No se oye el tictac.", "gives_clue": "reloj_parado" },
+          { "id": "escritorio_vacio", "name": "Escritorio", "icon": "📝", "examine_text": "Papeles de relojería, lupas y un cuaderno de reparaciones. No hay ninguna carta de despedida ni nota alguna.", "gives_clue": "sin_nota" }
+        ]
+      },
+      {
+        "id": "administracion", "name": "Administración", "x": 0, "y": 2, "w": 4, "h": 3,
+        "description": "Despacho de administración con caja fuerte, archivadores y un escritorio de caoba cubierto de cuentas.",
+        "unlock_phase": 2,
+        "objects": [
+          { "id": "escritorio_evaristo", "name": "Escritorio de don Evaristo", "icon": "📄", "examine_text": "Un borrador sin firmar: «El lunes, antes de firmar, declararé ante todos que el análisis de 1926 fue amañado. No cargaré con esa mentira».", "gives_clue": "carta_confesion" },
+          { "id": "cajon_deudas", "name": "Cajón de pagarés", "icon": "💸", "examine_text": "Un pagaré de Leandro por doce mil pesetas, con una firma sospechosamente parecida a la de su tío. Está sin cobrar.", "gives_clue": "deuda_leandro" },
+          { "id": "caja_fuerte", "name": "Caja fuerte", "icon": "🔐", "examine_text": "Abierta con la clave del propio don Evaristo. Contiene el testamento y las escrituras del balneario.", "gives_clue": "testamento" }
+        ]
+      },
+      {
+        "id": "consultorio", "name": "Consultorio", "x": 8, "y": 2, "w": 4, "h": 3,
+        "description": "Consultorio del balneario con camilla, vitrinas de frascos y el archivador de fichas médicas.",
+        "unlock_phase": 2,
+        "objects": [
+          { "id": "archivador_fichas", "name": "Archivador de fichas", "icon": "🗂️", "examine_text": "La ficha de don Evaristo: fractura de cadera en 1927, rigidez permanente. «Prohibido subir a escaleras o taburetes».", "gives_clue": "cadera_evaristo" },
+          { "id": "libro_recetas", "name": "Libro de recetas", "icon": "📕", "examine_text": "Veronal recetado este invierno a dos personas: don Evaristo, por su insomnio, y doña Clotilde Salvatierra, por sus nervios.", "gives_clue": "veronal_recetado" },
+          { "id": "botiquin", "name": "Botiquín del doctor", "icon": "💊", "examine_text": "Al frasco de veronal del doctor le faltan seis comprimidos respecto al registro. Rueda no sabe explicarlo de inmediato.", "gives_clue": "pastillas_faltan" }
+        ]
+      },
+      {
+        "id": "cocina", "name": "Cocina de servicio", "x": 4, "y": 0, "w": 4, "h": 2,
+        "description": "Cocina de servicio con fogones de hierro, una despensa y el pasillo que lleva al ala este.",
+        "unlock_phase": 2,
+        "objects": [
+          { "id": "colgador_llaves", "name": "Colgador de llaves", "icon": "🗝️", "examine_text": "Tomasa guarda aquí su manojo de llaves maestras, entre ellas la del Gabinete del Reloj, colgada en su gancho.", "gives_clue": "llavero_tomasa" },
+          { "id": "olla_chocolate", "name": "Olla del chocolate", "icon": "🍫", "examine_text": "Quedan restos de chocolate en la olla, sin olor ni poso extraño. El chocolate salió limpio de la cocina.", "gives_clue": "chocolate_limpio" }
+        ]
+      },
+      {
+        "id": "glorieta", "name": "Glorieta del jardín", "x": 8, "y": 0, "w": 4, "h": 2,
+        "description": "Glorieta de hierro en el jardín nevado, con un banco bajo la marquesina. Las huellas se ven bajo la nieve.",
+        "unlock_phase": 3,
+        "objects": [
+          { "id": "banco_glorieta", "name": "Banco de la glorieta", "icon": "🌿", "examine_text": "Bajo el banco, un pañuelo bordado con las iniciales «C. S.» y una hebra de seda roja prendida en el borde.", "gives_clue": "panuelo_bordado" },
+          { "id": "farol_roto", "name": "Farol apagado", "icon": "🏮", "examine_text": "El farol de la glorieta está apagado desde la víspera: alguien lo desenroscó para charlar a oscuras.", "gives_clue": null }
+        ]
+      },
+      {
+        "id": "hab_clotilde", "name": "Habitación de doña Clotilde", "x": 0, "y": 0, "w": 4, "h": 2,
+        "description": "Habitación del ala norte, con cama de dosel, tocador y un baúl de viaje a los pies.",
+        "unlock_phase": 3,
+        "objects": [
+          { "id": "costurero", "name": "Costurero", "icon": "🧵", "examine_text": "Un costurero con madejas de seda de todos los colores. A la madeja roja le falta un tramo, y la hebra que queda coincide con la de la llave.", "gives_clue": "costurero_seda" },
+          { "id": "baul_recuerdos", "name": "Baúl de recuerdos", "icon": "🧳", "examine_text": "Una fotografía de 1921: una joven con cofia y brazalete de la Cruz Roja ante un hospital de campaña en Melilla. Al dorso: «Clotilde S.».", "gives_clue": "pasado_enfermera" },
+          { "id": "mesa_tocador", "name": "Tocador", "icon": "💄", "examine_text": "Frascos de perfume, un rosario y una carta sin terminar dirigida a su sobrina: «Después del lunes todo se sabrá, y Evaristo no lo comprende…».", "gives_clue": null }
+        ]
+      }
+    ],
+    "doors": [
+      { "from": "vestibulo", "to": "salon" },
+      { "from": "vestibulo", "to": "comedor" },
+      { "from": "vestibulo", "to": "gabinete" },
+      { "from": "salon", "to": "administracion" },
+      { "from": "gabinete", "to": "administracion" },
+      { "from": "gabinete", "to": "consultorio" },
+      { "from": "comedor", "to": "consultorio" },
+      { "from": "gabinete", "to": "cocina" },
+      { "from": "administracion", "to": "hab_clotilde" },
+      { "from": "consultorio", "to": "glorieta" }
+    ]
+  },
+  "interrogation_rounds": [
+    { "id": 1, "name": "Primeras impresiones", "unlock_phase": 1 },
+    { "id": 2, "name": "Cara a cara", "unlock_phase": 3 }
+  ]
+}

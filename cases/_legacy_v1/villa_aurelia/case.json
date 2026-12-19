@@ -1,0 +1,272 @@
+{
+  "meta": {
+    "id": "villa_aurelia",
+    "title": "El último brindis en Villa Aurelia",
+    "tagline": "Una cena de Nochebuena, un coñac y un invitado menos.",
+    "setting": "Villa Aurelia, casona señorial de la sierra de Jaén, Nochebuena de 1926.",
+    "tone": "clasico",
+    "duration_min": 60,
+    "version": 1
+  },
+  "intro": {
+    "title": "Nochebuena en Villa Aurelia",
+    "paragraphs": [
+      "Nochebuena de 1926. La nieve cubre la sierra de Jaén y los faroles de Villa Aurelia brillan como luciérnagas. Los detectives Antonio y Andrea llegan invitados a la cena anual del aceitero don Rodrigo Montalbán, el hombre más rico y más temido de la comarca. Nadie sospecha que será su última Nochebuena.",
+      "En la mesa se sientan su joven esposa Elvira, su sobrino Julián, su socio Gaspar Linares y el doctor Ferrer, médico de la familia. Marcelina, el ama de llaves, sirve el vino. Entre brindis y villancicos, don Rodrigo anuncia con una sonrisa extraña que el lunes habrá cuentas claras para todos.",
+      "Poco antes de las diez, se retira a su despacho con su copa de coñac de todas las noches. Los demás siguen en el salón entre risas y chimenea. A las once y cinco, Elvira lleva un chal a su marido y lo encuentra inmóvil en su sillón, con la copa vacía a su lado.",
+      "El doctor Ferrer examina el cuerpo y dictamina enseguida un ataque al corazón. Pero algo en la escena no encaja, y la nieve ha cortado el camino: nadie puede salir de Villa Aurelia. Antonio y Andrea tienen una noche para descubrir qué ocurrió realmente y quién sigue entre estas paredes."
+    ],
+    "victim": {
+      "name": "Don Rodrigo Montalbán",
+      "description": "Aceitero millonario de 62 años, severo y puntilloso. Llevaba semanas revisando papeles a puerta cerrada."
+    },
+    "found_in_room": "despacho",
+    "time_of_death_hint": "entre las 22:30 y las 23:00"
+  },
+  "map": {
+    "grid": { "cols": 12, "rows": 8 },
+    "rooms": [
+      {
+        "id": "vestibulo", "name": "Vestíbulo", "x": 4, "y": 5, "w": 4, "h": 3,
+        "description": "Vestíbulo de mármol con perchero, escalera y el libro de visitas. Huele a leña y a invierno.",
+        "unlock_phase": 1,
+        "objects": [
+          { "id": "perchero_abrigos", "name": "Perchero de abrigos", "examine_text": "En el bolsillo del abrigo de Julián asoma un papel arrugado: un pagaré a nombre de don Rodrigo, tachado con tinta.", "gives_clue": "pagare_julian" },
+          { "id": "maletin_doctor", "name": "Maletín del doctor", "examine_text": "El maletín de cuero del doctor Ferrer, abierto sobre un banco. Entre frascos y vendas, uno de tintura de digital con un tercio de menos.", "gives_clue": "frasco_digital" },
+          { "id": "libro_visitas", "name": "Libro de visitas", "examine_text": "El portero anota las idas y venidas: «Linares, G.: sale 21:40, vuelve 23:00». La nieve cortó el camino después.", "gives_clue": "salida_gaspar" }
+        ]
+      },
+      {
+        "id": "salon", "name": "Salón", "x": 0, "y": 5, "w": 4, "h": 3,
+        "description": "Salón cálido con chimenea, piano y butacas. Aquí se pasó la velada entre villancicos.",
+        "unlock_phase": 1,
+        "objects": [
+          { "id": "chimenea", "name": "Chimenea", "examine_text": "Entre las brasas, una carta medio quemada y sin firma: «…no puedo seguir callando… necesito el dinero antes de enero…».", "gives_clue": "carta_sin_firma" },
+          { "id": "mesita_copas", "name": "Mesita de copas", "examine_text": "Copas de jerez a medias y un programa escrito a mano: «Brindis: don Rodrigo anunciará novedades».", "gives_clue": "brindis_anuncio" }
+        ]
+      },
+      {
+        "id": "comedor", "name": "Comedor", "x": 8, "y": 5, "w": 4, "h": 3,
+        "description": "Comedor largo con la mesa aún puesta y un aparador de nogal.",
+        "unlock_phase": 1,
+        "objects": [
+          { "id": "mesa_servida", "name": "Mesa servida", "examine_text": "Platos a medias y la copa de vino de don Rodrigo, sin nada raro. Los comensales comieron y bebieron lo mismo que él.", "gives_clue": "cena_sin_veneno" },
+          { "id": "aparador", "name": "Aparador", "examine_text": "En el cajón de abajo, un frasco de matarratas precintado, con la etiqueta de la botica del pueblo.", "gives_clue": "frasco_matarratas" }
+        ]
+      },
+      {
+        "id": "despacho", "name": "Despacho de don Rodrigo", "x": 4, "y": 2, "w": 4, "h": 3,
+        "description": "Despacho forrado de madera, con escritorio, sillón y cortinas pesadas. Aquí murió don Rodrigo.",
+        "unlock_phase": 1,
+        "objects": [
+          { "id": "decantador", "name": "Decantador de coñac", "examine_text": "En el fondo hay un poso blanquecino que huele amargo. La copa vacía de don Rodrigo huele igual.", "gives_clue": "copa_envenenada" },
+          { "id": "escritorio", "name": "Escritorio", "examine_text": "Sobre el secante, una nota de puño de don Rodrigo: «Lunes, abogado. F. deberá explicar los cuatro mil duros del dispensario».", "gives_clue": "nota_abogado" },
+          { "id": "papelera", "name": "Papelera", "examine_text": "Un telegrama arrugado: «O firmas la venta o lo lamentarás. Linares». Lleva fecha de hace tres días.", "gives_clue": "telegrama_gaspar" }
+        ]
+      },
+      {
+        "id": "biblioteca", "name": "Biblioteca", "x": 0, "y": 2, "w": 4, "h": 3,
+        "description": "Biblioteca de estanterías hasta el techo, con una escalerilla y un secreter de caoba.",
+        "unlock_phase": 2,
+        "objects": [
+          { "id": "estanteria", "name": "Estantería de medicina", "examine_text": "Un tratado de toxicología con una página marcada: «digital: dosis y efectos». El ex libris es del doctor Ferrer.", "gives_clue": "libro_toxicologia" },
+          { "id": "secreter", "name": "Secreter de caoba", "examine_text": "Un libro de cuentas del dispensario con hojas arrancadas. Los reintegros llevan la firma del doctor Ferrer y no cuadran.", "gives_clue": "cuentas_dispensario" }
+        ]
+      },
+      {
+        "id": "cuarto_doctor", "name": "Habitación del doctor", "x": 8, "y": 2, "w": 4, "h": 3,
+        "description": "Habitación de invitados del ala este, con baúl, cama deshecha y ventana al jardín nevado.",
+        "unlock_phase": 3,
+        "objects": [
+          { "id": "baul", "name": "Baúl de viaje", "examine_text": "Bajo la ropa, un recibo de la botica de Jaén: tres frascos de tintura de digital, comprados hace cuatro días.", "gives_clue": "recibo_botica" },
+          { "id": "mesilla", "name": "Mesilla de noche", "examine_text": "Un reloj de bolsillo, unas gafas y un pañuelo con manchas oscuras. Nada más de interés.", "gives_clue": null }
+        ]
+      }
+    ],
+    "doors": [
+      { "from": "vestibulo", "to": "salon" },
+      { "from": "vestibulo", "to": "comedor" },
+      { "from": "vestibulo", "to": "despacho" },
+      { "from": "salon", "to": "biblioteca" },
+      { "from": "despacho", "to": "biblioteca" },
+      { "from": "despacho", "to": "cuarto_doctor" },
+      { "from": "comedor", "to": "cuarto_doctor" }
+    ]
+  },
+  "suspects": [
+    {
+      "id": "elvira", "name": "Doña Elvira Montalbán", "role": "esposa", "age": 34,
+      "description": "Elegante y de ojos serenos, casada hace tres años con don Rodrigo. Asegura estar destrozada.",
+      "personality": "reservada, orgullosa, tensa",
+      "relation_to_victim": "Esposa de la víctima",
+      "apparent_motive": "Heredera de gran parte de la fortuna",
+      "claimed_alibi": "En el salón con los invitados hasta que llevó un chal a su marido.",
+      "secret": "Oculta cartas de su hermana, a quien envía dinero a escondidas.",
+      "is_culprit": false,
+      "portrait": { "emoji": "🕯️", "color": "#8c4a4a" },
+      "questions": [
+        { "id": "elvira_relacion", "text": "¿Cómo era su relación con su marido?", "answers": { "1": "Fría a veces, pero no era mal hombre. Últimamente estaba obsesionado con unos papeles y apenas me hablaba. No me alegra su muerte, detective." } },
+        { "id": "elvira_donde", "text": "¿Dónde estuvo esta noche?", "answers": { "1": "En el salón, con los demás, hasta que fui a llevarle un chal a Rodrigo. Lo encontré en su sillón. Pensé que dormía." } },
+        { "id": "elvira_brindis", "text": "¿Notó algo raro en el brindis?", "answers": { "1": "Rodrigo estaba satisfecho, casi cruel. Dijo que el lunes habría cuentas claras, y vi cómo más de uno bajaba la mirada." } },
+        { "id": "elvira_salon", "text": "¿Quién estaba con usted en el salón?", "answers": { "1": "Julián al piano, el doctor y yo. Gaspar se fue al pueblo antes del postre. Marcelina entraba y salía con el servicio.", "3": "Lo he pensado mejor: el doctor tardó mucho en volver de su maletín, pero no quise decir nada contra un amigo de la familia." } }
+      ],
+      "reactions": [
+        { "trigger_clue": "nota_abogado", "text": "¿El abogado? Rodrigo lo dijo en el brindis. Y ahora que lo pienso, el doctor se ausentó del salón casi un cuarto de hora «a por su maletín». Lo había olvidado.", "unlocks_clue": "ausencia_salon", "sets_flag": null },
+        { "trigger_clue": "carta_sin_firma", "text": "Es de mi hermana. Me pide dinero y me avergüenza que Rodrigo lo supiera. No tiene nada que ver con esto.", "unlocks_clue": null, "sets_flag": null },
+        { "trigger_clue": "copa_envenenada", "text": "¿Veneno? Dios mío… Yo solo le llevé un chal. Juro que no toqué esa copa.", "unlocks_clue": null, "sets_flag": null }
+      ]
+    },
+    {
+      "id": "julian", "name": "Julián Montalbán", "role": "sobrino", "age": 27,
+      "description": "Joven vividor, simpático y despreocupado. Siempre anda corto de dinero.",
+      "personality": "encantador, nervioso, bromista",
+      "relation_to_victim": "Sobrino y supuesto heredero",
+      "apparent_motive": "Deudas de juego y herencia",
+      "claimed_alibi": "En el salón, tocando el piano junto al fuego.",
+      "secret": "Debía dinero a su tío, que se lo perdonó esa misma tarde.",
+      "is_culprit": false,
+      "portrait": { "emoji": "🎲", "color": "#4a6f8c" },
+      "questions": [
+        { "id": "julian_discusion", "text": "¿Discutió con su tío esta tarde?", "answers": { "1": "Un poco. Me recordó una deuda y me dio un sermón. Nada del otro mundo; siempre acabamos riéndonos." } },
+        { "id": "julian_cena", "text": "¿Qué hizo después de la cena?", "answers": { "1": "Toqué villancicos en el piano del salón hasta que me dolieron los dedos. Todos me oyeron." } },
+        { "id": "julian_sospecha", "text": "¿Quién cree que pudo hacerlo?", "answers": { "1": "La casa está llena de gente con motivos. Mi tío tenía enemigos, y también amigos que le debían demasiado." } },
+        { "id": "julian_papeles", "text": "¿Sabe qué papeles revisaba su tío?", "answers": { "1": "Cuentas, supongo. Hablaba de un dispensario y de un desfalco, pero nunca dijo nombres. Me hizo jurar que callaría." } }
+      ],
+      "reactions": [
+        { "trigger_clue": "pagare_julian", "text": "Tachado, ¿lo ve? Mi tío me perdonó la deuda esta tarde y lo guardé de recuerdo. No tengo motivo para hacerle daño.", "unlocks_clue": null, "sets_flag": null },
+        { "trigger_clue": "nota_abogado", "text": "¿Un abogado el lunes? Sabía lo de las cuentas, pero no que fuera tan grave. Alguien tenía mucho que perder.", "unlocks_clue": null, "sets_flag": null }
+      ]
+    },
+    {
+      "id": "gaspar", "name": "Gaspar Linares", "role": "socio", "age": 55,
+      "description": "Socio de don Rodrigo en la bodega. Corpulento, impaciente y siempre con prisa.",
+      "personality": "impaciente, calculador, seco",
+      "relation_to_victim": "Socio de la víctima",
+      "apparent_motive": "Quería vender la bodega y Rodrigo se negaba",
+      "claimed_alibi": "Salió al pueblo a las 21:40 y volvió pasadas las once.",
+      "secret": "Negociaba en secreto la venta de la bodega a una casa de Madrid.",
+      "is_culprit": false,
+      "portrait": { "emoji": "🎩", "color": "#6b5b3a" },
+      "questions": [
+        { "id": "gaspar_marcha", "text": "¿Por qué se marchó antes del postre?", "answers": { "1": "Un asunto en el pueblo. Lo anoté en el libro de visitas, como se hace en esta casa." } },
+        { "id": "gaspar_negocios", "text": "¿Qué negocios tenía con don Rodrigo?", "answers": { "1": "La bodega es de los dos. Yo quería vender y él no. Discutimos mil veces, pero no se mata al socio que firma las nóminas." } },
+        { "id": "gaspar_vuelta", "text": "¿Vio algo raro al volver?", "answers": { "1": "Entré a las once menos algo y la casa estaba tranquila. Luego, los gritos de la señora. Nada más." } },
+        { "id": "gaspar_infarto", "text": "¿Cree que fue un infarto?", "answers": { "1": "Lo dice el doctor, y el doctor sabe de eso. Aunque Rodrigo nunca se quejó del corazón, ahora que lo pienso." } }
+      ],
+      "reactions": [
+        { "trigger_clue": "telegrama_gaspar", "text": "Lo escribí furioso, lo admito. La venta de la bodega me hierve la sangre. Pero a las diez estaba en el pueblo, y el libro de visitas lo prueba.", "unlocks_clue": null, "sets_flag": null },
+        { "trigger_clue": "salida_gaspar", "text": "¿Lo ve? Salí a las nueve y cuarenta y volví a las once. No estaba en la casa cuando ocurrió, detective.", "unlocks_clue": null, "sets_flag": null }
+      ]
+    },
+    {
+      "id": "marcelina", "name": "Marcelina Cano", "role": "ama de llaves", "age": 58,
+      "description": "Ama de llaves de toda la vida. Callada, seria; lo ve y lo oye todo.",
+      "personality": "leal, discreta, observadora",
+      "relation_to_victim": "Ama de llaves de la casa desde hace treinta años",
+      "apparent_motive": "Se rumoreaba que don Rodrigo iba a jubilarla sin pensión",
+      "claimed_alibi": "Sirviendo en el comedor toda la noche.",
+      "secret": "Vio algo en el pasillo, pero no se atreve a acusar a un señor sin pruebas.",
+      "is_culprit": false,
+      "portrait": { "emoji": "🗝️", "color": "#5b7a5b" },
+      "questions": [
+        { "id": "marcelina_decantador", "text": "¿Quién llenó el decantador del despacho?", "answers": { "1": "Yo, a las siete, con el coñac de siempre de la botella nueva. Luego dejé la bandeja y la copa a las diez menos cuarto." } },
+        { "id": "marcelina_visto", "text": "¿Vio a alguien cerca del despacho?", "answers": { "1": "Yo andaba con la vajilla, señor. No vi nada que pueda decir sin faltar a nadie.", "2": "Hay cosas que una criada ve y calla. Si me enseña pruebas de verdad, tal vez hable." } },
+        { "id": "marcelina_doctor", "text": "¿Qué opina del doctor Ferrer?", "answers": { "1": "Muy atento con el señor, siempre con su maletín. Un caballero, dicen todos." } },
+        { "id": "marcelina_deuda", "text": "¿Le debía algo el señor?", "answers": { "1": "Treinta años de servicio. Si me hubiera echado, me habría ido sin ruido. No se mata a quien da de comer." } }
+      ],
+      "reactions": [
+        { "trigger_clue": "copa_envenenada", "text": "Ay, Dios… Entonces debo hablar. A las diez y doce vi salir del despacho al doctor Ferrer, secándose las manos con un pañuelo. Creí que había ido a ver al señor.", "unlocks_clue": "testigo_pasillo", "sets_flag": null },
+        { "trigger_clue": "frasco_matarratas", "text": "Es para las ratas del sótano, está precintado y ahí sigue. Yo no daría veneno ni a una rata si pudiera evitarlo.", "unlocks_clue": null, "sets_flag": null }
+      ]
+    },
+    {
+      "id": "ferrer", "name": "Doctor Ignacio Ferrer", "role": "médico", "age": 49,
+      "description": "Médico de la familia, amable y seguro de sí mismo. Siempre lleva su maletín.",
+      "personality": "amable, calculador, sereno",
+      "relation_to_victim": "Médico y amigo de la familia; administra el dispensario",
+      "apparent_motive": "Ninguno aparente",
+      "claimed_alibi": "No se movió del salón, salvo un minuto para coger su maletín del vestíbulo.",
+      "secret": "Se ha quedado con el dinero del dispensario del pueblo.",
+      "is_culprit": true,
+      "portrait": { "emoji": "🩺", "color": "#4a4a6b" },
+      "questions": [
+        { "id": "ferrer_causa", "text": "¿Cuál fue la causa de la muerte?", "answers": { "1": "Un fallo cardíaco, sin duda. Don Rodrigo llevaba años de sobresaltos. Es lo más probable en un hombre de su edad.", "3": "Si insisten, pediremos una autopsia, aunque dudo que aporte nada nuevo." } },
+        { "id": "ferrer_donde", "text": "¿Dónde estuvo durante la velada?", "answers": { "1": "En el salón, con los demás. Solo salí un minuto al vestíbulo para coger mi maletín, porque Elvira tenía jaqueca." } },
+        { "id": "ferrer_dispensario", "text": "¿Qué sabe del dispensario del pueblo?", "answers": { "1": "Lo administro con don Rodrigo desde hace años. Una obra benéfica, orgullo de la comarca. Las cuentas están en orden.", "3": "Hubo errores de contabilidad, naturalmente. Nada que no se aclare con un poco de tiempo." } },
+        { "id": "ferrer_invitados", "text": "¿Qué opina de los demás invitados?", "answers": { "1": "Todos tenían sus rencillas con Rodrigo: Julián sus deudas, Gaspar su bodega. Yo solo cuidaba de su salud." } }
+      ],
+      "reactions": [
+        { "trigger_clue": "frasco_digital", "text": "Mi tintura de digital: se la receto a don Rodrigo para el corazón. Que falte algo es normal, la uso a diario.", "unlocks_clue": null, "sets_flag": null },
+        { "trigger_clue": "cuentas_dispensario", "text": "Apuntes viejos y desordenados… Se pueden explicar. Fueron gastos del dispensario que no anoté. No significa nada.", "unlocks_clue": null, "sets_flag": "ferrer_nervioso" },
+        { "trigger_clue": "recibo_botica", "text": "…Está bien. Compré tintura de más. Pero eso no prueba nada. Rodrigo iba a destruirme, a arruinarme. Yo no quería… solo necesitaba tiempo.", "unlocks_clue": null, "sets_flag": "ferrer_confiesa" }
+      ]
+    }
+  ],
+  "clues": [
+    { "id": "copa_envenenada", "title": "Poso amargo en el decantador", "text": "Poso blanquecino y olor amargo en el decantador y en la copa. El coñac fue adulterado con algo, y no la comida de la cena.", "type": "physical", "phase": 1, "points_to": [], "is_key": true, "is_red_herring": false, "explained_by": null },
+    { "id": "nota_abogado", "title": "Nota: abogado el lunes", "text": "Don Rodrigo pensaba llevar al abogado «los cuatro mil duros del dispensario». La inicial «F.» señalaba a quien debía explicarlos.", "type": "document", "phase": 1, "points_to": ["ferrer"], "is_key": true, "is_red_herring": false, "explained_by": null },
+    { "id": "frasco_digital", "title": "Frasco de digital a medias", "text": "La tintura de digital del maletín del doctor tiene un tercio menos. En dosis altas provoca un paro cardíaco que parece natural.", "type": "physical", "phase": 1, "points_to": ["ferrer"], "is_key": true, "is_red_herring": false, "explained_by": null },
+    { "id": "testigo_pasillo", "title": "Marcelina vio salir al doctor", "text": "A las 22:12, Marcelina vio al doctor Ferrer salir del despacho secándose las manos. Él asegura no haberse movido del salón salvo un minuto.", "type": "testimony", "phase": 2, "points_to": ["ferrer"], "is_key": true, "is_red_herring": false, "explained_by": null },
+    { "id": "cuentas_dispensario", "title": "Cuentas del dispensario", "text": "Cuatro mil duros retirados del dispensario con la firma del doctor Ferrer y sin justificantes. Don Rodrigo lo había descubierto.", "type": "document", "phase": 2, "points_to": ["ferrer"], "is_key": true, "is_red_herring": false, "explained_by": null },
+    { "id": "recibo_botica", "title": "Recibo de la botica", "text": "Hace cuatro días, Ferrer compró tres frascos de tintura de digital, mucho más de lo necesario para un solo paciente.", "type": "document", "phase": 3, "points_to": ["ferrer"], "is_key": true, "is_red_herring": false, "explained_by": null },
+    { "id": "ausencia_salon", "title": "Ausencia de un cuarto de hora", "text": "Elvira recuerda que el doctor tardó casi un cuarto de hora en volver del vestíbulo, mucho más que el minuto que declara.", "type": "testimony", "phase": 2, "points_to": ["ferrer"], "is_key": true, "is_red_herring": false, "explained_by": null },
+    { "id": "pagare_julian", "title": "Pagaré tachado de Julián", "text": "Un pagaré de Julián por una fuerte suma, tachado y con la firma de don Rodrigo. Lleva la fecha de hoy.", "type": "document", "phase": 1, "points_to": ["julian"], "is_key": false, "is_red_herring": true, "explained_by": "Don Rodrigo perdonó la deuda a Julián esa tarde: el pagaré está tachado y lleva su firma." },
+    { "id": "frasco_matarratas", "title": "Matarratas precintado", "text": "Frasco de matarratas de la botica en el aparador. Sigue precintado y lleno, y solo Marcelina tiene la llave.", "type": "physical", "phase": 1, "points_to": ["marcelina"], "is_key": false, "is_red_herring": true, "explained_by": "Está para las ratas del sótano y nunca fue abierto." },
+    { "id": "carta_sin_firma", "title": "Carta quemada sin firma", "text": "Carta medio quemada: «necesito el dinero antes de enero… no puedo seguir callando». Parece un secreto de Elvira.", "type": "document", "phase": 1, "points_to": ["elvira"], "is_key": false, "is_red_herring": true, "explained_by": "La carta era de su hermana, que le pide dinero; Elvira lo ocultaba por vergüenza." },
+    { "id": "telegrama_gaspar", "title": "Telegrama amenazante", "text": "«O firmas la venta o lo lamentarás.» Lo envió Gaspar Linares a don Rodrigo hace tres días.", "type": "document", "phase": 1, "points_to": ["gaspar"], "is_key": false, "is_red_herring": true, "explained_by": "Hablaba de la venta de la bodega, y Gaspar se marchó antes del crimen, como prueba el libro de visitas." },
+    { "id": "salida_gaspar", "title": "Salida de Gaspar anotada", "text": "Gaspar salió de la casa a las 21:40 y volvió a las 23:00, antes del hallazgo. Estuvo fuera durante el envenenamiento.", "type": "document", "phase": 1, "points_to": [], "is_key": false, "is_red_herring": false, "explained_by": null },
+    { "id": "brindis_anuncio", "title": "Anuncio en el brindis", "text": "En el brindis, don Rodrigo anunció que el lunes habría «cuentas claras para todos». Lo oyeron todos los presentes.", "type": "testimony", "phase": 1, "points_to": [], "is_key": false, "is_red_herring": false, "explained_by": null },
+    { "id": "cena_sin_veneno", "title": "La cena era inocente", "text": "Todos comieron y bebieron lo mismo que don Rodrigo sin sentirse mal. El veneno estuvo solo en el coñac del despacho.", "type": "physical", "phase": 1, "points_to": [], "is_key": false, "is_red_herring": false, "explained_by": null },
+    { "id": "libro_toxicologia", "title": "Tratado de toxicología", "text": "Un libro del doctor Ferrer con la página de la digital marcada: dosis, efectos y cómo imita un infarto.", "type": "document", "phase": 2, "points_to": ["ferrer"], "is_key": false, "is_red_herring": false, "explained_by": null }
+  ],
+  "timeline": [
+    { "time": "19:00", "who": "marcelina", "event": "Llena el decantador del despacho con coñac de una botella nueva." },
+    { "time": "19:40", "who": "julian", "event": "Discute con don Rodrigo por un pagaré; el tío se lo perdona." },
+    { "time": "20:30", "who": "victim", "event": "Comienza la cena de Nochebuena con todos presentes." },
+    { "time": "21:20", "who": "victim", "event": "En el brindis anuncia que el lunes revisará las cuentas con un abogado." },
+    { "time": "21:40", "who": "gaspar", "event": "Sale hacia el pueblo; el portero lo anota en el libro de visitas." },
+    { "time": "21:45", "who": "marcelina", "event": "Deja la bandeja con la copa en el despacho." },
+    { "time": "21:50", "who": "victim", "event": "Don Rodrigo se retira a su despacho." },
+    { "time": "22:00", "who": "ferrer", "event": "Sale del salón con la excusa de coger su maletín." },
+    { "time": "22:05", "who": "ferrer", "event": "Entra en el despacho y vierte tintura de digital en el decantador." },
+    { "time": "22:12", "who": "marcelina", "event": "Ve salir al doctor Ferrer del despacho, secándose las manos." },
+    { "time": "22:15", "who": "ferrer", "event": "Vuelve al salón tras casi un cuarto de hora ausente." },
+    { "time": "22:20", "who": "victim", "event": "Don Rodrigo bebe el coñac y poco después pierde el sentido." }
+  ],
+  "phases": [
+    {
+      "id": 1, "name": "La escena del crimen",
+      "enter_narration": "Don Rodrigo yace en su despacho y la nieve ha aislado la casa. El doctor insiste en que fue el corazón, pero hay algo extraño en esa copa. Examinad las estancias y escuchad a los presentes.",
+      "advance_when": { "min_clues_found": 5, "required_clues": ["copa_envenenada", "nota_abogado"] }
+    },
+    {
+      "id": 2, "name": "Sombras en la casa",
+      "enter_narration": "La biblioteca, hasta ahora cerrada, se abre ante vosotros. Los testimonios empiezan a chocar y alguien ha mentido sobre su paradero. Es hora de poner a prueba las historias con lo que habéis encontrado.",
+      "advance_when": {
+        "min_clues_found": 11,
+        "required_clues": ["cuentas_dispensario", "testigo_pasillo"],
+        "required_presentations": [ { "clue": "cuentas_dispensario", "suspect": "ferrer" } ]
+      }
+    },
+    {
+      "id": 3, "name": "La verdad al descubierto",
+      "enter_narration": "Una última habitación queda por registrar: la del doctor. Con las piezas casi encajadas, solo falta decidir quién envenenó el coñac y por qué. Cuando estéis seguros, acusad.",
+      "advance_when": {}
+    }
+  ],
+  "solution": {
+    "culprit": "ferrer",
+    "weapon": "tintura de digital en el coñac",
+    "motive": "evitar que sus desfalcos del dispensario salieran a la luz",
+    "method": "Vertió tintura de digital de su maletín en el decantador del despacho mientras los demás estaban en el salón.",
+    "opportunity": "Salió del salón a las 22:00 con la excusa del maletín y estuvo ausente casi un cuarto de hora.",
+    "key_clue_chain": ["nota_abogado", "cuentas_dispensario", "frasco_digital", "testigo_pasillo", "ausencia_salon"],
+    "explanation": "Don Rodrigo descubrió que el doctor Ferrer se había quedado con cuatro mil duros del dispensario y anunció que llevaría las cuentas a un abogado el lunes. Ferrer, que conocía la costumbre del coñac nocturno, aprovechó su ausencia del salón para verter tintura de digital en el decantador. Su coartada, un solo minuto fuera, la desmienten Elvira, que lo echó en falta casi un cuarto de hora, y Marcelina, que lo vio salir del despacho. El frasco a medias y el recibo de compra cierran la cadena. Los demás tenían motivos aparentes, pero todos quedan explicados.",
+    "final_scene_text": "En el salón, con la nieve golpeando los cristales, Andrea y Antonio exponen la cadena de pruebas, una a una. El doctor Ferrer escucha en silencio, con la sonrisa cada vez más rígida. Cuando Marcelina confirma haberlo visto salir del despacho, se derrumba: «Iba a arruinarme, y yo solo quería más tiempo». Elvira rompe a llorar; Julián y Gaspar apartan la mirada. Al amanecer, la nieve se retira y la Guardia Civil sube por el camino. Villa Aurelia guardará esta Nochebuena para siempre, y dos detectives habrán cerrado su mejor caso.",
+    "prize_text": "Caso resuelto. Vuestro premio: una cena a elección de Andrea."
+  },
+  "accusation_options": {
+    "weapons": ["tintura de digital en el coñac", "matarratas en el vino", "abrecartas del escritorio", "cuerda del cortinaje"],
+    "motives": ["evitar que sus desfalcos del dispensario salieran a la luz", "impedir la venta secreta de la bodega a Madrid", "heredar la fortuna de la casa Montalbán", "cobrar una deuda de juego sin pagar"]
+  }
+}

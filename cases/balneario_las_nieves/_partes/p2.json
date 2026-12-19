@@ -1,0 +1,212 @@
+{
+  "suspects": [
+    {
+      "id": "leandro", "name": "Leandro Quintana Ruiz", "role": "sobrino y administrador", "age": 34,
+      "description": "Sobrino y administrador del balneario. Elegante, nervioso y muy pendiente de las cuentas. Siempre parece que le falta el aire.",
+      "personality": "ambicioso, inquieto, orgulloso",
+      "relation_to_victim": "Sobrino, administrador y heredero de la mitad de los bienes",
+      "apparent_motive": "Deudas y herencia",
+      "secret": "Firmó un pagaré con la firma de su tío y teme que salga a la luz.",
+      "hidden_background": null,
+      "is_culprit": false,
+      "portrait": { "emoji": "📒", "color": "#4a6f8c" },
+      "statement": {
+        "summary": "Atendió a los invitados en el baile y forzó la puerta con Tomasa.",
+        "text": "Atendí a los invitados en el salón de baile toda la noche, como administrador. Mi tío se retiró a las diez a su gabinete y no volvimos a verlo. A las doce y veinte oí gritar a Tomasa, corrí y forzamos la puerta entre los dos. Lo vi sentado, inmóvil, con el brasero a los pies. Fue horrible."
+      },
+      "chats": [
+        { "with": "Don Ortiz, prestamista", "messages": [
+          { "from": "Leandro", "when": "13 de enero", "text": "Don Ortiz, el lunes cobraré parte de la venta y le pago lo que debo. Le ruego paciencia." },
+          { "from": "Don Ortiz", "when": "13 de enero", "text": "Paciencia no me queda, señor Quintana. El lunes, o presentaré el pagaré ante el notario." },
+          { "from": "Leandro", "when": "14 de enero", "text": "Mi tío lo sabe y no dirá nada. Se lo aseguro, no hará falta notario." }
+        ] }
+      ],
+      "questions": [
+        { "id": "leandro_q1", "round": 1, "text": "¿Cómo era su relación con su tío?", "answer": "Complicada: era mi tío y mi jefe. Me dio trabajo cuando nadie más me lo daba. Discutíamos, pero yo lo respetaba. Con él, el balneario era un lugar serio.", "gives_clue": null },
+        { "id": "leandro_q2", "round": 1, "text": "¿Qué significaba para usted la venta del lunes?", "answer": "Un alivio, para qué negarlo. El balneario nos ahogaba y mi tío llevaba meses sin dormir. Con la venta yo quedaba libre de preocupaciones y con una herencia.", "gives_clue": null },
+        { "id": "leandro_q3", "round": 1, "text": "¿Tenía su tío planes para después de la venta?", "answer": "Sí: tenía billete de tren para el lunes por la tarde, rumbo a Madrid. Me pidió que le reservara habitación en el Palace. Hablaba de empezar de nuevo.", "gives_clue": "billete_tren" },
+        { "id": "leandro_q4", "round": 2, "text": "El pagaré de doce mil pesetas, ¿lleva la firma de su tío?", "answer": "Sí, la imité, y me avergüenzo. Pero él lo supo el viernes y me dio hasta el lunes para devolverlo con la venta de mi caballo. No lo habría matado por eso.", "gives_clue": null },
+        { "id": "leandro_q5", "round": 2, "text": "¿Sabía algo de los análisis del agua?", "answer": "Sé que mi tío dudaba cada vez más del manantial. Una vez me dijo que el agua era «honrada, pero no milagrosa». No supe qué quería decir.", "gives_clue": null },
+        { "id": "leandro_q6", "round": 2, "text": "Si lo mataron, ¿quién cree que fue?", "answer": "Quien lo hizo conocía muy bien las costumbres de mi tío y esa rejilla. No diré un nombre sin pruebas. Esta casa tiene demasiadas manos y demasiados secretos.", "gives_clue": null }
+      ],
+      "reactions": [
+        { "trigger_clue": "deuda_leandro", "text": "La firma es mía y lo confieso. Él lo supo el viernes y me dio hasta el lunes. No necesitaba matarlo para salvarme; ya me había perdonado el plazo.", "unlocks_clue": null, "sets_flag": null },
+        { "trigger_clue": "carta_confesion", "text": "¿Amañado? Dios mío, eso era lo que le consumía. Yo llevaba las cuentas del agua y nunca vi el análisis original. Alguien lo calló a tiempo.", "unlocks_clue": null, "sets_flag": null }
+      ]
+    },
+    {
+      "id": "ines", "name": "Inés Quintana Mora", "role": "hija", "age": 29,
+      "description": "Hija de don Evaristo. Reservada, de mirada viva y carácter firme. Vive en Madrid y llegó hace un mes para la despedida del balneario.",
+      "personality": "decidida, reservada, orgullosa",
+      "relation_to_victim": "Hija y heredera de la mitad de los bienes",
+      "apparent_motive": "Quería marcharse con su novio y necesitaba dinero",
+      "secret": "Planea casarse con Ramón, un hombre que su padre rechazaba, y marcharse el lunes.",
+      "hidden_background": null,
+      "is_culprit": false,
+      "portrait": { "emoji": "🎻", "color": "#8c4a6b" },
+      "statement": {
+        "summary": "Bailó hasta pasada la medianoche y corrió a la puerta al oír el grito.",
+        "text": "Estuve en el baile hasta pasada la medianoche. Mi padre y yo habíamos hablado el viernes, y por fin nos entendíamos; me sentía ligera. Cuando oí el grito de Tomasa, corrí a la puerta del gabinete. No pude mirar. Me llevaron al salón y me dieron agua. Quiero saber qué pasó, sea lo que sea."
+      },
+      "chats": [
+        { "with": "Ramón", "messages": [
+          { "from": "Ramón", "when": "14 de enero", "text": "¿Se lo has dicho ya a tu padre? Mi tren sale el lunes y no pienso esperar más." },
+          { "from": "Inés", "when": "15 de enero", "text": "Se lo dije el viernes. No lo aceptó de buenas, pero cedió y me dará mi parte." },
+          { "from": "Ramón", "when": "15 de enero", "text": "Entonces el lunes seremos libres. Cuídate de ellos, Inés." }
+        ] }
+      ],
+      "questions": [
+        { "id": "ines_q1", "round": 1, "text": "¿Cómo era su padre con usted?", "answer": "Duro, pero justo. Me enseñó que se ama con hechos y no con palabras. Le reprochaba que casi nunca dijera «te quiero». Este año, por primera vez, lo dijo.", "gives_clue": null },
+        { "id": "ines_q2", "round": 1, "text": "¿De qué discutieron el viernes?", "answer": "De Ramón, mi novio. Él lo rechazaba por no tener fortuna. Al final cedió y prometió darme mi parte el lunes. Salí de su despacho llorando, pero de alivio.", "gives_clue": null },
+        { "id": "ines_q3", "round": 1, "text": "¿Qué hizo después de la cena?", "answer": "Bailé con el señor Vidal y con Leandro, y estuve un rato con doña Clotilde, que me enseñó un punto de bordado. Después subí al tocador a retocarme. Nada más.", "gives_clue": null },
+        { "id": "ines_q4", "round": 2, "text": "¿Conoce bien el Gabinete del Reloj?", "answer": "Desde niña. Mi padre me dejaba mirar los relojes, pero nunca tocarlos. Tenía dos reglas: la rejilla siempre abierta y la puerta cerrada con llave por dentro cuando trabajaba.", "gives_clue": null },
+        { "id": "ines_q5", "round": 2, "text": "Hay un tacón fino marcado en un taburete. ¿Le dice algo?", "answer": "Que cualquiera de nosotras pudo dejarlo. Yo llevaba tacón de gala y las demás señoras también. No subí a ningún taburete, y no me avergüenza decir dónde estaba.", "gives_clue": null },
+        { "id": "ines_q6", "round": 2, "text": "¿Cree que su padre se quitó la vida?", "answer": "Jamás. Tenía el billete a Madrid y hablaba de ir a vernos a Ramón y a mí. Un hombre que planea un viaje no se despide así. Pero no tengo pruebas, solo conozco a mi padre.", "gives_clue": null }
+      ],
+      "reactions": [
+        { "trigger_clue": "carta_novio_ines", "text": "Ramón es mi novio. Mi padre lo sabía y el viernes accedió a darme mi parte. No necesitaba matarlo para marcharme; solo necesitaba que me escuchara.", "unlocks_clue": null, "sets_flag": null },
+        { "trigger_clue": "taburete_tacon", "text": "¿Un tacón? Todas las señoras llevábamos tacón en una gala. Yo no subí a ningún taburete, y Clotilde tampoco, que yo sepa. Esto no demuestra nada.", "unlocks_clue": null, "sets_flag": null },
+        { "trigger_clue": "carta_confesion", "text": "Entonces mi padre quería limpiar su conciencia. Era capaz. Y alguien no quiso que lo hiciera. Dios mío, qué solo debió de sentirse.", "unlocks_clue": null, "sets_flag": null }
+      ]
+    },
+    {
+      "id": "anselmo", "name": "Doctor Anselmo Rueda", "role": "médico del balneario", "age": 57,
+      "description": "Médico director del balneario. Educado, hablador y de modales anticuados. Se toma el pulso a sí mismo cuando se pone nervioso.",
+      "personality": "cortés, evasivo, meticuloso",
+      "relation_to_victim": "Médico del balneario y amigo de don Evaristo desde hace veinte años",
+      "apparent_motive": "Su reputación depende del manantial",
+      "secret": "Firmó el análisis falso del agua en 1926 a petición de don Evaristo.",
+      "hidden_background": null,
+      "is_culprit": false,
+      "portrait": { "emoji": "🩺", "color": "#4a4a6b" },
+      "statement": {
+        "summary": "Estuvo en el salón con Vidal y habló de accidente al ver el cuerpo.",
+        "text": "Pasé la noche en el salón, con una copa de jerez, hablando con el señor Vidal. A las doce y veinte acudí al grito de Tomasa. Constaté el fallecimiento: monóxido, sin duda, por un brasero mal ventilado. Era un accidente evidente. Don Evaristo llevaba noches durmiendo mal. Lamento haber tardado en llegar."
+      },
+      "chats": [
+        { "with": "Dr. Beltrán, Colegio de Médicos", "messages": [
+          { "from": "Dr. Rueda", "when": "10 de enero", "text": "Me preguntan por el análisis de 1926. Dime qué contestarías tú en mi lugar." },
+          { "from": "Dr. Beltrán", "when": "11 de enero", "text": "Que lo firmaste de buena fe. Pero ve con cuidado, Anselmo: un químico serio lo desmontaría en una tarde." },
+          { "from": "Dr. Rueda", "when": "14 de enero", "text": "Evaristo quiere contarlo todo antes de firmar. No sé si podré sostenerlo, ni si quiero." }
+        ] }
+      ],
+      "questions": [
+        { "id": "anselmo_q1", "round": 1, "text": "¿Qué opina de la causa de la muerte?", "answer": "Monóxido de carbono, producido por el brasero en un cuarto sin ventilar. Es un accidente trágico y frecuente en invierno. Le avisé mil veces de que no trabajara cerca de un brasero.", "gives_clue": null },
+        { "id": "anselmo_q2", "round": 1, "text": "¿Cuándo vio por última vez a don Evaristo?", "answer": "En la cena, a las diez menos cuarto, cuando brindó por el balneario. Parecía cansado. Le insistí en que tomara su veronal y se acostara pronto.", "gives_clue": null },
+        { "id": "anselmo_q3", "round": 1, "text": "¿Qué opinión le merece la venta?", "answer": "Que era inevitable. El balneario no daba más de sí y el agua, bueno, tiene sus virtudes, como todo. Yo me quedaba sin consulta, pero la vida sigue.", "gives_clue": null },
+        { "id": "anselmo_q4", "round": 2, "text": "¿Qué hay del análisis de 1926?", "answer": "Fue una exageración comercial, nada más. Don Evaristo insistió en destacar el litio y yo me dejé arrastrar. Es un pecado venial. Me costó años perdonármelo.", "gives_clue": null },
+        { "id": "anselmo_q5", "round": 2, "text": "¿Quién tiene acceso al veronal?", "answer": "Yo lo receto y yo lo guardo. Pero lo tienen en su poder sus pacientes: don Evaristo, doña Clotilde, y alguna otra persona nerviosa a quien cedí unas tabletas para la noche.", "gives_clue": null },
+        { "id": "anselmo_q6", "round": 2, "text": "¿Pudo ser un suicidio?", "answer": "No lo creo, aunque no puedo descartarlo: era orgulloso y estaba abatido. Pero un hombre así no acostumbra a elegir un brasero. Es incoherente con su carácter.", "gives_clue": null }
+      ],
+      "reactions": [
+        { "trigger_clue": "libro_aportaciones", "text": "Está bien: el análisis fue un encargo y se pagó. Fue idea de Evaristo y de quien puso el dinero. No diré más sin un abogado, pero yo no maté a nadie.", "unlocks_clue": null, "sets_flag": "anselmo_admite_fraude" },
+        { "trigger_clue": "pastillas_faltan", "text": "Se las di a Tomasa para dormir, y lo anoté. Tiene que tenerlas en su mesilla. Pregúntele a ella; no tengo nada que ocultar en eso.", "unlocks_clue": null, "sets_flag": null },
+        { "trigger_clue": "veronal_recetado", "text": "Receté veronal a don Evaristo y a doña Clotilde, ambos por insomnio. Cualquiera pudo conseguir tabletas si quería: nadie las vigila como debería.", "unlocks_clue": null, "sets_flag": null }
+      ]
+    },
+    {
+      "id": "gonzalo", "name": "Gonzalo Vidal Prieto", "role": "representante de la compradora", "age": 45,
+      "description": "Representante de la sociedad madrileña compradora. Impecable, frío y de sonrisa calculada. Habla poco y mira mucho.",
+      "personality": "frío, preciso, paciente",
+      "relation_to_victim": "Comprador; iba a firmar el lunes",
+      "apparent_motive": "Presionar para bajar el precio de compra",
+      "secret": "Su sociedad pretende cerrar el balneario y vender los terrenos, no mantenerlo.",
+      "hidden_background": null,
+      "is_culprit": false,
+      "portrait": { "emoji": "💼", "color": "#6b5b3a" },
+      "statement": {
+        "summary": "Recogió un contrato en el gabinete a las diez y dejó a Evaristo vivo.",
+        "text": "Subí con don Evaristo al gabinete a las diez, con la llave que me dio el conserje, para recoger el contrato. Lo dejé vivo y tranquilo a las diez y cuarto. Volví al salón, charlé con el doctor y bailé con la señorita Inés. A las doce y veinte oí el alboroto y acudí con los demás."
+      },
+      "chats": [
+        { "with": "Junta de Madrid", "messages": [
+          { "from": "Vidal", "when": "15 de enero", "text": "Evaristo duda. Dice que quiere hacer una declaración antes de firmar. No sé a qué se refiere." },
+          { "from": "Junta", "when": "15 de enero", "text": "Que no hable. Si el agua no es lo que anuncia, el precio cae a la mitad. Cierra antes del lunes." },
+          { "from": "Vidal", "when": "16 de enero", "text": "Entendido. Haré lo posible por cerrarlo con discreción." }
+        ] }
+      ],
+      "questions": [
+        { "id": "gonzalo_q1", "round": 1, "text": "¿Cuál es su interés en el balneario?", "answer": "Es una inversión: terreno, manantial y una clientela que podemos ampliar. Mi sociedad ofrecía una cifra justa. Don Evaristo era un hombre digno y yo lo trataba con respeto.", "gives_clue": null },
+        { "id": "gonzalo_q2", "round": 1, "text": "¿Por qué subió al gabinete a las diez?", "answer": "Para recoger el contrato con las condiciones que él guardaba en su escritorio. Me abrió con su propia llave, charlamos cinco minutos y me fui. Estaba tranquilo, incluso amable.", "gives_clue": null },
+        { "id": "gonzalo_q3", "round": 1, "text": "¿Notó algo raro en la casa?", "answer": "Que nadie estaba a gusto. Todos sonreían demasiado. El doctor bebía poco, el sobrino miraba el reloj y doña Clotilde se ausentó dos veces del baile con jaquecas.", "gives_clue": null },
+        { "id": "gonzalo_q4", "round": 2, "text": "El telegrama de su junta, ¿qué significaba?", "answer": "Nada especial. Una táctica: pedir rebaja y amenazar con retirarnos. Se hace en todos los tratos. Don Evaristo la conocía y respondía con silencio.", "gives_clue": null },
+        { "id": "gonzalo_q5", "round": 2, "text": "¿Qué sabía del análisis del agua?", "answer": "Que mi sociedad lo repetiría el lunes. Don Evaristo me dijo que no hacía falta, que iba a hablar con franqueza antes. No quise saber qué quería decir.", "gives_clue": null },
+        { "id": "gonzalo_q6", "round": 2, "text": "La llave duplicada, ¿qué hizo con ella?", "answer": "La devolví al conserje en cuanto salí. Pregúntele. No necesito llaves para cerrar un trato; las prefiero abiertas, y en este caso no me interesaba que él muriera.", "gives_clue": null }
+      ],
+      "reactions": [
+        { "trigger_clue": "llave_duplicada", "text": "Don Evaristo me entregó esa llave para recoger el contrato. Subí a las diez, lo vi vivo y sano, y me fui a las diez y cuarto. La devolví enseguida.", "unlocks_clue": null, "sets_flag": null },
+        { "trigger_clue": "telegrama_gonzalo", "text": "Es una táctica de negociación y nada más. La sociedad jamás pensó en retirarse. El precio estaba pactado y la firma, fijada. Su muerte me perjudica, detective.", "unlocks_clue": null, "sets_flag": null },
+        { "trigger_clue": "carta_confesion", "text": "Un borrador sin firmar. Si de verdad pensaba declarar eso, tendría enemigos en la casa. Pero yo me habría enterado el lunes y habría renegociado, no matado.", "unlocks_clue": null, "sets_flag": null }
+      ]
+    },
+    {
+      "id": "tomasa", "name": "Tomasa Cuesta Rey", "role": "gobernanta", "age": 60,
+      "description": "Gobernanta del hotel desde hace treinta años. Callada y de manos firmes. Sabe dónde está cada llave y cada secreto.",
+      "personality": "leal, discreta, cansada",
+      "relation_to_victim": "Gobernanta del hotel desde 1902",
+      "apparent_motive": "Se quedaba sin empleo con la venta",
+      "secret": "Se lleva comida y vino de la despensa para su hermana enferma.",
+      "hidden_background": null,
+      "is_culprit": false,
+      "portrait": { "emoji": "🗝️", "color": "#5b7a5b" },
+      "statement": {
+        "summary": "Encendió el brasero, sirvió el chocolate y dio la voz de alarma.",
+        "text": "Encendí el brasero del gabinete a las diez y media, como cada noche. A las once y diez le llevé el chocolate. Él, sentado, me dijo «gracias, Tomasa». A las doce y veinte fui a recoger la bandeja y la puerta no cedía. Grité y vino el señor Leandro. La forzamos entre los dos."
+      },
+      "chats": [
+        { "with": "Marcela, su hermana", "messages": [
+          { "from": "Tomasa", "when": "15 de enero", "text": "El lunes se acaba. No sé dónde iré, pero tú no pasarás hambre." },
+          { "from": "Marcela", "when": "15 de enero", "text": "No te apures. ¿Te han dado alguna carta de recomendación?" },
+          { "from": "Tomasa", "when": "16 de enero", "text": "Don Evaristo me prometió una buena. Está raro, callado. Creo que se arrepiente de algo." }
+        ] }
+      ],
+      "questions": [
+        { "id": "tomasa_q1", "round": 1, "text": "¿Quién encendió el brasero del gabinete?", "answer": "Yo, a las diez y media, como siempre. Lo dejé a media brasa, lejos de la mesa. La rejilla estaba abierta; don Evaristo nunca consentía lo contrario.", "gives_clue": "rejilla_siempre_abierta" },
+        { "id": "tomasa_q2", "round": 1, "text": "¿Quién preparó el chocolate?", "answer": "Yo, en la cocina, a las once menos cuarto. Lo serví en su taza de siempre y lo llevé a las once y diez. Lo tomaba caliente y a solas. Ese día no se quejó de nada.", "gives_clue": "chocolate_servido" },
+        { "id": "tomasa_q3", "round": 1, "text": "¿Dónde guarda las llaves?", "answer": "Cuelgan de mi manojo, que dejo en el gancho de la cocina por las noches. El gabinete tiene dos llaves: la del señor y la mía. La del señor iba siempre puesta por dentro.", "gives_clue": null },
+        { "id": "tomasa_q4", "round": 2, "text": "¿Oyó algo entre don Evaristo y alguien el viernes?", "answer": "No debería decirlo… El viernes, en la glorieta, oí al señor discutir con doña Clotilde. Él decía: «Lo diré el lunes, te guste o no». Ella le suplicaba que esperase.", "gives_clue": "discusion_glorieta" },
+        { "id": "tomasa_q5", "round": 2, "text": "Las seis tabletas de veronal del doctor, ¿son suyas?", "answer": "Me las dio él, para mis noches en vela. Las tengo en mi mesilla, cuéntelas. No las usé para otra cosa que dormir, se lo juro por mi hermana.", "gives_clue": null },
+        { "id": "tomasa_q6", "round": 2, "text": "¿Quién pasó esa noche por el pasillo de la cocina?", "answer": "Mucha gente: el doctor, la señorita Inés, el señor Leandro… y doña Clotilde, que salió del baile con jaqueca y pasó por aquí buscando agua. Todos cruzan por ese pasillo.", "gives_clue": null }
+      ],
+      "reactions": [
+        { "trigger_clue": "llavero_tomasa", "text": "Mi manojo está completo; la llave del gabinete cuelga de su gancho. La que cerró la puerta era la de don Evaristo, la que siempre iba puesta por dentro.", "unlocks_clue": null, "sets_flag": null },
+        { "trigger_clue": "pastillas_faltan", "text": "El doctor me dio seis tabletas para mi insomnio, y lo apuntó. Están en mi mesilla. No las toqué para otra cosa que dormir.", "unlocks_clue": null, "sets_flag": null }
+      ]
+    },
+    {
+      "id": "clotilde", "name": "Doña Clotilde Salvatierra", "role": "accionista y huésped", "age": 66,
+      "description": "Viuda adinerada y accionista silenciosa del balneario. Veranea allí desde hace veinte años. Amable, ingeniosa, siempre con su bordado entre las manos.",
+      "personality": "afable, ingeniosa, serena",
+      "relation_to_victim": "Amiga íntima y accionista del balneario",
+      "apparent_motive": "Su dinero está invertido en el balneario",
+      "secret": "Financió el análisis falso del agua para atraer clientela y cobrar dividendos.",
+      "hidden_background": "Fue enfermera voluntaria de la Cruz Roja en Melilla en 1921. Conoce los sedantes, sus dosis y los peligros del monóxido de los braseros.",
+      "is_culprit": true,
+      "portrait": { "emoji": "🌹", "color": "#7a4a5b" },
+      "statement": {
+        "summary": "Se retiró con jaqueca hacia las once y bajó de nuevo a las doce.",
+        "text": "Estuve en el baile hasta las once y poco; me dolía la cabeza y me retiré a mi cuarto con una infusión. Bajé de nuevo a las doce, justo para el sobresalto. Evaristo era mi mejor amigo; llevo veinte años viniendo a su casa. Todavía no me lo creo. ¿Qué haremos ahora sin él?"
+      },
+      "chats": [
+        { "with": "Mercedes, su sobrina", "messages": [
+          { "from": "Clotilde", "when": "15 de enero", "text": "Querida, el lunes todo cambia. Evaristo se ha puesto escrupuloso y no hay quien lo detenga." },
+          { "from": "Mercedes", "when": "15 de enero", "text": "Tía, ¿es grave? ¿Perdemos el dinero del balneario?" },
+          { "from": "Clotilde", "when": "16 de enero", "text": "Lo será si habla. Pero confío en que entre en razón. Es un hombre bueno, aunque terco." }
+        ] }
+      ],
+      "questions": [
+        { "id": "clotilde_q1", "round": 1, "text": "¿Qué relación tenía con don Evaristo?", "answer": "Una amistad de veinte años. Fui su confidente cuando enviudó y él el mío cuando enviudé yo. Le debo muchas cosas, y no solo mis veranos.", "gives_clue": null },
+        { "id": "clotilde_q2", "round": 1, "text": "¿Qué interés tiene en el balneario?", "answer": "Poseo algunas acciones, nada importante. Lo que de verdad me importa es el valle. Si la sociedad madrileña lo convierte en un hotel de moda, perderá su alma.", "gives_clue": null },
+        { "id": "clotilde_q3", "round": 1, "text": "¿Qué hizo entre las once y las doce?", "answer": "Me retiré con jaqueca, me tomé una tila y me dormí un rato. Bajé a las doce porque no me sentía bien. No vi a nadie, y menos a don Evaristo.", "gives_clue": null },
+        { "id": "clotilde_q4", "round": 2, "text": "¿Discutió con don Evaristo estos días?", "answer": "Un desacuerdo, nada más. Los amigos discuten. El viernes lo encontré tenso por la venta y le aconsejé calma. Nos reconciliamos antes de la cena. ¿Quién ha dicho lo contrario?", "gives_clue": null },
+        { "id": "clotilde_q5", "round": 2, "text": "¿Qué cree que ocurrió: accidente, suicidio u otra cosa?", "answer": "Me costaría creer que fuera un accidente: Evaristo cuidaba esa rejilla como a un hijo. Pero imaginar que alguien se la tapó con el tapete del billar… es monstruoso.", "gives_clue": "slip_tapete" },
+        { "id": "clotilde_q6", "round": 2, "text": "¿Conocía el sedante que tomaba don Evaristo?", "answer": "Naturalmente: el veronal. Yo lo tomo también, por mis nervios; el doctor lo receta a muchos. Nunca lo he usado mal. El valle me conoce desde hace veinte años.", "gives_clue": null }
+      ],
+      "reactions": [
+        { "trigger_clue": "costurero_seda", "text": "Seda roja la usa media casa. Yo regalé madejas a Inés y a Tomasa, y a cualquiera que me las pidió. Eso no demuestra nada, querido.", "unlocks_clue": null, "sets_flag": "clotilde_se_defiende" },
+        { "trigger_clue": "veronal_recetado", "text": "Sí, tomo veronal por mis nervios. Y don Evaristo también. No sé qué insinúa, pero cualquiera pudo hacerse con ese frasco.", "unlocks_clue": null, "sets_flag": null },
+        { "trigger_clue": "pasado_enfermera", "text": "Fui enfermera hace diez años, sí, en la guerra. ¿Y qué? Aprendí a curar, no a matar. Esa fotografía es lo más bonito que conservo de mi juventud.", "unlocks_clue": null, "sets_flag": null }
+      ]
+    }
+  ]
+}

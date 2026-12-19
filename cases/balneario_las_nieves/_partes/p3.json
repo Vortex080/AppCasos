@@ -1,0 +1,171 @@
+{
+  "clues": [
+    { "id": "taza_veronal", "title": "Poso amargo en la taza", "text": "La taza de chocolate de don Evaristo guarda un poso arenoso y amargo. No es cacao: parece un medicamento disuelto.", "type": "physical", "phase": 1, "points_to": [], "is_key": true, "is_red_herring": false, "explained_by": null },
+    { "id": "rejilla_taponada", "title": "Rejilla taponada con un trapo", "text": "La única ventilación del gabinete estaba tapada desde dentro con un trapo verde empapado, a más de dos metros de altura. Don Evaristo la dejaba siempre abierta.", "type": "physical", "phase": 1, "points_to": [], "is_key": true, "is_red_herring": false, "explained_by": null },
+    { "id": "llave_hilo", "title": "Hilo de seda en la llave", "text": "En el mango de la llave, puesta por dentro, hay hebras de seda roja y un arañazo de alfiler: la puerta se cerró desde fuera tirando de un hilo.", "type": "physical", "phase": 1, "points_to": ["clotilde"], "is_key": true, "is_red_herring": false, "explained_by": null },
+    { "id": "taburete_tacon", "title": "Tacón en el taburete", "text": "Un tacón pequeño y fino dejó su marca en el taburete bajo la rejilla. Calzado de señora de gala: lo llevaban Inés y doña Clotilde.", "type": "physical", "phase": 1, "points_to": ["ines", "clotilde"], "is_key": true, "is_red_herring": false, "explained_by": null },
+    { "id": "cadera_evaristo", "title": "Cadera rígida de don Evaristo", "text": "Desde 1927 don Evaristo no podía subir a taburetes ni a escaleras. No pudo taponar él mismo la rejilla: lo hizo otra persona. El suicidio queda muy debilitado.", "type": "document", "phase": 2, "points_to": [], "is_key": true, "is_red_herring": false, "explained_by": null },
+    { "id": "carta_confesion", "title": "Borrador de confesión", "text": "Don Evaristo pensaba declarar el lunes que el análisis de 1926 fue amañado. Quien viviera de la fama del agua lo perdería todo.", "type": "document", "phase": 2, "points_to": ["clotilde", "anselmo"], "is_key": true, "is_red_herring": false, "explained_by": null },
+    { "id": "libro_aportaciones", "title": "Pago de 1926 de «C. S.»", "text": "El libro de cuentas anota, en 1926, un pago extraordinario de «C. S.» al doctor Rueda por «trabajos de análisis». Quien pagó el análisis falso tiene esas iniciales.", "type": "document", "phase": 2, "points_to": ["clotilde", "anselmo"], "is_key": true, "is_red_herring": false, "explained_by": null },
+    { "id": "costurero_seda", "title": "Seda roja del costurero", "text": "En el costurero de doña Clotilde falta un tramo de seda roja que coincide con el hilo hallado en la llave del gabinete.", "type": "physical", "phase": 3, "points_to": ["clotilde"], "is_key": true, "is_red_herring": false, "explained_by": null },
+    { "id": "pasado_enfermera", "title": "Pasado de enfermera", "text": "Una fotografía de 1921 muestra a Clotilde como enfermera voluntaria de la Cruz Roja en Melilla. Conocía los sedantes y el peligro de los braseros.", "type": "document", "phase": 3, "points_to": ["clotilde"], "is_key": true, "is_red_herring": false, "explained_by": null },
+    { "id": "veronal_recetado", "title": "Veronal recetado a dos", "text": "El doctor recetó veronal este invierno a don Evaristo y a doña Clotilde. El sedante hallado en la taza pudo salir de cualquiera de los dos frascos.", "type": "document", "phase": 2, "points_to": ["clotilde"], "is_key": true, "is_red_herring": false, "explained_by": null },
+    { "id": "discusion_glorieta", "title": "Discusión del viernes", "text": "Tomasa oyó el viernes en la glorieta a don Evaristo decir «Lo diré el lunes, te guste o no» a doña Clotilde, que le suplicaba esperar.", "type": "testimony", "phase": 3, "points_to": ["clotilde"], "is_key": true, "is_red_herring": false, "explained_by": null },
+    { "id": "slip_tapete", "title": "Habló del tapete del billar", "text": "Doña Clotilde dijo que alguien taponó la rejilla «con el tapete del billar». Solo se sabía que era un trapo verde: nadie le había dicho de dónde salía.", "type": "testimony", "phase": 3, "points_to": ["clotilde"], "is_key": true, "is_red_herring": false, "explained_by": null },
+
+    { "id": "deuda_leandro", "title": "Pagaré con firma imitada", "text": "Un pagaré de doce mil pesetas de Leandro lleva una firma muy parecida a la de su tío. Hay miedo, y hay motivo para temer.", "type": "document", "phase": 2, "points_to": ["leandro"], "is_key": false, "is_red_herring": true, "explained_by": "Don Evaristo lo supo el viernes y dio a Leandro hasta el lunes para devolverlo con la venta de su caballo; no hubo denuncia ni urgencia." },
+    { "id": "carta_novio_ines", "title": "Carta de Ramón", "text": "Ramón escribe a Inés: «Si tu padre se niega, nos vamos el lunes. Necesitamos el dinero». Un móvil de apariencia clara.", "type": "document", "phase": 1, "points_to": ["ines"], "is_key": false, "is_red_herring": true, "explained_by": "El viernes don Evaristo aceptó la boda y prometió su parte; Inés ya no necesitaba más." },
+    { "id": "llave_duplicada", "title": "Copia de llave para Vidal", "text": "El conserje entregó al señor Vidal una copia de la llave del gabinete a las 22:00. Después se tachó la anotación.", "type": "document", "phase": 1, "points_to": ["gonzalo"], "is_key": false, "is_red_herring": true, "explained_by": "Vidal la usó para recoger el contrato con don Evaristo presente, y la devolvió a las 22:15." },
+    { "id": "pastillas_faltan", "title": "Faltan seis tabletas", "text": "Al frasco de veronal del doctor le faltan seis comprimidos. Quien las cogió pudo sedar a don Evaristo.", "type": "physical", "phase": 2, "points_to": ["anselmo"], "is_key": false, "is_red_herring": true, "explained_by": "El doctor se las dio a Tomasa para dormir; las tiene en su mesilla y él lo anotó." },
+    { "id": "llavero_tomasa", "title": "Llaves de la gobernanta", "text": "Tomasa guarda un manojo con todas las llaves, incluida la del gabinete. Podía entrar y cerrar cuando quisiera.", "type": "physical", "phase": 2, "points_to": ["tomasa"], "is_key": false, "is_red_herring": true, "explained_by": "Su llave sigue colgada en su gancho; la que cerró la puerta era la de don Evaristo, puesta por dentro." },
+    { "id": "telegrama_gonzalo", "title": "Amenaza de retirada", "text": "Vidal recibió: «Si no rebajan el precio, nos retiramos». Si don Evaristo moría, el trato podía cambiar de manos.", "type": "document", "phase": 1, "points_to": ["gonzalo"], "is_key": false, "is_red_herring": true, "explained_by": "Era táctica de regateo habitual; la sociedad nunca pensó en retirarse y el precio ya estaba pactado." },
+    { "id": "reloj_parado", "title": "Reloj parado a las 23:20", "text": "El reloj de sobremesa marca las 23:20, que parece la hora de la muerte. Quizá convenga fiarse de él.", "type": "physical", "phase": 1, "points_to": [], "is_key": false, "is_red_herring": true, "explained_by": "Estaba parado desde la víspera: don Evaristo lo estaba reparando y no le había dado cuerda." },
+
+    { "id": "sin_nota", "title": "Sin nota de despedida", "text": "No hay carta ni nota de despedida en el gabinete. Un suicida suele dejar una explicación.", "type": "physical", "phase": 1, "points_to": [], "is_key": false, "is_red_herring": false, "explained_by": null },
+    { "id": "tapete_cortado", "title": "Tapete del billar cortado", "text": "A la mesa de billar le falta una tira del tapete verde, cortada a tijera. El trapo de la rejilla pudo salir de aquí.", "type": "physical", "phase": 1, "points_to": [], "is_key": false, "is_red_herring": false, "explained_by": null },
+    { "id": "cena_normal", "title": "La cena era inocente", "text": "Don Evaristo comió y bebió lo mismo que todos sin molestia. La causa no estuvo en la cena.", "type": "physical", "phase": 1, "points_to": [], "is_key": false, "is_red_herring": false, "explained_by": null },
+    { "id": "informe_forense", "title": "Informe del forense", "text": "El doctor Pallarés halló en la sangre monóxido de carbono y veronal, en una dosis que provoca un sueño profundo, unas tres veces superior a la prescrita.", "type": "document", "phase": 2, "points_to": [], "is_key": false, "is_red_herring": false, "explained_by": null },
+    { "id": "brasero_habitual", "title": "Brasero de cada noche", "text": "El brasero del gabinete se encendía cada noche, con la rejilla abierta. Esa noche se encendió igual: el brasero no era una novedad.", "type": "document", "phase": 1, "points_to": [], "is_key": false, "is_red_herring": false, "explained_by": null },
+    { "id": "acta_hallazgo", "title": "Acta del hallazgo", "text": "La puerta fue forzada a las 00:20 por Tomasa y Leandro. La llave estaba puesta por dentro. El doctor habló de accidente nada más entrar.", "type": "document", "phase": 1, "points_to": [], "is_key": false, "is_red_herring": false, "explained_by": null },
+    { "id": "rejilla_siempre_abierta", "title": "Rejilla siempre abierta", "text": "Tomasa asegura que don Evaristo mantenía la rejilla abierta y que lo estaba cuando encendió el brasero a las 22:30.", "type": "testimony", "phase": 1, "points_to": [], "is_key": false, "is_red_herring": false, "explained_by": null },
+    { "id": "chocolate_servido", "title": "Chocolate de las 23:10", "text": "Tomasa sirvió el chocolate a las 23:10. Don Evaristo lo tomó solo, sin quejarse de nada.", "type": "testimony", "phase": 1, "points_to": [], "is_key": false, "is_red_herring": false, "explained_by": null },
+    { "id": "testamento", "title": "Testamento y bienes", "text": "El testamento reparte los bienes a partes iguales entre Inés y Leandro. La venta del lunes no cambia el reparto.", "type": "document", "phase": 2, "points_to": [], "is_key": false, "is_red_herring": false, "explained_by": null },
+    { "id": "analisis_oficial", "title": "Análisis de 1923", "text": "Un análisis oficial de 1923 describe el agua como común, sin litio. El análisis de 1926 que la hizo famosa dice lo contrario.", "type": "document", "phase": 2, "points_to": ["anselmo"], "is_key": false, "is_red_herring": false, "explained_by": null },
+    { "id": "panuelo_bordado", "title": "Pañuelo con iniciales", "text": "Bajo el banco de la glorieta hay un pañuelo bordado «C. S.» con una hebra de seda roja. Es el lugar donde se discutió el viernes.", "type": "physical", "phase": 3, "points_to": ["clotilde"], "is_key": false, "is_red_herring": false, "explained_by": null },
+    { "id": "billete_tren", "title": "Billete a Madrid", "text": "Don Evaristo tenía billete de tren para el lunes por la tarde. No planeaba morir.", "type": "testimony", "phase": 1, "points_to": [], "is_key": false, "is_red_herring": false, "explained_by": null },
+    { "id": "chocolate_limpio", "title": "Chocolate sin sedante", "text": "El chocolate de la olla no tiene poso ni sabor extraño. El sedante entró en la taza, ya fuera de la cocina.", "type": "physical", "phase": 2, "points_to": [], "is_key": false, "is_red_herring": false, "explained_by": null }
+  ],
+  "files": [
+    {
+      "id": "archivo_acta", "icon": "📜", "title": "Acta del hallazgo", "subtitle": "Sargento Medina, Guardia Civil de Cazorla", "unlock_phase": 1,
+      "sections": [
+        { "heading": "Hallazgo", "text": "A las 00:20 la gobernanta Tomasa Cuesta avisó de que la puerta del Gabinete del Reloj no se abría. El administrador Leandro Quintana y ella la forzaron con el hombro. Dentro, don Evaristo estaba sentado ante su mesa, ya sin vida." },
+        { "heading": "Estado de la sala", "text": "La llave estaba puesta por dentro, en la cerradura. El brasero, aún tibio, estaba a los pies de la mesa. La rejilla de ventilación estaba tapada con un trapo verde que se retiró después, cuando el sargento despejó la sala; los invitados no lo vieron." },
+        { "heading": "Primeras impresiones", "text": "El doctor Rueda habló de accidente nada más entrar. Se avisó al forense de Cazorla, que llegará cuando el camino lo permita." }
+      ],
+      "gives_clue": "acta_hallazgo"
+    },
+    {
+      "id": "archivo_forense", "icon": "🧪", "title": "Informe forense", "subtitle": "Dr. Gil Pallarés, médico forense", "unlock_phase": 2,
+      "sections": [
+        { "heading": "Causa", "text": "Intoxicación por monóxido de carbono. La carboxihemoglobina supera el 60 por ciento. La muerte se produjo entre las 23:40 y las 00:10, por asfixia química en un cuarto cerrado." },
+        { "heading": "Sedante", "text": "Se halló veronal en sangre, en una dosis que provoca un sueño muy profundo. Don Evaristo tomaba veronal por insomnio, pero la cantidad es unas tres veces superior a la prescrita." },
+        { "heading": "Observaciones", "text": "No hay heridas, forcejeo ni signos de defensa. Una antigua lesión de cadera le impedía agacharse y subir escaleras. El cuerpo no decide el modo de la muerte: lo decide la habitación." }
+      ],
+      "gives_clue": "informe_forense"
+    },
+    {
+      "id": "archivo_plano", "icon": "📐", "title": "Plano del gabinete", "subtitle": "Arquitecto Jerónimo Salas, 1911", "unlock_phase": 1,
+      "sections": [
+        { "heading": "Medidas", "text": "Cuarto de cuatro por tres metros, sin chimenea. Una sola puerta de roble con cerradura de doble paleta. El ventanuco tiene el postigo clavado desde 1920." },
+        { "heading": "Ventilación", "text": "La única renovación de aire es una rejilla de hierro a 2,30 metros de altura, comunicada con el conducto del pasillo. Se abre y se cierra con una palanca; no se alcanza sin subirse a algo." },
+        { "heading": "Calefacción", "text": "El gabinete se calienta con un brasero de picón, que la gobernanta enciende cada noche. Debe estar siempre con la rejilla abierta." }
+      ],
+      "gives_clue": "brasero_habitual"
+    },
+    {
+      "id": "archivo_cuentas", "icon": "📒", "title": "Libro de aportaciones", "subtitle": "Cuentas privadas del balneario, 1920 a 1931", "unlock_phase": 2,
+      "sections": [
+        { "heading": "Aportaciones de socios", "text": "Doña Clotilde Salvatierra figura como accionista silenciosa con el 18 por ciento. Sus aportaciones se anotan con las iniciales «C. S.» por voluntad suya." },
+        { "heading": "Pago de 1926", "text": "En marzo de 1926 consta un pago extraordinario de dos mil pesetas, aportado por «C. S.» y entregado al doctor Rueda por «trabajos de análisis del manantial»." },
+        { "heading": "Nota de don Evaristo", "text": "En el margen, con letra de don Evaristo: «Esta mentira nos ha dado de comer cinco años. No puedo más»." }
+      ],
+      "gives_clue": "libro_aportaciones"
+    },
+    {
+      "id": "archivo_analisis", "icon": "⚗️", "title": "Los dos análisis del agua", "subtitle": "Laboratorio Provincial, 1923; Dr. Rueda, 1926", "unlock_phase": 2,
+      "sections": [
+        { "heading": "1923 (oficial)", "text": "El Laboratorio Provincial de Granada describe el agua como bicarbonatada cálcica, de mineralización débil, sin litio apreciable." },
+        { "heading": "1926 (del balneario)", "text": "Un análisis firmado por el doctor Rueda declara una rica proporción de sales de litio y propiedades curativas contra los nervios y el reuma." },
+        { "heading": "La sociedad compradora", "text": "El lunes por la mañana, un químico independiente de Madrid repetirá el análisis. Si coincide con el de 1923, el precio pactado quedará sin base." }
+      ],
+      "gives_clue": "analisis_oficial"
+    }
+  ],
+  "timeline": [
+    { "time": "Viernes, 18:00", "who": "clotilde", "event": "En la glorieta, don Evaristo le anuncia que confesará el fraude del agua; ella le ruega esperar." },
+    { "time": "Viernes, 20:00", "who": "leandro", "event": "Don Evaristo descubre el pagaré y le da plazo hasta el lunes." },
+    { "time": "Sábado, 20:30", "who": "victim", "event": "Comienza la cena de gala con todos presentes." },
+    { "time": "Sábado, 22:00", "who": "gonzalo", "event": "Sube al gabinete con la copia de la llave y recoge el contrato." },
+    { "time": "Sábado, 22:15", "who": "gonzalo", "event": "Vuelve al salón dejando a don Evaristo solo y con la puerta cerrada por dentro." },
+    { "time": "Sábado, 22:30", "who": "tomasa", "event": "Enciende el brasero del gabinete con la rejilla abierta." },
+    { "time": "Sábado, 22:45", "who": "clotilde", "event": "Corta una tira del tapete del billar con unas tijeras y sale del baile alegando jaqueca." },
+    { "time": "Sábado, 23:05", "who": "clotilde", "event": "Al pasar por la cocina, vierte veronal triturado en la taza del chocolate ya preparada." },
+    { "time": "Sábado, 23:10", "who": "tomasa", "event": "Sirve el chocolate a don Evaristo, que lo toma a solas." },
+    { "time": "Sábado, 23:35", "who": "clotilde", "event": "Entra en el gabinete, tapona la rejilla subida al taburete y sale cerrando desde fuera con un hilo de seda." },
+    { "time": "Sábado, 23:55", "who": "clotilde", "event": "Vuelve al salón de baile fingiendo mejoría." },
+    { "time": "Domingo, 00:20", "who": "tomasa", "event": "Tomasa y Leandro fuerzan la puerta y encuentran el cuerpo." }
+  ],
+  "phases": [
+    {
+      "id": 1, "name": "El hallazgo",
+      "enter_narration": "Don Evaristo yace en su Gabinete del Reloj, la llave puesta por dentro, y la nieve mantiene a todos encerrados. Examinad la escena y las salas abiertas, y escuchad a los seis. El doctor ya habla de accidente: no os fiéis aún.",
+      "advance_when": { "min_clues_found": 10, "min_questions_asked": 12, "required_clues": ["taza_veronal", "rejilla_taponada", "llave_hilo"] }
+    },
+    {
+      "id": 2, "name": "Verdades a medias",
+      "enter_narration": "La administración, el consultorio y la cocina se abren a la investigación. Aparecen documentos incómodos: alguien guarda un fraude, otro una deuda, otro una amenaza. Enseñad las pruebas a los sospechosos y mirad cómo reaccionan.",
+      "advance_when": {
+        "min_clues_found": 22, "min_questions_asked": 18,
+        "required_clues": ["cadera_evaristo", "carta_confesion", "libro_aportaciones"],
+        "required_presentations": [ { "clue": "libro_aportaciones", "suspect": "anselmo" } ]
+      }
+    },
+    {
+      "id": 3, "name": "El hilo de seda",
+      "enter_narration": "La glorieta y la habitación de doña Clotilde ya pueden registrarse. Empieza la segunda ronda de interrogatorios, más directa. Un hilo, un dato y un pasado que no figura en ningún expediente empiezan a coser la verdad.",
+      "advance_when": {
+        "min_clues_found": 29, "min_questions_asked": 30,
+        "required_clues": ["costurero_seda", "pasado_enfermera", "discusion_glorieta", "slip_tapete"],
+        "required_presentations": [ { "clue": "costurero_seda", "suspect": "clotilde" } ]
+      }
+    },
+    {
+      "id": 4, "name": "La acusación",
+      "enter_narration": "Ya tenéis todo lo que necesitáis. Reunid a los seis en el salón y formulad la acusación: cómo murió don Evaristo, quién fue, cómo lo hizo, por qué y qué dato la delató. Acertad los cinco pasos y el caso quedará cerrado.",
+      "advance_when": {}
+    }
+  ],
+  "solution": {
+    "culprit": "clotilde",
+    "mode": "homicidio",
+    "method": "Disolvió veronal en el chocolate de don Evaristo, esperó a que se durmiera, taponó la rejilla con una tira del tapete del billar subida al taburete y cerró la puerta desde fuera con un hilo de seda, dejando la llave por dentro.",
+    "motive": "Evitar que don Evaristo confesara el fraude del análisis del agua, que arruinaría su fortuna y su nombre.",
+    "opportunity": "Salió del baile con la excusa de una jaqueca y recorrió el ala de servicio entre las 22:45 y las 23:55 sin que nadie la viera.",
+    "knowledge_slip": "slip_tapete",
+    "key_clue_chain": ["carta_confesion", "libro_aportaciones", "discusion_glorieta", "llave_hilo", "costurero_seda", "slip_tapete", "pasado_enfermera"],
+    "explanation": "Don Evaristo decidió confesar que el análisis del agua era falso, y eso arruinaba a quien lo había pagado: doña Clotilde. Ella le suplicó esperar el viernes y, al ver que no cedería, aprovechó la gala. Disolvió en su chocolate el veronal que ella misma tenía recetado; su pasado de enfermera le decía la dosis y lo que haría un brasero sin ventilación. Taponó la rejilla con un trozo del tapete del billar y cerró la puerta con un hilo de seda de su costurero. Se delató al nombrar el tapete, que nadie le había dicho.",
+    "final_scene_text": "En el salón de baile, con la nevada golpeando los cristales, Andrea y Antonio van colocando las pruebas sobre la mesa: la seda roja, la fotografía de Melilla, la discusión de la glorieta. Doña Clotilde escucha sin parpadear, con el bordado en el regazo. Cuando le recuerdan el tapete del billar, la aguja se detiene. «Evaristo me dio veinte años de veranos y yo le di una sola noche», murmura. Nadie habla. Al amanecer, la quitanieves abre la carretera y la Guardia Civil sube a buscarla. El balneario cerrará para siempre, pero esta vez con la verdad.",
+    "prize_text": "Caso resuelto. Vuestro premio: una cena a elección de Andrea."
+  },
+  "accusation": {
+    "steps": [
+      { "id": "modo", "prompt": "¿Cómo murió don Evaristo?", "kind": "hypothesis" },
+      { "id": "culpable", "prompt": "¿Quién lo hizo?", "kind": "suspect" },
+      { "id": "metodo", "prompt": "¿Cómo lo hizo?", "kind": "options",
+        "options": [
+          "Le sedó con veronal en el chocolate, taponó la rejilla y cerró la puerta desde fuera con un hilo",
+          "Le golpeó en la cabeza, taponó la rejilla y cerró la puerta con la llave maestra",
+          "Cambió el brasero por otro defectuoso y manipuló el conducto de humos del pasillo",
+          "Le sedó con el vino de la cena y cerró la puerta con la copia de la llave"
+        ],
+        "correct": "Le sedó con veronal en el chocolate, taponó la rejilla y cerró la puerta desde fuera con un hilo" },
+      { "id": "motivo", "prompt": "¿Por qué lo hizo?", "kind": "options",
+        "options": [
+          "Evitar que él confesara el fraude del análisis del agua y perder su fortuna",
+          "Quedarse con la herencia del balneario y de la familia Quintana",
+          "Impedir la venta para no perder el hotel donde veraneaba cada año",
+          "Vengarse de un desprecio sufrido en su juventud por parte de don Evaristo"
+        ],
+        "correct": "Evitar que él confesara el fraude del análisis del agua y perder su fortuna" },
+      { "id": "delata", "prompt": "¿Qué dato la delató?", "kind": "options",
+        "options": [
+          "Nombró el tapete del billar sin que nadie le hubiera dicho de dónde salía el trapo",
+          "Se contradijo sobre la hora a la que volvió a bajar al baile",
+          "Confundió la llave que había en la cerradura con la copia de Vidal",
+          "Dijo que la rejilla estaba cerrada cuando Tomasa encendió el brasero"
+        ],
+        "correct": "Nombró el tapete del billar sin que nadie le hubiera dicho de dónde salía el trapo" }
+    ]
+  }
+}

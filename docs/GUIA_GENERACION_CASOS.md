@@ -1,0 +1,269 @@
+# Misterio en casa: roadmap y estructura de datos (v2)
+
+Este documento tiene tres partes:
+
+1. **Roadmap** del proyecto.
+2. **Estructura de datos de un caso** y reglas para que una IA lo genere sin divagar.
+3. **Plantilla de prompt** y reglas del validador.
+
+Un caso es **un solo archivo** `cases/<id>/case.json`. El motor solo sabe leer ese formato. Casos largos: **2 a 3 horas** de juego, se pueden dejar a medias y continuar otro dia (el estado se guarda en el servidor).
+
+---
+
+# PARTE 1. ROADMAP
+
+## Arquitectura
+- **Servidor** en el ordenador (Node). Guarda el estado de la partida y sirve las vistas.
+- **Pantalla grande (ordenador):** Expediente, Plano, Sala, Tablon, Sospechosos (ficha, declaracion, chats, interrogatorio), Archivos de pruebas, Acusacion y Final.
+- **Mandos (moviles):** eligen que se ve en la pantalla y ejecutan las acciones (examinar, preguntar, presentar prueba, acusar). Los dos moviles comparten estado.
+- **Estilo:** papel antiguo, plano a linea, tablon de corcho. Solo CSS y SVG.
+- **Hoy:** texto, plano dibujado desde la cuadricula, avatares con emoji. Retratos reales e imagenes, en una fase posterior.
+
+## Fases
+Cada fase se hace por separado. No se pasa a la siguiente hasta que la anterior funciona.
+
+### FASE 1. Acotar a la IA  <- en curso
+- 1.1 Estructura de datos v2 y reglas de generacion (este documento).
+- 1.2 Validador `tools/validate.js` (v2).
+- 1.3 Primer caso largo de prueba que pasa el validador.
+### FASE 2. Motor y pantalla grande
+- 2.1 Servidor local: carga el caso, guarda estado en disco (`state/`).
+- 2.2 Vistas: Expediente, Plano, Sala, Tablon, Sospechosos, Archivos, Acusacion, Final.
+### FASE 3. Moviles como mando
+- 3.1 Conexion en directo, 3.2 pestañas del mando, 3.3 acciones, 3.4 dos moviles a la vez.
+### FASE 4. Fases del caso y acusacion
+- 4.1 Condiciones de avance, 4.2 desbloqueos, 4.3 reacciones a pruebas, 4.4 acusacion en 5 pasos.
+### FASE 5. Caso personalizado y pulido
+### FASE 6. Mas casos, selector, retratos e imagenes reales
+
+## Flujo de un caso nuevo
+1. Rellenar el BRIEF (Parte 2, apartado 2).
+2. Pasar a la IA: esta guia (Parte 2) + el BRIEF.
+3. La IA devuelve **un unico JSON**.
+4. `node tools/validate.js cases/<id>/case.json`. Si falla, devolver los errores a la IA.
+5. Jugar. **Quien juega no lee el JSON.**
+
+---
+
+# PARTE 2. ESTRUCTURA DE UN CASO Y REGLAS DE GENERACION
+
+> Lo que sigue va dirigido a la IA que genera el caso.
+
+## 1. Rol y reglas absolutas
+Eres disenador de misterios de asesinato para dos jugadores en cooperativo. Produces **un caso completo** en un unico JSON.
+
+1. Devuelve **solo el JSON**, en un unico bloque de codigo. Sin comentarios ni texto alrededor.
+2. **No inventes campos** ni omitas campos obligatorios.
+3. Textos en **español de España**. Los `id` en `snake_case` sin tildes ni espacios.
+4. Sin violencia grafica, sin gore, sin contenido sexual.
+5. Respeta cantidades y longitudes del apartado 3.
+6. El caso se resuelve **por conocimiento y rastros, no por el reloj**: saber donde estaba cada uno a una hora no debe bastar.
+7. Usa el BRIEF. Si un dato no encaja, ignoralo antes que forzar el caso.
+8. Originalidad: no copies obras existentes (ni tramas, ni nombres, ni mecanismos).
+
+## 2. BRIEF (lo rellena el usuario)
+```
+NOMBRES_JUGADORES: [..., ...]
+AMBIENTACION: [lugar y epoca]
+TONO: [clasico | humor | navideno | otro]
+DETALLES_PERSONALES: [bromas internas, lugares, aficiones]
+PROHIBIDO: [...]
+DURACION_OBJETIVO_MIN: 150
+PREMIO_FINAL: [...]
+```
+
+## 3. Cantidades y longitudes obligatorias
+
+| Elemento | Regla |
+|---|---|
+| Sospechosos | exactamente **6** (1 culpable) |
+| Hipotesis (modo de la muerte) | exactamente **3** (una es la verdadera) |
+| Salas | exactamente **9**; hay salas con `unlock_phase` 1, 2 y 3 |
+| Objetos por sala | **2-3**, salvo la sala de la escena del crimen: **2-6** |
+| Objetos en total | **22-28** |
+| Pistas (`clues`) | **28-34** |
+| Pistas clave (`is_key`) | **10-12**; al menos **6** señalan al culpable |
+| Pistas falsas (`is_red_herring`) | **6-8** |
+| Archivos de pruebas (`files`) | exactamente **5**, de 2-3 secciones cada uno |
+| Fases | exactamente **4** |
+| Rondas de interrogatorio | exactamente **2** (`unlock_phase` 1 y 3) |
+| Preguntas por sospechoso | exactamente **6**: 3 en la ronda 1 y 3 en la ronda 2 |
+| Reacciones por sospechoso | **2-3** |
+| Hilos de chat por sospechoso | exactamente **1**, de 3-5 mensajes |
+| `dossier.synopsis` | 3-4 parrafos, max. 90 palabras cada uno |
+| `dossier.background` | 2-3 bloques, max. 90 palabras cada uno |
+| `intro.paragraphs` | 4 parrafos de 40-70 palabras |
+| `statement.text` | 40-70 palabras; `statement.summary` max. 20 |
+| Respuesta de interrogatorio | max. 45 palabras |
+| Mensaje de chat | max. 28 palabras |
+| Seccion de archivo | max. 90 palabras |
+| `examine_text` de objeto | max. 40 palabras |
+| `text` de pista | max. 40 palabras |
+| `enter_narration` | max. 60 palabras |
+| `final_scene_text` | 80-120 palabras |
+| `solution.explanation` | max. 140 palabras |
+
+## 4. Orden de trabajo obligatorio
+1. **Solucion:** culpable, hipotesis verdadera, metodo, movil.
+2. **Mecanismo y rastros:** que rastro fisico deja cada paso del metodo, y quien podia saber que.
+3. **Resbalon de conocimiento:** un dato que solo el culpable puede conocer y que se le escapa en una respuesta de la ronda 2.
+4. **Pasado oculto del culpable:** un dato de su historia que su ficha no menciona (`hidden_background`) y que explica que sabia hacerlo. Se descubre con una pista.
+5. **Sospechosos:** cada uno con un secreto que **no es el asesinato** y explica su comportamiento raro.
+6. **Linea temporal real** (`timeline`, 10-14 eventos).
+7. **Plano** (9 salas en cuadricula 12x8) y objetos.
+8. **Pistas** y de donde sale cada una (objeto, archivo, pregunta o reaccion).
+9. **Archivos, chats y declaraciones.**
+10. **Preguntas y reacciones.**
+11. **Fases** y condiciones de avance.
+12. **Acusacion** de 5 pasos.
+13. **Expediente e introduccion**, al final, para que cuadren con todo.
+14. **Autoverificacion** (apartado 6).
+
+## 5. Esquema del JSON
+
+```json
+{
+  "meta": {
+    "id": "snake_case", "title": "", "tagline": "(max. 15 palabras)",
+    "setting": "", "tone": "clasico|humor|navideno|otro",
+    "duration_min": 150, "version": 2, "players": ["", ""]
+  },
+
+  "dossier": {
+    "case_number": "", 
+    "victim": { "name": "", "age": 0, "profession": "", "description": "" },
+    "date_of_death": "", "place": "", "cause_of_death": "",
+    "lead_investigator": "", 
+    "support": [ { "name": "", "role": "" } ],
+    "status": "",
+    "case_note": "(que se sabe y que no; sin revelar la solucion)",
+    "synopsis": ["", "", ""],
+    "background": [ { "title": "", "text": "" } ]
+  },
+
+  "intro": { "title": "", "paragraphs": ["", "", "", ""], "found_in_room": "room_id" },
+
+  "hypotheses": [ { "id": "", "text": "" } ],
+
+  "map": {
+    "grid": { "cols": 12, "rows": 8 },
+    "rooms": [ {
+      "id": "", "name": "", "x": 0, "y": 0, "w": 4, "h": 3,
+      "description": "(max. 30 palabras)", "unlock_phase": 1,
+      "objects": [ { "id": "", "name": "", "icon": "emoji", "examine_text": "", "gives_clue": "clue_id|null" } ]
+    } ],
+    "doors": [ { "from": "room_id", "to": "room_id" } ]
+  },
+
+  "suspects": [ {
+    "id": "", "name": "", "role": "", "age": 0,
+    "description": "(max. 45 palabras; NO incluye el hidden_background)",
+    "personality": "3 adjetivos", "relation_to_victim": "", "apparent_motive": "",
+    "secret": "(NO es el asesinato)",
+    "hidden_background": "string|null (obligatorio solo en el culpable)",
+    "is_culprit": false,
+    "portrait": { "emoji": "", "color": "#hex" },
+    "statement": { "summary": "", "text": "" },
+    "chats": [ { "with": "", "messages": [ { "from": "", "when": "", "text": "" } ] } ],
+    "questions": [ { "id": "", "round": 1, "text": "", "answer": "", "gives_clue": "clue_id|null" } ],
+    "reactions": [ { "trigger_clue": "clue_id", "text": "", "unlocks_clue": "clue_id|null", "sets_flag": "string|null" } ]
+  } ],
+
+  "interrogation_rounds": [ { "id": 1, "name": "", "unlock_phase": 1 }, { "id": 2, "name": "", "unlock_phase": 3 } ],
+
+  "clues": [ {
+    "id": "", "title": "(max. 6 palabras)", "text": "",
+    "type": "physical|document|testimony", "phase": 1,
+    "points_to": ["suspect_id"], "is_key": false, "is_red_herring": false,
+    "explained_by": "string|null"
+  } ],
+
+  "files": [ {
+    "id": "", "icon": "emoji", "title": "", "subtitle": "", "unlock_phase": 1,
+    "sections": [ { "heading": "", "text": "" } ],
+    "gives_clue": "clue_id|null"
+  } ],
+
+  "timeline": [ { "time": "", "who": "suspect_id|victim", "event": "" } ],
+
+  "phases": [ { "id": 1, "name": "", "enter_narration": "",
+    "advance_when": { "min_clues_found": 0, "min_questions_asked": 0,
+      "required_clues": ["clue_id"],
+      "required_presentations": [ { "clue": "clue_id", "suspect": "suspect_id" } ] } } ],
+
+  "solution": {
+    "culprit": "suspect_id", "mode": "hypothesis_id",
+    "method": "", "motive": "", "opportunity": "",
+    "knowledge_slip": "clue_id",
+    "key_clue_chain": ["clue_id"],
+    "explanation": "", "final_scene_text": "", "prize_text": ""
+  },
+
+  "accusation": { "steps": [
+    { "id": "modo", "prompt": "", "kind": "hypothesis" },
+    { "id": "culpable", "prompt": "", "kind": "suspect" },
+    { "id": "metodo", "prompt": "", "kind": "options", "options": ["", "", "", ""], "correct": "(texto exacto de una opcion)" },
+    { "id": "motivo", "prompt": "", "kind": "options", "options": ["", "", "", ""], "correct": "" },
+    { "id": "delata", "prompt": "(que dato delato al culpable)", "kind": "options", "options": ["", "", "", ""], "correct": "" }
+  ] }
+}
+```
+
+### Reglas del esquema
+- **Origen de cada pista.** Cada pista sale de **al menos una** fuente: un objeto (`gives_clue`), un archivo (`gives_clue`), una pregunta (`gives_clue`) o una reaccion (`unlocks_clue`). Su `phase` debe ser **igual o posterior** a la fase en que se desbloquea esa fuente (sala, archivo o ronda).
+- **Pistas falsas:** `is_red_herring: true` y `explained_by` con la explicacion inocente. Nunca señalan al culpable.
+- **Reacciones:** lo que pasa al presentar una pista a un sospechoso. Las pistas presentadas sin reaccion definida tienen una negativa generica del motor.
+- **Fases:** la fase 4 termina en la acusacion y lleva `advance_when: {}`. Las fases 2 y 3 deben exigir al menos una presentacion de prueba, y esa presentacion debe tener su reaccion definida en el sospechoso.
+- **Rondas:** ronda 1 en fase 1, ronda 2 en fase 3. `min_questions_asked` cuenta preguntas hechas en total.
+- **Plano:** solo rectangulos en la cuadricula 12x8 y puertas. No generes SVG ni imagenes. Salas sin solaparse; todas alcanzables por puertas.
+- **Acusacion:** el paso `modo` usa las `hypotheses`; `culpable` usa los sospechosos; los otros tres tienen 4 opciones de longitud parecida, con una correcta y tres plausibles. `correct` debe ser **identico** a una opcion.
+- **Resbalon de conocimiento:** `solution.knowledge_slip` es una pista que sale de una pregunta del culpable (ronda 2) y contiene un dato que solo el culpable podia conocer.
+
+## 6. Autoverificacion (antes de responder)
+
+**Estructura**
+- [ ] Cantidades del apartado 3. Ids unicos y en `snake_case`. Todas las referencias existen.
+- [ ] Un solo culpable, coincidente con `solution.culprit`.
+- [ ] Salas sin solapes, dentro de 12x8 y conectadas por puertas.
+
+**Jugabilidad**
+- [ ] Toda pista es alcanzable y su fase es coherente con su fuente.
+- [ ] En la fase 1 hay bastantes pistas y preguntas para llegar a la condicion de avance.
+- [ ] Las condiciones de avance se pueden cumplir con lo disponible en esa fase.
+- [ ] No hay bucles entre reacciones.
+
+**Logica**
+- [ ] **Solo se resuelve por rastros y conocimiento, no por coartadas horarias.**
+- [ ] Las 3 hipotesis son plausibles al principio; al menos dos se descartan con pistas concretas.
+- [ ] Hay **3 vias independientes** hacia el culpable: un rastro fisico, un documento y un testimonio o resbalon.
+- [ ] El culpable tiene un `hidden_background` que explica como sabia hacerlo y su ficha no lo menciona.
+- [ ] Ninguna pista falsa señala al culpable. Cada una tiene explicacion.
+- [ ] Cada sospechoso inocente tiene un secreto que explica su comportamiento y se puede descubrir.
+- [ ] El culpable no es el mas obvio por defecto.
+- [ ] `key_clue_chain` basta para reconstruir `explanation`.
+
+**Texto**
+- [ ] Las respuestas no revelan la solucion; el culpable no confiesa antes del final.
+- [ ] Expediente e intro no contradicen la `timeline` ni revelan nada que no se sepa al empezar.
+- [ ] Nada de referencias a "el jugador" o "la IA" dentro de los textos.
+
+## 7. Formato de entrega
+Solo un bloque de codigo `json` con el caso completo.
+
+---
+
+# PARTE 3. PLANTILLA DE PROMPT
+```
+Eres disenador de misterios. Sigue al pie de la letra la GUIA que te pego
+y devuelveme un unico JSON valido.
+
+<GUIA>[pegar la Parte 2 completa]</GUIA>
+<BRIEF>[rellenado]</BRIEF>
+
+Responde solo con el JSON.
+```
+
+# PARTE 4. REGLAS DEL VALIDADOR
+Ver `tools/validate.js`. Comprueba: cantidades, ids y referencias, culpable unico, 6 o mas pistas clave hacia el culpable, pistas falsas explicadas, plano sin solapes y conexo, origen y fase coherentes de cada pista, condiciones de avance alcanzables, presentaciones con reaccion, resbalon de conocimiento en una pregunta del culpable, acusacion con opciones correctas y limites de palabras.
+
+Lo que un script no puede comprobar (que el caso sea bueno y deducible) se comprueba jugando una vez, o pidiendo a otra IA que intente resolverlo solo con el JSON.
