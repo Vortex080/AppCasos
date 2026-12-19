@@ -34,8 +34,8 @@
   function fitBoard() {
     const g = document.querySelector('.cork .grid'); if (!g) return;
     const W = g.clientWidth, H = g.clientHeight; g.style.bottom = 'auto'; g.style.right = 'auto'; g.style.height = 'auto'; g.style.transformOrigin = 'top left';
-    let sc = 1; for (; sc >= 0.45; sc -= 0.03) { g.style.width = (W / sc) + 'px'; if (g.scrollHeight * sc <= H) break; }
-    sc = Math.max(sc, 0.45); g.style.width = (W / sc) + 'px'; g.style.transform = `scale(${sc})`;
+    let sc = 1; for (; sc >= 0.3; sc -= 0.03) { g.style.width = (W / sc) + 'px'; if (g.scrollHeight * sc <= H) break; }
+    sc = Math.max(sc, 0.3); g.style.width = (W / sc) + 'px'; g.style.transform = `scale(${sc})`;
   }
 
   function fitText() {
