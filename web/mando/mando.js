@@ -34,6 +34,7 @@
   function tCaso() {
     return `<div class="pad"><h2 class="t">${esc(caso.meta.title)}</h2><p class="sub">${esc(caso.meta.tagline || '')}</p>
       <button class="btn" data-act='{"type":"set_view","view":"expediente"}'>Ver expediente en pantalla</button>
+      <button class="btn gold" data-act='{"type":"set_view","view":"historia"}'>Leer la historia en pantalla</button>
       <div class="card"><h4>Progreso</h4><p>Pistas: ${st.clues.length} / ${caso.clueCount}<br>Preguntas hechas: ${st.asked.length}<br>Archivos leídos: ${st.files.length}</p></div>
       <button class="btn ghost" data-exit="1">Cambiar de caso</button></div>`;
   }

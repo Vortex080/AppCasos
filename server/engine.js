@@ -1,7 +1,7 @@
 'use strict';
 // Motor del juego: logica pura, sin red ni disco. Recibe un caso (case.json) y aplica acciones al estado.
 
-const PUBLIC_VIEWS = ['expediente', 'plano', 'sala', 'tablon', 'sospechosos', 'archivos', 'acusacion', 'final'];
+const PUBLIC_VIEWS = ['expediente', 'historia', 'plano', 'sala', 'tablon', 'sospechosos', 'archivos', 'acusacion', 'final'];
 
 function newState(caso) {
   return {

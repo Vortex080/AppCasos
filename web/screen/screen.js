@@ -8,7 +8,7 @@
   function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `scale(${s})`; stage.style.left = (innerWidth - 1920 * s) / 2 + 'px'; stage.style.top = (innerHeight - 1080 * s) / 2 + 'px'; }
   addEventListener('resize', fit); fit();
 
-  const TABS = [['expediente', 'Expediente'], ['plano', 'Plano'], ['sala', 'Sala'], ['tablon', 'Tablón'], ['sospechosos', 'Sospechosos'], ['archivos', 'Archivos'], ['acusacion', 'Acusación']];
+  const TABS = [['expediente', 'Expediente'], ['historia', 'Historia'], ['plano', 'Plano'], ['sala', 'Sala'], ['tablon', 'Tablón'], ['sospechosos', 'Sospechosos'], ['archivos', 'Archivos'], ['acusacion', 'Acusación']];
   const top = st => {
     const ph = (caso.phases.find(p => p.id === st.phase) || {}).name || '';
     return `<div class="top"><span>FASE ${st.phase} DE ${caso.phases.length} · ${esc(ph.toUpperCase())}</span><div class="tabs">${TABS.map(([k, n]) => `<span class="${st.view.name === k ? 'on' : ''}">${n.toUpperCase()}</span>`).join('')}</div><span>PISTAS ${st.clues.length} / ${caso.clueCount}</span></div>`;
@@ -18,10 +18,26 @@
 
   function vExpediente(st) {
     const d = caso.dossier, i = caso.intro;
-    return `<div class="view"><div class="exp paper"><div class="mono" style="text-align:center;font-size:22px;color:var(--red)">EXPEDIENTE ${esc(d.case_number)}</div><hr>
-      <h1>${esc(caso.meta.title)}</h1><div class="sub">${esc(caso.meta.setting)}</div><div class="stamp">${esc((d.status || 'ABIERTO').toUpperCase())}</div>
+    return `<div class="view"><div class="exp paper" data-fit="p" data-max="26"><div class="exphead"><div class="mono">EXPEDIENTE ${esc(d.case_number)}</div><div class="stamp">${esc((d.status || 'ABIERTO').toUpperCase())}</div></div><hr>
+      <h1>${esc(caso.meta.title)}</h1><div class="sub">${esc(caso.meta.setting)}</div>
       <div class="meta"><b>Víctima</b><span>${esc(d.victim)}</span><b>Lugar</b><span>${esc(d.place)}</span><b>Investigan</b><span>${esc((caso.meta.players || []).join(' y '))}</span></div>
       ${(d.synopsis || []).map(p => `<p>${esc(p)}</p>`).join('')}</div></div>`;
+  }
+
+  function vHistoria(st) {
+    const i = caso.intro;
+    return `<div class="view"><div class="story paper"><div class="mono" style="text-align:center;font-size:22px;color:var(--red);letter-spacing:6px">LA HISTORIA</div><hr>
+      <div class="storytext" data-fit="p" data-max="32">${(i.paragraphs || []).map(p => `<p>${esc(p)}</p>`).join('')}</div></div></div>`;
+  }
+
+  // Reduce la letra hasta que el texto cabe entero: nada se corta nunca
+  function fitText() {
+    document.querySelectorAll('[data-fit]').forEach(box => {
+      const sel = box.dataset.fit; let size = parseFloat(box.dataset.max || 28);
+      const set = () => box.querySelectorAll(sel).forEach(p => { p.style.fontSize = size + 'px'; p.style.margin = Math.round(size * .5) + 'px 0'; });
+      set(); let n = 0;
+      while (box.scrollHeight > box.clientHeight + 1 && size > 12 && n++ < 40) { size -= 1; set(); }
+    });
   }
 
   function vPlano(st) {
@@ -97,7 +113,7 @@
       <div class="cases">${cases.map(c => `<div class="ccard paper"><div class="cthumb">${UI.thumbSvg(c.thumb)}</div><h4>${esc(c.title)}</h4><div class="mono">${c.duration_min || '?'} MIN${c.progress ? ' · EN CURSO' : ''}</div></div>`).join('')}</div></div></div>`;
   }
 
-  const VIEWS = { expediente: vExpediente, plano: vPlano, sala: vSala, tablon: vTablon, sospechosos: vSospechosos, archivos: vArchivos, acusacion: vAcusacion, final: vFinal };
+  const VIEWS = { expediente: vExpediente, plano: vPlano, historia: vHistoria, sala: vSala, tablon: vTablon, sospechosos: vSospechosos, archivos: vArchivos, acusacion: vAcusacion, final: vFinal };
 
   function toasts(st) {
     const box = document.getElementById('toasts');
@@ -125,6 +141,7 @@
     const key = st.view.name + '|' + (st.view.id || '') + '|' + (st.phase >= 0 ? activeId : '');
     if (html !== lastHtml) { lastHtml = html; app.innerHTML = html; if (key !== lastKey) { lastKey = key; app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter'); clearTimeout(window.__t); window.__t = setTimeout(() => app.classList.remove('enter'), 1200); } }
     app.querySelectorAll('.piece,.scard,.fitem,.ccard,.qi,.objlist li,.opt').forEach((el, i) => el.style.setProperty('--i', Math.min(i, 14)));
+    fitText();
     toasts(st); narration(st);
   }
 

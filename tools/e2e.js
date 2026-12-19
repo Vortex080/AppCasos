@@ -27,6 +27,15 @@ const ok = (cond, msg) => { if (cond) passed.push(msg); else problems.push(msg);
     const act = async a => (await fetch(BASE + '/api/action', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(a) })).json();
     let s;
     const state = async () => (await (await fetch(BASE + '/api/state')).json()).state;
+
+    const noClip = async (label) => {
+      await screen.waitForFunction(() => !document.getElementById('app').classList.contains('enter'), null, { timeout: 4000 }).catch(() => {}); await sleep(200);
+      const r = await screen.evaluate(() => { const b = document.querySelector('.exp, .storytext'); if (!b) return null; const p = b.querySelector('p'); return { clipped: b.scrollHeight > b.clientHeight + 1, size: p ? parseFloat(p.style.fontSize || getComputedStyle(p).fontSize) : 99 }; });
+      const ov = await screen.evaluate(() => { const st = document.querySelector('.exp .stamp'); if (!st) return 0; const a = st.getBoundingClientRect(); let n = 0; const w = document.createTreeWalker(document.querySelector('.exp'), NodeFilter.SHOW_TEXT); let t; while ((t = w.nextNode())) { if (st.contains(t) || !t.textContent.trim()) continue; const r = document.createRange(); r.selectNodeContents(t); for (const b of r.getClientRects()) if (a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top) n++; } return n; });
+      if (label.includes('expediente')) ok(ov === 0, 'El sello de "' + label + '" no tapa ningun texto');
+      ok(r && !r.clipped, 'El texto de "' + label + '" se lee entero, sin cortarse');
+      ok(r && r.size >= 18, 'El texto de "' + label + '" tiene letra legible (' + (r && r.size) + 'px)');
+    };
     // el contenido de la pantalla grande debe caber en 1920x1080
     const fits = async (label) => {
       await screen.waitForFunction(() => !document.getElementById('app').classList.contains('enter'), null, { timeout: 4000 }).catch(() => {});
@@ -41,7 +50,8 @@ const ok = (cond, msg) => { if (cond) passed.push(msg); else problems.push(msg);
     ok((await txt(mando)).includes('Demo: la tarta desaparecida'), 'Movil: lista los casos');
     await mc('[data-start="demo_tarta"]'); await sleep(600);
     ok((await txt(screen)).includes('EXPEDIENTE'), 'Proyector: abre el expediente al empezar');
-    await fits('expediente');
+    await fits('expediente'); await noClip('expediente demo');
+    await mc('text=Leer la historia'); await sleep(300); ok(await screen.locator('.story').count() === 1, 'Proyector: pantalla de la historia'); await fits('historia'); await noClip('historia demo');
 
     // 2. Plano y salas (con el movil)
     await mc('[data-tab="plano"]'); await sleep(400);
@@ -158,6 +168,7 @@ const ok = (cond, msg) => { if (cond) passed.push(msg); else problems.push(msg);
     await sleep(500);
     const caso = await (await fetch(BASE + '/api/case')).json();
     for (const r of caso.map.rooms) if (r.unlock_phase === 1) { await act({ type: 'enter_room', room: r.id }); await sleep(120); await fits('sala ' + r.id); for (const o of r.objects) await act({ type: 'examine', object: o.id }); }
+    for (const v of ['expediente', 'historia']) { await act({ type: 'set_view', view: v }); await sleep(150); await fits(v + ' (caso largo)'); await noClip(v + ' caso largo'); }
     for (const v of ['plano', 'tablon', 'sospechosos', 'archivos', 'expediente']) { await act({ type: 'set_view', view: v }); await sleep(150); await fits(v + ' (caso largo)'); }
     for (const sus of caso.suspects) { await act({ type: 'set_view', view: 'sospechosos', id: sus.id }); for (const q of sus.questions.filter(q => q.round === 1)) await act({ type: 'ask', suspect: sus.id, question: q.id }); await sleep(120); await fits('interrogatorio ' + sus.id);
       ok(await screen.evaluate(() => { const p = document.querySelector('.qpanel'), c = document.querySelector('.chat'); return p.getBoundingClientRect().top >= c.getBoundingClientRect().bottom - 1 && p.getBoundingClientRect().top > 330; }), 'Caso largo: la lista de preguntas de ' + sus.id + ' no pisa el chat'); }
