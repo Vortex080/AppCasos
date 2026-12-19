@@ -28,7 +28,7 @@
   function resBox() {
     const r = ui.result; if (!r) return '';
     if (r.error) return `<div class="res"><b>AVISO</b>${esc(r.error)}</div>`;
-    return `<div class="res"><b>${esc(r.title || 'RESULTADO')}</b>${esc(r.text || '')}${r.clue ? `<br><span class="cluechip">Pista: ${esc(r.clue)}</span>` : ''}</div>`;
+    return `<div class="res"><b>${esc(r.title || 'RESULTADO')}</b>${esc(r.text || '')}</div>`;
   }
 
   function tCaso() {
