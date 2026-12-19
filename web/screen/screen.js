@@ -85,7 +85,7 @@
     return `<div class="view"><div class="salawrap"><div class="roomtitle">${esc(room.name.toUpperCase())}</div>${salaSvg(room, st, caso)}</div>
       <div class="panel paper"><h3>${l ? 'EXAMINANDO: ' + esc(l.name.toUpperCase()) : esc(room.name.toUpperCase())}</h3>
       ${l ? `<p>${esc(l.text)}</p>${l.clue ? `<div class="cluebox">Pista añadida al tablón: ${esc(l.clue)}</div>` : ''}` : `<p>${esc(room.description)}</p>`}
-      <h3 style="margin-top:30px">OBJETOS</h3><ul class="objlist" style="padding:0;margin:0">${room.objects.map((o, i) => `<li><span class="n ${st.examined.includes(o.id) ? 'done' : ''}">${i + 1}</span>${esc(o.name)}</li>`).join('')}</ul></div></div>`;
+      <h3 style="margin-top:30px">OBJETOS</h3><ul class="objlist ${room.objects.length > 7 ? 'many' : ''}" style="padding:0;margin:0">${room.objects.map((o, i) => `<li><span class="n ${st.examined.includes(o.id) ? 'done' : ''}">${i + 1}</span>${esc(o.name)}</li>`).join('')}</ul></div></div>`;
   }
 
   function vTablon(st) {

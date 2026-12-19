@@ -1,0 +1,2631 @@
+{
+  "meta": {
+    "id": "almazara_san_roque",
+    "title": "La última molienda",
+    "tagline": "Una almazara aislada por la lluvia, un brasero que no debió fallar y seis personas que callan.",
+    "setting": "Almazara de San Roque, Sierra Mágina (Jaén), noviembre de 1934",
+    "tone": "clasico",
+    "duration_min": 150,
+    "version": 2,
+    "players": [
+      "Antonio",
+      "Andrea"
+    ],
+    "difficulty": "dificil"
+  },
+  "dossier": {
+    "case_number": "JAEN-1934/088",
+    "victim": {
+      "name": "Baldomero Cañete Ureña",
+      "age": 63,
+      "profession": "Propietario de la almazara de San Roque",
+      "description": "Viudo, tenaz y de pocas palabras. Llevaba una semana con un catarro fuerte y no se separaba de su brasero."
+    },
+    "date_of_death": "Madrugada del domingo 18 de noviembre de 1934",
+    "place": "Despacho de la almazara de San Roque, Sierra Mágina (Jaén)",
+    "cause_of_death": "Por determinar. Hallado sin vida en su despacho; el médico titular no ha podido llegar todavía.",
+    "lead_investigator": "Capitán Aurelio Montoro, Guardia Civil de Cambil",
+    "support": [
+      {
+        "name": "Cabo Pascual Jiménez",
+        "role": "Atestado y custodia del despacho"
+      },
+      {
+        "name": "Don Ildefonso Garrido",
+        "role": "Médico titular de Cambil, retenido por la crecida del río"
+      }
+    ],
+    "status": "Temporal en la sierra: caminos cortados. Nadie puede salir de la almazara.",
+    "case_note": "Se sabe que don Baldomero se retiró a su despacho tras la cata y que apareció muerto a la mañana siguiente. No se sabe cómo murió ni si alguien tuvo algo que ver.",
+    "synopsis": [
+      "La noche del sábado se celebró en la almazara de San Roque la tradicional Cata del Aceite Nuevo. Asistieron la familia, el personal y una compradora de Barcelona.",
+      "Don Baldomero, el dueño, anunció durante la cata que al día siguiente comunicaría una decisión importante. Se retiró a su despacho hacia las diez de la noche.",
+      "A las ocho menos cuarto del domingo, el molinero lo halló sin vida ante su escritorio. La lluvia ha cortado los caminos y la casa está aislada."
+    ],
+    "background": [
+      {
+        "title": "La almazara",
+        "text": "Fundada por el padre de don Baldomero, es la mayor de la sierra. Sus dueños, don Baldomero y su hermana Genoveva, se plantean venderla a una casa de Barcelona."
+      },
+      {
+        "title": "La casa",
+        "text": "Viven en ella la familia, el molinero y la cocinera. El gestor y la compradora pasaron allí la noche de la fiesta, atrapados después por el temporal."
+      }
+    ]
+  },
+  "intro": {
+    "title": "Amanece sin camino",
+    "paragraphs": [
+      "Habéis subido a la almazara de San Roque en una jardinera, bajo una lluvia que no cesa. La Guardia Civil de Cambil os ha pedido ayuda: un hombre ha muerto y nadie sabe aún por qué. Antonio y Andrea, el expediente es vuestro.",
+      "La casa huele a aceituna molida, a lluvia y a miedo. Seis personas pasaron la noche bajo este techo y ninguna puede marcharse. Los caminos están cortados y el puente del río, bajo el agua. No hay teléfono; solo la estafeta del pueblo, a dos horas.",
+      "Don Baldomero Cañete, el dueño, ha aparecido sin vida en su despacho, con los postigos cerrados por dentro. El cabo dice que fue una desgracia. Los que lo conocían dicen que don Baldomero nunca fue descuidado, y menos con su propio brasero.",
+      "Tenéis la casa entera por delante. Hay muchas cosas que mirar y no todas importan. Decidid vosotros qué es una pista y qué no lo es, preguntad a quien haga falta y no os fiéis de nadie: a todos les conviene que el caso se cierre pronto."
+    ],
+    "found_in_room": "despacho"
+  },
+  "hypotheses": [
+    {
+      "id": "h_gases",
+      "text": "Murió asfixiado por los gases de su propio brasero, que alguien dejó dispuesto para que fallase."
+    },
+    {
+      "id": "h_veneno",
+      "text": "Lo envenenaron con el aceite de la cata o con la copa de anís de después."
+    },
+    {
+      "id": "h_caida",
+      "text": "Cayó por la escalera del desván y llevaron su cuerpo hasta el despacho."
+    }
+  ],
+  "map": {
+    "grid": {
+      "cols": 12,
+      "rows": 8
+    },
+    "rooms": [
+      {
+        "id": "zaguan",
+        "name": "Zaguán",
+        "x": 4,
+        "y": 5,
+        "w": 4,
+        "h": 3,
+        "description": "Entrada de la casa grande. Huele a aceituna molida y a lluvia. Los invitados dejaron aquí abrigos y paraguas.",
+        "unlock_phase": 1,
+        "objects": [
+          {
+            "id": "o_guardarropa",
+            "name": "Registro del guardarropa",
+            "icon": "book",
+            "examine_text": "Un cuaderno apaisado donde Merche apunta, abrigo por abrigo, cuándo salen y vuelven los invitados.",
+            "gives_clue": "c_registro_guardarropa",
+            "furniture": {
+              "type": "generic",
+              "x": 0.013,
+              "y": 0.017,
+              "w": 0.087,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_perchero",
+            "name": "Percheros de los invitados",
+            "icon": "generic",
+            "examine_text": "Abrigos de paño, una zamarra de molinero y un impermeable de señora. Todos huelen a humedad y a leña.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.113,
+              "y": 0.017,
+              "w": 0.087,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_paraguero",
+            "name": "Paragüero de latón",
+            "icon": "generic",
+            "examine_text": "Tres paraguas chorreando y un bastón con puño de plata. Nadie se ha llevado ninguno.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.213,
+              "y": 0.017,
+              "w": 0.087,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_espejo",
+            "name": "Espejo de marco dorado",
+            "icon": "generic",
+            "examine_text": "Un espejo picado por la humedad. Le han puesto un crespón negro en una esquina.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.312,
+              "y": 0.017,
+              "w": 0.087,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_buzon",
+            "name": "Buzón y campanilla",
+            "icon": "generic",
+            "examine_text": "Un buzón de hierro sin llave. Dentro, solo la circular de la Cámara Agrícola de Jaén.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.412,
+              "y": 0.017,
+              "w": 0.087,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_hornacina",
+            "name": "Hornacina de San Roque",
+            "icon": "generic",
+            "examine_text": "Una imagen de San Roque con su perro y una vela casi consumida. La cera está fría y reseca.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.512,
+              "y": 0.017,
+              "w": 0.087,
+              "h": 0.1
+            }
+          }
+        ],
+        "decor": []
+      },
+      {
+        "id": "sala_catas",
+        "name": "Sala de catas",
+        "x": 0,
+        "y": 5,
+        "w": 4,
+        "h": 3,
+        "description": "Mesas largas, copas diminutas y garrafas de aceite nuevo. La cata terminó hace unas horas y nadie ha recogido.",
+        "unlock_phase": 1,
+        "objects": [
+          {
+            "id": "o_mesa_cata",
+            "name": "Mesa de la cata",
+            "icon": "generic",
+            "examine_text": "Doce copas azules alineadas. En la de don Baldomero queda un fondo verdoso y un amargor que raspa solo con olerlo.",
+            "gives_clue": "c_copa_cata",
+            "furniture": {
+              "type": "table",
+              "x": 0.013,
+              "y": 0.11,
+              "w": 0.325,
+              "h": 0.217
+            }
+          },
+          {
+            "id": "o_pizarra",
+            "name": "Pizarra del discurso",
+            "icon": "doc",
+            "examine_text": "Una pizarra con tiza: el esquema del discurso que don Baldomero pensaba dar. La última línea está borrada a medias.",
+            "gives_clue": "c_palabras_cata",
+            "furniture": {
+              "type": "generic",
+              "x": 0.362,
+              "y": 0.017,
+              "w": 0.087,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_jarras",
+            "name": "Jarras de aceite nuevo",
+            "icon": "glass",
+            "examine_text": "Jarras de barro llenas de aceite de la primera molienda, verde y turbio. Huele a hierba recién cortada.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.462,
+              "y": 0.017,
+              "w": 0.087,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_copas",
+            "name": "Bandeja de copas usadas",
+            "icon": "glass",
+            "examine_text": "Copas azules sin lavar, con un dedo de aceite. Alguien ha dejado una colilla en una de ellas.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.562,
+              "y": 0.017,
+              "w": 0.087,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_taburetes",
+            "name": "Taburetes de los catadores",
+            "icon": "generic",
+            "examine_text": "Taburetes bajos de enea. Uno está volcado, probablemente por las prisas de la sobremesa.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.663,
+              "y": 0.017,
+              "w": 0.087,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_carteles",
+            "name": "Carteles de la fiesta",
+            "icon": "doc",
+            "examine_text": "Carteles de la Cata del Aceite Nuevo, listos para pegar en el pueblo. Llevan la fecha del sábado 17.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.763,
+              "y": 0.017,
+              "w": 0.087,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_barrilete",
+            "name": "Barrilete de muestra",
+            "icon": "generic",
+            "examine_text": "Un barrilete precintado con lacre rojo. El precinto está intacto, con el sello de la casa.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.863,
+              "y": 0.017,
+              "w": 0.087,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_cesto",
+            "name": "Cesto de pan y aceitunas",
+            "icon": "generic",
+            "examine_text": "Pan duro, aceitunas aliñadas y un cuchillo de untar. Del pan han comido casi todos.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.362,
+              "y": 0.15,
+              "w": 0.087,
+              "h": 0.1
+            }
+          }
+        ],
+        "decor": []
+      },
+      {
+        "id": "comedor",
+        "name": "Comedor",
+        "x": 8,
+        "y": 5,
+        "w": 4,
+        "h": 3,
+        "description": "Un comedor de cortijo con mesa para doce. La cena se sirvió a las nueve y media; la sobremesa fue larga.",
+        "unlock_phase": 1,
+        "objects": [
+          {
+            "id": "o_mesa_banquete",
+            "name": "Mesa del banquete",
+            "icon": "generic",
+            "examine_text": "Doce cubiertos, tarjetas con nombre y restos de la cena. La silla de la cabecera está retirada.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "table",
+              "x": 0.013,
+              "y": 0.11,
+              "w": 0.325,
+              "h": 0.217
+            }
+          },
+          {
+            "id": "o_reloj_comedor",
+            "name": "Reloj de pared",
+            "icon": "clock",
+            "examine_text": "Un reloj de péndulo que, según la cocinera, adelanta diez minutos. Marca las nueve y cuarto de la mañana.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "clock",
+              "x": 0.863,
+              "y": 0.017,
+              "w": 0.062,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_aparador",
+            "name": "Aparador de nogal",
+            "icon": "cabinet",
+            "examine_text": "Copas, un juego de café y una botella de anís empezada. Faltan dos vasitos.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.562,
+              "y": 0.017,
+              "w": 0.087,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_vajilla",
+            "name": "Vajilla de la fiesta",
+            "icon": "generic",
+            "examine_text": "Platos con el escudo de San Roque. Hay uno de menos en la pila: se rompió esta noche.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.663,
+              "y": 0.017,
+              "w": 0.087,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_licorera",
+            "name": "Licorera de anís",
+            "icon": "glass",
+            "examine_text": "Una licorera de cristal tallado con el tapón puesto. Huele a anís dulce, nada raro.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.763,
+              "y": 0.017,
+              "w": 0.087,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_chimenea_com",
+            "name": "Chimenea del comedor",
+            "icon": "generic",
+            "examine_text": "Brasas muertas y cenizas grises. Alguien la apagó con agua antes de subir a acostarse.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "fire",
+              "x": 0.362,
+              "y": 0.017,
+              "w": 0.2,
+              "h": 0.1
+            }
+          }
+        ],
+        "decor": []
+      },
+      {
+        "id": "despacho",
+        "name": "Despacho de don Baldomero",
+        "x": 4,
+        "y": 2,
+        "w": 4,
+        "h": 3,
+        "description": "El despacho cerrado. Postigos atrancados, un brasero apagado y el aire espeso. Aquí lo encontraron sin vida.",
+        "unlock_phase": 1,
+        "objects": [
+          {
+            "id": "o_escritorio",
+            "name": "Escritorio",
+            "icon": "generic",
+            "examine_text": "Un escritorio de roble con la lámpara aún encendida. En una esquina de la madera hay una marca reciente y un cabello gris.",
+            "gives_clue": "c_golpe_frente",
+            "furniture": {
+              "type": "desk",
+              "x": 0.013,
+              "y": 0.017,
+              "w": 0.25,
+              "h": 0.167
+            }
+          },
+          {
+            "id": "o_brasero",
+            "name": "Brasero de orujo",
+            "icon": "generic",
+            "examine_text": "Un brasero de cobre con su badila. El orujo que quedó dentro no es el de siempre.",
+            "gives_clue": "c_brasero_mojado",
+            "furniture": {
+              "type": "generic",
+              "x": 0.663,
+              "y": 0.017,
+              "w": 0.087,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_ventana",
+            "name": "Postigos de la ventana",
+            "icon": "generic",
+            "examine_text": "Dos postigos de madera cerrados por dentro con barra y pasador. No entra ni una rendija de aire.",
+            "gives_clue": "c_postigos_cerrados",
+            "furniture": {
+              "type": "generic",
+              "x": 0.763,
+              "y": 0.017,
+              "w": 0.087,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_cuaderno",
+            "name": "Cuaderno de cuentas",
+            "icon": "book",
+            "examine_text": "Un cuaderno de tapas negras abierto sobre el escritorio. Falta una hoja arrancada con prisa.",
+            "gives_clue": "c_hoja_arrancada",
+            "furniture": {
+              "type": "generic",
+              "x": 0.863,
+              "y": 0.017,
+              "w": 0.087,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_frasco",
+            "name": "Frasco de pastillas",
+            "icon": "glass",
+            "examine_text": "Un frasco de pastillas para el catarro, casi lleno. La etiqueta lleva la letra del médico de Cambil.",
+            "gives_clue": "c_catarro",
+            "furniture": {
+              "type": "generic",
+              "x": 0.263,
+              "y": 0.15,
+              "w": 0.087,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_puerta",
+            "name": "Puerta del despacho",
+            "icon": "door",
+            "examine_text": "Una puerta recia con el barro de unas botas pegado al pie. Se abrió sin forzar nada.",
+            "gives_clue": "c_huella_puerta",
+            "furniture": {
+              "type": "generic",
+              "x": 0.362,
+              "y": 0.15,
+              "w": 0.087,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_caja",
+            "name": "Caja de caudales",
+            "icon": "lock",
+            "examine_text": "Una caja fuerte cerrada. Cuando el cabo la ha probado, estaba bien echada la llave.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.462,
+              "y": 0.15,
+              "w": 0.087,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_legajos",
+            "name": "Estantería de legajos",
+            "icon": "folder",
+            "examine_text": "Legajos atados con cinta: cosechas, escrituras y recibos de años. Parecen en orden.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "shelf",
+              "x": 0.263,
+              "y": 0.017,
+              "w": 0.4,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_tintero",
+            "name": "Tintero y plumas",
+            "icon": "generic",
+            "examine_text": "Un tintero de cristal con tinta negra y tres plumas. Una de ellas gotea sobre un secante.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.562,
+              "y": 0.15,
+              "w": 0.087,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_papelera_desp",
+            "name": "Papelera de mimbre",
+            "icon": "generic",
+            "examine_text": "Casi vacía: dos cuartillas arrugadas con cuentas sin importancia y un cabo de lápiz.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.663,
+              "y": 0.15,
+              "w": 0.087,
+              "h": 0.1
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "body",
+            "x": 0.35,
+            "y": 0.4,
+            "w": 0.3,
+            "h": 0.25
+          }
+        ]
+      },
+      {
+        "id": "oficina",
+        "name": "Oficina de contabilidad",
+        "x": 0,
+        "y": 2,
+        "w": 4,
+        "h": 3,
+        "description": "La oficina donde el gestor lleva los libros. Hay un olor a tinta, a papel viejo y a tabaco rubio.",
+        "unlock_phase": 2,
+        "objects": [
+          {
+            "id": "o_mesa_gestor",
+            "name": "Mesa del gestor",
+            "icon": "generic",
+            "examine_text": "Una mesa ordenada con sello y carpeta en la que asoma el borrador de un testamento sin firmar.",
+            "gives_clue": "c_testamento_borrador",
+            "furniture": {
+              "type": "desk",
+              "x": 0.013,
+              "y": 0.017,
+              "w": 0.25,
+              "h": 0.167
+            }
+          },
+          {
+            "id": "o_archivador",
+            "name": "Archivador de correspondencia",
+            "icon": "cabinet",
+            "examine_text": "Un archivador con las cartas de la familia. Un sobre sin enviar, dirigido a Madrid, destaca entre ellas.",
+            "gives_clue": "c_cartas_rodrigo_escuela",
+            "furniture": {
+              "type": "generic",
+              "x": 0.263,
+              "y": 0.017,
+              "w": 0.087,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_papelera_of",
+            "name": "Papelera de la oficina",
+            "icon": "generic",
+            "examine_text": "La papelera tiene papeles rotos. Uno, con letra apresurada, ha sido hecho trizas y vuelto a pegar a medias.",
+            "gives_clue": "c_pagare_juego",
+            "furniture": {
+              "type": "generic",
+              "x": 0.362,
+              "y": 0.017,
+              "w": 0.087,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_libros_mayores",
+            "name": "Libros mayores antiguos",
+            "icon": "book",
+            "examine_text": "Libros mayores de los años veinte. Están llenos de polvo y nadie los ha abierto en años.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.462,
+              "y": 0.017,
+              "w": 0.087,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_maquina",
+            "name": "Máquina de escribir",
+            "icon": "generic",
+            "examine_text": "Una Underwood con la cinta casi gastada. Hay una cuartilla a medio escribir: una lista de la compra.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.562,
+              "y": 0.017,
+              "w": 0.087,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_sellos",
+            "name": "Caja de sellos y lacre",
+            "icon": "generic",
+            "examine_text": "Sellos de la almazara, lacre rojo y un lapicero. Todo en su sitio, nada echado en falta.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.663,
+              "y": 0.017,
+              "w": 0.087,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_estufa",
+            "name": "Estufa de hierro",
+            "icon": "generic",
+            "examine_text": "Una estufa de leña apagada. Está fría y limpia; hoy nadie la ha encendido.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.763,
+              "y": 0.017,
+              "w": 0.087,
+              "h": 0.1
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.03,
+            "y": 0.04,
+            "w": 0.33,
+            "h": 0.317
+          }
+        ]
+      },
+      {
+        "id": "nave",
+        "name": "Nave de molienda",
+        "x": 8,
+        "y": 2,
+        "w": 4,
+        "h": 3,
+        "description": "La nave grande, con la muela, la prensa y el olor denso del aceite. Se oye la lluvia en las tejas.",
+        "unlock_phase": 2,
+        "objects": [
+          {
+            "id": "o_estanteria_nave",
+            "name": "Estantería de los molineros",
+            "icon": "generic",
+            "examine_text": "Herramientas, un quinqué y una fotografía enmarcada de los molineros con un hombre de bigote que no reconocéis.",
+            "gives_clue": "c_hermano_eulogio",
+            "furniture": {
+              "type": "shelf",
+              "x": 0.362,
+              "y": 0.017,
+              "w": 0.4,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_cubo",
+            "name": "Cubo de orujo",
+            "icon": "generic",
+            "examine_text": "Un cubo de zinc con restos de orujo oscuro y empapado. Está junto a la puerta que da a la balsa.",
+            "gives_clue": "c_cubo_orujo",
+            "furniture": {
+              "type": "generic",
+              "x": 0.763,
+              "y": 0.017,
+              "w": 0.087,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_barriles",
+            "name": "Barriles marcados",
+            "icon": "generic",
+            "examine_text": "Barriles con marcas de tiza. Las cifras de dos de ellos no coinciden con las del libro.",
+            "gives_clue": "c_desvio_aceite",
+            "furniture": {
+              "type": "generic",
+              "x": 0.863,
+              "y": 0.017,
+              "w": 0.087,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_prensa",
+            "name": "Prensa de husillo",
+            "icon": "generic",
+            "examine_text": "Una prensa de madera y hierro, enorme. La barra se maneja entre cuatro hombres.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.362,
+              "y": 0.15,
+              "w": 0.087,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_muela",
+            "name": "Muela de piedra",
+            "icon": "generic",
+            "examine_text": "Una muela cónica que gira con la fuerza de una mula. Está parada y limpia.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "round",
+              "x": 0.087,
+              "y": 0.117,
+              "w": 0.2,
+              "h": 0.267
+            }
+          },
+          {
+            "id": "o_capachos",
+            "name": "Capachos apilados",
+            "icon": "generic",
+            "examine_text": "Capachos de esparto, grasientos y negros, apilados por docenas. Huelen a aceite rancio.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.462,
+              "y": 0.15,
+              "w": 0.087,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_ventanuco",
+            "name": "Ventanuco a la balsa",
+            "icon": "generic",
+            "examine_text": "Un ventanuco enrejado sobre la balsa de alpechín. El olor es dulzón y se pega a la ropa.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.562,
+              "y": 0.15,
+              "w": 0.087,
+              "h": 0.1
+            }
+          }
+        ],
+        "decor": []
+      },
+      {
+        "id": "cocina",
+        "name": "Cocina",
+        "x": 4,
+        "y": 0,
+        "w": 4,
+        "h": 2,
+        "description": "Una cocina inmensa con la lumbre baja. Huele a guiso y a ropa mojada puesta a secar.",
+        "unlock_phase": 2,
+        "objects": [
+          {
+            "id": "o_bandeja",
+            "name": "Bandeja de la cena",
+            "icon": "generic",
+            "examine_text": "Una bandeja con un plato de caldo vacío y una taza. La dejó Merche para el patrón.",
+            "gives_clue": "c_cena_merche",
+            "furniture": {
+              "type": "generic",
+              "x": 0.213,
+              "y": 0.025,
+              "w": 0.087,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_abrigo",
+            "name": "Abrigo junto a la lumbre",
+            "icon": "generic",
+            "examine_text": "Un abrigo de paño gris tendido a secar. Tiene los puños ennegrecidos de hollín y manchas de algo graso.",
+            "gives_clue": "c_hollin_manga",
+            "furniture": {
+              "type": "generic",
+              "x": 0.312,
+              "y": 0.025,
+              "w": 0.087,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_lumbre",
+            "name": "Lumbre baja",
+            "icon": "generic",
+            "examine_text": "Una lumbre de leña de encina y orujillo. Arde despacio, con el tiro limpio.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "fire",
+              "x": 0.013,
+              "y": 0.025,
+              "w": 0.2,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_despensa",
+            "name": "Puerta de la despensa",
+            "icon": "door",
+            "examine_text": "Una puerta de tabla, con aldaba por dentro. Se oye todo lo que pasa en el pasillo.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.412,
+              "y": 0.025,
+              "w": 0.087,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_alacena",
+            "name": "Alacena de loza",
+            "icon": "cabinet",
+            "examine_text": "Platos y fuentes. Una taza con cenefa azul falta de su platillo.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.512,
+              "y": 0.025,
+              "w": 0.087,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_lebrillos",
+            "name": "Cubos y lebrillos",
+            "icon": "generic",
+            "examine_text": "Cubos de lavar y lebrillos de barro. Uno de zinc está limpio, mojado, como si lo acabaran de aclarar.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.613,
+              "y": 0.025,
+              "w": 0.087,
+              "h": 0.15
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.03,
+            "y": 0.06,
+            "w": 0.167,
+            "h": 0.3
+          }
+        ]
+      },
+      {
+        "id": "troje",
+        "name": "Troje",
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 2,
+        "description": "El desván bajo el tejado, con el hueco de la chimenea del despacho. Se oyen la lluvia y alguna gotera.",
+        "unlock_phase": 3,
+        "objects": [
+          {
+            "id": "o_trampilla",
+            "name": "Trampilla al tejado",
+            "icon": "generic",
+            "examine_text": "Una trampilla de madera que da a la chimenea. Hay barro reciente en el peldaño, y ceniza en la bisagra.",
+            "gives_clue": "c_ventilacion_troje",
+            "furniture": {
+              "type": "generic",
+              "x": 0.013,
+              "y": 0.025,
+              "w": 0.087,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_saco",
+            "name": "Rincón de los sacos",
+            "icon": "generic",
+            "examine_text": "Sacos viejos tirados junto a la trampilla. Enganchado en un clavo hay un jirón de esparto aún húmedo.",
+            "gives_clue": "c_saco_esparto",
+            "furniture": {
+              "type": "generic",
+              "x": 0.113,
+              "y": 0.025,
+              "w": 0.087,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_baul",
+            "name": "Baúl del abuelo",
+            "icon": "generic",
+            "examine_text": "Un baúl con ropa de niño, un sombrero de paja y un cinturón. Lleva meses sin abrirse.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.213,
+              "y": 0.025,
+              "w": 0.087,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_escalera",
+            "name": "Escalera de mano",
+            "icon": "generic",
+            "examine_text": "Una escalera de olivo, apoyada en la pared. Los peldaños están secos y llenos de polvo.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.312,
+              "y": 0.025,
+              "w": 0.087,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_aperos",
+            "name": "Aperos viejos",
+            "icon": "generic",
+            "examine_text": "Hoces, cuerdas y esquilas. Una cuerda sale del montón y cuelga hacia la trampilla.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.412,
+              "y": 0.025,
+              "w": 0.087,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_esparto",
+            "name": "Esparto en rama",
+            "icon": "generic",
+            "examine_text": "Haces de esparto limpio, atados con cuerda. Sirven para hacer capachos y cuerdas.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.512,
+              "y": 0.025,
+              "w": 0.087,
+              "h": 0.15
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.03,
+            "y": 0.06,
+            "w": 0.167,
+            "h": 0.3
+          }
+        ]
+      },
+      {
+        "id": "capilla",
+        "name": "Capilla",
+        "x": 8,
+        "y": 0,
+        "w": 4,
+        "h": 2,
+        "description": "Una capilla pequeña, con olor a cera y a incienso viejo. Es el rincón de doña Genoveva.",
+        "unlock_phase": 3,
+        "objects": [
+          {
+            "id": "o_banco",
+            "name": "Banco con el devocionario",
+            "icon": "sofa",
+            "examine_text": "Un banco de rezar con el devocionario de doña Genoveva. Entre las hojas asoma un recorte de periódico amarillento.",
+            "gives_clue": "c_pasado_minas",
+            "furniture": {
+              "type": "sofa",
+              "x": 0.013,
+              "y": 0.025,
+              "w": 0.375,
+              "h": 0.35
+            }
+          },
+          {
+            "id": "o_candelabro",
+            "name": "Candelabro de velas",
+            "icon": "generic",
+            "examine_text": "Un candelabro con cuatro velas. Tres están a medio consumir y una se apagó antes de tiempo.",
+            "gives_clue": "c_velas_capilla",
+            "furniture": {
+              "type": "generic",
+              "x": 0.713,
+              "y": 0.025,
+              "w": 0.087,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_altar",
+            "name": "Altar de San Roque",
+            "icon": "generic",
+            "examine_text": "Un altar pequeño con flores de papel y una estampa. Todo en orden.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.813,
+              "y": 0.025,
+              "w": 0.087,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_cepillo",
+            "name": "Cepillo de limosnas",
+            "icon": "generic",
+            "examine_text": "Una alcancía de hojalata. Está vacía; le falta la cerradura.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.713,
+              "y": 0.225,
+              "w": 0.087,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_reclinatorio",
+            "name": "Reclinatorio de terciopelo",
+            "icon": "generic",
+            "examine_text": "Un reclinatorio gastado por las rodillas de media vida. El terciopelo está raído y huele a incienso.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.813,
+              "y": 0.225,
+              "w": 0.087,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_armonio",
+            "name": "Armonio",
+            "icon": "generic",
+            "examine_text": "Un armonio con la tapa levantada y un himno abierto. El fuelle tiene un parche reciente.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "piano",
+              "x": 0.412,
+              "y": 0.025,
+              "w": 0.275,
+              "h": 0.45
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.03,
+            "y": 0.06,
+            "w": 0.455,
+            "h": 0.5
+          }
+        ]
+      }
+    ],
+    "doors": [
+      {
+        "from": "zaguan",
+        "to": "sala_catas"
+      },
+      {
+        "from": "zaguan",
+        "to": "comedor"
+      },
+      {
+        "from": "zaguan",
+        "to": "despacho"
+      },
+      {
+        "from": "sala_catas",
+        "to": "oficina"
+      },
+      {
+        "from": "despacho",
+        "to": "oficina"
+      },
+      {
+        "from": "despacho",
+        "to": "nave"
+      },
+      {
+        "from": "comedor",
+        "to": "nave"
+      },
+      {
+        "from": "despacho",
+        "to": "cocina"
+      },
+      {
+        "from": "oficina",
+        "to": "troje"
+      },
+      {
+        "from": "nave",
+        "to": "capilla"
+      }
+    ]
+  },
+  "suspects": [
+    {
+      "id": "genoveva",
+      "name": "Genoveva Cañete Ureña",
+      "role": "Hermana del difunto y copropietaria",
+      "age": 58,
+      "description": "Viuda, de negro riguroso y llavero al cinto. Gobierna la casa con mano firme y reza el rosario a todas horas. Heredará la mitad de la almazara.",
+      "personality": "severa, devota, reservada",
+      "relation_to_victim": "Hermana mayor y socia de don Baldomero",
+      "apparent_motive": "Hereda su parte",
+      "secret": "Reparte a escondidas aceite del molino entre familias necesitadas y lo apunta en una libreta aparte.",
+      "hidden_background": null,
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "G",
+        "color": "#5b4a6e"
+      },
+      "statement": {
+        "summary": "Rezó en la capilla hasta medianoche y se acostó; no vio nada raro.",
+        "text": "Después de la cena me retiré a la capilla a rezar el rosario por mi hermano y por esta casa. Allí estuve hasta pasada la medianoche; luego me acosté. No vi ni oí nada extraño. A Baldomero lo vi por última vez al terminar la cata, de buen humor."
+      },
+      "chats": [
+        {
+          "with": "Padre Nicasio, párroco",
+          "messages": [
+            {
+              "from": "Genoveva",
+              "when": "12 de noviembre",
+              "text": "Padre, necesito hablaros de lo que guardo en la sacristía. Nadie de casa debe enterarse."
+            },
+            {
+              "from": "Padre Nicasio",
+              "when": "12 de noviembre",
+              "text": "Hija, el aceite llegó a la Cañada. Las familias os lo agradecen sin saber de dónde viene."
+            },
+            {
+              "from": "Genoveva",
+              "when": "13 de noviembre",
+              "text": "Que siga así. Baldomero no lo entendería, y menos con la venta en el aire."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_ge_1",
+          "round": 1,
+          "text": "¿Qué relación teníais con vuestro hermano?",
+          "answer": "Somos hermanos y socios, nada más. Discutíamos del molino como todos, pero lo respetaba. Baldomero llevaba la casa con rectitud y yo, con oración.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ge_2",
+          "round": 1,
+          "text": "¿Dónde estuvisteis la noche del sábado?",
+          "answer": "En la capilla, con mi rosario, hasta pasada la medianoche. Bajé una sola vez a la cocina, por agua. Si alguien dice que salí de casa, miente.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ge_3",
+          "round": 1,
+          "text": "¿A qué dedicáis el tiempo fuera de la capilla?",
+          "answer": "A mis obras. Reparto aceite entre las familias que no tienen pan. Lo apunto todo en una libreta; mi hermano no lo sabía y me lo habría prohibido.",
+          "gives_clue": "c_cuaderno_genoveva"
+        },
+        {
+          "id": "q_ge_4",
+          "round": 2,
+          "text": "¿Os inquietaba la venta de la almazara?",
+          "answer": "Baldomero hablaba de vender a Barcelona. Yo me opuse; vender era dejar a los pobres sin su aceite. Pero una hermana no mata por un contrato.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ge_5",
+          "round": 2,
+          "text": "¿Cuándo notasteis que algo iba mal en las cuentas?",
+          "answer": "Hace un mes, cuando Baldomero empezó a encerrarse con los libros. Dijo que alguien de la casa le estaba robando. No quiso decirme quién.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ge_6",
+          "round": 2,
+          "text": "¿Quién sube al desván?",
+          "answer": "El molinero, por el esparto. El gestor, una vez, para una gotera. Yo no subo: me mareo con las escaleras y me basta la capilla.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_testamento_borrador",
+          "text": "Ese papel lo redactó el gestor a ruego de Baldomero. Nunca lo firmó. No necesito su herencia para vivir: con mi parte tengo bastante.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_velas_capilla",
+          "text": "Una vela se apagó sola. Desde que Baldomero abrió el tragaluz para airear, la capilla es una corriente. No busquéis misterios en mis velas.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_cuaderno_genoveva",
+          "text": "Ya conocéis mi secreto. Os pido que no lo comentéis fuera de aquí: Baldomero habría puesto el grito en el cielo.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    },
+    {
+      "id": "rodrigo",
+      "name": "Rodrigo Cañete Ruiz",
+      "role": "Sobrino y perito agrónomo",
+      "age": 34,
+      "description": "Alto, elegante y de sonrisa fácil. Estudió en Madrid y quiere modernizar el molino con motores eléctricos. Discutió con su tío esa misma semana.",
+      "personality": "encantador, impulsivo, orgulloso",
+      "relation_to_victim": "Sobrino y heredero de don Baldomero",
+      "apparent_motive": "Herencia y deudas",
+      "secret": "Debe dinero de juego en Jaén y mantiene un noviazgo secreto con la cocinera.",
+      "hidden_background": null,
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "R",
+        "color": "#3f6b84"
+      },
+      "statement": {
+        "summary": "Cenó, fumó en el patio hasta medianoche y se acostó.",
+        "text": "Cené con todos y después salí a fumar al patio hasta cerca de medianoche, dándole vueltas a mis cosas. Subí a mi cuarto y me dormí. A mi tío lo vi por última vez a la salida de la cata. Discutimos esta semana por los motores, no por nada más."
+      },
+      "chats": [
+        {
+          "with": "El Chato, casa de juego de Jaén",
+          "messages": [
+            {
+              "from": "El Chato",
+              "when": "10 de noviembre",
+              "text": "Señor Cañete, la deuda vence el día 20. Nueve mil pesetas, ni una menos."
+            },
+            {
+              "from": "Rodrigo",
+              "when": "11 de noviembre",
+              "text": "Tendréis el dinero antes. Os lo juro por mi tío."
+            },
+            {
+              "from": "El Chato",
+              "when": "14 de noviembre",
+              "text": "Dicen que vuestro tío ya ha pagado por vos. Tenéis suerte de familia."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_ro_1",
+          "round": 1,
+          "text": "¿Cómo era la relación con vuestro tío?",
+          "answer": "Complicada: él era el pasado y yo el futuro. Quería motores eléctricos y él, muelas de mula. Pero lo quería. Era el único que me defendía en la familia.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ro_2",
+          "round": 1,
+          "text": "¿Os encontrasteis con alguien en el patio?",
+          "answer": "Sí, con alguien a quien no pienso comprometer. Aquí tenéis la nota que ella me dejó: «A las doce menos veinte en el patio. M.». Respetad su nombre.",
+          "gives_clue": "c_nota_citacion"
+        },
+        {
+          "id": "q_ro_3",
+          "round": 1,
+          "text": "¿Qué sabéis del dinero de la casa?",
+          "answer": "Que mi tío lo pagaba todo y se quejaba de todo. Últimamente decía que en los libros no cuadraba algo. Yo no llevo las cuentas, para eso está el gestor.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ro_4",
+          "round": 2,
+          "text": "¿Por qué debíais dinero en Jaén?",
+          "answer": "Me gusta el juego y me salió caro. Mi tío lo saldó hace quince días, a cambio de que lo dejara. Con él vivo me iba mejor que muerto.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ro_5",
+          "round": 2,
+          "text": "¿Qué estudiasteis en Madrid?",
+          "answer": "Ingeniería de Minas, tres años. La dejé por un catedrático. De gases y de chimeneas sé lo mío, por si queréis acusarme también por eso.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ro_6",
+          "round": 2,
+          "text": "¿Qué oísteis al volver del patio?",
+          "answer": "A las doce y diez subía a mi cuarto. Me pareció oír la tos de mi tío tras la puerta y luz por debajo. Pensé que seguía con sus cuentas.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_pagare_juego",
+          "text": "Ese papel es mío. Pero ya está pagado: mi tío me sacó del apuro. Lo rompí de rabia, no de culpa.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_arrendamientos",
+          "text": "Esas iniciales «R.C.» no las he puesto yo: mi erre lleva un rabito cerrado y estas van abiertas. Alguien imita mi firma, y mal.",
+          "unlocks_clue": "c_iniciales_falsas",
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_cartas_rodrigo_escuela",
+          "text": "Dejé la carrera tras un disgusto con un catedrático y no me atreví a decírselo a mi tío. Nada tiene que ver con esta casa.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    },
+    {
+      "id": "eulogio",
+      "name": "Eulogio Peinado Soto",
+      "role": "Maestro molinero",
+      "age": 54,
+      "description": "Corpulento, de manos curtidas y olor permanente a aceituna. Treinta años al frente de la molienda. Habla poco y mira al suelo cuando le preguntan.",
+      "personality": "callado, leal, terco",
+      "relation_to_victim": "Su maestro molinero desde hace treinta años",
+      "apparent_motive": "Temía perder su oficio",
+      "secret": "Desvía algo de aceite cada semana para pagar el tratamiento de su hija enferma.",
+      "hidden_background": null,
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "E",
+        "color": "#6b7a3f"
+      },
+      "statement": {
+        "summary": "Hizo las mediciones, revisó la balsa y a la mañana halló el cuerpo.",
+        "text": "Pasé la tarde en la nave y a las diez y veinte le llevé a don Baldomero las mediciones. Luego fui a revisar la balsa y me acosté. A las ocho menos cuarto fui a despertarlo para la misa y lo encontré muerto. No toqué nada, salvo la puerta."
+      },
+      "chats": [
+        {
+          "with": "Josefa, su mujer",
+          "messages": [
+            {
+              "from": "Josefa",
+              "when": "9 de noviembre",
+              "text": "La niña ha vuelto a tener fiebre. El médico dice que hacen falta las inyecciones."
+            },
+            {
+              "from": "Eulogio",
+              "when": "9 de noviembre",
+              "text": "Las pagaré, mujer. Como sea."
+            },
+            {
+              "from": "Josefa",
+              "when": "10 de noviembre",
+              "text": "No hagas locuras, Eulogio. Que ni el patrón ni nadie se entere de nada."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_eu_1",
+          "round": 1,
+          "text": "¿Cuándo hablasteis con don Baldomero por última vez?",
+          "answer": "A las diez y veinte, en el despacho. Le di las mediciones del día. Estaba tranquilo, con el brasero encendido y mala cara de catarro. Me dijo: «Hasta mañana, Eulogio».",
+          "gives_clue": null
+        },
+        {
+          "id": "q_eu_2",
+          "round": 1,
+          "text": "¿Visteis algo durante la noche?",
+          "answer": "A las doce y media me levanté al retrete del patio y vi luz por las rendijas del despacho. Después, nada hasta la mañana.",
+          "gives_clue": "c_luz_despacho"
+        },
+        {
+          "id": "q_eu_3",
+          "round": 1,
+          "text": "¿Quién enciende los braseros de la casa?",
+          "answer": "Yo, cada tarde, con orujo seco del almacén. El del despacho lo dejé cargado a las seis, seco, que conste. Lo que hubiera después no es cosa mía.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_eu_4",
+          "round": 2,
+          "text": "¿Temíais perder vuestro puesto?",
+          "answer": "Sí. Los motores eléctricos me dejan sin oficio y don Baldomero lo sabía. Pero me lo dijo a la cara, como un hombre. No se mata a quien da la cara.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_eu_5",
+          "round": 2,
+          "text": "¿Qué sabéis de las minas de Linares?",
+          "answer": "Mi hermano murió en un derrumbe en el diecinueve. Por eso no trabajo bajo tierra. En la mina se moría uno por no ventilar, y mucho.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_eu_6",
+          "round": 2,
+          "text": "¿Quién sube al desván?",
+          "answer": "Yo, por el esparto, un par de veces al mes. El tiro del despacho pasa por allí y está hecho una pena. Pero esta semana no subí.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_desvio_aceite",
+          "text": "Sí, lo desvío: dos arrobas por semana para las inyecciones de mi hija. Don Baldomero lo sabía y callaba. Descontadme lo que queráis, pero no me llaméis asesino.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_saco_esparto",
+          "text": "Eso no es de mi nave: aquí usamos yute para los sacos desde hace años. El esparto es para capachos y para cuerdas, nada más.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_huella_puerta",
+          "text": "Esa huella es mía, de cuando abrí a las ocho menos cuarto. No toqué nada más; el cabo ya me lo preguntó.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    },
+    {
+      "id": "faustino",
+      "name": "Faustino Lara Moya",
+      "role": "Gestor y abogado de la familia",
+      "age": 49,
+      "description": "Menudo, calvo y de modales impecables. Lleva las cuentas y los contratos de la casa desde hace doce años. Siempre tiene una frase amable y el pañuelo planchado.",
+      "personality": "cortés, meticuloso, sereno",
+      "relation_to_victim": "Su gestor y hombre de confianza",
+      "apparent_motive": "Ninguno aparente",
+      "secret": "Lleva años cobrando por su cuenta parte de las rentas de los olivares arrendados.",
+      "hidden_background": "De joven fue capataz de seguridad en las minas de plomo de Linares. Lo apartaron en 1919, cuando tres mineros murieron en una galería mal ventilada. Aprendió entonces cómo mata el aire encerrado.",
+      "is_culprit": true,
+      "portrait": {
+        "emoji": "F",
+        "color": "#7a5a3a"
+      },
+      "statement": {
+        "summary": "Llevó el contrato al despacho a las diez y media; fumó un rato en el patio.",
+        "text": "A las diez y media le llevé a don Baldomero el contrato de venta y hablamos de papeles; lo dejé bien, junto a su brasero y con su catarro. Salí un cuarto de hora a fumar al patio y volví al salón con los demás. Me acosté a medianoche, sin novedad."
+      },
+      "chats": [
+        {
+          "with": "Notaría Gómez Oña, Madrid",
+          "messages": [
+            {
+              "from": "Notaría",
+              "when": "14 de noviembre",
+              "text": "Recibida la minuta de venta. Comunicadnos si la firma de don Baldomero tiene lugar el lunes."
+            },
+            {
+              "from": "Faustino",
+              "when": "14 de noviembre",
+              "text": "Descuide. Y le ruego discreción sobre ciertas cuentas hasta que todo esté firmado."
+            },
+            {
+              "from": "Notaría",
+              "when": "15 de noviembre",
+              "text": "La discreción es nuestro oficio, don Faustino."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_fa_1",
+          "round": 1,
+          "text": "¿Cuándo visteis a don Baldomero por última vez?",
+          "answer": "Sobre las diez y media, en su despacho. Le llevé el contrato de venta para que lo firmase. Lo dejó para el lunes. Estaba cansado, con aquel catarro.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_fa_2",
+          "round": 1,
+          "text": "¿Por qué salisteis de la casa esa noche?",
+          "answer": "Un cigarro en el patio, a las once. En esta casa se fuma fuera. Un cuarto de hora, no más, y de vuelta al salón con los demás.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_fa_3",
+          "round": 1,
+          "text": "¿Qué sabéis de las cuentas del molino?",
+          "answer": "Las llevo con rigor desde hace doce años. Nadie ha encontrado un céntimo fuera de su sitio, ni lo encontrará. Os lo firmo donde queráis.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_fa_4",
+          "round": 2,
+          "text": "¿Qué creéis que le pasó a don Baldomero?",
+          "answer": "Lo tengo claro: le cegaron el tiro con un saco mojado y el brasero hizo el resto. Un hombre acatarrado no huele nada; se duerme y ya. Y al alba, quien lo hizo retiró el saco.",
+          "gives_clue": "c_resbalon_saco"
+        },
+        {
+          "id": "q_fa_5",
+          "round": 2,
+          "text": "¿Por qué quería don Baldomero revisar los arriendos?",
+          "answer": "No lo sé. Quizá la casa Ferrer le llenó la cabeza de dudas. Todo está en orden y mi firma lo avala. Quien diga otra cosa ha de probarlo.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_fa_6",
+          "round": 2,
+          "text": "¿Os habló de denunciar a alguien?",
+          "answer": "No. Solo dijo que el lunes habría ajuste de cuentas. Pensé que se refería a la venta. No me pareció cosa grave, la verdad.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_hoja_arrancada",
+          "text": "Cuando algo le irritaba, don Baldomero arrancaba la hoja y la quemaba. Lo hacía ya de joven. No hay misterio, señor.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_registro_guardarropa",
+          "text": "Salí a fumar, ya lo he dicho. Llovía y el patio es el único sitio donde el patrón permitía el tabaco. Que conste que volví.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_hollin_manga",
+          "text": "Esa prenda no es mía. En esta casa hay una docena de abrigos grises; no me ensuciéis a mí por un puño de ceniza.",
+          "unlocks_clue": null,
+          "sets_flag": null,
+          "min_phase": 3
+        }
+      ]
+    },
+    {
+      "id": "merche",
+      "name": "Mercedes Olmo Cobo",
+      "role": "Cocinera y ama de llaves",
+      "age": 31,
+      "description": "Menuda, rápida y de lengua afilada. Lleva nueve años en la casa y conoce cada llave, cada cerrojo y cada rincón de la cocina.",
+      "personality": "despierta, leal, discreta",
+      "relation_to_victim": "Su cocinera y ama de llaves",
+      "apparent_motive": "Ninguno aparente",
+      "secret": "Mantiene un noviazgo secreto con Rodrigo, el sobrino del patrón.",
+      "hidden_background": null,
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "M",
+        "color": "#a0522d"
+      },
+      "statement": {
+        "summary": "Subió un caldo al patrón y no salió de la casa en toda la noche.",
+        "text": "Serví la cena hasta las diez y le subí un caldo al patrón a las diez menos veinte, porque estaba acatarrado. Después recogí la cocina y me fui a la cama a la una. No vi ni oí nada raro, y de la casa no salí en toda la noche."
+      },
+      "chats": [
+        {
+          "with": "Remedios, su hermana",
+          "messages": [
+            {
+              "from": "Remedios",
+              "when": "13 de noviembre",
+              "text": "¿Y el señorito sigue con las promesas? Cuidado, Merche. Esa gente se casa con los suyos."
+            },
+            {
+              "from": "Merche",
+              "when": "13 de noviembre",
+              "text": "Esta vez va en serio, ya lo verás. Dice que cuando todo se arregle se lo cuenta a su tío."
+            },
+            {
+              "from": "Remedios",
+              "when": "14 de noviembre",
+              "text": "Que Dios te oiga. Y que no te vea nadie en el patio."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_me_1",
+          "round": 1,
+          "text": "¿Quién pasó por la cocina esa noche?",
+          "answer": "Casi nadie. A ratos la señora, a por agua. Los hombres, a lo suyo: el molinero a su balsa y el gestor a su tabaco.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_me_2",
+          "round": 1,
+          "text": "¿Cómo estaba don Baldomero cuando le subisteis el caldo?",
+          "answer": "Acatarrado, sin olfato y de mal genio. Dijo que no me preocupara por el brasero, que lo atendía él. Se tomó el caldo y me despidió.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_me_3",
+          "round": 1,
+          "text": "¿Alguien os pidió ropa para secar?",
+          "answer": "A todas horas hay quien trae ropa mojada a mi lumbre. Esta noche, un abrigo de paño sin decir de quién. Lo colgué y a dormir.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_me_4",
+          "round": 2,
+          "text": "¿Dónde estuvisteis a las doce menos veinte?",
+          "answer": "En el patio, con Rodrigo. No pasó nada que la Guardia Civil deba saber. Estuvimos hasta las doce y diez y por allí no pasó nadie.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_me_5",
+          "round": 2,
+          "text": "¿Oísteis alguna discusión?",
+          "answer": "A las diez menos cinco, desde la despensa: «El lunes, a la Guardia Civil, y no hay más que hablar». La otra voz era un susurro. Podía ser cualquiera.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_me_6",
+          "round": 2,
+          "text": "¿Quién os dio el abrigo mojado?",
+          "answer": "Lo trajo alguien con prisa a las once y media. Olía a humo y a alpechín. No quiso decir su nombre y yo tampoco pregunté.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_nota_citacion",
+          "text": "La escribí yo. Él y yo nos vemos a escondidas desde la primavera. Os ruego discreción: en esta casa no está bien visto.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_hollin_manga",
+          "text": "Lo colgué yo, sí, pero no sé de quién es. Solo sé que el que lo trajo temblaba y que olía a humo.",
+          "unlocks_clue": null,
+          "sets_flag": null,
+          "min_phase": 3
+        },
+        {
+          "trigger_clue": "c_cena_merche",
+          "text": "Fue la última vez que lo vi: sentado ante el brasero, sin hambre. Se tomó el caldo por no hacerme un feo.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    },
+    {
+      "id": "inma",
+      "name": "Inmaculada Salcedo Ferrer",
+      "role": "Representante de Aceites Ferrer, de Barcelona",
+      "age": 40,
+      "description": "Elegante, perfumada y siempre con una carpeta bajo el brazo. Llegó el viernes para cerrar la compra de la almazara. Sonríe cuando negocia y cuando miente.",
+      "personality": "astuta, serena, calculadora",
+      "relation_to_victim": "Compradora de la almazara",
+      "apparent_motive": "Interés en la compra",
+      "secret": "Encargó en secreto una auditoría de los arriendos y avisó a don Baldomero de las irregularidades.",
+      "hidden_background": null,
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "I",
+        "color": "#8a3a5a"
+      },
+      "statement": {
+        "summary": "Fue al coche un momento y escribió cartas en su cuarto.",
+        "text": "Llegué el viernes para cerrar la compra de la almazara. Tras la cena salí un momento al coche por mi cartera y escribí cartas en mi cuarto hasta las doce y media. Don Baldomero seguía dudando; no sé qué iba a decidir el lunes."
+      },
+      "chats": [
+        {
+          "with": "Señor Ferrer, Barcelona",
+          "messages": [
+            {
+              "from": "Ferrer",
+              "when": "15 de noviembre",
+              "text": "¿Cómo va la visita? ¿Firma?"
+            },
+            {
+              "from": "Inmaculada",
+              "when": "15 de noviembre",
+              "text": "Duda. Hay irregularidades en los arriendos; si se confirman, el precio baja."
+            },
+            {
+              "from": "Ferrer",
+              "when": "16 de noviembre",
+              "text": "Pues que baje. Pero que nadie sepa que lo sabemos."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_in_1",
+          "round": 1,
+          "text": "¿A qué habéis venido a la almazara?",
+          "answer": "A cerrar la compra, si don Baldomero firmaba. Ofrecemos buen precio. Él dudaba; había quien creía que la venta no convenía a alguien de su casa.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_in_2",
+          "round": 1,
+          "text": "¿Mandasteis algún telegrama estos días?",
+          "answer": "Sí, a mi jefe, el viernes y el sábado. Mirad el texto, no hay nada que ocultar: son negocios.",
+          "gives_clue": "c_telegrama_inma"
+        },
+        {
+          "id": "q_in_3",
+          "round": 1,
+          "text": "¿Dónde estuvisteis tras la cena?",
+          "answer": "Salí al coche a las diez y cuarenta por mi cartera. Quince minutos. Después, en mi cuarto escribiendo. El cochero podría confirmarlo si no se hubiera ido.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_in_4",
+          "round": 2,
+          "text": "¿Por qué hicisteis una auditoría?",
+          "answer": "Porque no se compra a ciegas. Encontré arriendos mal asentados y se lo dije a don Baldomero el viernes. Lo vi lívido; no dijo a quién señalaba.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_in_5",
+          "round": 2,
+          "text": "¿Quién saldría ganando con su muerte?",
+          "answer": "Todos: la hermana, el sobrino… y cualquiera con las manos en la caja. Yo solo pierdo una compra y un viaje.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_in_6",
+          "round": 2,
+          "text": "¿Visteis salir a alguien de la casa?",
+          "answer": "Al gestor, hacia las once, con el cuello subido. Al molinero, antes, rumbo a la balsa. Y a la cocinera cruzando el patio hacia las doce menos veinte.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_telegrama_inma",
+          "text": "Es mío y legítimo: pedía instrucciones a Barcelona. Si don Baldomero moría, la compra se complicaba. ¿Para qué iba yo a matarlo?",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_arrendamientos",
+          "text": "Eso lo vi yo antes que nadie. Las rentas figuran por debajo de lo real. No sé quién las toca; solo sé que no soy yo.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_copa_cata",
+          "text": "Esa copa la serví yo, con aceite verde de picual. El amargor es del aceite nuevo, no de ningún veneno. Podéis probarlo vosotros.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    }
+  ],
+  "interrogation_rounds": [
+    {
+      "id": 1,
+      "name": "Primeras impresiones",
+      "unlock_phase": 1
+    },
+    {
+      "id": 2,
+      "name": "Cara a cara",
+      "unlock_phase": 3
+    }
+  ],
+  "clues": [
+    {
+      "id": "c_brasero_mojado",
+      "title": "Orujo empapado en el brasero",
+      "text": "El orujo del brasero está oscuro y empapado de alpechín. Así no arde bien: se consume sin llama, soltando humo y gas. Eulogio asegura que lo dejó seco a las seis.",
+      "type": "physical",
+      "phase": 1,
+      "points_to": [
+        "eulogio",
+        "faustino",
+        "merche"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence"
+    },
+    {
+      "id": "c_atestado_tiro",
+      "title": "Atestado: el tiro estaba libre",
+      "text": "El atestado del cabo dice que el tiro de la chimenea estaba despejado y los postigos atrancados por dentro. Muerte probable por gases, a falta del médico.",
+      "type": "document",
+      "phase": 1,
+      "points_to": [],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "ATESTADO DE LA GUARDIA CIVIL. Puesto de Cambil, domingo 18 de noviembre de 1934.\n\nAl entrar en el despacho a las 07:45 se halla a don Baldomero Cañete sentado ante el escritorio, sin vida. Los postigos están cerrados con barra y pasador por dentro. El brasero está apagado. Examinado el tiro de la chimenea a las 08:30 por el cabo Jiménez, se encuentra despejado y sin obstrucción alguna. Causa probable: gases del brasero. Pendiente de informe médico."
+    },
+    {
+      "id": "c_hoja_arrancada",
+      "title": "Hoja arrancada del cuaderno",
+      "text": "Falta una hoja del cuaderno de cuentas. Con luz rasante se leen las huellas del lápiz: «arrend…», una cifra de cinco dígitos y «lunes – G.C.».",
+      "type": "document",
+      "phase": 1,
+      "points_to": [
+        "faustino",
+        "rodrigo",
+        "eulogio"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "Huellas del lápiz sobre la hoja siguiente, leídas con luz rasante:\n\n«… arrend. olivares: 41.300 pts. no ingresadas …\nconfrontar con quien corresponda antes del lunes\nlunes – G.C.»\n\nLa hoja original fue arrancada de cuajo con prisa."
+    },
+    {
+      "id": "c_registro_guardarropa",
+      "title": "Abrigos retirados tras las diez",
+      "text": "Abrigos retirados tras las diez: Salcedo, 22:40. Peinado, 22:50. Lara, 23:05. Cañete (sobrino), 23:35. Doña Genoveva, ninguno.",
+      "type": "document",
+      "phase": 1,
+      "points_to": [
+        "faustino",
+        "rodrigo",
+        "eulogio",
+        "inma"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "REGISTRO DEL GUARDARROPA, sábado 17. Abrigos retirados:\n\n22:40 — Srta. Salcedo (impermeable)\n22:50 — E. Peinado (zamarra)\n23:05 — Sr. Lara (abrigo gris)\n23:35 — Sr. Cañete, sobrino (capote)\n\nDoña Genoveva y Mercedes Olmo, ninguno."
+    },
+    {
+      "id": "c_postigos_cerrados",
+      "title": "Postigos atrancados por dentro",
+      "text": "Los dos postigos del despacho estaban cerrados con barra y pasador por dentro. La habitación llevaba cerrada al aire desde la tarde.",
+      "type": "physical",
+      "phase": 1,
+      "points_to": [],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence"
+    },
+    {
+      "id": "c_golpe_frente",
+      "title": "Marca en el escritorio",
+      "text": "Una marca en la esquina del escritorio y un cabello gris pegado. Don Baldomero tenía un chichón en la frente; pudo golpearse al caer.",
+      "type": "physical",
+      "phase": 1,
+      "points_to": [],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence"
+    },
+    {
+      "id": "c_asientos_cena",
+      "title": "Plano de asientos de la cena",
+      "text": "El gestor se sentó a la derecha de don Baldomero; el sobrino, enfrente; la compradora, a su izquierda. Eulogio cenó aparte, en la cocina.",
+      "type": "document",
+      "phase": 1,
+      "points_to": [],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "PLANO DE ASIENTOS, cena de la Cata:\n\nCabecera: D. Baldomero Cañete.\nA su derecha: D. Faustino Lara.\nA su izquierda: Srta. Salcedo.\nEnfrente: D. Rodrigo Cañete.\nDoña Genoveva, al otro extremo.\nEl molinero Peinado y Mercedes, en la cocina."
+    },
+    {
+      "id": "c_palabras_cata",
+      "title": "Discurso borrado en la pizarra",
+      "text": "En la pizarra se lee: «Mañana anunciaré una decisión que lo cambia todo». El resto está borrado con la manga de alguien.",
+      "type": "testimony",
+      "phase": 1,
+      "points_to": [],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "note"
+    },
+    {
+      "id": "c_catarro",
+      "title": "Catarro de don Baldomero",
+      "text": "Don Baldomero llevaba una semana con un catarro fuerte, según el médico de Cambil. Decía que no olía ni el aceite.",
+      "type": "physical",
+      "phase": 1,
+      "points_to": [],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence"
+    },
+    {
+      "id": "c_copa_cata",
+      "title": "Copa con amargor sospechoso",
+      "text": "En la copa de don Baldomero queda un fondo verdoso y muy amargo. Parece veneno, pero solo lo habéis olido.",
+      "type": "physical",
+      "phase": 1,
+      "points_to": [
+        "inma"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "Era aceite de picual recién molido: el amargor es normal en el aceite nuevo. La copa solo contenía aceite.",
+      "kind": "evidence"
+    },
+    {
+      "id": "c_huella_puerta",
+      "title": "Huella de bota en la puerta",
+      "text": "Huella de bota grande en el barro seco junto a la puerta del despacho, de un hombre corpulento: un cuarenta y cuatro.",
+      "type": "physical",
+      "phase": 1,
+      "points_to": [
+        "eulogio"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "Eulogio abrió la puerta a las ocho menos cuarto, al encontrar el cuerpo, y dejó la huella entonces.",
+      "kind": "evidence"
+    },
+    {
+      "id": "c_hollin_manga",
+      "title": "Abrigo con hollín en los puños",
+      "text": "Abrigo gris de paño fino, de talla corta, con hollín reciente en los puños y manchas de alpechín. Asoma el puño de una camisa con gemelo de nácar.",
+      "type": "physical",
+      "phase": 2,
+      "points_to": [
+        "faustino",
+        "rodrigo"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence",
+      "timeline_entry": {
+        "time": "23:30",
+        "text": "Alguien entrega en la cocina un abrigo manchado de hollín para que lo sequen."
+      }
+    },
+    {
+      "id": "c_cubo_orujo",
+      "title": "Cubo con orujo empapado",
+      "text": "En la nave hay un cubo de zinc con restos de orujo de la balsa, empapado de alpechín. Alguien lo aclaró a medias y le falta la tapa.",
+      "type": "physical",
+      "phase": 2,
+      "points_to": [
+        "eulogio",
+        "faustino"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence"
+    },
+    {
+      "id": "c_arrendamientos",
+      "title": "Libro de rentas: cifras que no cuadran",
+      "text": "Las rentas de seis olivares figuran por debajo de lo cobrado. Los asientos llevan las iniciales «R.C.» al margen.",
+      "type": "document",
+      "phase": 2,
+      "points_to": [
+        "rodrigo",
+        "faustino"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "LIBRO DE RENTAS DE ARRIENDOS (extracto).\n\nOlivar Los Chorros — cobrado 6.200 — asentado 4.100 — R.C.\nOlivar La Umbría — cobrado 5.800 — asentado 3.900 — R.C.\nOlivar El Cerrillo — cobrado 7.400 — asentado 5.000 — R.C.\n(…) Otros tres olivares con diferencias similares.\n\nTotal de diferencia en cuatro años: 41.300 pesetas."
+    },
+    {
+      "id": "c_cartas_rodrigo_escuela",
+      "title": "Carta a la Escuela de Minas",
+      "text": "Rodrigo retira su matrícula de la Escuela de Minas de Madrid, tras tres cursos. Carta sin enviar, con fecha de octubre.",
+      "type": "document",
+      "phase": 2,
+      "points_to": [
+        "rodrigo"
+      ],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "letter",
+      "body": "Madrid, octubre de 1934.\n\nIlmo. Sr. Director de la Escuela de Minas: Ruego se me dé de baja definitiva en la carrera, tras tres cursos aprobados, por motivos personales que prefiero no exponer.\n\nRodrigo Cañete Ruiz"
+    },
+    {
+      "id": "c_carta_ferrer",
+      "title": "Carta de Aceites Ferrer",
+      "text": "La casa Ferrer avisa de irregularidades en los arriendos y pide a don Baldomero que hable con quien corresponda antes de firmar.",
+      "type": "document",
+      "phase": 2,
+      "points_to": [],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "letter",
+      "body": "Barcelona, 12 de noviembre de 1934.\n\nEstimado don Baldomero: Nuestra auditoría ha hallado diferencias en los arriendos de los olivares. Le rogamos que las aclare con quien corresponda antes de firmar la compraventa. Nos reservamos el derecho a revisar el precio.\n\nAceites Ferrer, S. A."
+    },
+    {
+      "id": "c_hermano_eulogio",
+      "title": "Fotografía de los molineros",
+      "text": "Foto de molineros. El hombre de bigote es el hermano de Eulogio, muerto en Linares en 1919. Al dorso: «Pozo Santa Bárbara».",
+      "type": "physical",
+      "phase": 2,
+      "points_to": [
+        "eulogio"
+      ],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "photo"
+    },
+    {
+      "id": "c_cena_merche",
+      "title": "Merche subió un caldo",
+      "text": "Merche subió un caldo a don Baldomero a las diez menos veinte; lo vio sentado ante el brasero, con catarro y de mal humor.",
+      "type": "testimony",
+      "phase": 2,
+      "points_to": [],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "note",
+      "timeline_entry": {
+        "time": "21:40",
+        "text": "Merche sube un caldo al despacho y ve a don Baldomero con catarro."
+      }
+    },
+    {
+      "id": "c_testamento_borrador",
+      "title": "Borrador de testamento",
+      "text": "Borrador sin firmar: la mitad para doña Genoveva y la otra mitad para Rodrigo si deja el juego. Lleva la letra del gestor.",
+      "type": "document",
+      "phase": 2,
+      "points_to": [
+        "rodrigo",
+        "genoveva"
+      ],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "BORRADOR (sin firmar).\n\nDeclaro herederos a mi hermana Genoveva, de la mitad de la almazara, y a mi sobrino Rodrigo, de la otra mitad, siempre que abandone el juego de azar. Si no lo hiciere, su parte pasará a la parroquia.\n\n(Letra del gestor, a ruego del testador.)"
+    },
+    {
+      "id": "c_luz_despacho",
+      "title": "Luz tras los postigos a las 00:30",
+      "text": "A las doce y media, Eulogio vio luz por las rendijas del despacho. Entonces don Baldomero seguía dentro, probablemente con vida.",
+      "type": "testimony",
+      "phase": 2,
+      "points_to": [],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "note",
+      "timeline_entry": {
+        "time": "00:30",
+        "text": "Eulogio ve luz por las rendijas del despacho."
+      }
+    },
+    {
+      "id": "c_pagare_juego",
+      "title": "Pagaré roto de nueve mil pesetas",
+      "text": "Pagaré a favor de «El Chato», de Jaén, por nueve mil pesetas, roto y pegado a medias. Rodrigo lo debía.",
+      "type": "document",
+      "phase": 2,
+      "points_to": [
+        "rodrigo"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "Don Baldomero ya lo había pagado quince días antes; Rodrigo rompió el recibo de rabia, no por culpa.",
+      "kind": "document",
+      "body": "PAGARÉ. Debo a D. Santiago, «El Chato», nueve mil pesetas, pagaderas el día 20 de noviembre.\n\nJaén, octubre de 1934.\nRodrigo Cañete\n\n(Roto y pegado a medias.)"
+    },
+    {
+      "id": "c_desvio_aceite",
+      "title": "Barriles con cifras erróneas",
+      "text": "Dos barriles tienen cifras de tiza que no coinciden con el libro: faltan unas cuatro arrobas al mes. Podría ser un robo.",
+      "type": "physical",
+      "phase": 2,
+      "points_to": [
+        "eulogio"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "Eulogio desviaba aceite para pagar las inyecciones de su hija. Don Baldomero lo sabía y lo toleraba.",
+      "kind": "evidence"
+    },
+    {
+      "id": "c_nota_citacion",
+      "title": "Nota: «A las doce menos veinte, patio»",
+      "text": "Nota firmada «M.» que cita a alguien en el patio a las doce menos veinte. La tenía Rodrigo.",
+      "type": "testimony",
+      "phase": 2,
+      "points_to": [
+        "rodrigo",
+        "merche"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "Es una cita de enamorados entre Merche y Rodrigo; se vieron en el patio hasta las doce y diez.",
+      "kind": "note",
+      "timeline_entry": {
+        "time": "23:40",
+        "text": "Rodrigo se ve con alguien en el patio hasta las 00:10."
+      }
+    },
+    {
+      "id": "c_telegrama_inma",
+      "title": "Telegrama a Barcelona",
+      "text": "Telegrama del sábado: «Operación en firme. Mañana sabrán». Lo envió la compradora desde la estafeta de la sierra.",
+      "type": "document",
+      "phase": 2,
+      "points_to": [
+        "inma"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "Era parte de la compra de la almazara, que solo se cerraba con don Baldomero vivo. Inmaculada no ganaba nada con su muerte.",
+      "kind": "document",
+      "body": "TELEGRAMA, sábado 17, 18:20.\nPara: Aceites Ferrer, Barcelona.\nTexto: OPERACION EN FIRME STOP MAÑANA SABRAN STOP SALCEDO"
+    },
+    {
+      "id": "c_forense",
+      "title": "Informe: muerte por gases",
+      "text": "El médico certifica muerte por monóxido de carbono entre la una y las dos de la madrugada. Sin veneno. El golpe en la frente es de la caída.",
+      "type": "document",
+      "phase": 3,
+      "points_to": [],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "INFORME DEL MÉDICO TITULAR DE CAMBIL.\n\nExaminado el cadáver: lividez de tono rojo cereza y mucosas rosadas, signos de intoxicación por monóxido de carbono. No se aprecian lesiones de otra índole; el golpe en la frente es de caída postural. Análisis de vísceras: sin tóxicos. Hora de la muerte: entre la una y las dos de la madrugada. El brasero ardía con combustible muy húmedo."
+    },
+    {
+      "id": "c_saco_esparto",
+      "title": "Jirón de saco de esparto",
+      "text": "Jirón de esparto húmedo y ennegrecido enganchado en la trampilla del tejado. Huele a alpechín y a hollín.",
+      "type": "physical",
+      "phase": 3,
+      "points_to": [
+        "faustino",
+        "eulogio"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence"
+    },
+    {
+      "id": "c_iniciales_falsas",
+      "title": "Iniciales «R.C.» falsificadas",
+      "text": "Rodrigo cierra la erre con un rabito; las iniciales del libro de rentas van abiertas y con tinta violeta, la de la oficina del gestor.",
+      "type": "document",
+      "phase": 3,
+      "points_to": [
+        "faustino"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "Cotejo de iniciales: la «R» de Rodrigo lleva un rabito cerrado. La «R» de los asientos del libro de rentas va abierta, trazada con tinta violeta. En la casa solo se usa tinta violeta en la oficina del gestor."
+    },
+    {
+      "id": "c_pasado_minas",
+      "title": "Recorte: tragedia en Linares, 1919",
+      "text": "Recorte del pozo Santa Bárbara, Linares, 1919: tres mineros mueren por gases. Se aparta al capataz de seguridad, de iniciales «F. L. M.».",
+      "type": "document",
+      "phase": 3,
+      "points_to": [
+        "faustino"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "clipping",
+      "body": "LA TRAGEDIA DEL POZO SANTA BÁRBARA (Linares, 1919).\n\nTres mineros perecieron asfixiados en una galería de ventilación obstruida. La Junta de Minas ha apartado del servicio al capataz de seguridad, F. L. M., por negligencia grave."
+    },
+    {
+      "id": "c_resbalon_saco",
+      "title": "Lara habla de un saco mojado",
+      "text": "Lara afirma que el tiro estaba cegado con un saco mojado y que se retiró al alba. El atestado dice «tiro libre»; nadie habló de sacos.",
+      "type": "testimony",
+      "phase": 3,
+      "points_to": [
+        "faustino"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "note"
+    },
+    {
+      "id": "c_velas_capilla",
+      "title": "Vela apagada en la capilla",
+      "text": "Una vela del candelabro se apagó mucho antes que las otras. Alguien dejó la oración a medias.",
+      "type": "physical",
+      "phase": 3,
+      "points_to": [
+        "genoveva"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "Una corriente del tragaluz que abrió don Baldomero apagó la vela. Genoveva rezaba allí sola y se quedó hasta medianoche.",
+      "kind": "evidence"
+    },
+    {
+      "id": "c_cuaderno_genoveva",
+      "title": "Libreta de donaciones de Genoveva",
+      "text": "Una libreta con nombres de familias y cantidades de aceite: Genoveva reparte aceite a escondidas.",
+      "type": "document",
+      "phase": 3,
+      "points_to": [
+        "genoveva"
+      ],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "Libreta de Genoveva.\n\nFamilia Rus, 2 arrobas. Viuda de Mendoza, 1 arroba. Casa de la Cañada, 3 arrobas. Huérfanos del Cerro, 1 arroba. (Apuntado sin conocimiento de B.)"
+    },
+    {
+      "id": "c_ventilacion_troje",
+      "title": "Trampilla: ceniza y barro",
+      "text": "Barro reciente en el peldaño de la trampilla y ceniza fina en la bisagra. Alguien subió al tejado hace poco, junto a la chimenea del despacho.",
+      "type": "physical",
+      "phase": 3,
+      "points_to": [],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence"
+    }
+  ],
+  "files": [
+    {
+      "id": "f_atestado",
+      "icon": "doc",
+      "title": "Atestado de la Guardia Civil",
+      "subtitle": "Cabo Pascual Jiménez, domingo 18, 09:00",
+      "unlock_phase": 1,
+      "sections": [
+        {
+          "heading": "Hallazgo",
+          "text": "A las 07:45 el molinero Eulogio Peinado encuentra a don Baldomero sin vida en su despacho. Avisa a doña Genoveva y esta, al cabo. La lluvia ha cortado los caminos de la sierra."
+        },
+        {
+          "heading": "Estado del despacho",
+          "text": "Postigos cerrados por dentro con barra y pasador. Puerta cerrada, sin llave. Brasero apagado con restos de orujo. Lámpara de petróleo encendida sobre el escritorio. El tiro de la chimenea, examinado a las 08:30, se encuentra despejado."
+        },
+        {
+          "heading": "Primeras diligencias",
+          "text": "Se retiene a los presentes en la casa. El médico titular de Cambil no puede llegar hasta que baje el río. Se pide a los investigadores que examinen el lugar y hablen con cada uno."
+        }
+      ],
+      "gives_clue": "c_atestado_tiro"
+    },
+    {
+      "id": "f_programa",
+      "icon": "doc",
+      "title": "Programa de la Cata y plano de asientos",
+      "subtitle": "Preparado por Mercedes Olmo",
+      "unlock_phase": 1,
+      "sections": [
+        {
+          "heading": "Programa",
+          "text": "18:00 recepción. 19:00 cata del aceite nuevo. 21:30 cena en el comedor. 21:50 discurso del patrón tras la cata. 22:00 retirada del patrón al despacho. Música en la capilla hasta medianoche."
+        },
+        {
+          "heading": "Plano de asientos",
+          "text": "Cabecera: don Baldomero. A su derecha el gestor, don Faustino Lara; a su izquierda la señorita Salcedo. Enfrente, don Rodrigo. En el otro extremo, doña Genoveva. El molinero cena con la cocinera."
+        }
+      ],
+      "gives_clue": "c_asientos_cena"
+    },
+    {
+      "id": "f_cuentas",
+      "icon": "book",
+      "title": "Libros de cuentas del molino",
+      "subtitle": "Extractos de la oficina",
+      "unlock_phase": 2,
+      "unlock_text": "Doña Genoveva os entrega la llave de la oficina: los libros de cuentas ya están en los archivos.",
+      "sections": [
+        {
+          "heading": "Rentas de arriendos",
+          "text": "Seis olivares arrendados a labradores del pueblo. El libro anota lo ingresado por cada uno y las iniciales de quien recibió el pago. Varias cifras no coinciden con lo que declaran los arrendatarios."
+        },
+        {
+          "heading": "Nota al margen",
+          "text": "Al margen, con letra distinta de la del libro: «Revisar con quien corresponda». No lleva firma. La tinta es violeta, como la de la oficina."
+        }
+      ],
+      "gives_clue": "c_arrendamientos"
+    },
+    {
+      "id": "f_ferrer",
+      "icon": "folder",
+      "title": "Correspondencia con Barcelona",
+      "subtitle": "Aceites Ferrer, S. A.",
+      "unlock_phase": 2,
+      "unlock_text": "Entre los papeles de la oficina aparece la correspondencia con Barcelona: ya está en los archivos.",
+      "sections": [
+        {
+          "heading": "Oferta de compra",
+          "text": "La casa Ferrer ofrece ciento veinte mil pesetas por la almazara, con la condición de revisar los libros antes de firmar. La oferta caduca si el propietario no firma el lunes."
+        },
+        {
+          "heading": "Reservas",
+          "text": "Tras la auditoría, la casa advierte de diferencias en los arriendos y pide aclararlas con quien corresponda. Se reserva la revisión del precio."
+        }
+      ],
+      "gives_clue": "c_carta_ferrer"
+    },
+    {
+      "id": "f_forense",
+      "icon": "doc",
+      "title": "Informe del médico titular",
+      "subtitle": "Don Ildefonso Garrido, Cambil",
+      "unlock_phase": 3,
+      "unlock_text": "Baja el río, se reabre el puente y llega el médico de Cambil: su informe ya está en los archivos.",
+      "sections": [
+        {
+          "heading": "Examen del cadáver",
+          "text": "Lividez rojiza y mucosas rosadas. Pequeño golpe en la frente, sin fractura. No se aprecian señales de lucha ni de otro tipo de violencia. Las vísceras no presentan sustancias tóxicas."
+        },
+        {
+          "heading": "Conclusión",
+          "text": "Muerte por intoxicación de monóxido de carbono entre la una y las dos de la madrugada. El brasero ardía con combustible muy húmedo, que en lugar de arder se consume humeante. Se requiere explicación del origen de ese combustible."
+        }
+      ],
+      "gives_clue": "c_forense"
+    }
+  ],
+  "timeline": [
+    {
+      "time": "Sábado, 21:55",
+      "who": "merche",
+      "event": "Desde la despensa oye a don Baldomero decir a alguien «El lunes, a la Guardia Civil» en voz alta."
+    },
+    {
+      "time": "Sábado, 22:00",
+      "who": "genoveva",
+      "event": "Se retira a la capilla a rezar el rosario hasta medianoche."
+    },
+    {
+      "time": "Sábado, 22:00",
+      "who": "victim",
+      "event": "Se retira a su despacho, cierra los postigos y se sienta junto al brasero con su catarro."
+    },
+    {
+      "time": "Sábado, 22:20",
+      "who": "eulogio",
+      "event": "Le lleva las mediciones y se despiden a las 22:35."
+    },
+    {
+      "time": "Sábado, 21:55",
+      "who": "faustino",
+      "event": "En el pasillo, don Baldomero le anuncia que el lunes lo denunciará a la Guardia Civil."
+    },
+    {
+      "time": "Sábado, 22:30",
+      "who": "faustino",
+      "event": "Entra en el despacho con el contrato y, ofreciéndose a atender el brasero, lo repone con orujo empapado."
+    },
+    {
+      "time": "Sábado, 22:40",
+      "who": "inma",
+      "event": "Sale al coche por su cartera y vuelve a las 22:55."
+    },
+    {
+      "time": "Sábado, 22:50",
+      "who": "eulogio",
+      "event": "Sale a revisar la balsa y vuelve a la nave a las 23:30."
+    },
+    {
+      "time": "Sábado, 23:05",
+      "who": "faustino",
+      "event": "Sube al desván por la escalera, ciega el tiro con un saco mojado desde la trampilla y regresa por el patio."
+    },
+    {
+      "time": "Sábado, 23:30",
+      "who": "faustino",
+      "event": "Deja su abrigo manchado de hollín en la cocina para que lo sequen."
+    },
+    {
+      "time": "Sábado, 23:40",
+      "who": "rodrigo",
+      "event": "Se ve con Mercedes en el patio hasta las 00:10."
+    },
+    {
+      "time": "Domingo, 00:30",
+      "who": "victim",
+      "event": "Sigue vivo, adormilado, con la lámpara encendida."
+    },
+    {
+      "time": "Domingo, 01:30",
+      "who": "victim",
+      "event": "Muere por los gases, sentado ante el escritorio."
+    },
+    {
+      "time": "Domingo, 06:15",
+      "who": "faustino",
+      "event": "Sube de nuevo a la trampilla y retira el saco antes de que amanezca."
+    }
+  ],
+  "phases": [
+    {
+      "id": 1,
+      "name": "El hallazgo",
+      "enter_narration": "Domingo, ocho y diez de la mañana. El despacho sigue cerrado a cal y canto; fuera, la lluvia no cesa. Tenéis la casa por delante: mirad en todas partes y decidid qué cuenta.",
+      "advance_when": {
+        "min_clues_found": 9,
+        "min_questions_asked": 12,
+        "required_clues": [
+          "c_brasero_mojado",
+          "c_atestado_tiro",
+          "c_registro_guardarropa"
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "name": "Verdades a medias",
+      "enter_narration": "Pasado el mediodía, doña Genoveva os entrega la llave de la oficina. También se abren la nave de molienda y la cocina. Los libros y la correspondencia ya están en los archivos.",
+      "advance_when": {
+        "min_clues_found": 21,
+        "min_questions_asked": 18,
+        "required_clues": [
+          "c_hollin_manga",
+          "c_arrendamientos",
+          "c_cubo_orujo"
+        ],
+        "required_presentations": [
+          {
+            "clue": "c_pagare_juego",
+            "suspect": "rodrigo"
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "name": "Cara a cara",
+      "enter_narration": "Cede la lluvia al caer la tarde. Baja el río y llega el médico de Cambil: su informe ya está en los archivos. Se abren el desván y la capilla. Empieza la segunda ronda de interrogatorios.",
+      "advance_when": {
+        "min_clues_found": 29,
+        "min_questions_asked": 28,
+        "required_clues": [
+          "c_forense",
+          "c_saco_esparto",
+          "c_pasado_minas",
+          "c_resbalon_saco"
+        ],
+        "required_presentations": [
+          {
+            "clue": "c_saco_esparto",
+            "suspect": "eulogio"
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "name": "La acusación",
+      "enter_narration": "Todo está sobre la mesa. Solo falta decidir quién lo hizo, cómo y por qué, y demostrarlo con lo que habéis reunido.",
+      "advance_when": {}
+    }
+  ],
+  "solution": {
+    "culprit": "faustino",
+    "mode": "h_gases",
+    "method": "Repuso el brasero con orujo empapado y cegó el tiro de la chimenea con un saco mojado desde el desván; retiró el saco al alba.",
+    "motive": "Don Baldomero iba a denunciarlo el lunes por quedarse con las rentas de los arriendos.",
+    "opportunity": "Entró en el despacho a las 22:30 como gestor y subió al desván a las 23:05, mientras todos estaban en la fiesta.",
+    "knowledge_slip": "c_resbalon_saco",
+    "key_clue_chain": [
+      "c_brasero_mojado",
+      "c_forense",
+      "c_saco_esparto",
+      "c_hollin_manga",
+      "c_registro_guardarropa",
+      "c_iniciales_falsas",
+      "c_arrendamientos",
+      "c_pasado_minas",
+      "c_resbalon_saco"
+    ],
+    "explanation": "Faustino Lara desfalcaba las rentas de los olivares y falsificó las iniciales de Rodrigo. Don Baldomero lo descubrió y le anunció la denuncia. Lara, antiguo capataz de seguridad de las minas de Linares, sabía cómo mata el aire encerrado: puso orujo empapado en el brasero y cegó el tiro con un saco mojado. Al alba retiró el saco, por eso el atestado halló el tiro libre. Su error fue describir ese saco antes de que nadie lo hubiera hallado.",
+    "final_scene_text": "Lara palidece cuando le mostráis el jirón de esparto y el recorte de Linares. Intenta una última cortesía, se ajusta el pañuelo y calla. En el patio escampa por fin y el cabo le pone las esposas con sorprendente delicadeza. Doña Genoveva reza, Rodrigo abraza a Merche y Eulogio vuelve a su nave en silencio. Antonio y Andrea, la almazara ya puede abrir sus puertas y el río bajar tranquilo: la última molienda de don Baldomero tiene, al fin, nombre y apellidos.",
+    "prize_text": "Una garrafa de aceite de la primera molienda de San Roque y una cena para dos en Jaén, por cortesía de la casa."
+  },
+  "accusation": {
+    "steps": [
+      {
+        "id": "modo",
+        "prompt": "¿Cómo murió don Baldomero?",
+        "kind": "hypothesis"
+      },
+      {
+        "id": "culpable",
+        "prompt": "¿Quién lo hizo?",
+        "kind": "suspect"
+      },
+      {
+        "id": "metodo",
+        "prompt": "¿Cómo lo hizo?",
+        "kind": "options",
+        "options": [
+          "Empapó el orujo del brasero y cegó el tiro con un saco",
+          "Mezcló un narcótico en la copa de anís de después",
+          "Lo empujó por la escalera del desván y lo bajó",
+          "Selló los postigos por fuera y tapó la puerta con trapos"
+        ],
+        "correct": "Empapó el orujo del brasero y cegó el tiro con un saco"
+      },
+      {
+        "id": "motivo",
+        "prompt": "¿Por qué lo hizo?",
+        "kind": "options",
+        "options": [
+          "Evitar que lo denunciara por quedarse con las rentas",
+          "Impedir la venta de la almazara a la casa Ferrer",
+          "Heredar la mitad de la almazara cuanto antes",
+          "Ocultar el desvío de aceite de los barriles"
+        ],
+        "correct": "Evitar que lo denunciara por quedarse con las rentas"
+      },
+      {
+        "id": "delata",
+        "prompt": "¿Qué dato lo delató?",
+        "kind": "options",
+        "options": [
+          "Habló de un saco mojado en el tiro que nadie había encontrado",
+          "Mencionó el catarro antes de que nadie lo hubiera dicho",
+          "Citó la cifra exacta de pesetas desaparecidas",
+          "Sabía que los postigos estaban atrancados por dentro"
+        ],
+        "correct": "Habló de un saco mojado en el tiro que nadie había encontrado"
+      },
+      {
+        "id": "pruebas_culpable",
+        "prompt": "Presentad tres pruebas que señalen al culpable.",
+        "kind": "evidence",
+        "pick": 3,
+        "valid": [
+          "c_resbalon_saco",
+          "c_hollin_manga",
+          "c_iniciales_falsas",
+          "c_pasado_minas",
+          "c_saco_esparto",
+          "c_registro_guardarropa",
+          "c_cubo_orujo"
+        ]
+      },
+      {
+        "id": "pruebas_metodo",
+        "prompt": "Presentad tres pruebas del método empleado.",
+        "kind": "evidence",
+        "pick": 3,
+        "valid": [
+          "c_brasero_mojado",
+          "c_saco_esparto",
+          "c_forense",
+          "c_atestado_tiro",
+          "c_cubo_orujo",
+          "c_postigos_cerrados"
+        ]
+      },
+      {
+        "id": "pruebas_motivo",
+        "prompt": "Presentad dos pruebas del motivo.",
+        "kind": "evidence",
+        "pick": 2,
+        "valid": [
+          "c_hoja_arrancada",
+          "c_arrendamientos",
+          "c_iniciales_falsas",
+          "c_carta_ferrer"
+        ]
+      }
+    ]
+  }
+}

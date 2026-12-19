@@ -34,11 +34,15 @@ need(phases.length === 4, `Fases: ${phases.length} (4)`);
 need(rounds.length === 2, `Rondas: ${rounds.length} (2)`);
 need(files.length === 5, `Archivos: ${files.length} (5)`);
 const objects = rooms.flatMap(r => arr(r.objects).map(o => ({ ...o, room: r.id })));
-between(objects.length, 22, 28, 'Objetos totales');
+// Densidad de objetos segun nivel: facil muy guiado, dificil con muchos sitios donde perderse
+const DENS = { facil: { tot: [22, 28], room: [2, 3], scene: [2, 6] }, medio: { tot: [36, 50], room: [4, 6], scene: [6, 8] }, dificil: { tot: [52, 75], room: [6, 9], scene: [9, 12] } }[c.meta.difficulty] || { tot: [22, 28], room: [2, 3], scene: [2, 6] };
+const RICH = !DEMO && ['medio', 'dificil'].includes(c.meta.difficulty);
+between(objects.length, DENS.tot[0], DENS.tot[1], 'Objetos totales');
+if (RICH) need(objects.filter(o => !o.gives_clue).length >= objects.length * 0.5, 'Al menos la mitad de los objetos deben ser de relleno (gives_clue null) para que el jugador decida que es pista');
 rooms.forEach(r => {
   const n = arr(r.objects).length;
-  if (r.id === c.intro.found_in_room) between(n, 2, 6, `Objetos en sala de la escena ${r.id}`);
-  else between(n, 2, 3, `Objetos en sala ${r.id}`);
+  if (r.id === c.intro.found_in_room) between(n, DENS.scene[0], DENS.scene[1], `Objetos en sala de la escena ${r.id}`);
+  else between(n, DENS.room[0], DENS.room[1], `Objetos en sala ${r.id}`);
 });
 between(clues.length, 28, 34, 'Pistas');
 const keyClues = clues.filter(x => x.is_key), reds = clues.filter(x => x.is_red_herring);
