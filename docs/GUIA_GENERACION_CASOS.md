@@ -368,3 +368,9 @@ Pendiente de implementar en el motor: mueble `butacas` (filas repetidas) y entra
 - Los pasillos **conectan de verdad** lo que dice la historia (p. ej. entrada con patio): el pasillo está entre esas salas y ambas puertas dan a él. Prohibido un pasillo suelto en medio sin conectar lo que enlaza.
 - Cada puerta debe tener sentido arquitectónico: la entrada da al vestíbulo, el vestíbulo reparte a las zonas públicas, y las zonas de servicio (camerinos, utilería, despacho) cuelgan de pasillos o del escenario.
 - Antes de entregar, revisar el plano con una captura y comprobar que se lee como un edificio real.
+
+## Requisitos nuevos (20-dic)
+- **Nº de sospechosos aleatorio** por nivel: fácil 2-6, medio 2-10, difícil 2-15. Se sortea antes de escribir la historia y la historia se adapta (con pocos, cada uno pesa más; con muchos, hay más ruido). Cada sospechoso con nº de preguntas distinto.
+- **Nº de salas aleatorio** por nivel (de 1 a 20), tras la historia.
+- **Todo lo que dice el texto se ve dibujado**: si el texto habla de un sombrero de copa sobre un contrabajo, el plano muestra un contrabajo y un sombrero encima; si hay tiza roja o sangre, se dibuja en el sitio exacto donde dice la historia. Cada objeto con `examine_text` debe tener su dibujo propio (tipo de mueble/atrezo específico, no un cuadro genérico) y las marcas (`marks`: sangre, tiza, sombrero, copa, papel...) en su posición.
+- **Acusación**: en el proyector NO se muestran sus preguntas hasta la fase 4 (igual que en el móvil). La acusación es más compleja: más opciones por pregunta (6-8, todas verosímiles), distractores que encajan con pistas falsas, y más pasos.
