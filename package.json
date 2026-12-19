@@ -1,0 +1,12 @@
+{
+  "name": "misterio-en-casa",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Juego cooperativo de misterio: pantalla grande + moviles como mando",
+  "scripts": {
+    "start": "node server/index.js",
+    "validate": "node tools/validate.js",
+    "playtest": "node tools/playtest.js"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,287 @@
+'use strict';
+// Motor del juego: logica pura, sin red ni disco. Recibe un caso (case.json) y aplica acciones al estado.
+
+const PUBLIC_VIEWS = ['expediente', 'plano', 'sala', 'tablon', 'sospechosos', 'archivos', 'acusacion', 'final'];
+
+function newState(caso) {
+  return {
+    caseId: caso.meta.id,
+    phase: 1,
+    room: caso.intro.found_in_room,
+    view: { name: 'expediente', id: null },
+    visitedRooms: [caso.intro.found_in_room],
+    examined: [],
+    clues: [],            // pistas halladas, en orden
+    deferred: [],         // pistas cuya fase aun no llega
+    asked: [],            // ids de preguntas hechas
+    files: [],            // archivos leidos
+    presented: [],        // {clue, suspect}
+    flags: [],
+    notifications: [],    // avisos para mostrar en pantalla ({kind,text})
+    accusation: { step: 0, answers: {}, attempts: 0, result: null },
+    finished: false,
+    started: Date.now(),
+    updated: Date.now(),
+  };
+}
+
+function index(caso) {
+  const rooms = new Map(caso.map.rooms.map(r => [r.id, r]));
+  const objects = new Map();
+  caso.map.rooms.forEach(r => (r.objects || []).forEach(o => objects.set(o.id, { ...o, room: r.id })));
+  const clues = new Map(caso.clues.map(c => [c.id, c]));
+  const suspects = new Map(caso.suspects.map(s => [s.id, s]));
+  const questions = new Map();
+  caso.suspects.forEach(s => (s.questions || []).forEach(q => questions.set(q.id, { ...q, suspect: s.id })));
+  const files = new Map(caso.files.map(f => [f.id, f]));
+  const rounds = new Map(caso.interrogation_rounds.map(r => [r.id, r]));
+  return { rooms, objects, clues, suspects, questions, files, rounds };
+}
+
+class Engine {
+  constructor(caso, state) {
+    this.caso = caso;
+    this.ix = index(caso);
+    this.state = state || newState(caso);
+  }
+
+  // ---- utilidades ----
+  _notify(kind, text) { this.state.notifications.push({ kind, text, at: Date.now() }); }
+
+  _grant(clueId) {
+    const s = this.state;
+    if (!clueId || s.clues.includes(clueId) || s.deferred.includes(clueId)) return false;
+    const clue = this.ix.clues.get(clueId);
+    if (!clue) return false;
+    if (clue.phase > s.phase) { s.deferred.push(clueId); return false; }
+    s.clues.push(clueId);
+    this._notify('clue', clue.title);
+    return true;
+  }
+
+  _releaseDeferred() {
+    const s = this.state;
+    const still = [];
+    for (const id of s.deferred) {
+      const c = this.ix.clues.get(id);
+      if (c.phase <= s.phase) { s.clues.push(id); this._notify('clue', c.title); } else still.push(id);
+    }
+    s.deferred = still;
+  }
+
+  _canAdvance() {
+    const s = this.state;
+    if (s.phase >= this.caso.phases.length) return false;
+    const w = (this.caso.phases.find(p => p.id === s.phase) || {}).advance_when || {};
+    if (w.min_clues_found != null && s.clues.length < w.min_clues_found) return false;
+    if (w.min_questions_asked != null && s.asked.length < w.min_questions_asked) return false;
+    if ((w.required_clues || []).some(c => !s.clues.includes(c))) return false;
+    if ((w.required_presentations || []).some(p => !s.presented.some(x => x.clue === p.clue && x.suspect === p.suspect))) return false;
+    return true;
+  }
+
+  _advance() {
+    const s = this.state;
+    let moved = false;
+    while (this._canAdvance()) {
+      s.phase += 1;
+      moved = true;
+      const ph = this.caso.phases.find(p => p.id === s.phase);
+      this._releaseDeferred();
+      this._notify('phase', ph ? ph.name : `Fase ${s.phase}`);
+      s.pendingNarration = ph ? { phase: s.phase, name: ph.name, text: ph.enter_narration } : null;
+    }
+    return moved;
+  }
+
+  _done(extra = {}) {
+    this._advance();
+    this.state.updated = Date.now();
+    return { ok: true, ...extra };
+  }
+
+  _fail(error) { return { ok: false, error }; }
+
+  // ---- acciones ----
+  apply(action) {
+    const fn = this['do_' + action.type];
+    if (!fn) return this._fail('Accion desconocida: ' + action.type);
+    return fn.call(this, action);
+  }
+
+  do_set_view({ view, id }) {
+    if (!PUBLIC_VIEWS.includes(view)) return this._fail('Vista desconocida');
+    if (view === 'final' && !this.state.finished) return this._fail('El caso aun no esta resuelto');
+    this.state.view = { name: view, id: id || null };
+    this.state.updated = Date.now();
+    return { ok: true };
+  }
+
+  do_dismiss_notification() {
+    this.state.notifications.shift();
+    return { ok: true };
+  }
+
+  do_dismiss_narration() {
+    delete this.state.pendingNarration;
+    return { ok: true };
+  }
+
+  do_enter_room({ room }) {
+    const r = this.ix.rooms.get(room);
+    if (!r) return this._fail('Sala desconocida');
+    if (r.unlock_phase > this.state.phase) return this._fail('Sala todavia cerrada');
+    this.state.room = room;
+    if (!this.state.visitedRooms.includes(room)) this.state.visitedRooms.push(room);
+    this.state.view = { name: 'sala', id: room };
+    return this._done();
+  }
+
+  do_examine({ object }) {
+    const o = this.ix.objects.get(object);
+    if (!o) return this._fail('Objeto desconocido');
+    const r = this.ix.rooms.get(o.room);
+    if (r.unlock_phase > this.state.phase) return this._fail('Sala todavia cerrada');
+    if (!this.state.examined.includes(object)) this.state.examined.push(object);
+    const got = this._grant(o.gives_clue);
+    return this._done({ text: o.examine_text, clue: got ? o.gives_clue : null });
+  }
+
+  do_read_file({ file }) {
+    const f = this.ix.files.get(file);
+    if (!f) return this._fail('Archivo desconocido');
+    if (f.unlock_phase > this.state.phase) return this._fail('Archivo todavia bloqueado');
+    if (!this.state.files.includes(file)) this.state.files.push(file);
+    this.state.view = { name: 'archivos', id: file };
+    const got = this._grant(f.gives_clue);
+    return this._done({ clue: got ? f.gives_clue : null });
+  }
+
+  do_ask({ suspect, question }) {
+    const q = this.ix.questions.get(question);
+    if (!q || q.suspect !== suspect) return this._fail('Pregunta desconocida');
+    const round = this.ix.rounds.get(q.round);
+    if (round && round.unlock_phase > this.state.phase) return this._fail('Ronda todavia cerrada');
+    if (!this.state.asked.includes(question)) this.state.asked.push(question);
+    const got = this._grant(q.gives_clue);
+    this.state.view = { name: 'sospechosos', id: suspect };
+    return this._done({ answer: q.answer, clue: got ? q.gives_clue : null });
+  }
+
+  do_present({ suspect, clue }) {
+    const s = this.ix.suspects.get(suspect);
+    if (!s) return this._fail('Sospechoso desconocido');
+    if (!this.state.clues.includes(clue)) return this._fail('No tienes esa pista');
+    if (!this.state.presented.some(p => p.clue === clue && p.suspect === suspect)) this.state.presented.push({ clue, suspect });
+    const reaction = (s.reactions || []).find(r => r.trigger_clue === clue);
+    if (!reaction) return this._done({ text: 'No parece reconocer eso. Se encoge de hombros y no dice nada util.', generic: true });
+    if (reaction.sets_flag && !this.state.flags.includes(reaction.sets_flag)) this.state.flags.push(reaction.sets_flag);
+    const got = this._grant(reaction.unlocks_clue);
+    return this._done({ text: reaction.text, clue: got ? reaction.unlocks_clue : null });
+  }
+
+  // Abrir una pieza del tablon en el proyector (solo cambia la vista)
+  do_open_piece({ clue }) {
+    if (!this.state.clues.includes(clue)) return this._fail('No tienes esa pista');
+    this.state.view = { name: 'tablon', id: clue };
+    this.state.updated = Date.now();
+    return { ok: true };
+  }
+
+  do_close_piece() {
+    this.state.view = { name: 'tablon', id: null };
+    this.state.updated = Date.now();
+    return { ok: true };
+  }
+
+  // ---- acusacion ----
+  do_accuse_answer({ step, value }) {
+    const steps = this.caso.accusation.steps;
+    const acc = this.state.accusation;
+    if (this.state.phase < this.caso.phases.length) return this._fail('Todavia no puedes acusar');
+    const st = steps.find(x => x.id === step);
+    if (!st) return this._fail('Paso desconocido');
+    acc.answers[step] = value;
+    acc.step = Math.max(acc.step, steps.findIndex(x => x.id === step) + 1);
+    this.state.view = { name: 'acusacion', id: step };
+    this.state.updated = Date.now();
+    return { ok: true };
+  }
+
+  do_accuse_submit() {
+    const sol = this.caso.solution;
+    const steps = this.caso.accusation.steps;
+    const acc = this.state.accusation;
+    if (steps.some(s => acc.answers[s.id] == null)) return this._fail('Faltan respuestas');
+    const check = {};
+    for (const st of steps) {
+      if (st.id === 'modo') check.modo = acc.answers.modo === sol.mode;
+      else if (st.id === 'culpable') check.culpable = acc.answers.culpable === sol.culprit;
+      else check[st.id] = acc.answers[st.id] === st.correct;
+    }
+    const correct = Object.values(check).filter(Boolean).length;
+    acc.attempts += 1;
+    const all = correct === steps.length;
+    acc.result = { correct, total: steps.length, all };
+    if (all || (check.culpable && acc.attempts >= 3)) {
+      this.state.finished = true;
+      this.state.view = { name: 'final', id: null };
+    } else {
+      // pista sobre el numero de aciertos, sin decir cuales
+      acc.answers = {};
+      acc.step = 0;
+      this.state.view = { name: 'acusacion', id: null };
+    }
+    this.state.updated = Date.now();
+    return { ok: true, result: acc.result, finished: this.state.finished };
+  }
+
+  // ---- vista publica (sin secretos) ----
+  publicCase() {
+    const c = this.caso;
+    const strip = (obj, keys) => { const o = { ...obj }; keys.forEach(k => delete o[k]); return o; };
+    return {
+      meta: c.meta, dossier: c.dossier, intro: c.intro, hypotheses: c.hypotheses,
+      map: {
+        grid: c.map.grid, doors: c.map.doors,
+        rooms: c.map.rooms.map(r => ({
+          id: r.id, name: r.name, x: r.x, y: r.y, w: r.w, h: r.h, description: r.description, unlock_phase: r.unlock_phase,
+          decor: r.decor || [],
+          objects: (r.objects || []).map(o => ({ id: o.id, name: o.name, icon: o.icon, furniture: o.furniture })),
+        })),
+      },
+      files: c.files.map(f => ({ id: f.id, icon: f.icon, title: f.title, subtitle: f.subtitle, unlock_phase: f.unlock_phase })),
+      suspects: c.suspects.map(s => ({
+        ...strip(s, ['secret', 'hidden_background', 'is_culprit', 'questions', 'reactions']),
+        questions: (s.questions || []).map(q => ({ id: q.id, round: q.round, text: q.text })),
+      })),
+      interrogation_rounds: c.interrogation_rounds,
+      phases: c.phases.map(p => ({ id: p.id, name: p.name })),
+      accusation: { steps: c.accusation.steps.map(s => strip(s, ['correct'])) },
+      clueCount: c.clues.length,
+    };
+  }
+
+  // Estado + contenido ya desbloqueado, para pintar las pantallas
+  publicState() {
+    const s = this.state;
+    const ix = this.ix;
+    const out = { ...s };
+    out.cluesData = s.clues.map(id => { const c = ix.clues.get(id); return strip2(c); });
+    out.filesData = s.files.map(id => ix.files.get(id));
+    out.examinedData = s.examined.map(id => { const o = ix.objects.get(id); return { id, room: o.room, name: o.name, text: o.examine_text }; });
+    out.askedData = s.asked.map(id => { const q = ix.questions.get(id); return { id, suspect: q.suspect, text: q.text, answer: q.answer }; });
+    out.rooms = this.caso.map.rooms.map(r => ({ id: r.id, unlocked: r.unlock_phase <= s.phase, visited: s.visitedRooms.includes(r.id) }));
+    out.ending = s.finished ? { text: this.caso.solution.final_scene_text, explanation: this.caso.solution.explanation, prize: this.caso.solution.prize_text } : null;
+    delete out.deferred;
+    return out;
+  }
+}
+
+function strip2(c) {
+  const o = { ...c };
+  ['points_to', 'is_key', 'is_red_herring', 'explained_by'].forEach(k => delete o[k]);
+  return o;
+}
+
+module.exports = { Engine, newState, PUBLIC_VIEWS };

@@ -19,3 +19,12 @@ Juego de misterio de asesinato para dos personas. El ordenador es la pantalla gr
 7. Mas casos y selector
 
 No avances de fase hasta que la anterior funcione.
+
+
+## Motor (hecho)
+- `server/engine.js`: logica pura (fases, pistas, interrogatorios, presentaciones, acusacion). `server/index.js`: HTTP + SSE sin dependencias.
+- Arranque: `node server/index.js [puerto]`. Pantalla grande en `/`, movil en `/mando`.
+- API: `GET /api/cases`, `POST /api/start {id,reset}`, `GET /api/case` (caso publico sin secretos), `GET /api/state`, `GET /api/events` (SSE), `POST /api/action {type,...}`.
+- Acciones: `set_view, enter_room, examine, read_file, ask, present, open_piece, close_piece, accuse_answer, accuse_submit, dismiss_notification, dismiss_narration`.
+- Prueba completa de un caso: `node tools/playtest.js cases/<id>/case.json`.
+- Siguiente: pantallas reales en `web/screen` y `web/mando` (ver `docs/ROADMAP.md`).
