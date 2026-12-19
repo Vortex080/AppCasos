@@ -61,3 +61,8 @@ body { overscroll-behavior: none; -webkit-user-select: none; user-select: none; 
 
 .selbar { font: 15px 'Courier New', monospace; letter-spacing: 1px; color: var(--sepia); margin: 4px 0 6px; } .selbar b { font-size: 22px; color: var(--red); }
 .piece-row.picked { background: #e3edcf; border-color: var(--green); border-width: 2.5px; }
+
+.ribbon { position: absolute; top: 18px; right: -42px; width: 150px; transform: rotate(45deg); text-align: center; font-style: normal; font-weight: 700; letter-spacing: .12em; font-size: 12px; line-height: 22px; color: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.35); pointer-events: none; z-index: 2; }
+.ribbon.facil { background: #5d8a4a; } .ribbon.medio { background: #c58a2b; } .ribbon.dificil { background: #9a2f2f; }
+.card.case, .ccard { position: relative; overflow: hidden; }
+.card.case h4 { padding-right: 44px; }

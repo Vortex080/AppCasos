@@ -157,3 +157,8 @@
 .accbox .selcount { font: 20px 'Courier New', monospace; color: var(--red); letter-spacing: 2px; margin: -6px 0 14px; }
 .accbox .evid { height: 520px; overflow: hidden; grid-template-columns: repeat(3, 1fr); align-content: start; font-size: 21px; }
 .accbox .qi { background: #3a2d20; }
+
+.ribbon { position: absolute; top: 26px; right: -56px; width: 210px; transform: rotate(45deg); text-align: center; font-style: normal; font-weight: 700; letter-spacing: .12em; font-size: 17px; line-height: 30px; color: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.35); pointer-events: none; z-index: 2; }
+.ribbon.facil { background: #5d8a4a; } .ribbon.medio { background: #c58a2b; } .ribbon.dificil { background: #9a2f2f; }
+.card.case, .ccard { position: relative; overflow: hidden; }
+.ccard h4 { padding-right: 20px; }
