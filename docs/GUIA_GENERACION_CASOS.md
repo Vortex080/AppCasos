@@ -362,3 +362,9 @@ Se genera en este orden y no se pasa a la siguiente fase sin cerrar la anterior:
 5. Validar, jugar de prueba y revisar capturas del plano y de las salas antes de entregar.
 
 Pendiente de implementar en el motor: mueble `butacas` (filas repetidas) y entrada exterior en el plano. El caso `ultimo_ensayo` incumple esto (patio de butacas con sofás y mesa, sin entrada real) y debe rehacerse con este proceso.
+
+### Coherencia espacial del plano (regla)
+- La disposición debe parecerse a un lugar real: si hay patio de butacas, está **frente al escenario** y comparte pared con él; el escenario no queda de lado.
+- Los pasillos **conectan de verdad** lo que dice la historia (p. ej. entrada con patio): el pasillo está entre esas salas y ambas puertas dan a él. Prohibido un pasillo suelto en medio sin conectar lo que enlaza.
+- Cada puerta debe tener sentido arquitectónico: la entrada da al vestíbulo, el vestíbulo reparte a las zonas públicas, y las zonas de servicio (camerinos, utilería, despacho) cuelgan de pasillos o del escenario.
+- Antes de entregar, revisar el plano con una captura y comprobar que se lee como un edificio real.
