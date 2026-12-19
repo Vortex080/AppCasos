@@ -115,6 +115,9 @@ phases.forEach(p => {
   arr(a.required_presentations).forEach(r => { refClue(r.clue, `fase ${p.id} presentacion`); need(suspectIds.has(r.suspect), `fase ${p.id}: sospechoso inexistente "${r.suspect}"`); });
 });
 arr(c.solution.key_clue_chain).forEach(id => refClue(id, 'solution.key_clue_chain'));
+// timeline_entry opcional (pistas, archivos, objetos, preguntas): {time:"HH:MM", text:"..."}
+{ const all = [...arr(c.clues), ...arr(c.files), ...arr(c.suspects).flatMap(x => arr(x.questions)), ...arr(c.map && c.map.rooms).flatMap(r => arr(r.objects))];
+  all.forEach(x => { if (x.timeline_entry && !(/^\d{1,2}[:h]\d{2}$/.test(x.timeline_entry.time) && typeof x.timeline_entry.text === 'string' && x.timeline_entry.text.length > 5)) err(`timeline_entry invalido en ${x.id}`); }); }
 arr(c.timeline).forEach((t, i) => { if (t.who !== 'victim' && !suspectIds.has(t.who)) err(`timeline[${i}].who inexistente "${t.who}"`); });
 between(arr(c.timeline).length, 10, 14, 'Eventos de timeline');
 need(hypIds.has(c.solution.mode), `solution.mode inexistente "${c.solution.mode}"`);

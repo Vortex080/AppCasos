@@ -294,3 +294,11 @@ Una pista no es solo una nota. Cada `clue` lleva `kind`: `note` (post-it corto),
 - `photo` y `evidence` llevan `image` (ruta, opcional) o `icon` (nombre del catalogo) y `caption`.
 
 Nota de esquema: `clues[].kind` (note|document|letter|clipping|photo|evidence) y, para documentos, `body` (texto completo) y `pages` opcional. Los `icon` de objetos y archivos son nombres de icono, no emojis.
+
+## Cronologia para los jugadores (opcional, `timeline_entry`)
+
+La pantalla "Cronologia" se rellena sola con lo que los jugadores descubren. Cualquier pista, archivo,
+objeto o pregunta puede llevar `"timeline_entry": {"time": "22:30", "text": "Frase corta del hecho"}`.
+Si no lo lleva, el motor toma las frases del texto descubierto que mencionen una hora ("22:30", "a las diez y media").
+Recomendacion: pon `timeline_entry` en las pistas clave para que la cronologia quede limpia. Nunca reveles la solucion en `text`.
+La `timeline` del caso (secreta, con los movimientos reales) NO se muestra a los jugadores.

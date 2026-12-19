@@ -35,6 +35,7 @@
     return `<div class="pad"><h2 class="t">${esc(caso.meta.title)}</h2><p class="sub">${esc(caso.meta.tagline || '')}</p>
       <button class="btn" data-act='{"type":"set_view","view":"expediente"}'>Ver expediente en pantalla</button>
       <button class="btn gold" data-act='{"type":"set_view","view":"historia"}'>Leer la historia en pantalla</button>
+      <button class="btn" data-act='{"type":"set_view","view":"cronologia"}'>Ver cronología en pantalla</button>
       <div class="card"><h4>Progreso</h4><p>Pistas: ${st.clues.length} / ${caso.clueCount}<br>Preguntas hechas: ${st.asked.length}<br>Archivos leídos: ${st.files.length}</p></div>
       <button class="btn ghost" data-exit="1">Cambiar de caso</button></div>`;
   }
@@ -131,7 +132,11 @@
     if (d.start) { await API.post('/api/start', { id: d.start, reset: !!d.reset }); ui.tab = 'caso'; ui.room = ui.suspect = ui.file = null; ui.result = null; return; }
     if (d.exit) { await API.post('/api/exit'); return; }
     if (d.tab) { if (ui.presentOpen) run({ type: 'set_ui', presenting: false }); ui.tab = d.tab; ui.result = null; ui.suspect = null; ui.file = null; ui.presentOpen = false; ui.room = ui.tab === 'plano' ? ui.room : null; const v = { caso: 'expediente', plano: 'plano', tablon: 'tablon', gente: 'sospechosos', archivos: 'archivos', acusar: 'acusacion' }[d.tab]; if (!(d.tab === 'plano' && ui.room)) await run({ type: 'set_view', view: v }); render(); return; }
-    if (d.ui) { Object.assign(ui, JSON.parse(d.ui)); ui.result = null; run({ type: 'set_ui', presenting: !!(ui.presentOpen && ui.suspect) }); if (ui.room === null && ui.tab === 'plano') await run({ type: 'set_view', view: 'plano' }); render(); return; }
+    if (d.ui) { Object.assign(ui, JSON.parse(d.ui)); ui.result = null; run({ type: 'set_ui', presenting: !!(ui.presentOpen && ui.suspect) }); const o = JSON.parse(d.ui);
+      if (ui.room === null && ui.tab === 'plano') await run({ type: 'set_view', view: 'plano' });
+      if (o.suspect === null && ui.tab === 'gente') await run({ type: 'set_view', view: 'sospechosos' });
+      if (o.file === null && ui.tab === 'archivos') await run({ type: 'set_view', view: 'archivos' });
+      render(); return; }
     if (d.act) { ui.result = null; await run(JSON.parse(d.act)); return; }
     if (d.room) return goRoom(d.room);
     if (d.examine) { const r = await run({ type: 'examine', object: d.examine }); ui.result = r.ok ? { title: 'EXAMINANDO', text: r.text, clue: r.clue ? (st.cluesData.concat([]).find(c => c.id === r.clue) || {}).title || 'nueva pista' : null } : { error: r.error }; render(); return; }

@@ -1,7 +1,8 @@
 'use strict';
+const Timeline = require('./timeline');
 // Motor del juego: logica pura, sin red ni disco. Recibe un caso (case.json) y aplica acciones al estado.
 
-const PUBLIC_VIEWS = ['expediente', 'historia', 'plano', 'sala', 'tablon', 'sospechosos', 'archivos', 'acusacion', 'final'];
+const PUBLIC_VIEWS = ['expediente', 'historia', 'cronologia', 'plano', 'sala', 'tablon', 'sospechosos', 'archivos', 'acusacion', 'final'];
 
 function newState(caso) {
   return {
@@ -287,6 +288,7 @@ class Engine {
     out.askedData = s.asked.map(id => { const q = ix.questions.get(id); return { id, suspect: q.suspect, text: q.text, answer: q.answer }; });
     out.rooms = this.caso.map.rooms.map(r => ({ id: r.id, unlocked: r.unlock_phase <= s.phase, visited: s.visitedRooms.includes(r.id) }));
     out.ending = s.finished ? { text: this.caso.solution.final_scene_text, explanation: this.caso.solution.explanation, prize: this.caso.solution.prize_text } : null;
+    out.timelineData = Timeline.build(this.caso, s, ix);
     delete out.deferred;
     return out;
   }

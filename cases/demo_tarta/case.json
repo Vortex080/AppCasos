@@ -572,7 +572,11 @@
       ],
       "is_key": false,
       "is_red_herring": false,
-      "explained_by": null
+      "explained_by": null,
+      "timeline_entry": {
+        "time": "22:30",
+        "text": "Hay migas de bizcocho junto a la mesa de la cocina."
+      }
     },
     {
       "id": "c_glaseado",
@@ -586,7 +590,11 @@
       ],
       "is_key": true,
       "is_red_herring": false,
-      "explained_by": null
+      "explained_by": null,
+      "timeline_entry": {
+        "time": "22:45",
+        "text": "Alguien probó el glaseado de limón antes de la fiesta."
+      }
     },
     {
       "id": "c_lista",
@@ -615,7 +623,11 @@
       ],
       "is_key": false,
       "is_red_herring": true,
-      "explained_by": "Era el gato de la casa tirando una maceta."
+      "explained_by": "Era el gato de la casa tirando una maceta.",
+      "timeline_entry": {
+        "time": "23:15",
+        "text": "Se oyó un ruido en la despensa."
+      }
     },
     {
       "id": "c_carta",
@@ -630,7 +642,11 @@
       "is_key": false,
       "is_red_herring": false,
       "explained_by": null,
-      "body": "Querida Dolores: la llave de la despensa la dejo, como siempre, detrás del tarro de harina. Así los pequeños no la encuentran. Un beso, mamá."
+      "body": "Querida Dolores: la llave de la despensa la dejo, como siempre, detrás del tarro de harina. Así los pequeños no la encuentran. Un beso, mamá.",
+      "timeline_entry": {
+        "time": "23:40",
+        "text": "Dolores dejó una nota avisando de que la llave estaba escondida."
+      }
     },
     {
       "id": "c_recorte",
@@ -659,7 +675,11 @@
       ],
       "is_key": true,
       "is_red_herring": false,
-      "explained_by": null
+      "explained_by": null,
+      "timeline_entry": {
+        "time": "00:10",
+        "text": "La llave del escondite vuelve a estar en su sitio, con huellas."
+      }
     },
     {
       "id": "c_recibo",
@@ -702,7 +722,11 @@
       ],
       "is_key": true,
       "is_red_herring": false,
-      "explained_by": null
+      "explained_by": null,
+      "timeline_entry": {
+        "time": "00:30",
+        "text": "Hugo se delata al mencionar dónde estaba la llave."
+      }
     },
     {
       "id": "c_servilleta",

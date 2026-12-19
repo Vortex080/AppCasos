@@ -36,6 +36,14 @@ const ok = (cond, msg) => { if (cond) passed.push(msg); else problems.push(msg);
       ok(r && !r.clipped, 'El texto de "' + label + '" se lee entero, sin cortarse');
       ok(r && r.size >= 18, 'El texto de "' + label + '" tiene letra legible (' + (r && r.size) + 'px)');
     };
+    const tlOk = async (label) => {
+      await screen.waitForFunction(() => !document.getElementById('app').classList.contains('enter'), null, { timeout: 4000 }).catch(() => {}); await sleep(900);
+      const r = await screen.evaluate(() => { const cs = [...document.querySelectorAll('.tlcard')].map(c => c.getBoundingClientRect()); let ov = 0; for (let i = 0; i < cs.length; i++) for (let j = i + 1; j < cs.length; j++) { const a = cs[i], b = cs[j]; if (a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1) ov++; }
+        const clip = [...document.querySelectorAll('.tltext')].filter(t => t.scrollHeight > t.clientHeight + 1).length; const small = [...document.querySelectorAll('.tltext p')].filter(p => parseFloat(p.style.fontSize) < 13).length; const st = document.getElementById('stage').getBoundingClientRect(); const out = cs.filter(c => c.left < st.left - 1 || c.right > st.right + 1 || c.top < st.top || c.bottom > st.bottom).length; return { n: cs.length, ov, clip, small, out }; });
+      ok(r.n > 0 && r.ov === 0, 'Cronologia "' + label + '": las tarjetas no se solapan (' + r.n + ')');
+      ok(r.clip === 0 && r.small === 0, 'Cronologia "' + label + '": ningun texto cortado ni ilegible');
+      ok(r.out === 0, 'Cronologia "' + label + '": todo dentro de la pantalla');
+    };
     // el contenido de la pantalla grande debe caber en 1920x1080
     const fits = async (label) => {
       await screen.waitForFunction(() => !document.getElementById('app').classList.contains('enter'), null, { timeout: 4000 }).catch(() => {});
@@ -101,7 +109,8 @@ const ok = (cond, msg) => { if (cond) passed.push(msg); else problems.push(msg);
     ok((await state()).ui.presenting === true, 'Estado: presentando');
     await mc('text=Presentar una prueba'); await sleep(300);
     ok(await screen.locator('.qpanel .qi.clue').count() === 0, 'Proyector: oculta la lista al cerrar');
-    await mc('[data-ask="hugo_q2"]'); await mc('[data-ui=\'{"suspect":null,"presentOpen":false}\']'); await sleep(200);
+    await mc('[data-ask="hugo_q2"]'); await mc('[data-ui=\'{"suspect":null,"presentOpen":false}\']'); await sleep(400);
+    ok((await state()).view.name === 'sospechosos' && !(await state()).view.id && await screen.locator('.scard').count() === 3, 'Al volver atras desde un sospechoso, el proyector vuelve a la lista de sospechosos');
     await mc('[data-suspect="marta"]'); await mc('[data-ask="marta_q1"]'); await sleep(300);
     // fase 1 -> 2 (3 pistas + 3 preguntas)
     s = await state();
@@ -141,6 +150,13 @@ const ok = (cond, msg) => { if (cond) passed.push(msg); else problems.push(msg);
     await fits('tablon lleno');
     for (const kind of ['photo', 'bag', 'letter', 'clip', 'doc', 'note']) ok(await screen.locator(`.cork .piece.${kind}`).count() > 0, `Tablon: hay piezas tipo ${kind}`);
 
+    // Cronologia (se rellena sola con lo descubierto)
+    await mc('[data-tab="caso"]'); await sleep(200);
+    await mc('text=Ver cronología en pantalla'); await sleep(500);
+    ok(await screen.locator('.tlcard').count() >= 4, 'Proyector: la cronologia muestra los momentos descubiertos');
+    ok((await txt(screen)).toUpperCase().includes('CRONOLOGÍA'), 'Proyector: titulo de cronologia');
+    ok(await screen.locator('.tldot').count() === await screen.locator('.tlcard').count(), 'Cronologia: un hito por tarjeta');
+    await fits('cronologia'); await tlOk('cronologia demo');
     // 7. Acusacion: una mala y una buena
     await mc('[data-tab="acusar"]'); await sleep(300);
     await fits('acusacion');
@@ -167,11 +183,15 @@ const ok = (cond, msg) => { if (cond) passed.push(msg); else problems.push(msg);
     await fetch(BASE + '/api/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: 'balneario_las_nieves', reset: true }) });
     await sleep(500);
     const caso = await (await fetch(BASE + '/api/case')).json();
+    for (const v of ['cronologia']) { await act({ type: 'set_view', view: v }); await sleep(150); await fits('cronologia (caso largo, inicio)'); ok((await txt(screen)).includes('Todavía no hay momentos'), 'Cronologia vacia: mensaje sin candados'); }
     for (const r of caso.map.rooms) if (r.unlock_phase === 1) { await act({ type: 'enter_room', room: r.id }); await sleep(120); await fits('sala ' + r.id); for (const o of r.objects) await act({ type: 'examine', object: o.id }); }
     for (const v of ['expediente', 'historia']) { await act({ type: 'set_view', view: v }); await sleep(150); await fits(v + ' (caso largo)'); await noClip(v + ' caso largo'); }
     for (const v of ['plano', 'tablon', 'sospechosos', 'archivos', 'expediente']) { await act({ type: 'set_view', view: v }); await sleep(150); await fits(v + ' (caso largo)'); }
     for (const sus of caso.suspects) { await act({ type: 'set_view', view: 'sospechosos', id: sus.id }); for (const q of sus.questions.filter(q => q.round === 1)) await act({ type: 'ask', suspect: sus.id, question: q.id }); await sleep(120); await fits('interrogatorio ' + sus.id);
       ok(await screen.evaluate(() => { const p = document.querySelector('.qpanel'), c = document.querySelector('.chat'); return p.getBoundingClientRect().top >= c.getBoundingClientRect().bottom - 1 && p.getBoundingClientRect().top > 330; }), 'Caso largo: la lista de preguntas de ' + sus.id + ' no pisa el chat'); }
+    for (const r of caso.map.rooms) if (r.unlock_phase === 1) {} 
+    await act({ type: 'set_view', view: 'cronologia' }); await sleep(300);
+    await fits('cronologia (caso largo)'); await tlOk('caso largo parcial');
     await act({ type: 'read_file', file: caso.files[0].id }); await sleep(150); await fits('archivo largo');
     ok(errs.length === 0, 'Sin errores de consola ni excepciones' + (errs.length ? ': ' + [...new Set(errs)].slice(0, 4).join(' | ') : ''));
     await browser.close();

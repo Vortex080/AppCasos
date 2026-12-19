@@ -8,7 +8,7 @@
   function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `scale(${s})`; stage.style.left = (innerWidth - 1920 * s) / 2 + 'px'; stage.style.top = (innerHeight - 1080 * s) / 2 + 'px'; }
   addEventListener('resize', fit); fit();
 
-  const TABS = [['expediente', 'Expediente'], ['historia', 'Historia'], ['plano', 'Plano'], ['sala', 'Sala'], ['tablon', 'Tablón'], ['sospechosos', 'Sospechosos'], ['archivos', 'Archivos'], ['acusacion', 'Acusación']];
+  const TABS = [['expediente', 'Expediente'], ['historia', 'Historia'], ['cronologia', 'Cronología'], ['plano', 'Plano'], ['sala', 'Sala'], ['tablon', 'Tablón'], ['sospechosos', 'Sospechosos'], ['archivos', 'Archivos'], ['acusacion', 'Acusación']];
   const top = st => {
     const ph = (caso.phases.find(p => p.id === st.phase) || {}).name || '';
     return `<div class="top"><span>FASE ${st.phase} DE ${caso.phases.length} · ${esc(ph.toUpperCase())}</span><div class="tabs">${TABS.map(([k, n]) => `<span class="${st.view.name === k ? 'on' : ''}">${n.toUpperCase()}</span>`).join('')}</div><span>PISTAS ${st.clues.length} / ${caso.clueCount}</span></div>`;
@@ -38,6 +38,29 @@
       set(); let n = 0;
       while (box.scrollHeight > box.clientHeight + 1 && size > 12 && n++ < 40) { size -= 1; set(); }
     });
+  }
+
+  let seenTl = null, freshTl = [];
+  function vCronologia(st) {
+    const ev = st.timelineData || [];
+    if (seenTl === null) { seenTl = new Set(ev.map(e => e.id)); }
+    else { const nw = ev.filter(e => !seenTl.has(e.id)).map(e => e.id); if (nw.length) { freshTl = nw; nw.forEach(i => seenTl.add(i)); } }
+    const head = `<div class="tlhead"><div class="mono">CRONOLOGÍA DE LA NOCHE</div><div class="tlsub">Se va escribiendo a medida que descubrís cosas</div></div>`;
+    if (!ev.length) return `<div class="view">${head}<div class="tlempty">Todavía no hay momentos fechados.<br>Examinad, interrogad y leed: la cronología se irá escribiendo sola.</div></div>`;
+    const N = ev.length, T = N <= 8 ? 2 : 4, AX = 560, h = T === 2 ? 210 : 170, slot = Math.min(250, 1700 / N), x0 = 110 + slot / 2;
+    const xs = ev.map((_, i) => x0 + i * slot), last = xs[N - 1];
+    const w = Math.min(400, T * slot - 20);
+    const cards = ev.map((e, i) => {
+      const tier = i % T, up = tier % 2 === 0, far = tier >= 2;
+      const top = up ? AX - 60 - h - (far ? h + 14 : 0) : AX + 60 + (far ? h + 14 : 0);
+      const fresh = freshTl.includes(e.id);
+      const y1 = up ? top + h : AX, y2 = up ? AX : top;
+      return `<div class="tlline ${fresh ? 'fresh' : ''}" style="left:${xs[i] - 1.5}px;top:${Math.min(y1, y2)}px;height:${Math.abs(y2 - y1)}px"></div>
+        <div class="tlcard ${fresh ? 'fresh' : ''}" style="left:${Math.max(24, Math.min(1896 - w, xs[i] - w / 2))}px;top:${top}px;width:${w}px;height:${h}px"><div class="tltime">${esc(e.time)}${fresh ? '<span class="tag">NUEVO</span>' : ''}</div>
+        <div class="tltext" data-fit="p" data-max="${T === 2 ? 23 : 20}"><p>${esc(e.text)}</p></div><div class="tlsrc">${esc(e.source)}</div></div>
+        <div class="tldot ${fresh ? 'fresh' : ''}" style="left:${xs[i] - 11}px;top:${AX - 11}px"></div>`;
+    }).join('');
+    return `<div class="view">${head}<div class="tlaxis" style="left:60px;width:${last + 70 - 60}px;top:${AX - 3}px"></div><div class="tlaxis dashed" style="left:${last + 70}px;width:${1860 - last - 70}px;top:${AX - 2}px"></div><div class="tlend" style="left:${last + 62}px;top:${AX - 9}px"></div>${cards}<div class="tlcount">${N} momento${N > 1 ? 's' : ''} descubierto${N > 1 ? 's' : ''}</div></div>`;
   }
 
   function vPlano(st) {
@@ -113,10 +136,19 @@
       <div class="cases">${cases.map(c => `<div class="ccard paper"><div class="cthumb">${UI.thumbSvg(c.thumb)}</div><h4>${esc(c.title)}</h4><div class="mono">${c.duration_min || '?'} MIN${c.progress ? ' · EN CURSO' : ''}</div></div>`).join('')}</div></div></div>`;
   }
 
-  const VIEWS = { expediente: vExpediente, plano: vPlano, historia: vHistoria, sala: vSala, tablon: vTablon, sospechosos: vSospechosos, archivos: vArchivos, acusacion: vAcusacion, final: vFinal };
+  const VIEWS = { expediente: vExpediente, plano: vPlano, historia: vHistoria, cronologia: vCronologia, sala: vSala, tablon: vTablon, sospechosos: vSospechosos, archivos: vArchivos, acusacion: vAcusacion, final: vFinal };
 
+  const knownTl = new Set(); let tlPrimed = false;
   function toasts(st) {
     const box = document.getElementById('toasts');
+    for (const e of st.timelineData || []) {
+      if (knownTl.has(e.id)) continue; knownTl.add(e.id);
+      if (!tlPrimed || !window.__primed) continue;
+      const el = document.createElement('div'); el.className = 'toast';
+      el.innerHTML = `<small>NUEVO EN LA CRONOLOGÍA</small>${esc(e.time)} · ${esc(e.text.length > 90 ? e.text.slice(0, 87) + '…' : e.text)}`;
+      box.appendChild(el); setTimeout(() => el.remove(), 5000);
+    }
+    tlPrimed = true;
     for (const n of st.notifications || []) {
       const key = n.at + n.text; if (seen.has(key)) continue; seen.add(key);
       if (!window.__primed) continue;
@@ -140,7 +172,7 @@
     const html = (st.view.name === 'tablon' && st.view.id ? '' : top(st)) + (VIEWS[st.view.name] || vExpediente)(st);
     const key = st.view.name + '|' + (st.view.id || '') + '|' + (st.phase >= 0 ? activeId : '');
     if (html !== lastHtml) { lastHtml = html; app.innerHTML = html; if (key !== lastKey) { lastKey = key; app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter'); clearTimeout(window.__t); window.__t = setTimeout(() => app.classList.remove('enter'), 1200); } }
-    app.querySelectorAll('.piece,.scard,.fitem,.ccard,.qi,.objlist li,.opt').forEach((el, i) => el.style.setProperty('--i', Math.min(i, 14)));
+    app.querySelectorAll('.piece,.scard,.fitem,.ccard,.qi,.objlist li,.opt,.tlcard').forEach((el, i) => el.style.setProperty('--i', Math.min(i, 14)));
     fitText();
     toasts(st); narration(st);
   }
