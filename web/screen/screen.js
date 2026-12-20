@@ -89,7 +89,7 @@
 
   function vTablon(st) {
     if (st.view.id) { const c = st.cluesData.find(x => x.id === st.view.id); if (c) return `<div class="view" style="top:0">${pieceFull(c)}</div>`; }
-    return `<div class="view"><div class="cork"><div class="grid">${st.cluesData.length ? st.cluesData.map((c, i) => `<div class="pw" data-id="${esc(c.id)}">${pieceHtml(c, i)}${((st.board && st.board.tags[c.id]) || []).length ? `<div class="tags">${st.board.tags[c.id].map(t => `<span class="tg ${t.k}">${esc(t.label)}</span>`).join('')}</div>` : ''}</div>`).join('') : '<div class="empty">Todavía no hay pistas en el tablón.</div>'}</div><div class="hint">ELIGE UNA PIEZA EN EL MÓVIL</div></div></div>`;
+    return `<div class="view"><div class="cork"><div class="grid">${st.cluesData.length ? st.cluesData.map((c, i) => `<div class="pw ${st.boardFilter && !st.boardFilter.ids.includes(c.id) ? 'gone' : ''}" data-id="${esc(c.id)}">${pieceHtml(c, i)}${((st.board && st.board.tags[c.id]) || []).length ? `<div class="tags">${st.board.tags[c.id].map(t => `<span class="tg ${t.k}">${esc(t.label)}</span>`).join('')}</div>` : ''}</div>`).join('') : '<div class="empty">Todavía no hay pistas en el tablón.</div>'}</div>${st.boardFilter ? `<div class="fbar">FILTRO: ${esc(st.boardFilter.label)} · ${st.boardFilter.ids.length} DE ${st.cluesData.length}</div>` : ''}<div class="hint">ELIGE UNA PIEZA EN EL MÓVIL</div></div></div>`;
   }
 
   function vSospechosos(st) {
@@ -190,10 +190,10 @@
   // Hilos rojos entre piezas del tablon (los une el movil)
   function drawThreads(st) {
     const cork = document.querySelector('.cork'); if (!cork) return;
-    const old = cork.querySelector('.threads'), links = (st.board && st.board.links) || [], cr = cork.getBoundingClientRect(), sig = JSON.stringify(links) + cr.width + st.cluesData.length;
+    const old = cork.querySelector('.threads'), links = (st.board && st.board.links) || [], cr = cork.getBoundingClientRect(), sig = JSON.stringify(links) + cr.width + st.cluesData.length + JSON.stringify(st.boardFilter);
     if (old && old.dataset.sig === sig) return; if (old) old.remove(); if (!links.length) return; let d = '', dots = '';
     const pos = id => { const el = cork.querySelector(`.pw[data-id="${id}"]`); if (!el) return null; const r = el.getBoundingClientRect(); return [r.left - cr.left + r.width / 2, r.top - cr.top + 22]; };
-    for (const [a, b] of links) { const p = pos(a), q = pos(b); if (!p || !q) continue; const mx = (p[0] + q[0]) / 2, my = Math.max(p[1], q[1]) + 40 + Math.abs(p[0] - q[0]) * .08; d += `<path d="M${p[0]} ${p[1]} Q${mx} ${my} ${q[0]} ${q[1]}" />`; dots += `<circle cx="${p[0]}" cy="${p[1]}" r="7"/><circle cx="${q[0]}" cy="${q[1]}" r="7"/>`; }
+    for (const [a, b] of links) { if (st.boardFilter && !(st.boardFilter.ids.includes(a) && st.boardFilter.ids.includes(b))) continue; const p = pos(a), q = pos(b); if (!p || !q) continue; const mx = (p[0] + q[0]) / 2, my = Math.max(p[1], q[1]) + 40 + Math.abs(p[0] - q[0]) * .08; d += `<path d="M${p[0]} ${p[1]} Q${mx} ${my} ${q[0]} ${q[1]}" />`; dots += `<circle cx="${p[0]}" cy="${p[1]}" r="7"/><circle cx="${q[0]}" cy="${q[1]}" r="7"/>`; }
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'threads'); svg.dataset.sig = sig; svg.setAttribute('width', cr.width); svg.setAttribute('height', cr.height);
     svg.innerHTML = `<g class="th">${d}</g><g class="dt">${dots}</g>`; cork.appendChild(svg);
   }

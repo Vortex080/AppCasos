@@ -135,6 +135,12 @@ class Engine {
     return { ok: true };
   }
 
+  // El filtro del tablon en el movil se refleja en el proyector
+  do_board_filter({ ids, label }) {
+    this.state.boardFilter = Array.isArray(ids) ? { ids: ids.filter(x => typeof x === 'string').slice(0, 60), label: String(label || '').slice(0, 60) } : null;
+    this.state.updated = Date.now(); return { ok: true };
+  }
+
   do_dismiss_notification() {
     this.state.notifications.shift();
     return { ok: true };

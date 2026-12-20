@@ -185,6 +185,22 @@
     if (st.finished && st.view.name === 'final') body = tFinal();
     else body = ({ caso: tCaso, plano: ui.room ? tSala : tPlano, tablon: tTablon, gente: tGente, archivos: tArchivos, acusar: tAcusar })[ui.tab]();
     paint(header() + body + (st.finished ? '' : nav()));
+    syncFilter();
+  }
+  let sentFilter = 'null';
+  function syncFilter() {
+    let sig = 'null', payload = { type: 'board_filter', ids: null };
+    if (ui.tab === 'tablon' && st && !st.finished) {
+      const { all, list } = filtered(), q = (ui.q || '').trim();
+      if (ui.filter !== 'all' || q) {
+        const nm = ui.filter === 'all' ? '' : ui.filter === 'new' ? 'Nuevas' : (KIND_LABEL[ui.filter] || ui.filter) + 's';
+        payload = { type: 'board_filter', ids: list.map(c => c.id), label: [nm, q ? '“' + q + '”' : ''].filter(Boolean).join(' · ') };
+        sig = JSON.stringify(payload);
+      }
+    }
+    if (sig === sentFilter) return;
+    if (sig === 'null' && !(st && st.boardFilter)) { sentFilter = sig; return; }
+    sentFilter = sig; run(payload);
   }
   let lastHtml = '';
   function paint(html) {
@@ -205,7 +221,7 @@
     if (g && !t) { const r = g.dataset.room; if (r) await goRoom(r); return; }
     if (!t) return;
     const d = t.dataset;
-    if (d.tl) { ui.tl = d.tl === 'list' ? 'list' : d.tl; if (d.tl !== 'list') await run({ type: 'set_view', view: 'cronologia', id: d.tl }); else render(); return; }
+    if (d.tl) { ui.tl = d.tl === 'list' ? 'list' : d.tl; if (d.tl !== 'list') await run({ type: 'set_view', view: 'cronologia', id: d.tl }); else { await run({ type: 'set_view', view: 'cronologia' }); render(); } return; }
     if (d.sel) { const cur = (st.ui && st.ui.accSel) || [], nx = cur.includes(d.sel) ? cur.filter(x => x !== d.sel) : [...cur, d.sel]; const cs = caso.accusation.steps.find(x => x.kind === 'evidence' && st.accusation.answers[x.id] == null); if (cs && nx.length > cs.pick) { ui.result = null; return; } await run({ type: 'set_ui', accSel: nx }); return; }
     if (d.filter) { ui.filter = d.filter; render(); return; }
     if (d.start) { await API.post('/api/start', { id: d.start, reset: !!d.reset }); ui.tab = 'caso'; ui.room = ui.suspect = ui.file = null; ui.result = null; return; }
