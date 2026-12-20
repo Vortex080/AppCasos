@@ -21,7 +21,7 @@
 .side { position: absolute; right: 60px; top: 40px; width: 360px; padding: 26px; }
 .side h3 { margin: 0 0 14px; font: 18px 'Courier New', monospace; letter-spacing: 3px; color: var(--sepia); }
 .side li { list-style: none; margin: 10px 0; font-size: 21px; display: flex; gap: 10px; align-items: center; }
-.dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+.dot { width: 18px; height: 18px; box-sizing: border-box; vertical-align: middle; margin-right: 8px; border-radius: 50%; display: inline-block; }
 
 /* sala */
 .salawrap { position: absolute; left: 70px; top: 40px; width: 1160px; }

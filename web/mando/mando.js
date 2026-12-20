@@ -77,7 +77,7 @@
   function tPlano() {
     const rooms = caso.map.rooms;
     return `<div class="pad"><h2 class="t">Plano</h2><p class="sub">Elige una sala para ir.</p><div class="planom card" id="planom">${planoSvg(caso, st)}</div>
-      ${resBox()}${rooms.map(r => { const rs = st.rooms.find(x => x.id === r.id); return `<button class="btn ${st.room === r.id ? 'gold' : 'ghost'}" ${rs.unlocked ? `data-room="${r.id}"` : 'disabled'}>${rs.unlocked ? '' : '🔒 '}${esc(r.name)}${rs.visited ? ' ✓' : ''}</button>`; }).join('')}</div>`;
+      ${resBox()}<div class="rlegend"><span class="rs here">Aquí</span><span class="rs vis">Visitada</span><span class="rs open">Abierta</span><span class="rs lock">Cerrada</span></div>${rooms.map(r => { const rs = st.rooms.find(x => x.id === r.id), cls = st.room === r.id ? 'here' : !rs.unlocked ? 'lock' : rs.visited ? 'vis' : 'open', lab = { here: 'AQUÍ', lock: 'CERRADA', vis: 'VISITADA', open: 'ABIERTA' }[cls]; return `<button class="btn rrow ${cls}" ${rs.unlocked ? `data-room="${r.id}"` : 'disabled'}><span>${esc(r.name)}</span><em>${lab}</em></button>`; }).join('')}</div>`;
   }
 
   function tSala() {

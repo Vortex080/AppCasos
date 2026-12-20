@@ -97,3 +97,13 @@ body.hasdock #app { padding-bottom: 46vh; }
 .linkbar { border: 2px dashed #8b2e2a; } .linkbar .btn { margin-top: 8px; }
 .res.dock .chips { flex-wrap: wrap; overflow: visible; } .res.dock .pinbox { display: flex; gap: 6px; } .res.dock .pinbox .btn { padding-left: 6px; padding-right: 6px; }
 .pk { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.rlegend { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 10px; } .rs { font: bold 12px 'Courier New', monospace; letter-spacing: 1px; padding: 4px 10px; border-radius: 12px; color: #fff; text-transform: uppercase; }
+.rs.here { background: #b8893a; } .rs.vis { background: #3e5a3c; } .rs.open { background: #fffaec; color: #8a6420; border: 2px dashed #b8893a; padding: 2px 8px; } .rs.lock { background: repeating-linear-gradient(45deg,#cfc2a0 0 4px,#b9aa84 4px 8px); color: #4a3d25; }
+.btn.rrow { display: flex; justify-content: space-between; align-items: center; text-align: left; }
+.btn.rrow em { font: bold 12px 'Courier New', monospace; letter-spacing: 1px; font-style: normal; padding: 4px 10px; border-radius: 12px; }
+.btn.rrow.here { background: #f1d98f; border: 3px solid #b8893a; } .btn.rrow.here em { background: #b8893a; color: #fff; }
+.btn.rrow.vis { background: #dfe9c6; border: 2px solid #3e5a3c; } .btn.rrow.vis em { background: #3e5a3c; color: #fff; }
+.btn.rrow.open { background: #fffaec; border: 2px dashed #b8893a; } .btn.rrow.open em { background: #b8893a; color: #fff; }
+.btn.rrow.lock { background: repeating-linear-gradient(45deg,#d9ccaa 0 8px,#cfc2a0 8px 16px); color: #6b5b3e; border: 2px solid #b9aa84; opacity: .8; } .btn.rrow.lock em { background: #6b5b3e; color: #fff; }
+.btn.rrow { color: #2b2118; font-weight: bold; } .btn.rrow.lock { color: #6b5b3e; }

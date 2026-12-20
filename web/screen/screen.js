@@ -75,7 +75,7 @@
   function vPlano(st) {
     const rooms = caso.map.rooms;
     return `<div class="view"><div class="planowrap">${planoSvg(caso, st)}</div>
-      <div class="side paper"><h3>LEYENDA</h3><ul style="padding:0;margin:0"><li><i class="dot" style="background:var(--gold)"></i>Vosotros</li><li><i class="dot" style="background:var(--green)"></i>Sala visitada</li><li><i class="dot" style="background:#d9ccaa"></i>Sala cerrada</li></ul>
+      <div class="side paper"><h3>LEYENDA</h3><ul style="padding:0;margin:0"><li><i class="dot" style="background:#f1d98f;border:2px solid var(--gold)"></i>Aquí estáis</li><li><i class="dot" style="background:#dfe9c6;border:2px solid var(--green)"></i>Visitada</li><li><i class="dot" style="background:#fffaec;border:2px dashed var(--gold)"></i>Abierta, sin visitar</li><li><i class="dot" style="background:repeating-linear-gradient(45deg,#cfc2a0 0 4px,#b9aa84 4px 8px)"></i>Cerrada</li></ul>
       <h3 style="margin-top:30px">SALAS</h3><ul style="padding:0;margin:0">${rooms.map(r => { const rs = st.rooms.find(x => x.id === r.id); return `<li style="opacity:${rs.unlocked ? 1 : .45}">${icon(rs.unlocked ? 'door' : 'lock', 22, '#6b4e2e')}${esc(r.name)}</li>`; }).join('')}</ul></div></div>`;
   }
 

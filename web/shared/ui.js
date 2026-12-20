@@ -167,24 +167,28 @@
     const cell = opts.cell || 100, g = caso.map.grid, W = g.cols * cell, H = g.rows * cell;
     const roomState = id => (st.rooms || []).find(r => r.id === id) || {};
     let s = `<svg viewBox="-14 -14 ${W + 28} ${H + 28}" xmlns="http://www.w3.org/2000/svg" class="plano">`;
+    s += `<defs><pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#cfc2a0"/><rect width="5" height="12" fill="#b9aa84"/></pattern></defs>`;
     s += `<rect x="-10" y="-10" width="${W + 20}" height="${H + 20}" fill="#f4ead2" stroke="${C.sepia}" stroke-width="3"/>`;
     for (const r of caso.map.rooms) {
       const rs = roomState(r.id), x = r.x * cell, y = r.y * cell, w = r.w * cell, h = r.h * cell;
       const here = st.room === r.id, locked = !rs.unlocked;
       s += `<g data-room="${r.id}" class="room${locked ? ' locked' : ''}">`;
-      s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${here ? '#ecd49b' : locked ? '#d9ccaa' : 'none'}" stroke="${C.ink}" stroke-width="4"/>`;
+      s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${here ? '#f1d98f' : locked ? 'url(#hatch)' : rs.visited ? '#dfe9c6' : '#fffaec'}" stroke="${C.ink}" stroke-width="4"/>`;
+      if (!locked && !here && !rs.visited && opts.legend !== false) s += `<rect x="${x + 5}" y="${y + 5}" width="${w - 10}" height="${h - 10}" fill="none" stroke="${C.gold}" stroke-width="3" stroke-dasharray="10 7"/>`;
       if (!locked) {
         (r.decor || []).forEach(d => { s += furnSvg(d, x, y, w, h); });
         (r.objects || []).forEach(o => { if (o.furniture) s += furnSvg(o.furniture, x, y, w, h); });
         (r.marks || []).forEach(m => { s += markSvg(m, x, y, w, h); });
       } else {
-        s += `<g transform="translate(${x + w / 2 - 14} ${y + h / 2 - 14}) scale(1.2)">${icon('lock', 24, C.sepia)}</g>`;
+        s += `<g transform="translate(${x + w / 2 - 22} ${y + h / 2 - 28}) scale(1.9)">${icon('lock', 24, '#6b5b3e')}</g>`;
       }
       (r.windows || []).forEach(wn => { s += winSvg(wn, x, y, w, h); });
       if (caso.map.entrance && caso.map.entrance.room === r.id) s += entranceSvg(caso.map.entrance, x, y, w, h);
       s += `<text x="${x + 10}" y="${y + 20}" font-family="'Courier New',monospace" font-size="13" letter-spacing="2" fill="${C.sepia}" stroke="#f4ead2" stroke-width="5" paint-order="stroke" stroke-linejoin="round">${esc(r.name.toUpperCase())}</text>`;
-      if (rs.visited && !here) s += `<circle cx="${x + w - 16}" cy="${y + 16}" r="7" fill="${C.green}"/>`;
-      if (here) s += `<circle cx="${x + w - 16}" cy="${y + 16}" r="7" fill="${C.gold}"/>`;
+      if (opts.legend !== false) {
+        const lab = here ? 'AQUÍ' : locked ? 'CERRADA' : rs.visited ? 'VISITADA' : 'ABIERTA', col = here ? C.gold : locked ? '#6b5b3e' : rs.visited ? C.green : '#b8893a', bw = lab.length * 9.5 + 22;
+        s += `<g class="stt"><rect x="${x + w - bw - 8}" y="${y + h - 30}" width="${bw}" height="22" rx="11" fill="${col}" stroke="#fff" stroke-width="2"/><text x="${x + w - bw / 2 - 8}" y="${y + h - 14.5}" text-anchor="middle" font-family="'Courier New',monospace" font-weight="bold" font-size="13" letter-spacing="1" fill="#fff">${lab}</text></g>`;
+      }
       s += '</g>';
     }
     // puertas
@@ -213,7 +217,7 @@
   // Miniatura del plano de un caso (sin nombres de salas)
   function thumbSvg(thumb) {
     const st = { rooms: thumb.map.rooms.map(r => ({ id: r.id, unlocked: true })), room: null };
-    return planoSvg(thumb, st, { cell: 100 }).replace('class="plano"', 'class="thumb"');
+    return planoSvg(thumb, st, { cell: 100, legend: false }).replace('class="plano"', 'class="thumb"');
   }
 
   // Sala ampliada: muebles numerados (los examinados se marcan)
