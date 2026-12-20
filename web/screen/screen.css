@@ -183,3 +183,16 @@
 @keyframes justAdded { 0%,40% { box-shadow: 0 0 0 6px #d9a441, 0 0 40px 10px rgba(217,164,65,.8); transform: scale(1.06); } 100% { box-shadow: none; transform: none; } }
 
 .tlcard.sel { background: #fff3cf; border-color: #8b2e2a; border-width: 5px; transform: scale(1.07); z-index: 5; box-shadow: 0 0 0 6px rgba(217,164,65,.7), 6px 10px 24px rgba(0,0,0,.4); transition: transform .35s cubic-bezier(.3,1.4,.5,1); }
+
+/* Foco: lo que se examina en el movil se ve grande en el proyector */
+.sala .fo { transition: opacity .4s; } .sala .fo.off { opacity: .28; filter: grayscale(.6); }
+.sala .ring { transform-box: fill-box; transform-origin: center; animation: ringPulse 1.4s ease-out infinite; } .sala .ring.r2 { animation-delay: .5s; }
+@keyframes ringPulse { from { transform: scale(.5); opacity: 1; } to { transform: scale(2); opacity: 0; } }
+.panel.focusing { background: linear-gradient(#fff6dc, #f6e8c4); border: 4px solid #8b2e2a; box-shadow: 0 0 0 6px rgba(217,164,65,.55), 0 14px 40px rgba(0,0,0,.35); }
+.focus { position: relative; animation: focusIn .55s cubic-bezier(.2,1.2,.4,1) both; padding-top: 6px; }
+.focus .fnum { position: absolute; right: 0; top: -6px; width: 66px; height: 66px; border-radius: 50%; background: #b8893a; color: #fff; font: bold 38px Georgia, serif; display: grid; place-items: center; box-shadow: 0 4px 10px rgba(0,0,0,.35); }
+.focus .flabel { font: 17px 'Courier New', monospace; letter-spacing: 5px; color: #8b2e2a; margin-bottom: 8px; }
+.focus h2 { font: bold 44px/1.1 Georgia, serif; margin: 0 80px 18px 0; color: #1d1611; }
+.focus .ftext { font-size: 33px; line-height: 1.32; margin: 0 0 18px; color: #1d1611; }
+.focus .fpin { display: inline-block; font: 17px 'Courier New', monospace; letter-spacing: 3px; padding: 8px 16px; border: 2px dashed #8b2e2a; color: #8b2e2a; border-radius: 6px; } .focus .fpin.yes { border-style: solid; background: #3e5a3c; border-color: #3e5a3c; color: #fff; animation: pop .5s ease both; }
+@keyframes focusIn { from { opacity: 0; transform: translateX(60px) scale(.96); } to { opacity: 1; transform: none; } }

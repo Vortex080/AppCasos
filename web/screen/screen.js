@@ -83,9 +83,8 @@
     const room = caso.map.rooms.find(r => r.id === (st.view.id || st.room)) || caso.map.rooms[0];
     const l = st.last && st.last.type === 'examine' ? st.last : null;
     return `<div class="view"><div class="salawrap"><div class="roomtitle">${esc(room.name.toUpperCase())}</div>${salaSvg(room, st, caso)}</div>
-      <div class="panel paper"><h3>${l ? 'EXAMINANDO: ' + esc(l.name.toUpperCase()) : esc(room.name.toUpperCase())}</h3>
-      ${l ? `<p>${esc(l.text)}</p>` : `<p>${esc(room.description)}</p>`}
-      <h3 style="margin-top:30px">OBJETOS</h3><ul class="objlist ${room.objects.length > 7 ? 'many' : ''}" style="padding:0;margin:0">${room.objects.map((o, i) => `<li><span class="n ${st.examined.includes(o.id) ? 'done' : ''}">${i + 1}</span>${esc(o.name)}</li>`).join('')}</ul></div></div>`;
+      <div class="panel paper ${l ? 'focusing' : ''}">${l ? `<div class="focus" data-k="${esc(l.object)}"><div class="fnum">${room.objects.findIndex(o => o.id === l.object) + 1}</div><div class="flabel">ESTÁIS EXAMINANDO</div><h2>${esc(l.name)}</h2><p class="ftext">${esc(l.text)}</p>${st.guided ? '' : `<div class="fpin ${st.pinned.includes(l.clueId || 'obj:' + l.object) ? 'yes' : ''}">${st.pinned.includes(l.clueId || 'obj:' + l.object) ? '✓ EN EL TABLÓN' : 'DECIDIENDO SI SE COGE COMO PISTA…'}</div>`}</div>` : `<h3>${esc(room.name.toUpperCase())}</h3><p>${esc(room.description)}</p>`}
+      <h3 style="margin-top:${l ? 18 : 30}px">OBJETOS</h3><ul class="objlist ${room.objects.length > 7 || l ? 'many' : ''}" style="padding:0;margin:0">${room.objects.map((o, i) => `<li><span class="n ${st.examined.includes(o.id) ? 'done' : ''}">${i + 1}</span>${esc(o.name)}</li>`).join('')}</ul></div></div>`;
   }
 
   function vTablon(st) {

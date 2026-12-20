@@ -222,12 +222,14 @@
     let s = `<svg viewBox="-8 -8 ${W + 16} ${H + 16}" xmlns="http://www.w3.org/2000/svg" class="sala">`;
     s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#f4ead2" stroke="${C.ink}" stroke-width="7"/>`;
     (room.decor || []).forEach(d => { s += furnSvg(d, 0, 0, W, H); });
+    const fid = st && st.last && st.last.type === 'examine' && (room.objects || []).some(x => x.id === st.last.object) ? st.last.object : null;
     (room.objects || []).forEach((o, i) => {
       if (!o.furniture) return;
-      s += furnSvg(o.furniture, 0, 0, W, H);
+      s += `<g class="fo ${fid ? (o.id === fid ? 'on' : 'off') : ''}">` + furnSvg(o.furniture, 0, 0, W, H);
       const cx = (o.furniture.x + o.furniture.w / 2) * W, cy = (o.furniture.y + o.furniture.h / 2) * H;
       const done = (st.examined || []).includes(o.id);
-      s += `<g class="tag"><circle cx="${cx}" cy="${cy}" r="16" fill="${done ? C.green : C.gold}"/><text x="${cx}" y="${cy + 6}" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="17" fill="#fff">${i + 1}</text></g>`;
+      if (o.id === fid) s += `<circle class="ring" cx="${cx}" cy="${cy}" r="34" fill="none" stroke="#8b2e2a" stroke-width="6"/><circle class="ring r2" cx="${cx}" cy="${cy}" r="34" fill="none" stroke="#d9a441" stroke-width="4"/>`;
+      s += `<g class="tag"><circle cx="${cx}" cy="${cy}" r="16" fill="${done ? C.green : C.gold}"/><text x="${cx}" y="${cy + 6}" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="17" fill="#fff">${i + 1}</text></g></g>`;
     });
     (room.marks || []).forEach(m => { s += markSvg(m, 0, 0, W, H); });
     (room.windows || []).forEach(wn => { s += winSvg(wn, 0, 0, W, H); });
