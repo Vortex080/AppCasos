@@ -10,7 +10,7 @@ function newState(caso) {
     phase: 1,
     room: caso.intro.found_in_room,
     view: { name: 'expediente', id: null },
-    visitedRooms: [caso.intro.found_in_room],
+    visitedRooms: [],
     examined: [],
     clues: [],            // pistas halladas (descubiertas), en orden
     pinned: [],           // lo que los jugadores han fijado en el tablon (id de pista u 'obj:<id>')
