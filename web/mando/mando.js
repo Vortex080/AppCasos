@@ -3,7 +3,7 @@
   const { API, live, esc, icon, planoSvg, thumbSvg, KIND_LABEL } = UI;
   const app = document.getElementById('app'), modal = document.getElementById('modal');
   let caso = null, activeId = null, st = null, cases = [];
-  const ui = { filter: 'all', q: '', seenCount: 0, tab: 'caso', room: null, suspect: null, file: null, result: null, presentOpen: false, confirmReset: false };
+  const ui = { help: false, tl: null, filter: 'all', q: '', seenCount: 0, tab: 'caso', room: null, suspect: null, file: null, result: null, presentOpen: false, confirmReset: false };
 
   const NAV = [['caso', 'doc', 'Caso'], ['plano', 'map', 'Plano'], ['tablon', 'pin', 'Tablón'], ['gente', 'person', 'Gente'], ['archivos', 'folder', 'Archivos'], ['acusar', 'scale', 'Acusar']];
 
@@ -42,10 +42,33 @@
     return dock(r.title || 'RESULTADO', r.text || '', pinBox(r.clueId || (r.objectId ? 'obj:' + r.objectId : null)));
   }
 
+  function tCronologia() {
+    const ev = st.timelineData || [], e = ev.find(x => x.id === ui.tl);
+    if (e) {
+      const i = ev.indexOf(e);
+      return `<div class="pad"><button class="bk" data-tl="list">← Cronología</button><div class="tlm-time">${esc(e.time)}</div>
+        <div class="card"><h4>Qué ocurrió</h4>${(e.parts && e.parts.length ? e.parts : [e.text]).map(p => `<p>${esc(p)}</p>`).join('')}</div>
+        <div class="card"><h4>De dónde lo sabéis</h4>${(e.sources && e.sources.length ? e.sources : [e.source]).filter(Boolean).map(x => `<p>${esc(x)}</p>`).join('') || '<p>Sin fuente registrada.</p>'}</div>
+        <div class="card"><h4>Contexto</h4><p>${i > 0 ? `Antes, a las <b>${esc(ev[i - 1].time)}</b>: ${esc(ev[i - 1].text)}` : 'Es el primer momento que conocéis.'}</p><p>${i < ev.length - 1 ? `Después, a las <b>${esc(ev[i + 1].time)}</b>: ${esc(ev[i + 1].text)}` : 'Es el último momento que conocéis.'}</p></div>
+        <div class="tlnav">${i > 0 ? `<button class="btn ghost" data-tl="${ev[i - 1].id}">← ${esc(ev[i - 1].time)}</button>` : '<span></span>'}${i < ev.length - 1 ? `<button class="btn ghost" data-tl="${ev[i + 1].id}">${esc(ev[i + 1].time)} →</button>` : '<span></span>'}</div></div>`;
+    }
+    return `<div class="pad"><button class="bk" data-ui='{"tl":null}'>← Caso</button><h2 class="t">Cronología de la noche</h2><p class="sub">Se va escribiendo a medida que descubrís cosas. Toca un momento para ver el detalle; también se marca en el proyector.</p>
+      ${ev.length ? ev.map(x => `<div class="card row tlrow" data-tl="${x.id}"><div class="tlm-t">${esc(x.time)}</div><div class="grow"><p>${esc(x.text.length > 110 ? x.text.slice(0, 107).replace(/\s+\S*$/, '') + '…' : x.text)}</p></div></div>`).join('') : '<div class="card"><p>Todavía no hay momentos fechados. Examinad, interrogad y leed.</p></div>'}</div>`;
+  }
+
+  function tAyuda() {
+    return `<div class="pad"><button class="bk" data-ui='{"help":false}'>← Caso</button><h2 class="t">¿Qué nos falta?</h2><p class="sub">Un caminito, no la solución.</p>
+      ${(st.help || []).map(h => `<div class="card"><p>${esc(h)}</p></div>`).join('')}</div>`;
+  }
+
   function tCaso() {
+    if (ui.help) return tAyuda();
+    if (ui.tl) return tCronologia();
     return `<div class="pad"><h2 class="t">${esc(caso.meta.title)}</h2><p class="sub">${esc(caso.meta.tagline || '')}</p>
       <button class="btn" data-act='{"type":"set_view","view":"expediente"}'>Ver expediente en pantalla</button>
       <button class="btn gold" data-act='{"type":"set_view","view":"historia"}'>Leer la historia en pantalla</button>
+      <button class="btn" data-ui='{"help":true}'>¿Estamos atascados? Pedir ayuda</button>
+      <button class="btn gold" data-tl="list">Cronología de la noche (${(st.timelineData || []).length})</button>
       <button class="btn" data-act='{"type":"set_view","view":"cronologia"}'>Ver cronología en pantalla</button>
       <div class="card"><h4>Progreso</h4><p>Pistas: ${st.clues.length} / ${caso.clueCount}<br>Preguntas hechas: ${st.asked.length}<br>Archivos leídos: ${st.files.length}</p></div>
       <button class="btn ghost" data-exit="1">Cambiar de caso</button></div>`;
@@ -101,7 +124,8 @@
       ${last ? dock(last.type === 'ask' ? 'RESPUESTA' : 'REACCIÓN', last.type === 'ask' ? last.answer : last.text, pinBox(last.clueId)) : ''}${ui.result && ui.result.error ? resBox() : ''}
       ${caso.interrogation_rounds.filter(r => unlockedRounds.includes(r.id)).map(r => { const qs = s.questions.filter(q => q.round === r.id); return `<div class="tag" style="margin:14px 0 4px">${esc(r.name.toUpperCase())}</div>${qs.map(q => `<button class="q ${st.asked.includes(q.id) ? 'done' : ''}" data-ask="${q.id}">${st.asked.includes(q.id) ? '✓ ' : ''}${esc(q.text)}</button>`).join('')}`; }).join('')}
       <div class="sep"></div><button class="btn gold" data-ui='{"presentOpen":${!ui.presentOpen}}'>Presentar una prueba</button>
-      ${ui.presentOpen ? (st.cluesData.length ? (() => { const f = filtered(); return filterBar(f.all) + (f.list.length ? f.list.map(c => `<button class="q" data-present="${c.id}">${esc(c.title)}</button>`).join('') : '<p class="sub">Ninguna pista coincide.</p>'); })() : '<p class="sub">Aún no tenéis pistas.</p>') : ''}</div>`;
+      ${ui.presentOpen ? (st.cluesData.length ? (() => { const f = filtered(); return filterBar(f.all) + (f.list.length ? f.list.map(c => `<button class="q" data-present="${c.id}">${esc(c.title)}</button>`).join('') : '<p class="sub">Ninguna pista coincide.</p>'); })() : '<p class="sub">Aún no tenéis pistas.</p>') : ''}
+      ${ui.presentOpen && st.unpinnedData && st.unpinnedData.length ? `<div class="tag" style="margin:14px 0 4px">HALLADAS SIN FIJAR</div>${st.unpinnedData.map(c => `<button class="q" data-present="${c.id}">${esc(c.title)}</button>`).join('')}` : ''}</div>`;
   }
 
   function tArchivos() {
@@ -151,7 +175,7 @@
   let lastHtml = '';
   function paint(html) {
     if (html === lastHtml) return;
-    const key = ui.tab + '|' + ui.room + '|' + ui.suspect + '|' + ui.file + '|' + (st ? st.finished : '') + '|' + (st ? st.view.name === 'tablon' && st.view.id : '') + '|' + !!ui.presentOpen + '|' + (st ? st.accusation.answers && Object.keys(st.accusation.answers).length : '');
+    const key = ui.tab + '|' + ui.help + '|' + ui.tl + '|' + ui.room + '|' + ui.suspect + '|' + ui.file + '|' + (st ? st.finished : '') + '|' + (st ? st.view.name === 'tablon' && st.view.id : '') + '|' + !!ui.presentOpen + '|' + (st ? st.accusation.answers && Object.keys(st.accusation.answers).length : '');
     const ae = document.activeElement, keepQ = ae && ae.id === 'q', caret = keepQ ? ae.selectionStart : 0;
     const y = window.scrollY, changed = key !== lastKey; lastHtml = html; lastKey = key; app.innerHTML = html; document.body.classList.toggle('hasdock', !!app.querySelector('.res.dock'));
     app.querySelectorAll('.card,.q,.opt,.btn').forEach((el, i) => el.style.setProperty('--i', Math.min(i, 10)));
@@ -162,16 +186,17 @@
 
   // ---------- eventos ----------
   document.addEventListener('click', async e => {
-    const t = e.target.closest('[data-sel],[data-filter],[data-start],[data-exit],[data-act],[data-tab],[data-room],[data-examine],[data-piece],[data-suspect],[data-ask],[data-present],[data-file],[data-accuse],[data-ui],[data-pin],[data-unpin],[data-dismiss]');
+    const t = e.target.closest('[data-sel],[data-filter],[data-start],[data-exit],[data-act],[data-tab],[data-room],[data-examine],[data-piece],[data-suspect],[data-ask],[data-present],[data-file],[data-accuse],[data-ui],[data-pin],[data-unpin],[data-dismiss],[data-tl]');
     const g = e.target.closest('#planom g.room');
     if (g && !t) { const r = g.dataset.room; if (r) await goRoom(r); return; }
     if (!t) return;
     const d = t.dataset;
+    if (d.tl) { ui.tl = d.tl === 'list' ? 'list' : d.tl; if (d.tl !== 'list') await run({ type: 'set_view', view: 'cronologia', id: d.tl }); else render(); return; }
     if (d.sel) { const cur = (st.ui && st.ui.accSel) || [], nx = cur.includes(d.sel) ? cur.filter(x => x !== d.sel) : [...cur, d.sel]; const cs = caso.accusation.steps.find(x => x.kind === 'evidence' && st.accusation.answers[x.id] == null); if (cs && nx.length > cs.pick) { ui.result = null; return; } await run({ type: 'set_ui', accSel: nx }); return; }
     if (d.filter) { ui.filter = d.filter; render(); return; }
     if (d.start) { await API.post('/api/start', { id: d.start, reset: !!d.reset }); ui.tab = 'caso'; ui.room = ui.suspect = ui.file = null; ui.result = null; return; }
     if (d.exit) { await API.post('/api/exit'); return; }
-    if (d.tab) { if (ui.tab === 'tablon' && d.tab !== 'tablon') ui.seenCount = st.cluesData.length; if (d.tab === 'tablon') { ui.filter = ui.filter; } if (ui.presentOpen) run({ type: 'set_ui', presenting: false }); ui.tab = d.tab; ui.result = null; ui.suspect = null; ui.file = null; ui.presentOpen = false; ui.room = ui.tab === 'plano' ? ui.room : null; const v = { caso: 'expediente', plano: 'plano', tablon: 'tablon', gente: 'sospechosos', archivos: 'archivos', acusar: 'acusacion' }[d.tab]; if (!(d.tab === 'plano' && ui.room)) await run({ type: 'set_view', view: v }); render(); return; }
+    if (d.tab) { if (ui.tab === 'tablon' && d.tab !== 'tablon') ui.seenCount = st.cluesData.length; if (d.tab === 'tablon') { ui.filter = ui.filter; } if (ui.presentOpen) run({ type: 'set_ui', presenting: false }); ui.tab = d.tab; ui.help = false; ui.tl = null; ui.result = null; ui.suspect = null; ui.file = null; ui.presentOpen = false; ui.room = ui.tab === 'plano' ? ui.room : null; const v = { caso: 'expediente', plano: 'plano', tablon: 'tablon', gente: 'sospechosos', archivos: 'archivos', acusar: 'acusacion' }[d.tab]; if (!(d.tab === 'plano' && ui.room)) await run({ type: 'set_view', view: v }); render(); return; }
     if (d.ui) { Object.assign(ui, JSON.parse(d.ui)); ui.result = null; run({ type: 'set_ui', presenting: !!(ui.presentOpen && ui.suspect) }); const o = JSON.parse(d.ui);
       if (ui.room === null && ui.tab === 'plano') await run({ type: 'set_view', view: 'plano' });
       if (o.suspect === null && ui.tab === 'gente') await run({ type: 'set_view', view: 'sospechosos' });

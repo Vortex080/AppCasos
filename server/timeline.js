@@ -67,11 +67,11 @@ function build(caso, state, ix) {
       push(it.key, ts[0], s.length > 230 ? s.slice(0, 227).replace(/\s+\S*$/, '') + '…' : s, it.source);
     }
   }
-  const ev = [...byTime.values()].map(g => ({ id: 't' + g.time, time: g.time, text: g.parts.join(' '), source: g.sources.slice(0, 2).join(' · ') }));
+  const ev = [...byTime.values()].map(g => ({ id: 't' + g.time, time: g.time, text: g.parts.join(' '), source: g.sources.slice(0, 2).join(' · '), parts: g.parts, sources: g.sources }));
   const late = ev.some(e => e.time >= 18 * 60), early = ev.some(e => e.time < 6 * 60);
   const key = e => (late && early && e.time < 6 * 60 ? e.time + 1440 : e.time);
   ev.sort((a, b) => key(a) - key(b));
-  return ev.map(e => ({ id: e.id, time: fmt(e.time), text: e.text, source: e.source }));
+  return ev.map(e => ({ id: e.id, time: fmt(e.time), text: e.text, source: e.source, parts: e.parts, sources: e.sources }));
 }
 
 module.exports = { build, timesIn, fmt };

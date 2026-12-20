@@ -1,0 +1,3655 @@
+{
+  "meta": {
+    "id": "monteria_de_cazorla",
+    "title": "La montería de Cazorla",
+    "tagline": "Una escopeta entre las rodillas, una nota que nadie ha leído y un coto lleno de gente que calla.",
+    "setting": "Pabellón del Coto de la Cañada, Sierra de Cazorla (Jaén), enero de 1961",
+    "tone": "clasico",
+    "duration_min": 160,
+    "version": 3,
+    "players": [
+      "Antonio",
+      "Andrea"
+    ],
+    "difficulty": "dificil"
+  },
+  "dossier": {
+    "case_number": "JAEN-1961/008",
+    "victim": {
+      "name": "Rafael Ortega del Valle",
+      "age": 66,
+      "profession": "Propietario del Coto de la Cañada",
+      "description": "Recio, zurdo y de pocas palabras, dueño del coto desde hace cuarenta años. Cada noche limpiaba sus armas a solas en la sala de trofeos y nadie se atrevía a interrumpirlo."
+    },
+    "date_of_death": "Sábado 14 de enero de 1961, entre las 23:00 y las 23:40",
+    "place": "Sala de trofeos del pabellón, Coto de la Cañada, Cazorla (Jaén)",
+    "cause_of_death": "Disparo de escopeta en la sien. Aparenta un suicidio; por confirmar.",
+    "lead_investigator": "Capitán Eulogio Barrios, Guardia Civil de Cazorla",
+    "support": [
+      {
+        "name": "Cabo Nicanor Peña",
+        "role": "Atestado y custodia de la sala"
+      },
+      {
+        "name": "Dr. Fermín Lucas",
+        "role": "Médico forense de Jaén"
+      }
+    ],
+    "status": "Pabellón aislado por la nieve. Nadie baja a Cazorla hasta el alba.",
+    "case_note": "Don Rafael apareció muerto en la sala de trofeos con su escopeta entre las rodillas y una nota sobre la mesa. El capitán duda de que sea tan sencillo.",
+    "background": [
+      {
+        "title": "El coto",
+        "text": "El Coto de la Cañada es uno de los mayores cotos de caza de la Sierra de Cazorla. Don Rafael lo heredó de su padre y lo gobernó con mano dura, rodeado de guardas, ojeadores y viejos amigos."
+      },
+      {
+        "title": "Los invitados",
+        "text": "Nueve personas dormían en el pabellón esa noche, a la espera de la gran montería del domingo. La nieve y una tormenta cortaron la luz y los caminos a las once y diez."
+      }
+    ],
+    "synopsis": [
+      "La víspera de la gran montería, el Coto de la Cañada reunió en su pabellón a la familia, al capellán, al médico y a un comprador de Madrid. La cena terminó con tensión y mucha bebida.",
+      "Pasada la medianoche, la secretaria halló a don Rafael muerto en la sala de trofeos, con su escopeta entre las rodillas. Todo apuntaba a un suicidio, pero la casa entera lo negaba.",
+      "La nieve ha dejado el pabellón aislado. Vosotros tenéis las salas, a los nueve habitantes y la noche entera por delante."
+    ]
+  },
+  "intro": {
+    "title": "La noche de la tormenta",
+    "paragraphs": [
+      "Habéis subido al Coto de la Cañada con las últimas luces del sábado, entre la nieve. El capitán Barrios os espera en el zaguán con el sombrero empapado: don Rafael Ortega, dueño del coto, ha aparecido muerto en su sala de trofeos. Antonio y Andrea, el expediente es vuestro.",
+      "El pabellón huele a leña, a cuero mojado y a pólvora. Nueve personas lo habitan esta noche y ninguna puede bajar al pueblo antes del amanecer. La tormenta cortó la luz y los caminos, y dentro cada uno calla algo y mira de reojo al de al lado.",
+      "Don Rafael yace junto a su sillón, con su escopeta entre las rodillas y una nota sobre la mesa. Todo parece decir que se quitó la vida. Pero cuantos lo conocían aseguran que era un hombre incapaz de rendirse, y el capitán no lo ve nada claro.",
+      "Tenéis el pabellón entero por delante. Hay mucho que mirar y no todo importa. Decidid vosotros qué es una pista y qué no lo es, preguntad a quien haga falta y no os fiéis de nadie: aquí todos tenían una razón para estar despiertos."
+    ],
+    "found_in_room": "trofeos"
+  },
+  "hypotheses": [
+    {
+      "id": "h_homicidio",
+      "text": "Lo mataron de un disparo y alguien preparó la escena para que pareciera un suicidio."
+    },
+    {
+      "id": "h_suicidio",
+      "text": "Se quitó la vida él mismo, como indica la nota."
+    },
+    {
+      "id": "h_accidente",
+      "text": "Murió por un disparo accidental mientras limpiaba la escopeta."
+    }
+  ],
+  "map": {
+    "grid": {
+      "cols": 12,
+      "rows": 8
+    },
+    "rooms": [
+      {
+        "id": "trofeos",
+        "name": "Sala de trofeos",
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 2,
+        "description": "La sala donde don Rafael guardaba sus mejores piezas y sus armas. Cabezas de ciervo y jabalí en las paredes, una chimenea apagada y olor a pólvora y aceite.",
+        "unlock_phase": 1,
+        "objects": [
+          {
+            "id": "o_cuerpo",
+            "name": "Cuerpo de don Rafael",
+            "icon": "generic",
+            "examine_text": "Don Rafael yace en el suelo junto al sillón, con la escopeta entre las piernas. La cabeza ha caído hacia el lado derecho y la sangre ha manchado la alfombra.",
+            "gives_clue": "c_cuerpo",
+            "furniture": {
+              "type": "body",
+              "x": 0.4,
+              "y": 0.275,
+              "w": 0.3,
+              "h": 0.4,
+              "marks": [
+                {
+                  "type": "sangre",
+                  "x": 0.45,
+                  "y": 0.5,
+                  "s": 0.5
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_escopeta",
+            "name": "Escopeta de don Rafael",
+            "icon": "generic",
+            "examine_text": "Una paralela de dos cañones, con uno disparado. En la recámara queda una vaina de cartucho con un taco de fieltro verde.",
+            "gives_clue": "c_vaina_verde",
+            "furniture": {
+              "type": "escopeta",
+              "x": 0.463,
+              "y": 0.775,
+              "w": 0.225,
+              "h": 0.1,
+              "marks": [
+                {
+                  "type": "cartucho",
+                  "x": 0.8,
+                  "y": 0.5,
+                  "s": 0.35
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_guantes",
+            "name": "Mesa de armero con guantes",
+            "icon": "generic",
+            "examine_text": "Un par de guantes de tiro, hechos para la mano izquierda, y un paño de gamuza. El reloj de pulsera de don Rafael está en la muñeca derecha del cadáver.",
+            "gives_clue": "c_zurdo",
+            "furniture": {
+              "type": "mesilla",
+              "x": 0.56,
+              "y": 0.02,
+              "w": 0.1,
+              "h": 0.2
+            }
+          },
+          {
+            "id": "o_hueco_nota",
+            "name": "Mesa de lectura",
+            "icon": "generic",
+            "examine_text": "Una mesa con un tapete verde. Hay un hueco limpio en el centro donde descansó la nota que el capitán se ha llevado.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "desk",
+              "x": 0.05,
+              "y": 0.35,
+              "w": 0.25,
+              "h": 0.25,
+              "marks": [
+                {
+                  "type": "papel",
+                  "x": 0.5,
+                  "y": 0.55,
+                  "s": 0.25
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_ciervo",
+            "name": "Cabeza de ciervo de doce puntas",
+            "icon": "generic",
+            "examine_text": "Un ciervo de doce puntas, la mejor pieza de la montería de 1948. Las astas están cubiertas de polvo.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "trofeo",
+              "x": 0.075,
+              "y": 0.025,
+              "w": 0.125,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_jabali",
+            "name": "Cabeza de jabalí",
+            "icon": "generic",
+            "examine_text": "Un jabalí enorme, con los colmillos bruñidos de tanto limpiarlos. Lleva una placa con la fecha de 1955.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "trofeo",
+              "x": 0.75,
+              "y": 0.025,
+              "w": 0.125,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_rack",
+            "name": "Armero de la pared",
+            "icon": "generic",
+            "examine_text": "Un armero de madera con huecos para seis escopetas. Hay un hueco vacío del que falta un arma.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "rack",
+              "x": 0.3,
+              "y": 0.025,
+              "w": 0.25,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_vitrina_t",
+            "name": "Vitrina de copas y medallas",
+            "icon": "lock",
+            "examine_text": "Una vitrina con copas de tiro y diplomas del club de caza de Jaén. Todas las medallas llevan el nombre de don Rafael.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "vitrina",
+              "x": 0.037,
+              "y": 0.79,
+              "w": 0.225,
+              "h": 0.175
+            }
+          },
+          {
+            "id": "o_sillon",
+            "name": "Sillón de orejas",
+            "icon": "generic",
+            "examine_text": "Un sillón de cuero con un cojín caído al suelo. Es el sitio de don Rafael junto a la chimenea.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "armchair",
+              "x": 0.71,
+              "y": 0.17,
+              "w": 0.175,
+              "h": 0.35
+            }
+          },
+          {
+            "id": "o_banco_t",
+            "name": "Banco de limpieza de armas",
+            "icon": "generic",
+            "examine_text": "Un banco con aceite, baquetas y trapos. Todo está en su sitio, salvo una baqueta caída.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "banco",
+              "x": 0.01,
+              "y": 0.17,
+              "w": 0.3,
+              "h": 0.15
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.312,
+            "y": 0.25,
+            "w": 0.375,
+            "h": 0.5
+          },
+          {
+            "type": "clock",
+            "x": 0.91,
+            "y": 0.62,
+            "w": 0.062,
+            "h": 0.15
+          },
+          {
+            "type": "plant",
+            "x": 0.785,
+            "y": 0.57,
+            "w": 0.075,
+            "h": 0.15
+          },
+          {
+            "type": "chair",
+            "x": 0.31,
+            "y": 0.57,
+            "w": 0.075,
+            "h": 0.15
+          }
+        ],
+        "windows": [
+          {
+            "side": "n",
+            "at": 0.3
+          },
+          {
+            "side": "w",
+            "at": 0.5
+          }
+        ],
+        "marks": [
+          {
+            "type": "sangre",
+            "x": 0.4,
+            "y": 0.62,
+            "s": 0.12
+          },
+          {
+            "type": "huella",
+            "x": 0.78,
+            "y": 0.8,
+            "s": 0.1
+          }
+        ]
+      },
+      {
+        "id": "despacho",
+        "name": "Despacho",
+        "x": 4,
+        "y": 0,
+        "w": 3,
+        "h": 2,
+        "description": "El despacho del dueño del coto, con libros de cuentas, mapas de la sierra y una máquina de escribir sobre la mesa.",
+        "unlock_phase": 1,
+        "objects": [
+          {
+            "id": "o_maquina",
+            "name": "Máquina de escribir",
+            "icon": "doc",
+            "examine_text": "Una Olivetti con la cinta gastada y la «e» algo borrosa. Hay un folio con una línea mecanografiada a medias en el rodillo.",
+            "gives_clue": "c_maquina_emilia",
+            "furniture": {
+              "type": "maquina",
+              "x": 0.1,
+              "y": 0.15,
+              "w": 0.133,
+              "h": 0.15,
+              "marks": [
+                {
+                  "type": "papel",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.4
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_escritorio",
+            "name": "Escritorio con libros de cuentas",
+            "icon": "generic",
+            "examine_text": "Un escritorio de roble con los libros de cuentas del coto. Los números de los últimos tres años están tachados y reescritos.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "desk",
+              "x": 0.247,
+              "y": 0.02,
+              "w": 0.333,
+              "h": 0.25
+            }
+          },
+          {
+            "id": "o_mapa",
+            "name": "Mapa de la sierra",
+            "icon": "generic",
+            "examine_text": "Un mapa de la sierra con los cuarteles de caza marcados en rojo. Hay una cruz hecha a lápiz sobre el cuartel del Barranco.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "cuadro",
+              "x": 0.58,
+              "y": 0.22,
+              "w": 0.167,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_archivador",
+            "name": "Archivador de cartas",
+            "icon": "generic",
+            "examine_text": "Un archivador con las cartas de la sociedad de caza de Madrid, atadas con una goma. Las más recientes están sin contestar.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "cajonera",
+              "x": 0.58,
+              "y": 0.02,
+              "w": 0.267,
+              "h": 0.2
+            }
+          },
+          {
+            "id": "o_licorera",
+            "name": "Licorera de aguardiente",
+            "icon": "glass",
+            "examine_text": "Una licorera de cristal tallado casi vacía y dos vasos usados. Uno huele a anís; el otro, a aguardiente.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "mesilla",
+              "x": 0.847,
+              "y": 0.02,
+              "w": 0.133,
+              "h": 0.2,
+              "marks": [
+                {
+                  "type": "copa",
+                  "x": 0.3,
+                  "y": 0.5,
+                  "s": 0.3
+                }
+              ]
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.25,
+            "y": 0.25,
+            "w": 0.5,
+            "h": 0.5
+          },
+          {
+            "type": "clock",
+            "x": 0.813,
+            "y": 0.82,
+            "w": 0.083,
+            "h": 0.15
+          },
+          {
+            "type": "plant",
+            "x": 0.813,
+            "y": 0.62,
+            "w": 0.1,
+            "h": 0.15
+          },
+          {
+            "type": "chair",
+            "x": 0.613,
+            "y": 0.52,
+            "w": 0.1,
+            "h": 0.15
+          }
+        ],
+        "windows": [
+          {
+            "side": "n",
+            "at": 0.5
+          }
+        ]
+      },
+      {
+        "id": "dormitorio",
+        "name": "Dormitorio",
+        "x": 7,
+        "y": 0,
+        "w": 3,
+        "h": 2,
+        "description": "El dormitorio de don Rafael y doña Inés, con una cama de hierro, un crucifijo sobre el cabecero y un baúl a los pies.",
+        "unlock_phase": 2,
+        "objects": [
+          {
+            "id": "o_cama",
+            "name": "Cama de matrimonio",
+            "icon": "generic",
+            "examine_text": "Una cama de hierro con dos almohadas. Solo una está hundida: la de doña Inés. La otra mitad está hecha y fría.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "bed",
+              "x": 0.063,
+              "y": 0.02,
+              "w": 0.367,
+              "h": 0.65
+            }
+          },
+          {
+            "id": "o_tocador_ines",
+            "name": "Escritorio de doña Inés",
+            "icon": "doc",
+            "examine_text": "Un pequeño escritorio con papel de cartas y una carta sin echar, dirigida a un abogado de Jaén.",
+            "gives_clue": "c_carta_ines",
+            "furniture": {
+              "type": "mesilla",
+              "x": 0.713,
+              "y": 0.02,
+              "w": 0.133,
+              "h": 0.2,
+              "marks": [
+                {
+                  "type": "papel",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.4
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_baul_d",
+            "name": "Baúl de las mantas",
+            "icon": "generic",
+            "examine_text": "Un baúl con mantas de lana y unas botas de montaña viejas. Nada fuera de lugar.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "baul",
+              "x": 0.48,
+              "y": 0.02,
+              "w": 0.233,
+              "h": 0.2
+            }
+          },
+          {
+            "id": "o_mesilla_d",
+            "name": "Mesilla de don Rafael",
+            "icon": "generic",
+            "examine_text": "Una mesilla con un rosario, unas gafas de leer y un frasco de gotas para dormir. Casi vacío.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "mesilla",
+              "x": 0.847,
+              "y": 0.02,
+              "w": 0.133,
+              "h": 0.2
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.25,
+            "y": 0.25,
+            "w": 0.5,
+            "h": 0.5
+          },
+          {
+            "type": "clock",
+            "x": 0.28,
+            "y": 0.67,
+            "w": 0.083,
+            "h": 0.15
+          },
+          {
+            "type": "plant",
+            "x": 0.147,
+            "y": 0.82,
+            "w": 0.1,
+            "h": 0.15
+          },
+          {
+            "type": "chair",
+            "x": 0.747,
+            "y": 0.52,
+            "w": 0.1,
+            "h": 0.15
+          }
+        ],
+        "windows": [
+          {
+            "side": "n",
+            "at": 0.5
+          }
+        ]
+      },
+      {
+        "id": "armeria",
+        "name": "Armería",
+        "x": 10,
+        "y": 0,
+        "w": 2,
+        "h": 2,
+        "description": "Una sala fría y estrecha, con las armas del coto en sus armeros, cajas de munición y el cuadro de llaves del guarda mayor.",
+        "unlock_phase": 2,
+        "objects": [
+          {
+            "id": "o_llaves",
+            "name": "Cuadro de llaves del guarda",
+            "icon": "lock",
+            "examine_text": "Un cuadro con ganchos numerados. Falta la llave número tres, la de la sala de trofeos, que el guarda mayor lleva siempre encima.",
+            "gives_clue": "c_llaves_guarda",
+            "furniture": {
+              "type": "cuadro",
+              "x": 0.075,
+              "y": 0.025,
+              "w": 0.25,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_municion",
+            "name": "Armario de cartuchos",
+            "icon": "generic",
+            "examine_text": "Un armario con cajas de cartuchos de fábrica, de las rojas, todas con el sello de Orbea. No hay ninguno de recarga casera.",
+            "gives_clue": "c_receta_cartuchos",
+            "furniture": {
+              "type": "caja",
+              "x": 0.72,
+              "y": 0.02,
+              "w": 0.2,
+              "h": 0.15,
+              "marks": [
+                {
+                  "type": "cartucho",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.3
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_cartel_tiro",
+            "name": "Diploma de tiro de precisión",
+            "icon": "doc",
+            "examine_text": "Un diploma enmarcado: «Campeonato provincial de tiro, 1951, primer puesto: Ildefonso Mora Cruz».",
+            "gives_clue": "c_tirador_ildefonso",
+            "furniture": {
+              "type": "cuadro",
+              "x": 0.45,
+              "y": 0.025,
+              "w": 0.25,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_rifles",
+            "name": "Armero de rifles",
+            "icon": "generic",
+            "examine_text": "Cuatro rifles de monte con cerrojo. Todos están en su sitio y ninguno se ha disparado hoy.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "rack",
+              "x": 0.02,
+              "y": 0.17,
+              "w": 0.5,
+              "h": 0.15
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "clock",
+            "x": 0.07,
+            "y": 0.82,
+            "w": 0.125,
+            "h": 0.15
+          },
+          {
+            "type": "plant",
+            "x": 0.47,
+            "y": 0.82,
+            "w": 0.15,
+            "h": 0.15
+          },
+          {
+            "type": "chair",
+            "x": 0.07,
+            "y": 0.62,
+            "w": 0.15,
+            "h": 0.15
+          }
+        ],
+        "windows": [
+          {
+            "side": "n",
+            "at": 0.5
+          },
+          {
+            "side": "e",
+            "at": 0.5
+          }
+        ]
+      },
+      {
+        "id": "galeria",
+        "name": "Galería",
+        "x": 0,
+        "y": 2,
+        "w": 12,
+        "h": 1,
+        "description": "Una galería larga con ventanales al patio, que une todas las salas de la casa. Huele a humo de leña y a cuero mojado.",
+        "unlock_phase": 1,
+        "objects": [
+          {
+            "id": "o_percha_g",
+            "name": "Perchero de capas y zamarras",
+            "icon": "generic",
+            "examine_text": "Un perchero con capas de monte y zamarras que gotean. Una pelliza de guarda está algo más mojada que las demás.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "perchero",
+              "x": 0.2,
+              "y": 0.3,
+              "w": 0.033,
+              "h": 0.4
+            }
+          },
+          {
+            "id": "o_banco_g",
+            "name": "Banco de la galería",
+            "icon": "generic",
+            "examine_text": "Un banco de madera donde los cazadores se calzan las botas. Hay barro rojizo seco en el suelo.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "banco",
+              "x": 0.517,
+              "y": 0.35,
+              "w": 0.1,
+              "h": 0.3
+            }
+          },
+          {
+            "id": "o_cuadro_g",
+            "name": "Cuadro de una montería",
+            "icon": "generic",
+            "examine_text": "Un grabado antiguo de una montería. Los ojeadores aparecen pequeños, junto a los perros.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "cuadro",
+              "x": 0.792,
+              "y": 0.35,
+              "w": 0.042,
+              "h": 0.3
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "plant",
+            "x": 0.029,
+            "y": 0.5,
+            "w": 0.025,
+            "h": 0.3
+          },
+          {
+            "type": "clock",
+            "x": 0.325,
+            "y": 0.35,
+            "w": 0.021,
+            "h": 0.3
+          }
+        ],
+        "windows": [
+          {
+            "side": "w",
+            "at": 0.5
+          },
+          {
+            "side": "e",
+            "at": 0.5
+          }
+        ],
+        "corridor": true
+      },
+      {
+        "id": "biblioteca",
+        "name": "Biblioteca",
+        "x": 0,
+        "y": 3,
+        "w": 3,
+        "h": 3,
+        "description": "La biblioteca, con estantes hasta el techo, tratados de caza y una mesa de lectura junto a la estufa.",
+        "unlock_phase": 2,
+        "objects": [
+          {
+            "id": "o_estanteria",
+            "name": "Estantería de venatoria",
+            "icon": "book",
+            "examine_text": "Tratados de caza, manuales de balística y una colección de revistas de monterías. Una revista falta en la colección de 1953.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "shelf",
+              "x": 0.347,
+              "y": 0.48,
+              "w": 0.533,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_mesa_lectura",
+            "name": "Mesa de lectura",
+            "icon": "generic",
+            "examine_text": "Una mesa con una lámpara de aceite y un cenicero. Alguien ha dejado un pañuelo bordado con las iniciales M.L.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "desk",
+              "x": 0.013,
+              "y": 0.247,
+              "w": 0.333,
+              "h": 0.167
+            }
+          },
+          {
+            "id": "o_estufa_b",
+            "name": "Estufa de hierro",
+            "icon": "generic",
+            "examine_text": "Una estufa de hierro con las brasas aún tibias. Alguien quemó unos papeles hace poco.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "estufa",
+              "x": 0.347,
+              "y": 0.247,
+              "w": 0.167,
+              "h": 0.167
+            }
+          },
+          {
+            "id": "o_globo",
+            "name": "Globo terráqueo",
+            "icon": "generic",
+            "examine_text": "Un globo terráqueo antiguo cuyo soporte lleva grabada la fecha de 1912.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "round",
+              "x": 0.613,
+              "y": 0.113,
+              "w": 0.267,
+              "h": 0.267
+            }
+          },
+          {
+            "id": "o_sofa_b",
+            "name": "Sofá de lectura",
+            "icon": "generic",
+            "examine_text": "Un sofá de cuero con un libro abierto boca abajo sobre el brazo: «La caza menor».",
+            "gives_clue": null,
+            "furniture": {
+              "type": "sofa",
+              "x": 0.013,
+              "y": 0.013,
+              "w": 0.5,
+              "h": 0.233
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.25,
+            "y": 0.333,
+            "w": 0.5,
+            "h": 0.333
+          },
+          {
+            "type": "clock",
+            "x": 0.047,
+            "y": 0.68,
+            "w": 0.083,
+            "h": 0.1
+          },
+          {
+            "type": "plant",
+            "x": 0.313,
+            "y": 0.78,
+            "w": 0.1,
+            "h": 0.1
+          },
+          {
+            "type": "chair",
+            "x": 0.147,
+            "y": 0.713,
+            "w": 0.1,
+            "h": 0.1
+          }
+        ],
+        "windows": [
+          {
+            "side": "w",
+            "at": 0.5
+          }
+        ]
+      },
+      {
+        "id": "salon",
+        "name": "Salón",
+        "x": 3,
+        "y": 3,
+        "w": 4,
+        "h": 3,
+        "description": "El salón principal, con un gran hogar, sofás de cuero, fotografías de monterías y una lámpara de petróleo encendida durante el apagón.",
+        "unlock_phase": 1,
+        "objects": [
+          {
+            "id": "o_fotos",
+            "name": "Fotografías de monterías",
+            "icon": "generic",
+            "examine_text": "Fotos de grupo de las monterías de los últimos años. En la de 1953 aparecen don Rafael, el doctor, el padre Bernabé, el guarda mayor y un muchacho con zamarra.",
+            "gives_clue": "c_foto_montes",
+            "furniture": {
+              "type": "cuadro",
+              "x": 0.05,
+              "y": 0.017,
+              "w": 0.125,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_lampara_s",
+            "name": "Lámpara de petróleo",
+            "icon": "generic",
+            "examine_text": "Una lámpara de petróleo encendida sobre la repisa. El generador falló a las once y diez y se encendió a las doce menos diez.",
+            "gives_clue": "c_apagon",
+            "furniture": {
+              "type": "lampara",
+              "x": 0.01,
+              "y": 0.113,
+              "w": 0.087,
+              "h": 0.117
+            }
+          },
+          {
+            "id": "o_hogar",
+            "name": "Hogar de piedra",
+            "icon": "generic",
+            "examine_text": "Un hogar grande con leños a medio quemar. Alguien lo avivó hace poco.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "fire",
+              "x": 0.4,
+              "y": 0.017,
+              "w": 0.2,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_portafolio",
+            "name": "Portafolio de Linares",
+            "icon": "folder",
+            "examine_text": "Un portafolio de cuero abierto sobre un sofá. Dentro, un contrato de compra del coto y un cheque sin cobrar.",
+            "gives_clue": "c_oferta_linares",
+            "furniture": {
+              "type": "caja",
+              "x": 0.385,
+              "y": 0.113,
+              "w": 0.1,
+              "h": 0.1,
+              "marks": [
+                {
+                  "type": "papel",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.4
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_sofa_s",
+            "name": "Sofá de cuero",
+            "icon": "generic",
+            "examine_text": "Un sofá hundido junto al hogar, con una manta de cuadros. Se ve que alguien durmió aquí la siesta.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "sofa",
+              "x": 0.61,
+              "y": 0.013,
+              "w": 0.375,
+              "h": 0.233
+            }
+          },
+          {
+            "id": "o_aparador",
+            "name": "Aparador con licores",
+            "icon": "glass",
+            "examine_text": "Un aparador con botellas de anís, coñac y aguardiente. La de aguardiente está casi vacía.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "cajonera",
+              "x": 0.185,
+              "y": 0.013,
+              "w": 0.2,
+              "h": 0.133
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.312,
+            "y": 0.333,
+            "w": 0.375,
+            "h": 0.333
+          },
+          {
+            "type": "clock",
+            "x": 0.91,
+            "y": 0.513,
+            "w": 0.062,
+            "h": 0.1
+          },
+          {
+            "type": "plant",
+            "x": 0.735,
+            "y": 0.613,
+            "w": 0.075,
+            "h": 0.1
+          },
+          {
+            "type": "chair",
+            "x": 0.585,
+            "y": 0.747,
+            "w": 0.075,
+            "h": 0.1
+          }
+        ],
+        "windows": []
+      },
+      {
+        "id": "comedor",
+        "name": "Comedor",
+        "x": 7,
+        "y": 3,
+        "w": 3,
+        "h": 3,
+        "description": "El comedor, con una mesa larga todavía puesta para la cena de la víspera de la montería. Platos sucios y copas medio vacías.",
+        "unlock_phase": 1,
+        "objects": [
+          {
+            "id": "o_mesa_c",
+            "name": "Mesa de la cena",
+            "icon": "doc",
+            "examine_text": "La mesa larga con la distribución de los comensales escrita en tarjetitas. Don Rafael presidía; Inés, a su derecha; Ildefonso, al fondo, sin cenar apenas.",
+            "gives_clue": "c_horas_cena",
+            "furniture": {
+              "type": "table",
+              "x": 0.013,
+              "y": 0.107,
+              "w": 0.433,
+              "h": 0.217,
+              "marks": [
+                {
+                  "type": "copa",
+                  "x": 0.3,
+                  "y": 0.5,
+                  "s": 0.3
+                },
+                {
+                  "type": "copa",
+                  "x": 0.7,
+                  "y": 0.5,
+                  "s": 0.3
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_trinchero",
+            "name": "Trinchero de loza",
+            "icon": "generic",
+            "examine_text": "Un trinchero con la vajilla buena. Faltan dos copas de la serie.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "cajonera",
+              "x": 0.447,
+              "y": 0.013,
+              "w": 0.267,
+              "h": 0.133
+            }
+          },
+          {
+            "id": "o_aparador_c",
+            "name": "Aparador de pan",
+            "icon": "generic",
+            "examine_text": "Un aparador con el pan de la cena sin tocar y un cuchillo grande.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "mesilla",
+              "x": 0.447,
+              "y": 0.147,
+              "w": 0.133,
+              "h": 0.133
+            }
+          },
+          {
+            "id": "o_cuadro_c",
+            "name": "Cuadro de una perdiz",
+            "icon": "generic",
+            "examine_text": "Un óleo de una perdiz roja. El marco está torcido.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "cuadro",
+              "x": 0.58,
+              "y": 0.18,
+              "w": 0.167,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_estufa_c",
+            "name": "Estufa del comedor",
+            "icon": "generic",
+            "examine_text": "Una estufa de hierro que calienta el comedor. La puerta está cerrada con una cadena.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "estufa",
+              "x": 0.713,
+              "y": 0.013,
+              "w": 0.167,
+              "h": 0.167
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.25,
+            "y": 0.333,
+            "w": 0.5,
+            "h": 0.333
+          },
+          {
+            "type": "clock",
+            "x": 0.747,
+            "y": 0.413,
+            "w": 0.083,
+            "h": 0.1
+          },
+          {
+            "type": "plant",
+            "x": 0.247,
+            "y": 0.48,
+            "w": 0.1,
+            "h": 0.1
+          },
+          {
+            "type": "chair",
+            "x": 0.48,
+            "y": 0.313,
+            "w": 0.1,
+            "h": 0.1
+          }
+        ],
+        "windows": []
+      },
+      {
+        "id": "cocina",
+        "name": "Cocina",
+        "x": 10,
+        "y": 3,
+        "w": 2,
+        "h": 3,
+        "description": "La cocina, con una gran cocina de leña, ollas de cobre y la mesa de despiece. Huele a caldo de monte y a pan caliente.",
+        "unlock_phase": 2,
+        "objects": [
+          {
+            "id": "o_cocina_c",
+            "name": "Cocina de leña",
+            "icon": "generic",
+            "examine_text": "Una cocina de leña con una olla de caldo aún templada. Alguien se sirvió un tazón a medianoche.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "cocina",
+              "x": 0.02,
+              "y": 0.413,
+              "w": 0.9,
+              "h": 0.133
+            }
+          },
+          {
+            "id": "o_cuaderno_c",
+            "name": "Cuaderno de la cocinera",
+            "icon": "book",
+            "examine_text": "El cuaderno de Concha con las comidas del día y las horas anotadas a lápiz. A las once y cinco aparece «apagón, luz de petróleo».",
+            "gives_clue": "c_cuaderno_concha",
+            "furniture": {
+              "type": "caja",
+              "x": 0.67,
+              "y": 0.313,
+              "w": 0.2,
+              "h": 0.1,
+              "marks": [
+                {
+                  "type": "papel",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.4
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_alacena",
+            "name": "Alacena de la despensa",
+            "icon": "generic",
+            "examine_text": "Una alacena con embutidos y quesos. Falta un jamón entero que debía estar colgado.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "mesilla",
+              "x": 0.67,
+              "y": 0.18,
+              "w": 0.2,
+              "h": 0.133
+            }
+          },
+          {
+            "id": "o_barril_c",
+            "name": "Barril de aceite",
+            "icon": "generic",
+            "examine_text": "Un barril de aceite de oliva con una espita goteando.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "barril",
+              "x": 0.67,
+              "y": 0.013,
+              "w": 0.25,
+              "h": 0.167
+            }
+          },
+          {
+            "id": "o_mesa_cocina",
+            "name": "Mesa de cocina",
+            "icon": "generic",
+            "examine_text": "Una mesa de cocina con restos de masa y un cuchillo de monte.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "table",
+              "x": 0.02,
+              "y": 0.107,
+              "w": 0.65,
+              "h": 0.217
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "clock",
+            "x": 0.57,
+            "y": 0.713,
+            "w": 0.125,
+            "h": 0.1
+          },
+          {
+            "type": "plant",
+            "x": 0.07,
+            "y": 0.847,
+            "w": 0.15,
+            "h": 0.1
+          },
+          {
+            "type": "chair",
+            "x": 0.27,
+            "y": 0.847,
+            "w": 0.15,
+            "h": 0.1
+          }
+        ],
+        "windows": [
+          {
+            "side": "e",
+            "at": 0.5
+          }
+        ]
+      },
+      {
+        "id": "capilla",
+        "name": "Capilla",
+        "x": 3,
+        "y": 6,
+        "w": 2,
+        "h": 2,
+        "description": "Una capilla pequeña, con un altar de madera, un reclinatorio y velas encendidas. El padre Bernabé suele rezar aquí al caer la noche.",
+        "unlock_phase": 2,
+        "objects": [
+          {
+            "id": "o_altar_c",
+            "name": "Altar con la imagen de la Virgen",
+            "icon": "generic",
+            "examine_text": "Un altar sencillo con la Virgen de la Cabeza y flores secas. Hay una vela recién apagada.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "altar",
+              "x": 0.02,
+              "y": 0.02,
+              "w": 0.5,
+              "h": 0.2
+            }
+          },
+          {
+            "id": "o_reclinatorio",
+            "name": "Reclinatorio del capellán",
+            "icon": "generic",
+            "examine_text": "Un reclinatorio con un rosario enredado. La cera de la vela ya se enfrió: llevaba mucho rato encendida.",
+            "gives_clue": "c_rosario_bernabe",
+            "furniture": {
+              "type": "reclinatorio",
+              "x": 0.52,
+              "y": 0.02,
+              "w": 0.25,
+              "h": 0.15,
+              "marks": [
+                {
+                  "type": "vela",
+                  "x": 0.5,
+                  "y": 0.4,
+                  "s": 0.3
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_libro_misas",
+            "name": "Libro de misas encargadas",
+            "icon": "book",
+            "examine_text": "Un libro con las misas encargadas por los vecinos. Una se repite cada 4 de noviembre desde 1953, firmada por Ildefonso Mora, «por Pedro».",
+            "gives_clue": "c_misa_pedro",
+            "furniture": {
+              "type": "caja",
+              "x": 0.77,
+              "y": 0.02,
+              "w": 0.2,
+              "h": 0.15,
+              "marks": [
+                {
+                  "type": "papel",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.4
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_cirios",
+            "name": "Caja de cirios",
+            "icon": "generic",
+            "examine_text": "Una caja de cirios con el dinero de las limosnas encima. Está completo.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "caja",
+              "x": 0.52,
+              "y": 0.17,
+              "w": 0.2,
+              "h": 0.15
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "clock",
+            "x": 0.17,
+            "y": 0.62,
+            "w": 0.125,
+            "h": 0.15
+          },
+          {
+            "type": "plant",
+            "x": 0.72,
+            "y": 0.62,
+            "w": 0.15,
+            "h": 0.15
+          },
+          {
+            "type": "chair",
+            "x": 0.82,
+            "y": 0.32,
+            "w": 0.15,
+            "h": 0.15
+          }
+        ],
+        "windows": [
+          {
+            "side": "s",
+            "at": 0.5
+          }
+        ]
+      },
+      {
+        "id": "zaguan",
+        "name": "Zaguán",
+        "x": 5,
+        "y": 6,
+        "w": 3,
+        "h": 2,
+        "description": "La entrada del pabellón, con un portón de roble, un banco de caza y un libro de visitas. Hace frío y corre la nieve por debajo de la puerta.",
+        "unlock_phase": 1,
+        "objects": [
+          {
+            "id": "o_libro_visitas",
+            "name": "Libro de visitas",
+            "icon": "book",
+            "examine_text": "Un libro de visitas con las firmas de los invitados de la montería. Linares llegó el viernes; el doctor, el sábado a mediodía.",
+            "gives_clue": "c_libro_visitas",
+            "furniture": {
+              "type": "caja",
+              "x": 0.067,
+              "y": 0.025,
+              "w": 0.133,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_plano",
+            "name": "Plano del pabellón",
+            "icon": "doc",
+            "examine_text": "Un plano del pabellón, con la sala de trofeos, la armería y el cuarto del guarda marcados con rótulos.",
+            "gives_clue": "c_mapa_pabellon",
+            "furniture": {
+              "type": "cuadro",
+              "x": 0.013,
+              "y": 0.17,
+              "w": 0.167,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_botas_z",
+            "name": "Banco de botas",
+            "icon": "generic",
+            "examine_text": "Un banco con botas de todos los tamaños. Las del guarda, junto a la puerta, están secas.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "banco",
+              "x": 0.213,
+              "y": 0.02,
+              "w": 0.4,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_paraguero",
+            "name": "Paragüero",
+            "icon": "generic",
+            "examine_text": "Un paragüero de latón con bastones y un paraguas negro. Está goteando.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "barril",
+              "x": 0.613,
+              "y": 0.02,
+              "w": 0.167,
+              "h": 0.25
+            }
+          },
+          {
+            "id": "o_percha_z",
+            "name": "Percha de abrigos",
+            "icon": "generic",
+            "examine_text": "Un perchero con abrigos de los invitados. El del doctor, el más mojado.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "perchero",
+              "x": 0.78,
+              "y": 0.02,
+              "w": 0.133,
+              "h": 0.2
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.25,
+            "y": 0.25,
+            "w": 0.5,
+            "h": 0.5
+          },
+          {
+            "type": "clock",
+            "x": 0.313,
+            "y": 0.77,
+            "w": 0.083,
+            "h": 0.15
+          },
+          {
+            "type": "plant",
+            "x": 0.113,
+            "y": 0.52,
+            "w": 0.1,
+            "h": 0.15
+          },
+          {
+            "type": "chair",
+            "x": 0.247,
+            "y": 0.32,
+            "w": 0.1,
+            "h": 0.15
+          }
+        ],
+        "windows": [
+          {
+            "side": "s",
+            "at": 0.15
+          },
+          {
+            "side": "s",
+            "at": 0.85
+          }
+        ]
+      },
+      {
+        "id": "alcoba",
+        "name": "Alcoba",
+        "x": 0,
+        "y": 6,
+        "w": 3,
+        "h": 2,
+        "description": "Una alcoba corrida con tres camas, maletas abiertas y ropa tendida. Aquí duermen el doctor, el sobrino y el comprador.",
+        "unlock_phase": 3,
+        "objects": [
+          {
+            "id": "o_maletin",
+            "name": "Maletín del doctor",
+            "icon": "generic",
+            "examine_text": "Un maletín de médico con un frasco de somnífero sin etiqueta y una jeringa de cristal.",
+            "gives_clue": "c_frasco_somnifero",
+            "furniture": {
+              "type": "caja",
+              "x": 0.847,
+              "y": 0.02,
+              "w": 0.133,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_baul_g",
+            "name": "Baúl de Gabriel",
+            "icon": "generic",
+            "examine_text": "Un baúl abierto con trajes caros y recibos de una casa de juego. Entre ellos, un pagaré con la firma de don Rafael.",
+            "gives_clue": "c_talonario_gabriel",
+            "furniture": {
+              "type": "baul",
+              "x": 0.48,
+              "y": 0.02,
+              "w": 0.233,
+              "h": 0.2,
+              "marks": [
+                {
+                  "type": "papel",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.4
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_cama_a",
+            "name": "Camas de invitados",
+            "icon": "generic",
+            "examine_text": "Tres camas con las mantas revueltas. En una hay una maleta de Madrid, cerrada con candado.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "bed",
+              "x": 0.063,
+              "y": 0.02,
+              "w": 0.367,
+              "h": 0.65
+            }
+          },
+          {
+            "id": "o_lavabo",
+            "name": "Lavabo",
+            "icon": "generic",
+            "examine_text": "Un lavabo con jarra y palangana. El agua está sucia de tierra.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "mesilla",
+              "x": 0.713,
+              "y": 0.02,
+              "w": 0.133,
+              "h": 0.2
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "clock",
+            "x": 0.747,
+            "y": 0.32,
+            "w": 0.083,
+            "h": 0.15
+          },
+          {
+            "type": "plant",
+            "x": 0.047,
+            "y": 0.77,
+            "w": 0.1,
+            "h": 0.15
+          },
+          {
+            "type": "chair",
+            "x": 0.613,
+            "y": 0.82,
+            "w": 0.1,
+            "h": 0.15
+          }
+        ],
+        "windows": [
+          {
+            "side": "w",
+            "at": 0.5
+          },
+          {
+            "side": "s",
+            "at": 0.5
+          }
+        ]
+      },
+      {
+        "id": "cuarto_guarda",
+        "name": "Cuarto del guarda",
+        "x": 8,
+        "y": 6,
+        "w": 2,
+        "h": 2,
+        "description": "El cuarto del guarda mayor: sobrio, con un camastro, una prensa de recarga y una fotografía en la pared.",
+        "unlock_phase": 3,
+        "objects": [
+          {
+            "id": "o_prensa",
+            "name": "Prensa de recargar cartuchos",
+            "icon": "generic",
+            "examine_text": "Una prensa de recarga con un cazo de pólvora y una bolsa de tacos de fieltro verde, iguales al hallado en la sala de trofeos.",
+            "gives_clue": "c_carga_casera",
+            "furniture": {
+              "type": "maquina",
+              "x": 0.22,
+              "y": 0.17,
+              "w": 0.2,
+              "h": 0.15,
+              "marks": [
+                {
+                  "type": "cartucho",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.3
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_altar_pedro",
+            "name": "Fotografía de Pedro",
+            "icon": "doc",
+            "examine_text": "Una fotografía de un muchacho con una zamarra, con una vela apagada delante. Al dorso: «Pedro, 1953».",
+            "gives_clue": "c_foto_pedro",
+            "furniture": {
+              "type": "mesilla",
+              "x": 0.02,
+              "y": 0.17,
+              "w": 0.2,
+              "h": 0.2,
+              "marks": [
+                {
+                  "type": "vela",
+                  "x": 0.5,
+                  "y": 0.45,
+                  "s": 0.3
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_camastro",
+            "name": "Camastro del guarda",
+            "icon": "generic",
+            "examine_text": "Un camastro estrecho con una manta militar. La cama está sin deshacer.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "banco",
+              "x": 0.02,
+              "y": 0.02,
+              "w": 0.6,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_taquilla_g",
+            "name": "Taquilla del guarda",
+            "icon": "generic",
+            "examine_text": "Una taquilla con la pelliza de repuesto, una cartuchera vacía y un rosario.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "baul",
+              "x": 0.62,
+              "y": 0.02,
+              "w": 0.35,
+              "h": 0.2
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "clock",
+            "x": 0.07,
+            "y": 0.37,
+            "w": 0.125,
+            "h": 0.15
+          },
+          {
+            "type": "plant",
+            "x": 0.37,
+            "y": 0.72,
+            "w": 0.15,
+            "h": 0.15
+          },
+          {
+            "type": "chair",
+            "x": 0.47,
+            "y": 0.52,
+            "w": 0.15,
+            "h": 0.15
+          }
+        ],
+        "windows": [
+          {
+            "side": "s",
+            "at": 0.5
+          }
+        ]
+      },
+      {
+        "id": "despieces",
+        "name": "Despiece",
+        "x": 10,
+        "y": 6,
+        "w": 2,
+        "h": 2,
+        "description": "Una sala de despiece de caza con ganchos y mesa de mármol, que da a la perrera por una puerta de tablas.",
+        "unlock_phase": 3,
+        "objects": [
+          {
+            "id": "o_ganchos",
+            "name": "Ganchos de despiece",
+            "icon": "generic",
+            "examine_text": "Ganchos de hierro con liebres y perdices colgadas, más de las que declara el coto.",
+            "gives_clue": "c_caza_furtiva_concha",
+            "furniture": {
+              "type": "rack",
+              "x": 0.02,
+              "y": 0.17,
+              "w": 0.5,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_botas_t",
+            "name": "Botas embarradas",
+            "icon": "generic",
+            "examine_text": "Un par de botas pequeñas, embarradas de arcilla roja hasta el tobillo. No son de la casa.",
+            "gives_clue": "c_botas_tomas",
+            "furniture": {
+              "type": "caja",
+              "x": 0.52,
+              "y": 0.17,
+              "w": 0.2,
+              "h": 0.15,
+              "marks": [
+                {
+                  "type": "barro",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.4
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_registro_p",
+            "name": "Registro de la perrera",
+            "icon": "book",
+            "examine_text": "Un cuaderno con la comida de los perros. Anotado a las once: «ni un ladrido».",
+            "gives_clue": "c_registro_perrera",
+            "furniture": {
+              "type": "cuadro",
+              "x": 0.62,
+              "y": 0.02,
+              "w": 0.25,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_mesa_marmol",
+            "name": "Mesa de mármol",
+            "icon": "generic",
+            "examine_text": "Una mesa de mármol con una navaja de despiece y un trapo con manchas.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "banco",
+              "x": 0.02,
+              "y": 0.02,
+              "w": 0.6,
+              "h": 0.15
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "clock",
+            "x": 0.52,
+            "y": 0.32,
+            "w": 0.125,
+            "h": 0.15
+          },
+          {
+            "type": "plant",
+            "x": 0.02,
+            "y": 0.57,
+            "w": 0.15,
+            "h": 0.15
+          },
+          {
+            "type": "chair",
+            "x": 0.22,
+            "y": 0.47,
+            "w": 0.15,
+            "h": 0.15
+          }
+        ],
+        "windows": [
+          {
+            "side": "e",
+            "at": 0.5
+          },
+          {
+            "side": "s",
+            "at": 0.5
+          }
+        ]
+      }
+    ],
+    "doors": [
+      {
+        "from": "trofeos",
+        "to": "despacho"
+      },
+      {
+        "from": "despacho",
+        "to": "dormitorio"
+      },
+      {
+        "from": "dormitorio",
+        "to": "armeria"
+      },
+      {
+        "from": "trofeos",
+        "to": "galeria"
+      },
+      {
+        "from": "despacho",
+        "to": "galeria"
+      },
+      {
+        "from": "dormitorio",
+        "to": "galeria"
+      },
+      {
+        "from": "armeria",
+        "to": "galeria"
+      },
+      {
+        "from": "galeria",
+        "to": "biblioteca"
+      },
+      {
+        "from": "galeria",
+        "to": "salon"
+      },
+      {
+        "from": "galeria",
+        "to": "comedor"
+      },
+      {
+        "from": "galeria",
+        "to": "cocina"
+      },
+      {
+        "from": "salon",
+        "to": "biblioteca"
+      },
+      {
+        "from": "salon",
+        "to": "comedor"
+      },
+      {
+        "from": "comedor",
+        "to": "cocina"
+      },
+      {
+        "from": "salon",
+        "to": "zaguan"
+      },
+      {
+        "from": "zaguan",
+        "to": "capilla"
+      },
+      {
+        "from": "zaguan",
+        "to": "cuarto_guarda"
+      },
+      {
+        "from": "comedor",
+        "to": "cuarto_guarda"
+      },
+      {
+        "from": "cocina",
+        "to": "despieces"
+      },
+      {
+        "from": "cuarto_guarda",
+        "to": "despieces"
+      },
+      {
+        "from": "biblioteca",
+        "to": "alcoba"
+      },
+      {
+        "from": "capilla",
+        "to": "alcoba"
+      }
+    ],
+    "entrance": {
+      "room": "zaguan",
+      "side": "s",
+      "at": 0.5
+    }
+  },
+  "suspects": [
+    {
+      "id": "ildefonso",
+      "name": "Ildefonso Mora Cruz",
+      "role": "Guarda mayor del coto",
+      "age": 61,
+      "description": "Seco, curtido por el sol y de mirada lenta. Lleva cuarenta años recorriendo la sierra y habla lo justo. Los perros lo siguen sin que los llame.",
+      "personality": "callado, leal, meticuloso",
+      "relation_to_victim": "Guarda mayor del coto desde hace treinta años",
+      "apparent_motive": "Don Rafael iba a jubilarlo en primavera y a quitarle la casa del guarda",
+      "secret": "Perdió a su hijo Pedro en 1953 y nunca ha dejado de pedir misas por él.",
+      "hidden_background": "Su hijo Pedro, ojeador, murió en la montería de 1953 por un disparo atribuido a un furtivo. Esa noche oyó a don Rafael confesar al doctor Rueda, en la galería, que fue él quien disparó borracho y que el certificado era falso. Mató a don Rafael con su propia escopeta, cargada con un cartucho de su receta, y montó el suicidio.",
+      "is_culprit": true,
+      "portrait": {
+        "emoji": "I",
+        "color": "#4a5a3a"
+      },
+      "statement": {
+        "summary": "Salió del comedor, vio a los perros y se acostó en su cuarto por el apagón.",
+        "text": "Tras la cena salí a ver a los perros y me retiré a mi cuarto, junto a la despensa. Con la tormenta y el apagón me acosté pronto. No oí el disparo, y eso que tengo buen oído. Cuando llegó el cabo ya estaba la gente en la galería. Don Rafael era duro, pero justo, y no creo que se quitara la vida."
+      },
+      "chats": [
+        {
+          "with": "Padre Bernabé",
+          "messages": [
+            {
+              "from": "Ildefonso",
+              "when": "10 de enero",
+              "text": "Padre, mande decir la misa del día cuatro, como todos los años. Aquí le dejo la limosna."
+            },
+            {
+              "from": "Padre Bernabé",
+              "when": "10 de enero",
+              "text": "Se dirá, Ildefonso. Y ven a verme cuando pueda, que quiero hablar contigo con calma."
+            },
+            {
+              "from": "Ildefonso",
+              "when": "12 de enero",
+              "text": "El sábado subo a la montería. Hablamos entonces, padre."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_il_1",
+          "round": 1,
+          "text": "¿Qué relación teníais con don Rafael?",
+          "answer": "Treinta años a su servicio. Era duro, pero me dejó mandar en el monte. Hace poco me avisó de que en primavera me jubilaría y tendría que dejar la casa del guarda.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_il_2",
+          "round": 1,
+          "text": "¿Dónde estabais a las once?",
+          "answer": "En mi cuarto, con la estufa y la radio. Hubo apagón y me acosté a oscuras. Nadie me vio; tampoco me ha hecho falta nunca que me vean.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_il_3",
+          "round": 1,
+          "text": "¿Cómo eran las armas de don Rafael?",
+          "answer": "Todas de fábrica y bien cuidadas. Él mismo las limpiaba y no dejaba que nadie las tocara. Solo usaba cartuchos de caja, de los rojos.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_il_4",
+          "round": 1,
+          "text": "¿Por qué nadie oyó el disparo?",
+          "answer": "La tormenta era fuerte y el generador hacía ruido. En el monte he oído disparos a media legua, pero entre muros y truenos no se oye nada.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_il_5",
+          "round": 2,
+          "text": "¿Creéis que se quitó la vida?",
+          "answer": "Habrá sido eso, ¿no? Un hombre cansado de cargar. Lo vi apagado toda la noche. Que no podía más con lo que cargaba, vamos: eso se le notaba.",
+          "gives_clue": "c_resbalon_nota"
+        },
+        {
+          "id": "q_il_6",
+          "round": 2,
+          "text": "¿Quién tiene llave de la sala de trofeos?",
+          "answer": "Don Rafael y yo, que como guarda mayor tengo copia por si hay que sacar un arma de noche. Doña Inés nunca la ha pedido.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_il_7",
+          "round": 2,
+          "text": "¿Qué sabéis de la muerte de vuestro hijo?",
+          "answer": "Pedro era ojeador. Un furtivo lo mató de un tiro en la montería del cincuenta y tres y nunca se dio con él. Don Rafael pagó el entierro y prometió justicia. No la hubo.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_il_8",
+          "round": 2,
+          "text": "¿Recargáis vos mismo los cartuchos?",
+          "answer": "Los míos, sí, para el rifle de la sierra: pólvora, taco de fieltro y plomo. Ahorro algo. A don Rafael nunca le toqué un cartucho.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_carga_casera",
+          "text": "Esos útiles son míos y los uso para el rifle de monte. No cierro la puerta con llave; cualquiera de la casa pudo cogerlos. Un taco verde no prueba nada.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_tirador_ildefonso",
+          "text": "Aquello fue en cincuenta y uno. Me quedó la puntería, no las ganas de usarla con personas. Pregunten a los furtivos de la sierra cuántas veces la he usado.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_foto_pedro",
+          "text": "Es mi hijo. Lo tengo ahí para que me acompañe, y nada más. No pienso hablar de él con vosotros.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    },
+    {
+      "id": "ines",
+      "name": "Inés Salcedo de Ortega",
+      "role": "Esposa de la víctima",
+      "age": 52,
+      "description": "Elegante, de voz baja y cuidada. Lleva años representando el papel de señora del coto con un abrigo de visón que ya pasó de moda. No se la ve llorar.",
+      "personality": "contenida, orgullosa, reservada",
+      "relation_to_victim": "Su esposa desde hace veintiocho años",
+      "apparent_motive": "Heredera del coto y mala relación con su marido",
+      "secret": "Había pedido consejo a un abogado de Jaén para separarse y hablaba en secreto con Linares.",
+      "hidden_background": null,
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "I",
+        "color": "#7a4a5a"
+      },
+      "statement": {
+        "summary": "Estaba en el dormitorio y no oyó nada por la tormenta.",
+        "text": "Me retiré a las diez y media con jaqueca. Rafael se quedó a limpiar sus armas, como cada noche. La tormenta no me dejó dormir y oí el trueno, pero nada que pareciera un tiro. Cuando Emilia gritó bajé a la galería. Rafael no habría hecho esto jamás, y menos por escrito."
+      },
+      "chats": [
+        {
+          "with": "Sr. Pérez, abogado de Jaén",
+          "messages": [
+            {
+              "from": "Inés",
+              "when": "8 de enero",
+              "text": "Don Aurelio, quiero consultarle cómo se tramita una separación. Le ruego discreción."
+            },
+            {
+              "from": "Sr. Pérez",
+              "when": "9 de enero",
+              "text": "Venga a verme tras la montería y lo hablamos. Traiga el contrato matrimonial."
+            },
+            {
+              "from": "Inés",
+              "when": "13 de enero",
+              "text": "Rafael ha accedido por fin a hablar. Cuando acabe la montería, lo arreglamos."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_in_1",
+          "round": 1,
+          "text": "¿Cómo era vuestro matrimonio?",
+          "answer": "Educado y frío. Veintiocho años de silencio compartido. Rafael tenía carácter, y yo, paciencia. Hace tiempo que cada uno vivía por su lado.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_in_2",
+          "round": 1,
+          "text": "¿Dónde estabais cuando murió?",
+          "answer": "En el dormitorio, con una jaqueca. Me tomé unas gotas y me dormí a ratos. No salí hasta que oí gritar a Emilia.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_in_3",
+          "round": 1,
+          "text": "¿Qué hacía vuestro marido cada noche?",
+          "answer": "Se encerraba en la sala de trofeos a limpiar sus armas, solo. Nadie lo molestaba. Decía que eran sus únicos amigos.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_in_4",
+          "round": 2,
+          "text": "¿Quién heredaría el coto?",
+          "answer": "Yo, y mi sobrino Gabriel en parte. Rafael no hizo testamento reciente. No pienso vender: el coto es todo lo que tengo.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_in_5",
+          "round": 2,
+          "text": "¿Tratabais con el señor Linares?",
+          "answer": "Una conversación, nada más. Me pidió que influyera en Rafael para vender. Le dije que no mandaba en mi marido. Y no mando.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_in_6",
+          "round": 2,
+          "text": "¿Os habló vuestro marido de algún peso del pasado?",
+          "answer": "Esta semana estaba raro. Bebió más de lo normal y dijo algo de «arreglar cuentas con el pasado». No quiso explicarse.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_carta_ines",
+          "text": "Era una consulta, nada más. Rafael aceptó por fin hablar de ello esa misma tarde. No tenía motivos para matarlo; sin él lo pierdo todo, hasta la pensión.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_oferta_linares",
+          "text": "Linares me enseñó esa oferta el viernes. Le dije que Rafael nunca vendería, y menos a un forastero. Me daba igual lo que pensara.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_foto_montes",
+          "text": "Esa foto es de aquel año tan triste. Murió un muchacho en la montería y Rafael no volvió a ser el mismo. Nunca me contó los detalles.",
+          "unlocks_clue": null,
+          "sets_flag": null,
+          "min_phase": 3
+        }
+      ]
+    },
+    {
+      "id": "gabriel",
+      "name": "Gabriel Ortega Soto",
+      "role": "Sobrino de la víctima",
+      "age": 34,
+      "description": "Guapo, con el pelo engominado y los puños de la camisa un poco raídos. Se ríe demasiado alto y evita las miradas largas. Siempre tiene prisa.",
+      "personality": "simpático, evasivo, derrochador",
+      "relation_to_victim": "Su sobrino y heredero de parte del coto",
+      "apparent_motive": "Estaba endeudado hasta el cuello y era heredero",
+      "secret": "Falsificó la firma de su tío en un pagaré para pagar deudas de juego.",
+      "hidden_background": null,
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "G",
+        "color": "#4a6a8a"
+      },
+      "statement": {
+        "summary": "Estaba en la alcoba, con el doctor y Linares; salió al oír gritar.",
+        "text": "Me retiré a la alcoba con el doctor y con Linares a las once menos cuarto. Hablamos un rato y me quedé dormido con la tormenta. No salí de la cama hasta que oí gritar. Mi tío y yo discutimos, sí, pero era cosa de familia. No lo habría tocado ni con un dedo."
+      },
+      "chats": [
+        {
+          "with": "Casa de Juego Los Cármenes",
+          "messages": [
+            {
+              "from": "Casa de Juego",
+              "when": "2 de enero",
+              "text": "Sr. Ortega, su deuda de 80.000 pesetas vence el 20. Rogamos que la liquide."
+            },
+            {
+              "from": "Gabriel",
+              "when": "5 de enero",
+              "text": "Tendrá su dinero tras la montería. Un familiar me ayudará."
+            },
+            {
+              "from": "Casa de Juego",
+              "when": "12 de enero",
+              "text": "Tomamos nota. Pasado el día 20 actuaremos."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_ga_1",
+          "round": 1,
+          "text": "¿Qué os separaba de vuestro tío?",
+          "answer": "Cosas de dinero. Yo pedía un adelanto y él me decía que trabajase. Pero no era enemistad, era costumbre. Nos queríamos a nuestra manera.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ga_2",
+          "round": 1,
+          "text": "¿Dónde estabais a las once?",
+          "answer": "En la alcoba, con el doctor y Linares. Nos acostamos cuando se fue la luz. Ninguno de los tres se movió, que yo sepa.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ga_3",
+          "round": 1,
+          "text": "¿Qué hicisteis después de la cena?",
+          "answer": "Un coñac con Linares en el salón, y a la cama. Mi tío bebía más que nadie, así que me fui antes de que se pusiera pesado.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ga_4",
+          "round": 1,
+          "text": "¿Qué os dijo vuestro tío esa tarde?",
+          "answer": "Me dijo que ya hablaríamos del pagaré, que no me hiciera ilusiones. No me explicó más. Y yo, claro, me quedé con la duda.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ga_5",
+          "round": 2,
+          "text": "¿Debíais dinero a alguien?",
+          "answer": "A un par de casas de juego. Nada que no se arreglara con una buena herencia. Ahora, claro, queda feo decirlo.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ga_6",
+          "round": 2,
+          "text": "¿Conocíais la costumbre de la sala de trofeos?",
+          "answer": "Todo el mundo la conocía. A las once, don Rafael a sus armas y no entraba ni Dios. Salvo el guarda, que le preparaba la leña.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ga_7",
+          "round": 2,
+          "text": "¿Habíais visto a alguien en la galería?",
+          "answer": "Salí un momento a las once a fumar un cigarro. Vi pasar a Concha con una vela, camino de la cocina. Nada más, lo juro.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_talonario_gabriel",
+          "text": "Es mi firma y la de mi tío: la suya la imité yo. Me perdonó esa misma tarde. Mire la nota al dorso: «Anulado, R.O.». Ya no me debía nada.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_oferta_linares",
+          "text": "Linares quería comprar y yo quería vender. No lo oculto. Pero mi tío nunca iba a firmar, y yo tampoco iba a matarlo por eso.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_horas_cena",
+          "text": "Sí, me fui antes del café. Prefería el coñac con Linares. Mi tío presidía la mesa con aire de funeral, y yo no quería oír sermones.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    },
+    {
+      "id": "hilario",
+      "name": "Dr. Hilario Rueda Navas",
+      "role": "Médico del coto y amigo",
+      "age": 63,
+      "description": "Corpulento, de barba blanca y manos grandes. Inspira confianza al hablar, pero rehúye mirar al muerto. Lleva siempre un maletín gastado.",
+      "personality": "afable, nervioso, evasivo",
+      "relation_to_victim": "Amigo y médico de don Rafael desde hace treinta años",
+      "apparent_motive": "Don Rafael lo amenazaba con destaparle un asunto antiguo",
+      "secret": "En 1953 firmó un certificado falso a petición de don Rafael.",
+      "hidden_background": null,
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "D",
+        "color": "#6a5a3a"
+      },
+      "statement": {
+        "summary": "Se acostó pronto en la alcoba, por cansancio y por los nervios.",
+        "text": "Bebí demasiado en la cena y me retiré a la alcoba antes de las once. Me dormí con la tormenta, entre truenos y vino. No oí nada raro. Soy médico y llevo años viendo muertos; este me ha dejado helado, porque Rafael era hombre de poca queja. Dudo mucho que se matara."
+      },
+      "chats": [
+        {
+          "with": "Rafael Ortega",
+          "messages": [
+            {
+              "from": "Hilario",
+              "when": "9 de enero",
+              "text": "Rafael, no puedo seguir callando lo de aquella noche. Hablemos en la montería."
+            },
+            {
+              "from": "Rafael",
+              "when": "10 de enero",
+              "text": "Cállate, Hilario, o nos hundes a los dos. Nos vemos en el pabellón."
+            },
+            {
+              "from": "Hilario",
+              "when": "12 de enero",
+              "text": "Iré, pero esta vez me escuchas."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_hi_1",
+          "round": 1,
+          "text": "¿Cómo era vuestra relación con don Rafael?",
+          "answer": "Treinta años de amistad. Cazábamos juntos, bebíamos juntos. Era un hombre difícil, pero yo no tenía otro amigo mejor. Me hundió su muerte.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_hi_2",
+          "round": 1,
+          "text": "¿Qué hicisteis tras la cena?",
+          "answer": "Discutí un rato con él en la galería, cosas de viejos, y me fui a la alcoba. Me dormí enseguida; el vino me tumbó.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_hi_3",
+          "round": 1,
+          "text": "¿De qué discutíais en la galería?",
+          "answer": "De la bebida. Le dije que dejara el aguardiente. Él respondió que lo que le dolía no se quitaba con consejos.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_hi_4",
+          "round": 2,
+          "text": "¿Qué sabéis del accidente de 1953?",
+          "answer": "Un muchacho murió en la montería, el hijo del guarda. Firmé el certificado. Fue un disparo de furtivo, creo. No quiero hablar más de ello.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_hi_5",
+          "round": 2,
+          "text": "¿Recetabais algo a don Rafael?",
+          "answer": "Unas gotas para dormir, que le preparaba cada noche. Es un remedio suave. No le habría hecho daño ni a un ratón.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_frasco_somnifero",
+          "text": "Es el remedio de Rafael, no veneno. Lo preparo yo desde hace años. Que el forense lo analice: no hallará rastro. Sería absurdo que un amigo quisiera sedarlo.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_certificado_pedro",
+          "text": "Lo firmé por afecto a Rafael, no por dinero. Él me aseguró que había sido un furtivo. No miré más. Desde entonces me pesa en la conciencia.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_libro_1953",
+          "text": "Esa hoja la cortó Rafael, no yo. Decía que el libro no debía recoger una desgracia. Yo no pregunté más.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    },
+    {
+      "id": "mauricio",
+      "name": "Mauricio Linares Bey",
+      "role": "Comprador del coto",
+      "age": 45,
+      "description": "Traje cruzado de Madrid, zapatos finos que no sirven en la nieve y un puro siempre sin encender. Sonríe con cálculo y mira los relojes.",
+      "personality": "cordial, calculador, impaciente",
+      "relation_to_victim": "Interesado en comprar el coto de la Cañada",
+      "apparent_motive": "Con la muerte de don Rafael, los herederos podrían vender",
+      "secret": "Sobornaba a la secretaria para conocer las cuentas del coto.",
+      "hidden_background": null,
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "M",
+        "color": "#5a6a6a"
+      },
+      "statement": {
+        "summary": "Estaba en la alcoba, tras un coñac en el salón con Gabriel.",
+        "text": "Tomé un coñac con Gabriel en el salón hasta las once menos cuarto. Luego fuimos a la alcoba, donde ya estaba el doctor roncando. Me dormí con los truenos. No vi ni oí nada. Había ido a comprar un coto, no a ver cómo moría su dueño."
+      },
+      "chats": [
+        {
+          "with": "Sociedad La Mesta, Madrid",
+          "messages": [
+            {
+              "from": "La Mesta",
+              "when": "11 de enero",
+              "text": "Mauricio: el consejo autoriza hasta 1.200.000 pesetas. La oferta debe cerrarse en enero."
+            },
+            {
+              "from": "Mauricio",
+              "when": "12 de enero",
+              "text": "Lo intento. Ortega es terco, pero su esposa parece más razonable."
+            },
+            {
+              "from": "La Mesta",
+              "when": "13 de enero",
+              "text": "Insistid. Si no, buscaremos otro coto."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_ma_1",
+          "round": 1,
+          "text": "¿Qué ofrecíais por el coto?",
+          "answer": "Una cifra generosa, la mayor que se ha pagado en la provincia. Don Rafael la rechazó con un portazo. Lo comprendí: era su vida entera.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ma_2",
+          "round": 1,
+          "text": "¿Dónde estabais a las once?",
+          "answer": "En la alcoba, acostado, tras el coñac con Gabriel. El doctor roncaba como un oso. Con ese concierto era imposible oír nada.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ma_3",
+          "round": 2,
+          "text": "¿Teníais prisa por cerrar el trato?",
+          "answer": "Algo. Mi sociedad me daba hasta fin de mes. Pero no mato por una comisión, caballero, ni mucho menos a un hombre que además rechazaba mi oferta.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ma_4",
+          "round": 2,
+          "text": "¿Quién os informaba de las cuentas del coto?",
+          "answer": "Eso no es un delito. Pregunté lo que cualquier comprador pregunta, a quien quiso responderme. No pienso dar nombres sin consultar a mi abogado.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_oferta_linares",
+          "text": "Es la oferta, sí. Don Rafael la rechazó. Yo estaba seguro de que, con el tiempo, sus herederos entrarían en razón. No necesitaba su muerte para eso.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_libro_visitas",
+          "text": "Llegué el viernes con dos maletas y una oferta. Todos lo sabían. No tengo nada que ocultar sobre mi llegada, sino sobre mis honorarios.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    },
+    {
+      "id": "concha",
+      "name": "Concha Garrido Ruiz",
+      "role": "Cocinera del pabellón",
+      "age": 58,
+      "description": "Ancha, de brazos fuertes y delantal siempre manchado. Cocina para cuarenta sin perder el humor. Lo ve y lo oye todo desde la cocina y habla por los codos.",
+      "personality": "cálida, cotilla, astuta",
+      "relation_to_victim": "Cocinera del pabellón desde hace veinte años",
+      "apparent_motive": "Don Rafael iba a despedirla por vender caza del coto",
+      "secret": "Vende caza del coto en el pueblo desde hace años.",
+      "hidden_background": null,
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "C",
+        "color": "#8a6a3a"
+      },
+      "statement": {
+        "summary": "Estaba en la cocina recogiendo, con la luz de petróleo.",
+        "text": "Recogí la cena hasta las diez y media y me quedé en la cocina fregando con un candil, que se fue la luz. Sobre las once vi una linterna cruzar la galería. Pensé que sería uno de los hombres de guardia. Luego me tomé un caldo. Al rato oí a Emilia gritar y salí corriendo."
+      },
+      "chats": [
+        {
+          "with": "Comadre Frasquita, del pueblo",
+          "messages": [
+            {
+              "from": "Concha",
+              "when": "10 de enero",
+              "text": "Frasquita, el sábado te llevo dos liebres y tres perdices. Que no se entere nadie."
+            },
+            {
+              "from": "Frasquita",
+              "when": "10 de enero",
+              "text": "Tú calla, que a mí no me ve nadie. Tráelas por la puerta de atrás."
+            },
+            {
+              "from": "Concha",
+              "when": "12 de enero",
+              "text": "Mañana bajo con el cesto. No digas nada de dónde salen."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_co_1",
+          "round": 1,
+          "text": "¿Qué visteis esa noche?",
+          "answer": "Sobre las once, con el apagón, vi una linterna cruzar la galería hacia la sala de trofeos. La llevaba alguien alto, no pude ver más. Pensé que sería uno de los hombres que andan de noche.",
+          "gives_clue": "c_testigo_luz"
+        },
+        {
+          "id": "q_co_2",
+          "round": 1,
+          "text": "¿Cómo era don Rafael?",
+          "answer": "Seco, pero no malo. Me pagaba bien y no preguntaba. Esta semana estaba más raro: bebía a deshoras y decía cosas de morirse. Y yo decía: «Calle, don Rafael».",
+          "gives_clue": null
+        },
+        {
+          "id": "q_co_3",
+          "round": 1,
+          "text": "¿Quién entraba en la cocina?",
+          "answer": "Casi todos a picar algo. El doctor a por bicarbonato, el padre a por un vaso de leche, Gabriel a por coñac. Esa noche, nadie después de las diez.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_co_4",
+          "round": 2,
+          "text": "¿Quiénes estaban nerviosos esa noche?",
+          "answer": "El doctor, que no dejaba el vaso. Y Ildefonso, que casi no probó bocado. Ese siempre calla, pero anoche callaba de otra manera.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_co_5",
+          "round": 2,
+          "text": "¿Qué sabéis del accidente de 1953?",
+          "answer": "Murió un muchacho, el hijo de Ildefonso. Lo trajeron en parihuelas. Don Rafael lo cargó él mismo, pálido como el papel. Desde entonces nadie nombra aquel día.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_co_6",
+          "round": 2,
+          "text": "¿Cómo es que guardáis tanta caza?",
+          "answer": "Es lo mío y de la casa. Algo vendo, sí, que el sueldo no da. Pero eso no mató a nadie. Don Rafael ya lo sabía y hacía la vista gorda.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_caza_furtiva_concha",
+          "text": "Es verdad que vendo algo, y don Rafael lo sabía. Le llevaba la mitad de las ganancias en forma de guisos. Aquí nada se pierde, señora.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_cuaderno_concha",
+          "text": "Eso lo escribo siempre: las horas, para no perderme. A las once y diez, apagón. Lo demás, lo que vi. Ya se lo he contado.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_testigo_luz",
+          "text": "Fue una linterna, nada más. No me atrevo a decir de quién. Pensé que era uno de los hombres de guardia, que andan de noche. Pero no lo vi.",
+          "unlocks_clue": null,
+          "sets_flag": null,
+          "min_phase": 3
+        }
+      ]
+    },
+    {
+      "id": "tomas",
+      "name": "Tomás Rubio Ortiz",
+      "role": "Muchacho de la perrera",
+      "age": 17,
+      "description": "Delgado, con las manos curtidas de cuidar a los perros y los ojos asustados. Se muerde las uñas. Contesta rápido y mira al suelo cuando miente.",
+      "personality": "tímido, obediente, escurridizo",
+      "relation_to_victim": "Cuida los perros del coto desde los doce años",
+      "apparent_motive": "Don Rafael lo había castigado esa semana",
+      "secret": "Salió a escondidas a ver a una muchacha del pueblo.",
+      "hidden_background": null,
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "T",
+        "color": "#7a8a5a"
+      },
+      "statement": {
+        "summary": "Cuidó a los perros hasta las diez y se fue a la cama.",
+        "text": "Después de la cena di de comer a los perros y apunté todo en el cuaderno. Me acosté sobre las diez y media en el cuarto de la perrera. Con la tormenta oí truenos, pero los perros estaban tranquilos. No vi a nadie. Cuando llegó el cabo me despertaron los gritos."
+      },
+      "chats": [
+        {
+          "with": "Marisol, del pueblo",
+          "messages": [
+            {
+              "from": "Tomás",
+              "when": "11 de enero",
+              "text": "Marisol, el sábado intentaré bajar a verte, aunque haya montería."
+            },
+            {
+              "from": "Marisol",
+              "when": "11 de enero",
+              "text": "Si no puedes, no pasa nada. Pero ven, que te espero detrás del lavadero."
+            },
+            {
+              "from": "Tomás",
+              "when": "13 de enero",
+              "text": "Subo con los guardas y a la noche me escapo. No se lo digas a nadie."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_to_1",
+          "round": 1,
+          "text": "¿Qué hacíais en la perrera?",
+          "answer": "Les daba de comer, comprobaba que no tuvieran frío y apuntaba todo. A las once escribí en el cuaderno que no se oía un ladrido. Y eso que había truenos.",
+          "gives_clue": "c_perros_callan"
+        },
+        {
+          "id": "q_to_2",
+          "round": 1,
+          "text": "¿Salisteis de la perrera esa noche?",
+          "answer": "Un ratito, a las diez, a mirar la tormenta. Volví enseguida. Si me preguntan por la ladera, es que pasé a ver el establo, nada más.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_to_3",
+          "round": 2,
+          "text": "¿Quién se acerca a los perros sin que ladren?",
+          "answer": "Don Rafael, Ildefonso y yo, que los hemos criado. Los demás, aunque lleven comida, reciben ladridos. A Gabriel le gruñen los cuatro.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_to_4",
+          "round": 2,
+          "text": "¿Dónde estaba Ildefonso esa noche?",
+          "answer": "No lo vi. Su cuarto da a la perrera, y a las once la luz estaba apagada. No me fijé más. Él siempre se acuesta pronto, ya lo saben.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_botas_tomas",
+          "text": "Es barro de la ladera, sí. Salí a ver a una muchacha del pueblo y volví antes de las once. No entré en la casa, se lo juro, no hice nada malo.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_registro_perrera",
+          "text": "Lo apunto todos los días, así me lo mandó el guarda. A las once escribí lo de los ladridos. Los perros duermen bien si no hay extraños.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    },
+    {
+      "id": "bernabe",
+      "name": "Padre Bernabé Ruiz",
+      "role": "Capellán del coto",
+      "age": 70,
+      "description": "Encorvado, de ojos claros y manos temblorosas. Lleva cuarenta años bendiciendo las monterías y confesando a medio valle. Habla despacio y no repite lo que oye.",
+      "personality": "sereno, discreto, bondadoso",
+      "relation_to_victim": "Capellán del pabellón y confesor de la familia",
+      "apparent_motive": "Don Rafael le había confiado algo y se arrepentía",
+      "secret": "Don Rafael se confesó con él el viernes por la noche. El secreto de confesión lo obliga a callar.",
+      "hidden_background": null,
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "P",
+        "color": "#6a6a8a"
+      },
+      "statement": {
+        "summary": "Rezó el rosario en la capilla hasta las once y media.",
+        "text": "Tras la cena entré en la capilla a rezar el rosario, como cada noche. Me quedé hasta casi las once y media, de rodillas y con la vela encendida. Con la tormenta no oí nada. Después me retiré a mi cuarto. No tengo más que decir."
+      },
+      "chats": [
+        {
+          "with": "Obispado de Jaén",
+          "messages": [
+            {
+              "from": "Bernabé",
+              "when": "8 de enero",
+              "text": "Su Ilustrísima: bendeciré la montería del coto el sábado y confesaré a algunos hombres."
+            },
+            {
+              "from": "Obispado",
+              "when": "9 de enero",
+              "text": "Id con Dios, padre Bernabé. Y cuidad de que ninguna carga se quede sin confesar."
+            },
+            {
+              "from": "Bernabé",
+              "when": "13 de enero",
+              "text": "Un hombre ha pedido confesión. Rezo por que sea suficiente."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_be_1",
+          "round": 1,
+          "text": "¿Qué hacíais esa noche?",
+          "answer": "Recé el rosario en la capilla, de rodillas, hasta las once y media. Nadie me interrumpió. Con la vela encendida el tiempo pasa sin sentirlo.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_be_2",
+          "round": 1,
+          "text": "¿Cómo estaba don Rafael?",
+          "answer": "Atormentado. Hacía días que no dormía. Pero no os puedo decir nada de lo que me confió, hijo: el sello de la confesión no se rompe jamás.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_be_3",
+          "round": 2,
+          "text": "¿Alguien os pidió misas especiales?",
+          "answer": "Muchos. Una se repite cada año, el cuatro de noviembre, por un muchacho. No os diré quién la encarga: me lo dijo en confianza.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_misa_pedro",
+          "text": "Sí, esa misa la encarga un padre que no ha dejado de llorar a su hijo. No añadiré más. Lo que se dice ante el altar, ante el altar se queda.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_rosario_bernabe",
+          "text": "La cera no miente: estuve rezando. Si queréis un testigo, preguntad a la Virgen. Yo no vi pasar a nadie por la capilla.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    },
+    {
+      "id": "emilia",
+      "name": "Emilia Cabrera Lara",
+      "role": "Secretaria del coto",
+      "age": 29,
+      "description": "Menuda, de gafas finas y moño estricto. Taquimecanógrafa de Jaén, eficiente y puntual. Mira siempre el reloj y lleva las uñas pintadas de granate.",
+      "personality": "eficaz, nerviosa, ambiciosa",
+      "relation_to_victim": "Secretaria de don Rafael desde hace cuatro años",
+      "apparent_motive": "Don Rafael iba a despedirla por una irregularidad en las cuentas",
+      "secret": "Pasaba copias de las cuentas a Linares a cambio de dinero.",
+      "hidden_background": null,
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "E",
+        "color": "#7a5a7a"
+      },
+      "statement": {
+        "summary": "Encontró el cuerpo a las doce y veinte al llevarle el correo.",
+        "text": "A las doce y veinte le llevé el correo a don Rafael, como cada noche. Llamé varias veces y no contestó. La puerta estaba cerrada, pero el cerrojo no. Entré y lo vi. Grité. Antes había estado en el despacho ordenando papeles, sin ver a nadie. La máquina de escribir estuvo sola."
+      },
+      "chats": [
+        {
+          "with": "Sr. Linares",
+          "messages": [
+            {
+              "from": "Emilia",
+              "when": "9 de enero",
+              "text": "Señor Linares: le adjunto las cuentas del año pasado. Es lo acordado."
+            },
+            {
+              "from": "Linares",
+              "when": "10 de enero",
+              "text": "Perfecto. Un sobre le espera en la fonda, como quedamos."
+            },
+            {
+              "from": "Emilia",
+              "when": "12 de enero",
+              "text": "Esto se acaba el domingo. Don Rafael empieza a sospechar."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_em_1",
+          "round": 1,
+          "text": "¿Cómo encontrasteis a don Rafael?",
+          "answer": "A las doce y veinte, con el correo. Llamé y no contestó. Entré: estaba en el suelo, con la escopeta, y todo oscuro salvo por una vela. Grité y vino la casa entera.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_em_2",
+          "round": 1,
+          "text": "¿Qué hacíais antes?",
+          "answer": "Ordenando papeles en el despacho. A las once se fue la luz y seguí con una vela. Estuve sola, si es que eso es delito.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_em_3",
+          "round": 1,
+          "text": "¿Escribíais a máquina esa noche?",
+          "answer": "No. La máquina estuvo parada desde las ocho. Si alguien tecleó algo, no fui yo. Yo escribo rápido y con diez dedos, no a trompicones.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_em_4",
+          "round": 2,
+          "text": "¿Cómo os trataba don Rafael?",
+          "answer": "Con dureza. Hacía una semana que me reprochaba errores en los libros. Temía que me despidiera. Pero eso no se arregla matando a nadie.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_em_5",
+          "round": 2,
+          "text": "¿Tratabais con Linares?",
+          "answer": "Me ofreció dinero por copias de las cuentas. Acepté, lo reconozco. Una tontería de dinero fácil. No sabía que acabaría así.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_maquina_emilia",
+          "text": "Es la máquina del despacho, sí. La usa cualquiera. Y esa nota está escrita a dos dedos y a trompicones: mire cómo salta la «e». Yo no escribo así.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_oferta_linares",
+          "text": "Linares lo tenía todo preparado desde hace semanas. Yo solo le pasé unas cuentas. No sé nada de lo que hizo con ellas.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    }
+  ],
+  "interrogation_rounds": [
+    {
+      "id": 1,
+      "name": "Primeras impresiones",
+      "unlock_phase": 1
+    },
+    {
+      "id": 2,
+      "name": "Cara a cara",
+      "unlock_phase": 3
+    }
+  ],
+  "clues": [
+    {
+      "id": "c_atestado",
+      "title": "Atestado del hallazgo",
+      "text": "El atestado fija el hallazgo a las 00:20, la muerte entre las 23:00 y las 23:40, y recoge una nota sobre la mesa y el arma del propio don Rafael.",
+      "type": "document",
+      "phase": 1,
+      "points_to": [],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "ATESTADO. Pabellón del Coto de la Cañada, Cazorla, domingo 15 de enero de 1961.\n\nA las 00:20 la secretaria, doña Emilia Cabrera, halla muerto a don Rafael Ortega del Valle en la sala de trofeos, con una escopeta entre las rodillas. Una nota mecanografiada sobre la mesa. Puerta cerrada, sin forzar. Tormenta y apagón del generador entre las 23:10 y las 23:50.",
+      "timeline_entry": {
+        "time": "00:20",
+        "text": "Emilia encuentra a don Rafael muerto en la sala de trofeos."
+      }
+    },
+    {
+      "id": "c_cuerpo",
+      "title": "El cuerpo en la sala de trofeos",
+      "text": "Don Rafael yace junto al sillón con la escopeta entre las piernas. El disparo en la sien derecha ha dejado la alfombra empapada de sangre.",
+      "type": "physical",
+      "phase": 1,
+      "points_to": [],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence"
+    },
+    {
+      "id": "c_zurdo",
+      "title": "Don Rafael era zurdo",
+      "text": "Los guantes de tiro son de mano izquierda y el reloj va en la muñeca derecha. Sin embargo la escopeta apareció colocada como para dispararla con la derecha.",
+      "type": "physical",
+      "phase": 1,
+      "points_to": [],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence"
+    },
+    {
+      "id": "c_vaina_verde",
+      "title": "Vaina con taco de fieltro verde",
+      "text": "En la recámara de la escopeta queda una vaina con un taco de fieltro verde. Los cartuchos de fábrica de la casa llevan taco de cartón.",
+      "type": "physical",
+      "phase": 1,
+      "points_to": [
+        "ildefonso"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence"
+    },
+    {
+      "id": "c_perros_callan",
+      "title": "Los perros no ladraron",
+      "text": "Tomás oyó a los perros quietos a las once, aunque había tormenta y movimiento en la galería. Los perros solo callan ante quien ya conocen.",
+      "type": "testimony",
+      "phase": 1,
+      "points_to": [
+        "ildefonso",
+        "tomas"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "note"
+    },
+    {
+      "id": "c_maquina_emilia",
+      "title": "Máquina de escribir del despacho",
+      "text": "En la Olivetti del despacho hay un folio a medias. La «e» salta en la cinta igual que en la nota hallada junto al cuerpo. Emilia es la secretaria.",
+      "type": "physical",
+      "phase": 1,
+      "points_to": [
+        "emilia"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "La máquina está en un despacho al que entraba cualquiera, y la nota está escrita con dos dedos y torpeza, no por una mecanógrafa de oficio como Emilia.",
+      "kind": "evidence"
+    },
+    {
+      "id": "c_oferta_linares",
+      "title": "Contrato de compra del coto",
+      "text": "Linares ofrecía una fortuna por el coto, y don Rafael se negaba a vender. Con su muerte, los herederos podrían aceptar el trato.",
+      "type": "document",
+      "phase": 1,
+      "points_to": [
+        "mauricio",
+        "ines",
+        "gabriel"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "La oferta no corría prisa: Linares tenía asegurado el trato con la sociedad de caza, y los herederos no pensaban vender en el corto plazo.",
+      "kind": "document",
+      "body": "CONTRATO DE COMPRAVENTA. Sociedad de Caza «La Mesta», Madrid.\n\nOferta por el Coto de la Cañada: 1.200.000 pesetas, firma pendiente del propietario. Validez: hasta el 31 de enero de 1961. Firmado: Mauricio Linares Bey, apoderado."
+    },
+    {
+      "id": "c_libro_visitas",
+      "title": "Libro de visitas del pabellón",
+      "text": "Los invitados firmaron al llegar. Linares llegó el viernes; el doctor Rueda, el sábado a mediodía; el padre Bernabé, el viernes por la noche.",
+      "type": "document",
+      "phase": 1,
+      "points_to": [],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document"
+    },
+    {
+      "id": "c_horas_cena",
+      "title": "Distribución de la cena",
+      "text": "Las tarjetas de la mesa sitúan a todos a las ocho y media. Ildefonso salió del comedor antes de los postres; el doctor, después del café.",
+      "type": "document",
+      "phase": 1,
+      "points_to": [],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document"
+    },
+    {
+      "id": "c_apagon",
+      "title": "Apagón del generador",
+      "text": "El generador falló a las 23:10 y volvió a las 23:50. La tormenta tapó cualquier ruido, y la casa quedó a oscuras con lámparas de petróleo.",
+      "type": "testimony",
+      "phase": 1,
+      "points_to": [],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "note",
+      "timeline_entry": {
+        "time": "23:10",
+        "text": "Se va la luz y estalla la tormenta; la casa queda a oscuras."
+      }
+    },
+    {
+      "id": "c_foto_montes",
+      "title": "Fotografía de la montería de 1953",
+      "text": "En la foto de 1953 posan don Rafael, el doctor Rueda, el padre Bernabé, Ildefonso y un muchacho con zamarra, que no vuelve a aparecer en ninguna otra foto.",
+      "type": "physical",
+      "phase": 1,
+      "points_to": [
+        "ildefonso",
+        "hilario"
+      ],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "photo"
+    },
+    {
+      "id": "c_testigo_luz",
+      "title": "Luz de linterna en la galería",
+      "text": "Concha vio hacia las 23:10 una luz de linterna avanzar por la galería hacia la sala de trofeos. No distinguió quién la llevaba.",
+      "type": "testimony",
+      "phase": 1,
+      "points_to": [],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "note",
+      "timeline_entry": {
+        "time": "23:10",
+        "text": "Concha ve una linterna avanzar por la galería hacia la sala de trofeos."
+      }
+    },
+    {
+      "id": "c_mapa_pabellon",
+      "title": "Plano del pabellón",
+      "text": "El plano del pabellón muestra que la galería comunica la sala de trofeos con el comedor y el cuarto del guarda mayor por la puerta de servicio.",
+      "type": "document",
+      "phase": 1,
+      "points_to": [],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document"
+    },
+    {
+      "id": "c_nota_mecanografiada",
+      "title": "La nota del suicidio",
+      "text": "Nota mecanografiada a dos dedos, con la firma «R. Ortega» en lápiz. Solo la han leído el capitán y el cabo; el resto de la casa ignora lo que dice.",
+      "type": "document",
+      "phase": 2,
+      "points_to": [
+        "ildefonso"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "NOTA. Mecanografiada.\n\n«No puedo más con lo que cargo. Llevo años con esto encima y ya no tengo fuerzas. Perdonadme todos. R. Ortega.»\n\n(Firma a lápiz, de otra letra.)"
+    },
+    {
+      "id": "c_libro_1953",
+      "title": "Libro de registro de monterías",
+      "text": "Falta una hoja de noviembre de 1953, cortada con cuidado. Los apuntes de ese día dicen: «accidente grave; ver informe de Rueda».",
+      "type": "document",
+      "phase": 2,
+      "points_to": [],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "LIBRO DE REGISTRO DE MONTERÍAS.\n\nNoviembre de 1953. Hoja del día 3: cortada.\nApunte del día 4: «Accidente grave en el cuartel del Barranco. Ojeador Pedro Mora Gómez. Ver informe del doctor Rueda»."
+    },
+    {
+      "id": "c_llaves_guarda",
+      "title": "Llave de la sala de trofeos",
+      "text": "El cuadro de llaves de la armería muestra que la tres, de la sala de trofeos, falta. Solo la lleva el guarda mayor, además de don Rafael.",
+      "type": "physical",
+      "phase": 2,
+      "points_to": [
+        "ildefonso"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence"
+    },
+    {
+      "id": "c_misa_pedro",
+      "title": "Misa por Pedro cada noviembre",
+      "text": "Ildefonso encarga cada 4 de noviembre, desde 1953, una misa «por Pedro». Es la fecha de la montería en que murió un ojeador.",
+      "type": "document",
+      "phase": 2,
+      "points_to": [
+        "ildefonso"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document"
+    },
+    {
+      "id": "c_rosario_bernabe",
+      "title": "Cera de la vela de la capilla",
+      "text": "La vela del reclinatorio llevaba más de una hora ardiendo: el padre Bernabé rezó el rosario entre las 22:45 y las 23:30.",
+      "type": "physical",
+      "phase": 2,
+      "points_to": [],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence",
+      "timeline_entry": {
+        "time": "22:45",
+        "text": "El padre Bernabé entra en la capilla a rezar el rosario."
+      }
+    },
+    {
+      "id": "c_receta_cartuchos",
+      "title": "Cartuchos de fábrica",
+      "text": "Todos los cartuchos de la armería son de fábrica, con taco de cartón. Don Rafael solo usaba esos: no tenía recargas caseras.",
+      "type": "physical",
+      "phase": 2,
+      "points_to": [],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence"
+    },
+    {
+      "id": "c_carta_ines",
+      "title": "Carta de Inés a un abogado",
+      "text": "Inés escribe a un abogado de Jaén para tramitar una separación. Parece un móvil, pero la carta nunca se echó.",
+      "type": "document",
+      "phase": 2,
+      "points_to": [
+        "ines"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "Don Rafael había aceptado esa misma tarde la separación; Inés no ganaba nada con su muerte, y de hecho perdía la pensión.",
+      "kind": "letter",
+      "body": "Estimado don Aurelio: deseo consultarle cómo iniciar una separación legal de mi marido, don Rafael Ortega. Prefiero hacerlo cuanto antes. Atentamente, Inés Salcedo."
+    },
+    {
+      "id": "c_cuaderno_concha",
+      "title": "Cuaderno de la cocinera",
+      "text": "Concha anota las horas de la noche: cena a las ocho y media, café a las diez, apagón a las once y diez, y a medianoche una taza de caldo.",
+      "type": "document",
+      "phase": 2,
+      "points_to": [],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document"
+    },
+    {
+      "id": "c_tirador_ildefonso",
+      "title": "Diploma de tirador",
+      "text": "Un diploma de tiro de precisión de 1951 a nombre de Ildefonso Mora. Sabe disparar con una sola mano, a ciegas y sin temblar.",
+      "type": "document",
+      "phase": 2,
+      "points_to": [
+        "ildefonso"
+      ],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document"
+    },
+    {
+      "id": "c_carga_casera",
+      "title": "Útiles de recarga del guarda",
+      "text": "En el cuarto de Ildefonso hay una prensa de recarga y tacos de fieltro verde, idénticos al de la vaina hallada en la escopeta de don Rafael.",
+      "type": "physical",
+      "phase": 3,
+      "points_to": [
+        "ildefonso"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence"
+    },
+    {
+      "id": "c_foto_pedro",
+      "title": "Fotografía de Pedro",
+      "text": "Un joven con zamarra en una foto con la fecha de 1953 al dorso. Es el muchacho que aparece en la foto de la montería: el hijo de Ildefonso.",
+      "type": "physical",
+      "phase": 3,
+      "points_to": [
+        "ildefonso"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "photo"
+    },
+    {
+      "id": "c_certificado_pedro",
+      "title": "Certificado de defunción de Pedro Mora",
+      "text": "Muerte por disparo en la montería, atribuida a un furtivo desconocido. Lo firmó el doctor Rueda, que no llegó al lugar hasta un día después.",
+      "type": "document",
+      "phase": 3,
+      "points_to": [
+        "hilario",
+        "ildefonso"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "CERTIFICADO DE DEFUNCIÓN. Registro Civil de Cazorla.\n\nPedro Mora Gómez, 19 años, ojeador. Fallecido el 4 de noviembre de 1953 en el Coto de la Cañada.\nCausa: herida de bala en el pecho, disparo de furtivo desconocido.\nFacultativo: Dr. Hilario Rueda Navas."
+    },
+    {
+      "id": "c_forense_informe",
+      "title": "Informe del forense",
+      "text": "El disparo se hizo desde atrás y desde arriba, a un metro; en la mano izquierda de don Rafael no hay pólvora. Alguien lo mató por la espalda.",
+      "type": "document",
+      "phase": 3,
+      "points_to": [],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "INFORME. Dr. Fermín Lucas, forense de Jaén.\n\nHerida de escopeta en la sien derecha, disparo a menos de un metro, trayectoria de atrás hacia delante y de arriba abajo. Sin restos de pólvora en ninguna mano. Muerte hacia las 23:25. No es compatible con el suicidio."
+    },
+    {
+      "id": "c_resbalon_nota",
+      "title": "Ildefonso cita la nota",
+      "text": "Ildefonso dijo que don Rafael «no podía más con lo que cargaba». Esas palabras están en la nota, que solo habían leído el capitán y el cabo.",
+      "type": "testimony",
+      "phase": 3,
+      "points_to": [
+        "ildefonso"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "note"
+    },
+    {
+      "id": "c_talonario_gabriel",
+      "title": "Pagaré de Gabriel",
+      "text": "Un pagaré por 80.000 pesetas, con la firma de don Rafael que parece falsificada. Gabriel pudo querer cobrar la herencia antes de ser descubierto.",
+      "type": "document",
+      "phase": 3,
+      "points_to": [
+        "gabriel"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "Don Rafael descubrió el pagaré falso esa tarde y lo perdonó; Gabriel no tenía necesidad de matarlo, pues el pagaré quedó anulado.",
+      "kind": "document"
+    },
+    {
+      "id": "c_frasco_somnifero",
+      "title": "Frasco de somnífero sin etiqueta",
+      "text": "Un frasco de somnífero en el maletín del doctor, con restos del mismo en la copa de don Rafael. Parece que lo sedaron antes del disparo.",
+      "type": "physical",
+      "phase": 3,
+      "points_to": [
+        "hilario"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "Es el remedio para el insomnio de don Rafael, que el doctor le preparaba cada noche; el forense no encontró rastro en la sangre.",
+      "kind": "evidence"
+    },
+    {
+      "id": "c_caza_furtiva_concha",
+      "title": "Caza escondida en el despiece",
+      "text": "Concha guarda más liebres y perdices de las que declara el coto. Las vende en el pueblo sin que don Rafael lo supiera.",
+      "type": "physical",
+      "phase": 3,
+      "points_to": [
+        "concha"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "Concha vende caza del coto desde hace años, y don Rafael ya lo sabía. Nada tiene que ver con su muerte.",
+      "kind": "evidence"
+    },
+    {
+      "id": "c_botas_tomas",
+      "title": "Botas con barro rojo",
+      "text": "Unas botas pequeñas con barro rojo de la ladera, no de la perrera. Tomás estuvo fuera de la casa a esa hora.",
+      "type": "physical",
+      "phase": 3,
+      "points_to": [
+        "tomas"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "Tomás salió a escondidas a ver a una muchacha del pueblo y volvió antes de las once; no entró en la casa.",
+      "kind": "evidence"
+    },
+    {
+      "id": "c_registro_perrera",
+      "title": "Registro de la perrera",
+      "text": "Tomás anota cada noche cuándo come cada perro. A las once escribió: «noche tranquila, ni un ladrido».",
+      "type": "document",
+      "phase": 3,
+      "points_to": [],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document"
+    }
+  ],
+  "files": [
+    {
+      "id": "f_atestado",
+      "icon": "doc",
+      "title": "Atestado del hallazgo",
+      "subtitle": "Guardia Civil de Cazorla, 01:00",
+      "unlock_phase": 1,
+      "sections": [
+        {
+          "heading": "Hallazgo",
+          "text": "A las 00:20 la secretaria halla a don Rafael muerto en la sala de trofeos, con la escopeta entre las rodillas."
+        },
+        {
+          "heading": "Estado de la sala",
+          "text": "La puerta estaba cerrada, sin forzar. Sobre la mesa, una nota mecanografiada. La casa estaba a oscuras desde las 23:10."
+        }
+      ],
+      "gives_clue": "c_atestado"
+    },
+    {
+      "id": "f_nota",
+      "icon": "doc",
+      "title": "Nota hallada sobre la mesa",
+      "subtitle": "Reserva del sumario",
+      "unlock_phase": 2,
+      "unlock_text": "El capitán Barrios os enseña la nota que encontró sobre la mesa. Solo la han leído él y el cabo, y ha ordenado reserva.",
+      "sections": [
+        {
+          "heading": "Texto",
+          "text": "Mecanografiada: «No puedo más con lo que cargo. Llevo años con esto encima y ya no tengo fuerzas. Perdonadme todos.» Firma a lápiz: R. Ortega."
+        },
+        {
+          "heading": "Reserva",
+          "text": "El capitán ha ordenado que el contenido no salga de su despacho. Nadie de la casa lo conoce, ni siquiera la familia."
+        }
+      ],
+      "gives_clue": "c_nota_mecanografiada"
+    },
+    {
+      "id": "f_libro",
+      "icon": "folder",
+      "title": "Libro de registro de monterías",
+      "subtitle": "Archivo del pabellón",
+      "unlock_phase": 2,
+      "unlock_text": "Inés os trae del archivo el libro de registro de monterías: ya está en los archivos.",
+      "sections": [
+        {
+          "heading": "Noviembre de 1953",
+          "text": "Falta la hoja del día 3, cortada con una cuchilla. El día 4, anotado a lápiz, se cita un accidente grave en el cuartel del Barranco."
+        },
+        {
+          "heading": "Anotación",
+          "text": "Remite al informe del doctor Rueda. No hay más datos y nadie de la casa ha querido hablar de aquel día."
+        }
+      ],
+      "gives_clue": "c_libro_1953"
+    },
+    {
+      "id": "f_certificado",
+      "icon": "doc",
+      "title": "Certificado de defunción de 1953",
+      "subtitle": "Registro Civil de Cazorla",
+      "unlock_phase": 3,
+      "unlock_text": "El juzgado de Cazorla envía por el correo de la mañana copia del acta de defunción de 1953: ya está en los archivos.",
+      "sections": [
+        {
+          "heading": "Causa",
+          "text": "Herida de bala en el pecho, atribuida a un furtivo desconocido. El certificado lleva fecha del día 5 de noviembre."
+        },
+        {
+          "heading": "Facultativo",
+          "text": "Firmado por el doctor Rueda, que declara haber reconocido el cadáver en el lugar del suceso."
+        }
+      ],
+      "gives_clue": "c_certificado_pedro"
+    },
+    {
+      "id": "f_forense",
+      "icon": "doc",
+      "title": "Informe del médico forense",
+      "subtitle": "Dr. Lucas, Jaén",
+      "unlock_phase": 3,
+      "unlock_text": "Con el primer coche que sube de Jaén llega el forense: su informe ya está en los archivos.",
+      "sections": [
+        {
+          "heading": "Herida",
+          "text": "Disparo de escopeta a menos de un metro, en la sien derecha, de atrás hacia delante y de arriba abajo."
+        },
+        {
+          "heading": "Conclusión",
+          "text": "No hay pólvora en las manos del fallecido. La muerte, hacia las 23:25, no es compatible con un suicidio."
+        }
+      ],
+      "gives_clue": "c_forense_informe"
+    }
+  ],
+  "timeline": [
+    {
+      "time": "Sábado, 20:30",
+      "who": "victim",
+      "event": "Preside la cena de víspera de la montería y bebe más de lo habitual."
+    },
+    {
+      "time": "Sábado, 21:45",
+      "who": "ildefonso",
+      "event": "Sale del comedor sin esperar los postres."
+    },
+    {
+      "time": "Sábado, 22:15",
+      "who": "hilario",
+      "event": "Discute con don Rafael en la galería y se retira a la alcoba."
+    },
+    {
+      "time": "Sábado, 22:20",
+      "who": "ildefonso",
+      "event": "Oye desde el hueco de la galería cómo don Rafael confiesa al doctor la verdad de 1953."
+    },
+    {
+      "time": "Sábado, 22:45",
+      "who": "bernabe",
+      "event": "Entra en la capilla a rezar el rosario y no sale hasta las 23:30."
+    },
+    {
+      "time": "Sábado, 23:00",
+      "who": "victim",
+      "event": "Se encierra en la sala de trofeos, como cada noche, a limpiar sus armas."
+    },
+    {
+      "time": "Sábado, 23:10",
+      "who": "concha",
+      "event": "Con el apagón del generador, ve una linterna avanzar por la galería."
+    },
+    {
+      "time": "Sábado, 23:10",
+      "who": "tomas",
+      "event": "Anota en la perrera que no se oye ni un ladrido a pesar de la tormenta."
+    },
+    {
+      "time": "Sábado, 23:15",
+      "who": "ildefonso",
+      "event": "Entra en la sala de trofeos con su llave de guarda mayor."
+    },
+    {
+      "time": "Sábado, 23:25",
+      "who": "ildefonso",
+      "event": "Dispara a don Rafael por la espalda con su propia escopeta, cargada con un cartucho recargado por él."
+    },
+    {
+      "time": "Sábado, 23:35",
+      "who": "ildefonso",
+      "event": "Teclea la nota en la máquina del despacho con dos dedos y la deja sobre la mesa."
+    },
+    {
+      "time": "Sábado, 23:50",
+      "who": "ildefonso",
+      "event": "Vuelve a su cuarto cuando regresa la luz del generador."
+    },
+    {
+      "time": "Domingo, 00:20",
+      "who": "emilia",
+      "event": "Encuentra el cuerpo al llevar el correo a don Rafael."
+    }
+  ],
+  "phases": [
+    {
+      "id": 1,
+      "name": "La noche de la tormenta",
+      "enter_narration": "Domingo, la una de la madrugada. La nieve sigue cayendo y las lámparas de petróleo iluminan el pabellón. Tenéis las salas a vuestra disposición: mirad en todas partes y decidid qué cuenta.",
+      "advance_when": {
+        "min_clues_found": 9,
+        "min_questions_asked": 14,
+        "required_clues": [
+          "c_atestado",
+          "c_zurdo",
+          "c_vaina_verde"
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "name": "Los secretos de la casa",
+      "enter_narration": "Las cuatro de la madrugada. El capitán abre el dormitorio, la biblioteca, la cocina, la capilla y la armería. Los archivos del pabellón ya están a vuestra disposición.",
+      "advance_when": {
+        "min_clues_found": 18,
+        "min_questions_asked": 20,
+        "required_clues": [
+          "c_nota_mecanografiada",
+          "c_misa_pedro",
+          "c_llaves_guarda"
+        ],
+        "required_presentations": [
+          {
+            "clue": "c_misa_pedro",
+            "suspect": "bernabe"
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "name": "Cara a cara",
+      "enter_narration": "Amanece sobre la sierra y llega el forense de Jaén. Se abren la alcoba, el cuarto del guarda y el despiece. Empieza la segunda ronda de interrogatorios, más dura que la primera.",
+      "advance_when": {
+        "min_clues_found": 28,
+        "min_questions_asked": 36,
+        "required_clues": [
+          "c_forense_informe",
+          "c_resbalon_nota",
+          "c_carga_casera",
+          "c_certificado_pedro"
+        ],
+        "required_presentations": [
+          {
+            "clue": "c_carga_casera",
+            "suspect": "ildefonso"
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "name": "La acusación",
+      "enter_narration": "Todo está sobre la mesa. Solo falta decidir quién lo hizo, cómo y por qué, y demostrarlo con lo que habéis reunido.",
+      "advance_when": {}
+    }
+  ],
+  "solution": {
+    "culprit": "ildefonso",
+    "mode": "h_homicidio",
+    "method": "Entró en la sala de trofeos con su llave de guarda mayor durante el apagón, disparó por la espalda a don Rafael con su propia escopeta y un cartucho recargado por él, y preparó la escena para que pareciera un suicidio, con una nota mecanografiada.",
+    "motive": "Venganza por la muerte de su hijo Pedro en 1953, que don Rafael causó de un disparo y encubrió con un certificado falso del doctor Rueda.",
+    "opportunity": "Con el apagón y la tormenta tapando cualquier ruido, y su llave de la sala de trofeos, tuvo diez minutos a solas con don Rafael.",
+    "knowledge_slip": "c_resbalon_nota",
+    "key_clue_chain": [
+      "c_vaina_verde",
+      "c_carga_casera",
+      "c_zurdo",
+      "c_forense_informe",
+      "c_llaves_guarda",
+      "c_perros_callan",
+      "c_nota_mecanografiada",
+      "c_resbalon_nota",
+      "c_misa_pedro",
+      "c_foto_pedro",
+      "c_certificado_pedro"
+    ],
+    "explanation": "Ildefonso oyó a don Rafael confesar en la galería que mató a su hijo Pedro en 1953. Durante el apagón entró con su llave en la sala de trofeos, lo mató por la espalda con su propia escopeta y un cartucho de su receta, y tecleó una nota. Su error fue citar la nota, que solo habían leído el capitán y el cabo.",
+    "final_scene_text": "Ildefonso escucha en silencio cómo le mostráis el taco de fieltro verde y el certificado del doctor. No grita ni niega. Dice que durante ocho años encendió una vela cada noviembre y esperó a que alguien dijera la verdad, y que anoche, tras oír a don Rafael, comprendió que nadie lo haría. El doctor Rueda se hunde en un sillón. Inés mira a la ventana. El capitán se lo lleva por la galería, entre los perros que lo siguen sin ladrar. Antonio y Andrea, la nieve puede seguir cayendo sobre el coto.",
+    "prize_text": "Dos noches en un pabellón de la sierra de Cazorla, con cena de caza incluida, por cortesía del coto."
+  },
+  "accusation": {
+    "steps": [
+      {
+        "id": "modo",
+        "prompt": "¿Cómo murió don Rafael?",
+        "kind": "hypothesis"
+      },
+      {
+        "id": "culpable",
+        "prompt": "¿Quién lo hizo?",
+        "kind": "suspect"
+      },
+      {
+        "id": "metodo",
+        "prompt": "¿Cómo lo hizo?",
+        "kind": "options",
+        "options": [
+          "Lo mató por la espalda con su propia escopeta y un cartucho de recarga, y preparó un falso suicidio",
+          "Envenenó su copa en la cena y simuló después el disparo",
+          "Le disparó desde fuera por la ventana de la sala de trofeos",
+          "Manipuló la escopeta para que se disparase sola al limpiarla",
+          "Lo obligó a dispararse bajo amenaza",
+          "Cambió sus cartuchos por otros con exceso de pólvora",
+          "Lo mató a golpes y disparó después sobre el cadáver"
+        ],
+        "correct": "Lo mató por la espalda con su propia escopeta y un cartucho de recarga, y preparó un falso suicidio"
+      },
+      {
+        "id": "oportunidad",
+        "prompt": "¿Cómo entró en la sala?",
+        "kind": "options",
+        "options": [
+          "Con su llave de guarda mayor, mientras la tormenta y el apagón tapaban cualquier ruido",
+          "Trepó por la ventana desde el patio",
+          "Le abrió la puerta la propia víctima y se quedó charlando",
+          "Aprovechó la cena, cuando nadie vigilaba la sala",
+          "Forzó la cerradura con una ganzúa",
+          "Se escondió dentro antes de la cena"
+        ],
+        "correct": "Con su llave de guarda mayor, mientras la tormenta y el apagón tapaban cualquier ruido"
+      },
+      {
+        "id": "ocultacion",
+        "prompt": "¿Cómo montó el falso suicidio?",
+        "kind": "options",
+        "options": [
+          "Tecleó la nota a dos dedos en la máquina del despacho y la dejó sobre la mesa",
+          "Dictó la nota a Emilia fingiendo que la mandaba don Rafael",
+          "Falsificó la firma de la víctima en una nota manuscrita",
+          "Quemó en la chimenea la ropa manchada de sangre",
+          "Escondió la escopeta y dejó otra distinta",
+          "Rompió la lámpara de la sala para que nadie viera nada"
+        ],
+        "correct": "Tecleó la nota a dos dedos en la máquina del despacho y la dejó sobre la mesa"
+      },
+      {
+        "id": "motivo",
+        "prompt": "¿Por qué lo hizo?",
+        "kind": "options",
+        "options": [
+          "Vengar la muerte de su hijo Pedro, encubierta como accidente de un furtivo",
+          "Quedarse con el coto tras la muerte del dueño",
+          "Impedir la venta del coto a una sociedad de caza",
+          "Evitar el despido tras años de malos manejos",
+          "Ocultar que cazaba furtivamente en el coto",
+          "Silenciar un secreto de confesión del padre Bernabé",
+          "Cobrar una deuda antigua que don Rafael nunca saldó"
+        ],
+        "correct": "Vengar la muerte de su hijo Pedro, encubierta como accidente de un furtivo"
+      },
+      {
+        "id": "delata",
+        "prompt": "¿Qué dato lo delató?",
+        "kind": "options",
+        "options": [
+          "Citó el contenido de la nota antes de que nadie se la mostrara",
+          "Dijo la hora exacta del disparo sin que se la dijeran",
+          "Habló de la carga de la escopeta antes del informe",
+          "Supo que la sala estaba cerrada sin haberla visto",
+          "Mencionó la sangre del suelo antes de entrar",
+          "Conocía el nombre del forense antes de que llegase",
+          "Habló del apagón del generador cuando nadie lo había notado"
+        ],
+        "correct": "Citó el contenido de la nota antes de que nadie se la mostrara"
+      },
+      {
+        "id": "pruebas_culpable",
+        "prompt": "Presentad tres pruebas que señalen al culpable.",
+        "kind": "evidence",
+        "pick": 3,
+        "valid": [
+          "c_resbalon_nota",
+          "c_carga_casera",
+          "c_vaina_verde",
+          "c_perros_callan",
+          "c_llaves_guarda",
+          "c_tirador_ildefonso",
+          "c_foto_pedro"
+        ]
+      },
+      {
+        "id": "pruebas_metodo",
+        "prompt": "Presentad tres pruebas del método empleado.",
+        "kind": "evidence",
+        "pick": 3,
+        "valid": [
+          "c_zurdo",
+          "c_forense_informe",
+          "c_vaina_verde",
+          "c_carga_casera",
+          "c_nota_mecanografiada",
+          "c_atestado"
+        ]
+      },
+      {
+        "id": "pruebas_motivo",
+        "prompt": "Presentad dos pruebas del motivo.",
+        "kind": "evidence",
+        "pick": 2,
+        "valid": [
+          "c_certificado_pedro",
+          "c_misa_pedro",
+          "c_foto_pedro",
+          "c_libro_1953"
+        ]
+      }
+    ]
+  }
+}

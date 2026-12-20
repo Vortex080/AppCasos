@@ -11,7 +11,7 @@
   const TABS = [['expediente', 'Expediente'], ['historia', 'Historia'], ['cronologia', 'Cronología'], ['plano', 'Plano'], ['sala', 'Sala'], ['tablon', 'Tablón'], ['sospechosos', 'Sospechosos'], ['archivos', 'Archivos'], ['acusacion', 'Acusación']];
   const top = st => {
     const ph = (caso.phases.find(p => p.id === st.phase) || {}).name || '';
-    return `<div class="top"><span>FASE ${st.phase} DE ${caso.phases.length} · ${esc(ph.toUpperCase())}</span><div class="tabs">${TABS.map(([k, n]) => `<span class="${st.view.name === k ? 'on' : ''}">${n.toUpperCase()}</span>`).join('')}</div><span>${st.guided ? `PISTAS ${st.clues.length} / ${caso.clueCount}` : `TABLÓN ${st.cluesData.length}`}</span></div>`;
+    return `<div class="top"><span>FASE ${st.phase} DE ${caso.phases.length} · ${esc(ph.toUpperCase())}</span><div class="tabs">${TABS.map(([k, n]) => `<span class="${st.view.name === k ? 'on' : ''}">${n.toUpperCase()}</span>`).join('')}</div><span class="cnt">${st.guided ? `PISTAS ${st.clues.length} / ${caso.clueCount}` : `TABLÓN ${st.cluesData.length}`}</span></div>`;
   };
   const suspect = id => caso.suspects.find(s => s.id === id);
   const portrait = (s, size) => `<div class="pt" style="color:${esc((s.portrait || {}).color || '#6b4e2e')}">${icon('person', size, '#2b2118', 1)}</div>`;
@@ -62,10 +62,10 @@
     const cards = ev.map((e, i) => {
       const tier = i % T, up = tier % 2 === 0, far = tier >= 2;
       const top = up ? AX - 60 - h - (far ? h + 14 : 0) : AX + 60 + (far ? h + 14 : 0);
-      const fresh = freshTl.includes(e.id);
+      const fresh = freshTl.includes(e.id), sel = st.view.id === e.id;
       const y1 = up ? top + h : AX, y2 = up ? AX : top;
       return `<div class="tlline ${fresh ? 'fresh' : ''}" style="left:${xs[i] - 1.5}px;top:${Math.min(y1, y2)}px;height:${Math.abs(y2 - y1)}px"></div>
-        <div class="tlcard ${fresh ? 'fresh' : ''}" style="left:${Math.max(24, Math.min(1896 - w, xs[i] - w / 2))}px;top:${top}px;width:${w}px;height:${h}px"><div class="tltime">${esc(e.time)}${fresh ? '<span class="tag">NUEVO</span>' : ''}</div>
+        <div class="tlcard ${fresh ? 'fresh' : ''}${sel ? ' sel' : ''}" style="left:${Math.max(24, Math.min(1896 - w, xs[i] - w / 2))}px;top:${top}px;width:${w}px;height:${h}px"><div class="tltime">${esc(e.time)}${fresh ? '<span class="tag">NUEVO</span>' : ''}</div>
         <div class="tltext" data-fit="p" data-max="${T === 2 ? 23 : 20}"><p>${esc(e.text)}</p></div><div class="tlsrc">${esc(e.source)}</div></div>
         <div class="tldot ${fresh ? 'fresh' : ''}" style="left:${xs[i] - 11}px;top:${AX - 11}px"></div>`;
     }).join('');
@@ -186,7 +186,31 @@
     if (html !== lastHtml) { lastHtml = html; app.innerHTML = html; if (key !== lastKey) { lastKey = key; app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter'); clearTimeout(window.__t); window.__t = setTimeout(() => app.classList.remove('enter'), 1200); } }
     app.querySelectorAll('.piece,.scard,.fitem,.ccard,.qi,.objlist li,.opt,.tlcard').forEach((el, i) => el.style.setProperty('--i', Math.min(i, 14)));
     fitText();
-    toasts(st); narration(st);
+    toasts(st); narration(st); pinFx(st);
+  }
+  // Animacion: lo que se coge en el movil aparece aqui y vuela al tablon
+  let pinSeq = null;
+  function pinFx(st) {
+    const pe = st.pinEvent;
+    if (pinSeq === null) { pinSeq = pe ? pe.seq : 0; return; }
+    if (!pe || pe.seq === pinSeq) return; pinSeq = pe.seq;
+    if (Date.now() - pe.ts > 8000) return;
+    const add = pe.kind === 'add', cnt = document.querySelector('.top .cnt') || document.querySelector('.top > span:last-child');
+    const el = document.createElement('div'); el.className = 'pinfx ' + (add ? 'add' : 'rem');
+    el.innerHTML = `<div class="pinfx-card"><span class="pinfx-pin">${icon('pin', 44, '#8b2e2a')}</span><small>${add ? 'AÑADIDO AL TABLÓN' : 'RETIRADO DEL TABLÓN'}</small><b>${esc(pe.title)}</b></div>`;
+    document.body.appendChild(el);
+    const card = el.firstChild;
+    requestAnimationFrame(() => { card.classList.add('in'); });
+    setTimeout(() => {
+      const r = cnt ? cnt.getBoundingClientRect() : { left: window.innerWidth - 120, top: 20, width: 80, height: 30 }, c = card.getBoundingClientRect();
+      const dx = r.left + r.width / 2 - (c.left + c.width / 2), dy = r.top + r.height / 2 - (c.top + c.height / 2);
+      card.style.transition = 'transform .8s cubic-bezier(.6,0,.4,1), opacity .8s ease-in';
+      card.style.transform = add ? `translate(${dx}px, ${dy}px) scale(.05)` : `translate(0, 60px) scale(.6)`; card.style.opacity = '0';
+      if (add && cnt) setTimeout(() => { cnt.classList.add('bump'); setTimeout(() => cnt.classList.remove('bump'), 700); }, 700);
+      setTimeout(() => el.remove(), 900);
+    }, 1900);
+    // en el tablon, la pieza nueva destaca
+    if (add) setTimeout(() => { const ps = document.querySelectorAll('.cork .piece'); const last = ps[ps.length - 1]; if (last) { last.classList.add('justadded'); setTimeout(() => last.classList.remove('justadded'), 2500); } }, 2300);
   }
 
   live(m => render(m).catch(e => { console.error(e); }));

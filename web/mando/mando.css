@@ -87,3 +87,7 @@ body { overscroll-behavior: none; -webkit-user-select: none; user-select: none; 
 .res.dock .pinbox .btn { flex: 1; margin: 0; }
 @keyframes dockUp { from { opacity: 0; } to { opacity: 1; } }
 body.hasdock #app { padding-bottom: 46vh; }
+
+.tlrow { cursor: pointer; align-items: flex-start; gap: 12px; } .tlm-t { font: bold 20px 'Courier New', monospace; color: var(--red); min-width: 62px; } .tlrow p { margin: 0; font-size: 16px; line-height: 1.3; }
+.tlm-time { font: bold 40px 'Courier New', monospace; color: var(--red); margin: 6px 0 12px; letter-spacing: 2px; }
+.tlnav { display: flex; gap: 10px; justify-content: space-between; margin-top: 8px; } .tlnav .btn { flex: 1; }

@@ -194,7 +194,7 @@ class Engine {
   do_present({ suspect, clue }) {
     const s = this.ix.suspects.get(suspect);
     if (!s) return this._fail('Sospechoso desconocido');
-    if (!this.state.pinned.includes(clue)) return this._fail('Esa pista no esta en el tablon');
+    if (!this.state.pinned.includes(clue) && !this.state.clues.includes(clue)) return this._fail('Esa pista todavia no la habeis hallado');
     this.state.ui = { presenting: false };
     const reaction = (s.reactions || []).find(r => r.trigger_clue === clue);
     // reaccion que todavia no toca (su contenido equivale a una pregunta de una ronda cerrada): no responde y no cuenta como presentada
@@ -213,13 +213,14 @@ class Engine {
     const s = this.state;
     const ok = typeof id === 'string' && (id.startsWith('obj:') ? s.examined.includes(id.slice(4)) : s.clues.includes(id));
     if (!ok) return this._fail('Eso todavia no lo has examinado');
-    if (!s.pinned.includes(id)) s.pinned.push(id);
+    if (!s.pinned.includes(id)) { s.pinned.push(id); s.pinEvent = { seq: ((s.pinEvent && s.pinEvent.seq) || 0) + 1, id, kind: 'add', ts: Date.now() }; }
     s.updated = Date.now();
     return { ok: true };
   }
 
   do_unpin({ id }) {
     const s = this.state;
+    if (s.pinned.includes(id)) s.pinEvent = { seq: ((s.pinEvent && s.pinEvent.seq) || 0) + 1, id, kind: 'remove', ts: Date.now() };
     s.pinned = s.pinned.filter(x => x !== id);
     s.ui = { presenting: false, accSel: ((s.ui && s.ui.accSel) || []).filter(x => x !== id) };
     s.updated = Date.now();
@@ -315,15 +316,51 @@ class Engine {
   }
 
   // Estado + contenido ya desbloqueado, para pintar las pantallas
+  // Ayuda: un caminito de lo que falta para la siguiente fase, sin decir exactamente que
+  _help() {
+    const s = this.state, ix = this.ix, out = [];
+    if (s.phase >= this.caso.phases.length) return ['Ya estáis en la última fase: solo queda acusar.'];
+    const w = (this.caso.phases.find(p => p.id === s.phase) || {}).advance_when || {};
+    const roomName = id => (ix.rooms.get(id) || {}).name;
+    const missing = (w.required_clues || []).filter(c => !s.clues.includes(c));
+    const where = new Set();
+    for (const id of missing) {
+      for (const r of this.caso.map.rooms) if (r.unlock_phase <= s.phase && r.objects.some(o => o.gives_clue === id && !s.examined.includes(o.id))) where.add('sala:' + r.id);
+      for (const f of this.caso.files) if (f.gives_clue === id && f.unlock_phase <= s.phase && !s.files.includes(f.id)) where.add('archivo');
+      for (const su of this.caso.suspects) if ((su.questions || []).some(q => q.gives_clue === id && !s.asked.includes(q.id))) where.add('gente:' + su.id);
+      for (const su of this.caso.suspects) if ((su.reactions || []).some(r => r.unlocks_clue === id)) where.add('reaccion');
+    }
+    if (missing.length) {
+      out.push(`Hay ${missing.length === 1 ? 'una pista imprescindible' : missing.length + ' pistas imprescindibles'} que todavía no habéis descubierto.`);
+      const rs = [...where].filter(x => x.startsWith('sala:')).map(x => roomName(x.slice(5)));
+      if (rs.length) out.push('Quedan cosas por examinar en: ' + rs.join(', ') + '.');
+      if (where.has('archivo')) out.push('Hay documentos en los Archivos que aún no habéis leído.');
+      const gs = [...where].filter(x => x.startsWith('gente:')).map(x => (ix.suspects.get(x.slice(6)) || {}).name);
+      if (gs.length) out.push('Alguien os puede contar algo importante si le hacéis más preguntas: ' + gs.join(', ') + '.');
+      if (where.has('reaccion')) out.push('A veces un sospechoso suelta algo cuando le enseñáis una prueba. Probad a presentar lo que ya tenéis.');
+    }
+    if (w.min_clues_found != null && s.clues.length < w.min_clues_found) out.push(`Aún os faltan pistas por descubrir (llevan ${s.clues.length}; hace falta algo más de rastro). Examinad más objetos y salas.`);
+    if (w.min_questions_asked != null && s.asked.length < w.min_questions_asked) out.push(`Aún no habéis interrogado lo suficiente (${s.asked.length} preguntas hechas; hacen falta más). Preguntad a todos, también a los que parecen inocentes.`);
+    const pend = (w.required_presentations || []).filter(p => !s.presented.some(x => x.clue === p.clue && x.suspect === p.suspect));
+    for (const p of pend) {
+      const su = ix.suspects.get(p.suspect), has = s.clues.includes(p.clue);
+      out.push(has ? `Hay una prueba que ya tenéis, aunque no la hayáis fijado en el tablón, que debéis enseñar a ${su.name}. Mirad en "Gente → Presentar una prueba".` : `Os falta una prueba que enseñar a ${su.name}; primero hay que encontrarla.`);
+    }
+    if (!out.length) out.push('Ya tenéis todo lo necesario: la siguiente fase llegará con la próxima acción.');
+    return out;
+  }
+
   publicState() {
     const s = this.state;
     const ix = this.ix;
     const out = { ...s };
     out.guided = this._guided();
+    out.help = this._help();
     out.cluesData = s.pinned.map(id => {
       if (id.startsWith('obj:')) { const o = ix.objects.get(id.slice(4)); return { id, title: o.name, text: o.examine_text, kind: 'evidence', type: 'physical', phase: 1, points_to: [], is_key: false, obj: true }; }
       return strip2(ix.clues.get(id));
     });
+    if (s.pinEvent) { const pe = s.pinEvent, ob = pe.id.startsWith('obj:'), it = ob ? ix.objects.get(pe.id.slice(4)) : ix.clues.get(pe.id); out.pinEvent = { seq: pe.seq, id: pe.id, kind: pe.kind, ts: pe.ts, title: it ? (ob ? it.name : it.title) : '', ckind: ob ? 'evidence' : (it && it.kind) || 'note' }; }
     out.unpinnedData = s.clues.filter(id => !s.pinned.includes(id)).map(id => ({ id, title: ix.clues.get(id).title }));
     out.filesData = s.files.map(id => ix.files.get(id));
     out.examinedData = s.examined.map(id => { const o = ix.objects.get(id); return { id, room: o.room, name: o.name, text: o.examine_text }; });
