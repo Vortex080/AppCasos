@@ -13,6 +13,7 @@ function newState(caso) {
     visitedRooms: [],
     examined: [],
     clues: [],            // pistas halladas (descubiertas), en orden
+    board: { links: [], tags: {} }, // tablon editable: hilos entre piezas y etiquetas
     pinned: [],           // lo que los jugadores han fijado en el tablon (id de pista u 'obj:<id>')
     deferred: [],         // pistas cuya fase aun no llega
     asked: [],            // ids de preguntas hechas
@@ -227,6 +228,33 @@ class Engine {
     return { ok: true };
   }
 
+  // Tablon editable: unir con hilo / etiquetar (sospechoso, sala o nota libre)
+  _board() { const s = this.state; if (!s.board) s.board = { links: [], tags: {} }; return s.board; }
+  do_link({ a, b }) {
+    const s = this.state, bd = this._board();
+    if (a === b || !s.pinned.includes(a) || !s.pinned.includes(b)) return this._fail('Las dos piezas tienen que estar en el tablon');
+    const i = bd.links.findIndex(l => (l[0] === a && l[1] === b) || (l[0] === b && l[1] === a));
+    if (i >= 0) bd.links.splice(i, 1); else bd.links.push([a, b]);
+    s.updated = Date.now(); return { ok: true };
+  }
+  do_tag({ id, kind, ref, text }) {
+    const s = this.state, bd = this._board();
+    if (!s.pinned.includes(id)) return this._fail('Esa pieza no esta en el tablon');
+    let t;
+    if (kind === 'suspect' && this.caso.suspects.some(x => x.id === ref)) t = { k: 'suspect', ref };
+    else if (kind === 'room' && this.caso.map.rooms.some(x => x.id === ref)) t = { k: 'room', ref };
+    else if (kind === 'text' && typeof text === 'string' && text.trim()) t = { k: 'text', text: text.trim().slice(0, 40) };
+    else return this._fail('Etiqueta no valida');
+    const arr = bd.tags[id] = bd.tags[id] || [];
+    if (!arr.some(x => x.k === t.k && x.ref === t.ref && x.text === t.text) && arr.length < 6) arr.push(t);
+    s.updated = Date.now(); return { ok: true };
+  }
+  do_untag({ id, idx }) {
+    const bd = this._board(), arr = bd.tags[id];
+    if (arr && arr[idx]) arr.splice(idx, 1);
+    this.state.updated = Date.now(); return { ok: true };
+  }
+
   // Abrir una pieza del tablon en el proyector (solo cambia la vista)
   do_open_piece({ clue }) {
     if (!this.state.pinned.includes(clue)) return this._fail('Esa pista no esta en el tablon');
@@ -361,6 +389,9 @@ class Engine {
       return strip2(ix.clues.get(id));
     });
     if (s.pinEvent) { const pe = s.pinEvent, ob = pe.id.startsWith('obj:'), it = ob ? ix.objects.get(pe.id.slice(4)) : ix.clues.get(pe.id); out.pinEvent = { seq: pe.seq, id: pe.id, kind: pe.kind, ts: pe.ts, title: it ? (ob ? it.name : it.title) : '', ckind: ob ? 'evidence' : (it && it.kind) || 'note' }; }
+    { const bd = s.board || { links: [], tags: {} }, nm = {}; this.caso.suspects.forEach(x => nm[x.id] = x.name); this.caso.map.rooms.forEach(x => nm[x.id] = x.name);
+      out.board = { links: bd.links.filter(l => s.pinned.includes(l[0]) && s.pinned.includes(l[1])), tags: {} };
+      for (const id of Object.keys(bd.tags)) if (s.pinned.includes(id)) out.board.tags[id] = bd.tags[id].map(t => ({ k: t.k, label: t.k === 'text' ? t.text : (nm[t.ref] || t.ref) })); }
     out.unpinnedData = s.clues.filter(id => !s.pinned.includes(id)).map(id => ({ id, title: ix.clues.get(id).title }));
     out.filesData = s.files.map(id => ix.files.get(id));
     out.examinedData = s.examined.map(id => { const o = ix.objects.get(id); return { id, room: o.room, name: o.name, text: o.examine_text }; });

@@ -91,3 +91,9 @@ body.hasdock #app { padding-bottom: 46vh; }
 .tlrow { cursor: pointer; align-items: flex-start; gap: 12px; } .tlm-t { font: bold 20px 'Courier New', monospace; color: var(--red); min-width: 62px; } .tlrow p { margin: 0; font-size: 16px; line-height: 1.3; }
 .tlm-time { font: bold 40px 'Courier New', monospace; color: var(--red); margin: 6px 0 12px; letter-spacing: 2px; }
 .tlnav { display: flex; gap: 10px; justify-content: space-between; margin-top: 8px; } .tlnav .btn { flex: 1; }
+
+.chips .chip, .mine .chip { font-size: 15px; } .mine { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.chip.on { background: #8b2e2a; color: #fff; } .chip.lk { background: #b3261e; color: #fff; } .chip a { margin-left: 6px; font-weight: bold; cursor: pointer; }
+.linkbar { border: 2px dashed #8b2e2a; } .linkbar .btn { margin-top: 8px; }
+.res.dock .chips { flex-wrap: wrap; overflow: visible; } .res.dock .pinbox { display: flex; gap: 6px; } .res.dock .pinbox .btn { padding-left: 6px; padding-right: 6px; }
+.pk { display: flex; flex-wrap: wrap; gap: 8px; }

@@ -89,7 +89,7 @@ const ok = (cond, msg) => { if (cond) passed.push(msg); else problems.push(msg);
     await mc(`[data-piece="${first}"]`); await sleep(400);
     ok(await screen.locator('.full').count() === 1, 'Proyector: abre la pieza a pantalla completa');
     ok(await mando.locator('.res.dock [data-act*=close_piece]').count() === 1 && await mando.locator('.res.dock .rtext').innerText().then(t => t.length > 10), 'Movil: lee la pieza y tiene los controles abajo');
-    await mc('text=Siguiente'); await sleep(300);
+    await mc('.res.dock >> text=→'); await sleep(300);
     ok((await state()).view.id !== first, 'Movil: "Siguiente" cambia de pieza');
     await mc('text=Cerrar'); await sleep(300);
     ok(await screen.locator('.cork').count() === 1, 'Proyector: vuelve al tablon al cerrar la pieza');

@@ -196,3 +196,13 @@
 .focus .ftext { font-size: 33px; line-height: 1.32; margin: 0 0 18px; color: #1d1611; }
 .focus .fpin { display: inline-block; font: 17px 'Courier New', monospace; letter-spacing: 3px; padding: 8px 16px; border: 2px dashed #8b2e2a; color: #8b2e2a; border-radius: 6px; } .focus .fpin.yes { border-style: solid; background: #3e5a3c; border-color: #3e5a3c; color: #fff; animation: pop .5s ease both; }
 @keyframes focusIn { from { opacity: 0; transform: translateX(60px) scale(.96); } to { opacity: 1; transform: none; } }
+
+/* Tablon editable: hilos y etiquetas */
+.cork .pw { display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: 250px; }
+.cork .tags { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
+.cork .tg { font: 600 15px 'Courier New', monospace; padding: 3px 9px; border-radius: 4px; background: #f4ead2; color: #1d1611; border: 2px solid #1d1611; box-shadow: 2px 3px 4px rgba(0,0,0,.3); }
+.cork .tg.suspect { background: #8b2e2a; color: #fff; border-color: #5c1c19; } .cork .tg.room { background: #3e5a3c; color: #fff; border-color: #27401f; } .cork .tg.text { background: #fff3a8; }
+.cork .threads { position: absolute; inset: 0; pointer-events: none; z-index: 4; overflow: visible; }
+.cork .threads path { fill: none; stroke: #b3261e; stroke-width: 4; stroke-linecap: round; filter: drop-shadow(2px 3px 2px rgba(0,0,0,.4)); stroke-dasharray: 2400; stroke-dashoffset: 2400; animation: thr 1.2s ease forwards; }
+.cork .threads .dt circle { fill: #8b2e2a; stroke: #fff; stroke-width: 2; }
+@keyframes thr { to { stroke-dashoffset: 0; } }

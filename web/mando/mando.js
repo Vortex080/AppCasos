@@ -105,13 +105,27 @@
     return `<input id="q" class="search" type="search" placeholder="Buscar pista…" value="${esc(ui.q)}" autocomplete="off" autocapitalize="off">
       <div class="chips">${chip('all', 'Todas', all.length)}${newN ? chip('new', 'Nuevas', newN) : ''}${kinds.map(k => chip(k, KIND_LABEL[k] + 's', all.filter(c => (c.kind || 'note') === k).length)).join('')}</div>`;
   }
+  function shortName(n) { const t = n.split(' ').filter(w => !/^(Dr\.?|Dra\.?|Padre|Don|Doña|Sr\.?|Sra\.?|Capitán|Cabo|Doctor)$/i.test(w)); return t[0] || n; }
+  function boardDock(c, nav, pos) {
+    const bd = st.board || { links: [], tags: {} }, tags = bd.tags[c.id] || [], links = bd.links.filter(l => l.includes(c.id)).map(l => l[0] === c.id ? l[1] : l[0]);
+    const ttl = id => (st.cluesData.find(x => x.id === id) || {}).title || id;
+    if (ui.tagging) {
+      return `<div class="res dock"><b>ETIQUETAR: ${esc(c.title.toUpperCase())}</b><div class="rtext"><div class="tag" style="margin:4px 0">QUIÉN</div><div class="pk">${caso.suspects.map(x => `<button class="chip" data-act='${JSON.stringify({ type: 'tag', id: c.id, kind: 'suspect', ref: x.id }).replace(/'/g, '&#39;')}'>${esc(shortName(x.name))}</button>`).join('')}</div>
+        <div class="tag" style="margin:10px 0 4px">DÓNDE SE ENCONTRÓ</div><div class="pk">${caso.map.rooms.map(x => `<button class="chip" data-act='${JSON.stringify({ type: 'tag', id: c.id, kind: 'room', ref: x.id })}'>${esc(x.name)}</button>`).join('')}</div>
+        <div class="tag" style="margin:10px 0 4px">NOTA LIBRE</div><div class="row"><input id="tagtxt" class="search" maxlength="40" placeholder="Qué pasa aquí…" autocomplete="off"><button class="btn sm gold" data-tagtext="${c.id}">Añadir</button></div></div>
+        <div class="pinbox"><button class="btn sm ghost" data-ui='{"tagging":false}'>Listo</button></div></div>`;
+    }
+    return `<div class="res dock"><b>${esc(c.title.toUpperCase())}</b><div class="rtext">${esc(c.text || '')}${tags.length || links.length ? `<div class="mine">${tags.map((t, k) => `<span class="chip on">${esc(t.label)} <a data-act='${JSON.stringify({ type: 'untag', id: c.id, idx: k })}'>&times;</a></span>`).join('')}${links.map(o => `<span class="chip lk">hilo: ${esc(ttl(o))} <a data-act='${JSON.stringify({ type: 'link', a: c.id, b: o })}'>&times;</a></span>`).join('')}</div>` : ''}</div>
+      <div class="pinbox"><button class="btn sm ghost" data-piece="${nav[(pos - 1 + nav.length) % nav.length]}">&larr;</button><button class="btn sm ghost" data-piece="${nav[(pos + 1) % nav.length]}">&rarr;</button><button class="btn sm gold" data-ui='{"linkFrom":"${c.id}"}'>Unir hilo</button><button class="btn sm gold" data-ui='{"tagging":true}'>Etiquetar</button><button class="btn sm red" data-act='{"type":"close_piece"}'>Cerrar</button></div></div>`;
+  }
   function tTablon() {
     const openId = st.view.name === 'tablon' ? st.view.id : null;
     const cl = st.cluesData, i = cl.findIndex(c => c.id === openId);
     const { all, list } = filtered();
     const nav = list.length ? list.map(c => c.id) : cl.map(c => c.id), pos = nav.indexOf(openId);
     return `<div class="pad"><h2 class="t">Tablón <span class="cnt">${cl.length}</span></h2><p class="sub">Toca una pieza: la leéis aquí abajo y se ve en grande en el proyector.</p>
-      ${openId && i >= 0 ? `<div class="res dock"><b>${esc(cl[i].title.toUpperCase())}</b><div class="rtext">${esc(cl[i].text || '')}</div><div class="pinbox"><button class="btn sm ghost" data-piece="${nav[(pos - 1 + nav.length) % nav.length]}">&larr; Anterior</button><button class="btn sm ghost" data-piece="${nav[(pos + 1) % nav.length]}">Siguiente &rarr;</button><button class="btn sm red" data-act='{"type":"close_piece"}'>Cerrar</button></div></div>` : ''}
+      ${ui.linkFrom ? `<div class="card linkbar"><b>Unir con hilo:</b> ${esc((cl.find(c => c.id === ui.linkFrom) || {}).title || '')}<br>Toca otra pieza de la lista para unirla (o quitar el hilo).<button class="btn sm ghost" data-ui='{"linkFrom":null}'>Cancelar</button></div>` : ''}
+      ${openId && i >= 0 && !ui.linkFrom ? boardDock(cl[i], nav, pos) : ''}
       ${cl.length ? filterBar(all) + (list.length ? list.map(c => `<div class="card row piece-row" data-piece="${c.id}">${icon(kindIcon(c.kind), 28, '#2b2118')}<div class="grow"><h4>${esc(c.title)}</h4><span class="tag">${esc((KIND_LABEL[c.kind] || 'Nota').toUpperCase())}</span></div>${c.isNew ? '<span class="newtag">NUEVA</span>' : ''}</div>`).join('') : '<p class="sub">Ninguna pista coincide.</p>') : '<p class="sub">Aún no hay pistas. Examinad salas e interrogad.</p>'}${!st.guided && st.unpinnedData.length ? `<div class="tag" style="margin:18px 0 6px">HALLADAS SIN FIJAR (${st.unpinnedData.length})</div>${st.unpinnedData.map(c => `<div class="card row"><div class="grow"><h4>${esc(c.title)}</h4></div><button class="btn sm gold" data-pin="${c.id}">Fijar</button></div>`).join('')}` : ''}</div>`;
   }
 
@@ -175,7 +189,7 @@
   let lastHtml = '';
   function paint(html) {
     if (html === lastHtml) return;
-    const key = ui.tab + '|' + ui.help + '|' + ui.tl + '|' + ui.room + '|' + ui.suspect + '|' + ui.file + '|' + (st ? st.finished : '') + '|' + (st ? st.view.name === 'tablon' && st.view.id : '') + '|' + !!ui.presentOpen + '|' + (st ? st.accusation.answers && Object.keys(st.accusation.answers).length : '');
+    const key = ui.tab + '|' + ui.tagging + '|' + ui.linkFrom + '|' + ui.help + '|' + ui.tl + '|' + ui.room + '|' + ui.suspect + '|' + ui.file + '|' + (st ? st.finished : '') + '|' + (st ? st.view.name === 'tablon' && st.view.id : '') + '|' + !!ui.presentOpen + '|' + (st ? st.accusation.answers && Object.keys(st.accusation.answers).length : '');
     const ae = document.activeElement, keepQ = ae && ae.id === 'q', caret = keepQ ? ae.selectionStart : 0;
     const y = window.scrollY, changed = key !== lastKey; lastHtml = html; lastKey = key; app.innerHTML = html; document.body.classList.toggle('hasdock', !!app.querySelector('.res.dock'));
     app.querySelectorAll('.card,.q,.opt,.btn').forEach((el, i) => el.style.setProperty('--i', Math.min(i, 10)));
@@ -186,7 +200,7 @@
 
   // ---------- eventos ----------
   document.addEventListener('click', async e => {
-    const t = e.target.closest('[data-sel],[data-filter],[data-start],[data-exit],[data-act],[data-tab],[data-room],[data-examine],[data-piece],[data-suspect],[data-ask],[data-present],[data-file],[data-accuse],[data-ui],[data-pin],[data-unpin],[data-dismiss],[data-tl]');
+    const t = e.target.closest('[data-sel],[data-filter],[data-start],[data-exit],[data-act],[data-tab],[data-room],[data-examine],[data-piece],[data-suspect],[data-ask],[data-present],[data-file],[data-accuse],[data-ui],[data-pin],[data-unpin],[data-tagtext],[data-dismiss],[data-tl]');
     const g = e.target.closest('#planom g.room');
     if (g && !t) { const r = g.dataset.room; if (r) await goRoom(r); return; }
     if (!t) return;
@@ -196,8 +210,9 @@
     if (d.filter) { ui.filter = d.filter; render(); return; }
     if (d.start) { await API.post('/api/start', { id: d.start, reset: !!d.reset }); ui.tab = 'caso'; ui.room = ui.suspect = ui.file = null; ui.result = null; return; }
     if (d.exit) { await API.post('/api/exit'); return; }
-    if (d.tab) { if (ui.tab === 'tablon' && d.tab !== 'tablon') ui.seenCount = st.cluesData.length; if (d.tab === 'tablon') { ui.filter = ui.filter; } if (ui.presentOpen) run({ type: 'set_ui', presenting: false }); ui.tab = d.tab; ui.help = false; ui.tl = null; ui.result = null; ui.suspect = null; ui.file = null; ui.presentOpen = false; ui.room = ui.tab === 'plano' ? ui.room : null; const v = { caso: 'expediente', plano: 'plano', tablon: 'tablon', gente: 'sospechosos', archivos: 'archivos', acusar: 'acusacion' }[d.tab]; if (!(d.tab === 'plano' && ui.room)) await run({ type: 'set_view', view: v }); render(); return; }
+    if (d.tab) { if (ui.tab === 'tablon' && d.tab !== 'tablon') ui.seenCount = st.cluesData.length; if (d.tab === 'tablon') { ui.filter = ui.filter; } if (ui.presentOpen) run({ type: 'set_ui', presenting: false }); ui.tab = d.tab; ui.help = false; ui.tl = null; ui.linkFrom = null; ui.tagging = false; ui.result = null; ui.suspect = null; ui.file = null; ui.presentOpen = false; ui.room = ui.tab === 'plano' ? ui.room : null; const v = { caso: 'expediente', plano: 'plano', tablon: 'tablon', gente: 'sospechosos', archivos: 'archivos', acusar: 'acusacion' }[d.tab]; if (!(d.tab === 'plano' && ui.room)) await run({ type: 'set_view', view: v }); render(); return; }
     if (d.ui) { Object.assign(ui, JSON.parse(d.ui)); ui.result = null; run({ type: 'set_ui', presenting: !!(ui.presentOpen && ui.suspect) }); const o = JSON.parse(d.ui);
+      if (o.linkFrom) await run({ type: 'close_piece' });
       if (ui.room === null && ui.tab === 'plano') await run({ type: 'set_view', view: 'plano' });
       if (o.suspect === null && ui.tab === 'gente') await run({ type: 'set_view', view: 'sospechosos' });
       if (o.file === null && ui.tab === 'archivos') await run({ type: 'set_view', view: 'archivos' });
@@ -208,7 +223,9 @@
     if (d.unpin) { await run({ type: 'unpin', id: d.unpin }); render(); return; }
     if (d.dismiss) { ui.result = null; if (st.last && st.last.clueId) st.last = Object.assign({}, st.last, { clueId: null }); render(); return; }
     if (d.examine) { const r = await run({ type: 'examine', object: d.examine }); ui.result = r.ok ? { title: 'EXAMINANDO', text: r.text, objectId: d.examine, clueId: r.clueId || null } : { error: r.error }; render(); return; }
-    if (d.piece) { ui.result = null; await run({ type: 'open_piece', clue: d.piece }); return; }
+    if (d.piece && ui.linkFrom) { if (d.piece !== ui.linkFrom) await run({ type: 'link', a: ui.linkFrom, b: d.piece }); await run({ type: 'close_piece' }); ui.linkFrom = null; render(); return; }
+    if (d.tagtext) { const el = document.getElementById('tagtxt'); if (el && el.value.trim()) { await run({ type: 'tag', id: d.tagtext, kind: 'text', text: el.value }); } return; }
+    if (d.piece) { ui.tagging = false; ui.result = null; await run({ type: 'open_piece', clue: d.piece }); return; }
     if (d.suspect) { ui.suspect = d.suspect; ui.result = null; await run({ type: 'set_view', view: 'sospechosos', id: d.suspect }); render(); return; }
     if (d.ask) { ui.result = null; await run({ type: 'ask', suspect: ui.suspect, question: d.ask }); return; }
     if (d.present) { ui.result = null; ui.presentOpen = false; await run({ type: 'present', suspect: ui.suspect, clue: d.present }); return; }

@@ -89,7 +89,7 @@
 
   function vTablon(st) {
     if (st.view.id) { const c = st.cluesData.find(x => x.id === st.view.id); if (c) return `<div class="view" style="top:0">${pieceFull(c)}</div>`; }
-    return `<div class="view"><div class="cork"><div class="grid">${st.cluesData.length ? st.cluesData.map((c, i) => pieceHtml(c, i)).join('') : '<div class="empty">Todavía no hay pistas en el tablón.</div>'}</div><div class="hint">ELIGE UNA PIEZA EN EL MÓVIL</div></div></div>`;
+    return `<div class="view"><div class="cork"><div class="grid">${st.cluesData.length ? st.cluesData.map((c, i) => `<div class="pw" data-id="${esc(c.id)}">${pieceHtml(c, i)}${((st.board && st.board.tags[c.id]) || []).length ? `<div class="tags">${st.board.tags[c.id].map(t => `<span class="tg ${t.k}">${esc(t.label)}</span>`).join('')}</div>` : ''}</div>`).join('') : '<div class="empty">Todavía no hay pistas en el tablón.</div>'}</div><div class="hint">ELIGE UNA PIEZA EN EL MÓVIL</div></div></div>`;
   }
 
   function vSospechosos(st) {
@@ -178,15 +178,26 @@
   async function render(msg) {
     if (!msg.active) { caso = null; activeId = null; try { cases = await API.get('/api/cases'); } catch (e) {} { const h = vSelector(); if (h !== lastHtml) { lastHtml = h; lastKey = 'sel'; app.innerHTML = h; app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter'); clearTimeout(window.__t); window.__t = setTimeout(() => app.classList.remove('enter'), 1200); } } document.getElementById('narration').className = ''; return; }
     if (msg.active !== activeId || !caso) { caso = await API.get('/api/case'); activeId = msg.active; }
-    const st = msg.state;
+    const st = msg.state; window.__st = st;
     document.body.dataset.view = st.view.name;
     const html = (st.view.name === 'tablon' && st.view.id ? '' : top(st)) + (VIEWS[st.view.name] || vExpediente)(st);
     const key = st.view.name + '|' + (st.view.id || '') + '|' + (st.phase >= 0 ? activeId : '');
     if (html !== lastHtml) { lastHtml = html; app.innerHTML = html; if (key !== lastKey) { lastKey = key; app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter'); clearTimeout(window.__t); window.__t = setTimeout(() => app.classList.remove('enter'), 1200); } }
     app.querySelectorAll('.piece,.scard,.fitem,.ccard,.qi,.objlist li,.opt,.tlcard').forEach((el, i) => el.style.setProperty('--i', Math.min(i, 14)));
-    fitText();
+    fitText(); drawThreads(st);
     toasts(st); narration(st); pinFx(st);
   }
+  // Hilos rojos entre piezas del tablon (los une el movil)
+  function drawThreads(st) {
+    const cork = document.querySelector('.cork'); if (!cork) return;
+    const old = cork.querySelector('.threads'), links = (st.board && st.board.links) || [], cr = cork.getBoundingClientRect(), sig = JSON.stringify(links) + cr.width + st.cluesData.length;
+    if (old && old.dataset.sig === sig) return; if (old) old.remove(); if (!links.length) return; let d = '', dots = '';
+    const pos = id => { const el = cork.querySelector(`.pw[data-id="${id}"]`); if (!el) return null; const r = el.getBoundingClientRect(); return [r.left - cr.left + r.width / 2, r.top - cr.top + 22]; };
+    for (const [a, b] of links) { const p = pos(a), q = pos(b); if (!p || !q) continue; const mx = (p[0] + q[0]) / 2, my = Math.max(p[1], q[1]) + 40 + Math.abs(p[0] - q[0]) * .08; d += `<path d="M${p[0]} ${p[1]} Q${mx} ${my} ${q[0]} ${q[1]}" />`; dots += `<circle cx="${p[0]}" cy="${p[1]}" r="7"/><circle cx="${q[0]}" cy="${q[1]}" r="7"/>`; }
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'threads'); svg.dataset.sig = sig; svg.setAttribute('width', cr.width); svg.setAttribute('height', cr.height);
+    svg.innerHTML = `<g class="th">${d}</g><g class="dt">${dots}</g>`; cork.appendChild(svg);
+  }
+  window.addEventListener('resize', () => { if (window.__st) drawThreads(window.__st); });
   // Animacion: lo que se coge en el movil aparece aqui y vuela al tablon
   let pinSeq = null;
   function pinFx(st) {
