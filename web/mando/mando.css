@@ -111,3 +111,8 @@ body.hasdock #app { padding-bottom: 46vh; }
 .askbox { background: #fff6dc; border: 2px solid #8b2e2a; border-radius: 8px; padding: 10px 12px; margin: 8px 0 12px; } .askbox b { display: block; font-size: 17px; color: #8b2e2a; } .askbox p { margin: 6px 0 0; font-size: 15px; } .askbox .claim { margin-top: 6px; padding: 6px 8px; background: #f4ead2; border-left: 4px solid #b8893a; font-size: 15px; } .askbox .warn { color: #8b2e2a; font-weight: bold; }
 
 .accback { margin: 4px 0 12px; } .accback .pk { margin: 8px 0 4px; } .accback .chip { font-size: 13px; padding: 5px 10px; text-transform: uppercase; } .accback small { color: #6b4e2e; }
+
+.piece-row.picked { background: #cfe3b0; border-color: #3e5a3c; box-shadow: 0 0 0 3px rgba(62,90,60,.35); } .piece-row.picked h4 { color: #1f3a1d; }
+.pickn { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #3e5a3c; color: #fff; font: bold 16px Georgia, serif; display: grid; place-items: center; }
+
+.chip.lockd { background: #dfe9c6; border-color: #3e5a3c; color: #3e5a3c; opacity: .85; }

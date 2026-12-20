@@ -284,6 +284,7 @@ class Engine {
     if (this.state.phase < this.caso.phases.length) return this._fail('Todavia no puedes acusar');
     const st = steps.find(x => x.id === step);
     if (!st) return this._fail('Paso desconocido');
+    if ((acc.locked || []).includes(step)) return this._fail('Ese paso ya esta bien respondido');
     if (st.kind === 'evidence') {
       if (!Array.isArray(value) || new Set(value).size !== st.pick || value.length !== st.pick) return this._fail(`Elige exactamente ${st.pick} pruebas`);
       if (!value.every(id => this.state.pinned.includes(id))) return this._fail('Solo puedes presentar pruebas fijadas en el tablon');
@@ -300,8 +301,8 @@ class Engine {
   do_accuse_reopen({ step }) {
     const acc = this.state.accusation, steps = this.caso.accusation.steps;
     if (!steps.some(x => x.id === step)) return this._fail('Paso desconocido');
+    if ((acc.locked || []).includes(step)) return this._fail('Ese paso ya esta bien respondido');
     delete acc.answers[step];
-    acc.result = null;
     this.state.ui = { presenting: false, accSel: [] };
     this.state.view = { name: 'acusacion', id: step };
     this.state.updated = Date.now();
@@ -329,8 +330,15 @@ class Engine {
       this.state.view = { name: 'final', id: null };
     } else {
       // pista sobre el numero de aciertos, sin decir cuales
-      acc.answers = {};
-      acc.step = 0;
+      // se conservan las correctas (bloqueadas) y se borran solo las falladas
+      acc.locked = acc.locked || [];
+      for (const st of steps) {
+        const ck = check[st.id];
+        if (ck) { if (!acc.locked.includes(st.id)) acc.locked.push(st.id); }
+        else delete acc.answers[st.id];
+      }
+      acc.wrong = steps.filter(x => !check[x.id]).map(x => x.id);
+      this.state.ui = { presenting: false, accSel: [] };
       this.state.view = { name: 'acusacion', id: null };
     }
     this.state.updated = Date.now();

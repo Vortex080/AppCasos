@@ -47,7 +47,10 @@ const bad = { ...good, metodo: steps.find(s => s.id === 'metodo').options.find(o
 steps.forEach(s => act({ type: 'accuse_answer', step: s.id, value: bad[s.id] }));
 let r = act({ type: 'accuse_submit' });
 if (r.finished || r.result.all) errors.push('Una acusacion con un error no deberia cerrar el caso');
-steps.forEach(s => act({ type: 'accuse_answer', step: s.id, value: good[s.id] }));
+const acc = e.state.accusation;
+if (JSON.stringify(acc.wrong) !== JSON.stringify(['metodo'])) errors.push('Tras fallar solo debe quedar marcado el paso fallado');
+if (e.apply({ type: 'accuse_reopen', step: 'culpable' }).ok) errors.push('No se debe poder editar un paso acertado');
+steps.filter(s => acc.wrong.includes(s.id)).forEach(s => act({ type: 'accuse_answer', step: s.id, value: good[s.id] }));
 r = act({ type: 'accuse_submit' });
 if (!r.finished) errors.push('La acusacion correcta no cierra el caso');
 if (!e.publicState().ending) errors.push('Falta el final');

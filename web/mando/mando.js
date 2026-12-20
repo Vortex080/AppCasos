@@ -157,15 +157,15 @@
     if (st.phase < caso.phases.length) return `<div class="pad"><h2 class="t">Acusación</h2><p class="sub">Todavía no podéis acusar. Seguid investigando.</p><div class="card">${icon('lock', 34, '#8c2f23')}<p>Se abre en la última fase.</p></div></div>`;
     const answered = steps.filter(s => a.answers[s.id] != null).length, firstOpen = steps.findIndex(s => a.answers[s.id] == null), cs = steps[firstOpen < 0 ? steps.length - 1 : firstOpen];
     const allDone = answered === steps.length;
-    const lastDone = [...steps].reverse().find(s => a.answers[s.id] != null);
-    const back = answered ? `<div class="accback"><button class="btn sm ghost" data-act='${JSON.stringify({ type: 'accuse_reopen', step: lastDone.id })}'>&larr; Volver al paso anterior</button><div class="pk">${steps.filter(s => a.answers[s.id] != null).map(s => `<button class="chip" data-act='${JSON.stringify({ type: 'accuse_reopen', step: s.id })}'>&#9998; ${esc(s.id.replace(/_/g, ' '))}</button>`).join('')}</div><small>Toca un paso para cambiar su respuesta.</small></div>` : '';
-    const head = `<h2 class="t">Acusación formal</h2><p class="sub">Paso ${(firstOpen < 0 ? steps.length : firstOpen + 1)} de ${steps.length}</p>${a.result && !a.result.all ? `<div class="res"><b>INTENTO ${a.attempts}</b>${a.result.correct} de ${a.result.total} respuestas correctas. Repasad las pruebas.</div>` : ''}`;
+    const lastDone = [...steps].reverse().find(s => a.answers[s.id] != null && !(a.locked || []).includes(s.id));
+    const back = lastDone ? `<div class="accback"><button class="btn sm ghost" data-act='${JSON.stringify({ type: 'accuse_reopen', step: lastDone.id })}'>&larr; Volver al paso anterior</button><div class="pk">${steps.filter(s => a.answers[s.id] != null).map(s => (a.locked || []).includes(s.id) ? `<span class="chip lockd">&#128274; ${esc(s.id.replace(/_/g, ' '))}</span>` : `<button class="chip" data-act='${JSON.stringify({ type: 'accuse_reopen', step: s.id })}'>&#9998; ${esc(s.id.replace(/_/g, ' '))}</button>`).join('')}</div><small>Toca un paso para cambiar su respuesta.</small></div>` : '';
+    const head = `<h2 class="t">Acusación formal</h2><p class="sub">Paso ${(firstOpen < 0 ? steps.length : firstOpen + 1)} de ${steps.length}</p>${a.result && !a.result.all ? `<div class="res"><b>INTENTO ${a.attempts}</b>${a.result.correct} de ${a.result.total} respuestas correctas. Las acertadas ya están bloqueadas (candado). Corregid solo las ${(a.wrong || []).length} que fallasteis: ${esc((a.wrong || []).map(x => x.replace(/_/g, ' ')).join(', '))}.</div>` : ''}`;
     if (allDone) return `<div class="pad">${head}${back}<div class="card"><p>Habéis respondido todo. ¿Presentáis la acusación?</p></div><button class="btn red" data-act='{"type":"accuse_submit"}'>Presentar acusación</button></div>`;
     if (cs.kind === 'evidence') {
       const sel = (st.ui && st.ui.accSel) || [], { all, list } = filtered();
       return `<div class="pad">${head}${back}<h4 style="font-size:20px;margin:6px 0">${esc(cs.prompt)}</h4>${askBox(cs)}<div class="selbar"><b>${sel.length}</b> de ${cs.pick} elegidas</div>
         <button class="btn red" ${sel.length === cs.pick ? `data-accuse='${esc(JSON.stringify({ step: cs.id, value: sel }))}'` : 'disabled'}>Confirmar estas ${cs.pick} pruebas</button>
-        ${filterBar(all)}${list.map(c => `<div class="card row piece-row ${sel.includes(c.id) ? 'picked' : ''}" data-sel="${c.id}">${icon(sel.includes(c.id) ? 'check' : kindIcon(c.kind), 28, sel.includes(c.id) ? '#3f5b3a' : '#2b2118')}<div class="grow"><h4>${esc(c.title)}</h4><span class="tag">${esc((KIND_LABEL[c.kind] || 'Nota').toUpperCase())}</span></div></div>`).join('') || '<p class="sub">Ninguna pista coincide.</p>'}</div>`;
+        ${filterBar(all)}${list.map(c => `<div class="card row piece-row ${sel.includes(c.id) ? 'picked' : ''}" data-sel="${c.id}">${icon(sel.includes(c.id) ? 'check' : kindIcon(c.kind), 28, sel.includes(c.id) ? '#3f5b3a' : '#2b2118')}<div class="grow"><h4>${esc(c.title)}</h4><span class="tag">${esc((KIND_LABEL[c.kind] || 'Nota').toUpperCase())}</span></div>${sel.includes(c.id) ? `<span class="pickn">${sel.indexOf(c.id) + 1}</span>` : ''}</div>`).join('') || '<p class="sub">Ninguna pista coincide.</p>'}</div>`;
     }
     const opts = UI.accOptions(caso, cs, st);
     return `<div class="pad">${head}${back}<h4 style="font-size:20px">${esc(cs.prompt)}</h4>${askBox(cs)}${opts.map(o => `<button class="opt" data-accuse='${esc(JSON.stringify({ step: cs.id, value: o.v }))}'>${esc(o.t)}</button>`).join('')}</div>`;
@@ -193,10 +193,11 @@
     paint(header() + body + (st.finished ? '' : nav()));
     syncFilter();
   }
+  function accEvidence() { const steps = caso.accusation.steps, a = st.accusation, o = steps.find(x => a.answers[x.id] == null); return st.phase >= caso.phases.length && o && o.kind === 'evidence'; }
   let sentFilter = 'null';
   function syncFilter() {
     let sig = 'null', payload = { type: 'board_filter', ids: null };
-    if (ui.tab === 'tablon' && st && !st.finished) {
+    if ((ui.tab === 'tablon' || (ui.tab === 'acusar' && accEvidence())) && st && !st.finished) {
       const { all, list } = filtered(), q = (ui.q || '').trim();
       if (ui.filter !== 'all' || q) {
         const nm = ui.filter === 'all' ? '' : ui.filter === 'new' ? 'Nuevas' : (KIND_LABEL[ui.filter] || ui.filter) + 's';
