@@ -148,21 +148,27 @@
     return `<div class="pad"><h2 class="t">Archivos</h2><p class="sub">Se leen en el proyector.</p>${resBox()}${caso.files.filter(x => st.phase >= x.unlock_phase).map(x => { const open = true; return `<div class="card row" ${open ? `data-file="${x.id}" style="cursor:pointer"` : 'style="opacity:.5"'}><div>${icon(open ? 'folder' : 'lock', 32, '#2b2118')}</div><div class="grow"><h4>${esc(x.title)}</h4><span class="tag ${open ? 'ok' : 'lock'}">${open ? (st.files.includes(x.id) ? 'LEÍDO' : 'DISPONIBLE') : 'TODAVÍA NO DISPONIBLE'}</span></div></div>`; }).join('')}</div>`;
   }
 
+  function askBox(cs) {
+    const k = UI.accAsk(caso, cs, st);
+    return `<div class="askbox"><b>${esc(k.what)}</b>${k.claim ? `<div class="claim">Vuestra respuesta: <i>${esc(k.claim)}</i></div>` : ''}<p>${esc(k.how)}</p>${k.warn ? `<p class="warn">${esc(k.warn)}</p>` : ''}</div>`;
+  }
   function tAcusar() {
     const steps = caso.accusation.steps, a = st.accusation;
     if (st.phase < caso.phases.length) return `<div class="pad"><h2 class="t">Acusación</h2><p class="sub">Todavía no podéis acusar. Seguid investigando.</p><div class="card">${icon('lock', 34, '#8c2f23')}<p>Se abre en la última fase.</p></div></div>`;
-    const answered = steps.filter(s => a.answers[s.id] != null).length, cs = steps[Math.min(answered, steps.length - 1)];
+    const answered = steps.filter(s => a.answers[s.id] != null).length, firstOpen = steps.findIndex(s => a.answers[s.id] == null), cs = steps[firstOpen < 0 ? steps.length - 1 : firstOpen];
     const allDone = answered === steps.length;
-    const head = `<h2 class="t">Acusación formal</h2><p class="sub">Paso ${Math.min(answered + 1, steps.length)} de ${steps.length}</p>${a.result && !a.result.all ? `<div class="res"><b>INTENTO ${a.attempts}</b>${a.result.correct} de ${a.result.total} respuestas correctas. Repasad las pruebas.</div>` : ''}`;
-    if (allDone) return `<div class="pad">${head}<div class="card"><p>Habéis respondido todo. ¿Presentáis la acusación?</p></div><button class="btn red" data-act='{"type":"accuse_submit"}'>Presentar acusación</button></div>`;
+    const lastDone = [...steps].reverse().find(s => a.answers[s.id] != null);
+    const back = answered ? `<div class="accback"><button class="btn sm ghost" data-act='${JSON.stringify({ type: 'accuse_reopen', step: lastDone.id })}'>&larr; Volver al paso anterior</button><div class="pk">${steps.filter(s => a.answers[s.id] != null).map(s => `<button class="chip" data-act='${JSON.stringify({ type: 'accuse_reopen', step: s.id })}'>&#9998; ${esc(s.id.replace(/_/g, ' '))}</button>`).join('')}</div><small>Toca un paso para cambiar su respuesta.</small></div>` : '';
+    const head = `<h2 class="t">Acusación formal</h2><p class="sub">Paso ${(firstOpen < 0 ? steps.length : firstOpen + 1)} de ${steps.length}</p>${a.result && !a.result.all ? `<div class="res"><b>INTENTO ${a.attempts}</b>${a.result.correct} de ${a.result.total} respuestas correctas. Repasad las pruebas.</div>` : ''}`;
+    if (allDone) return `<div class="pad">${head}${back}<div class="card"><p>Habéis respondido todo. ¿Presentáis la acusación?</p></div><button class="btn red" data-act='{"type":"accuse_submit"}'>Presentar acusación</button></div>`;
     if (cs.kind === 'evidence') {
       const sel = (st.ui && st.ui.accSel) || [], { all, list } = filtered();
-      return `<div class="pad">${head}<h4 style="font-size:20px;margin:6px 0">${esc(cs.prompt)}</h4><div class="selbar"><b>${sel.length}</b> de ${cs.pick} elegidas</div>
+      return `<div class="pad">${head}${back}<h4 style="font-size:20px;margin:6px 0">${esc(cs.prompt)}</h4>${askBox(cs)}<div class="selbar"><b>${sel.length}</b> de ${cs.pick} elegidas</div>
         <button class="btn red" ${sel.length === cs.pick ? `data-accuse='${esc(JSON.stringify({ step: cs.id, value: sel }))}'` : 'disabled'}>Confirmar estas ${cs.pick} pruebas</button>
         ${filterBar(all)}${list.map(c => `<div class="card row piece-row ${sel.includes(c.id) ? 'picked' : ''}" data-sel="${c.id}">${icon(sel.includes(c.id) ? 'check' : kindIcon(c.kind), 28, sel.includes(c.id) ? '#3f5b3a' : '#2b2118')}<div class="grow"><h4>${esc(c.title)}</h4><span class="tag">${esc((KIND_LABEL[c.kind] || 'Nota').toUpperCase())}</span></div></div>`).join('') || '<p class="sub">Ninguna pista coincide.</p>'}</div>`;
     }
     const opts = UI.accOptions(caso, cs, st);
-    return `<div class="pad">${head}<h4 style="font-size:20px">${esc(cs.prompt)}</h4>${opts.map(o => `<button class="opt" data-accuse='${esc(JSON.stringify({ step: cs.id, value: o.v }))}'>${esc(o.t)}</button>`).join('')}</div>`;
+    return `<div class="pad">${head}${back}<h4 style="font-size:20px">${esc(cs.prompt)}</h4>${askBox(cs)}${opts.map(o => `<button class="opt" data-accuse='${esc(JSON.stringify({ step: cs.id, value: o.v }))}'>${esc(o.t)}</button>`).join('')}</div>`;
   }
 
   function tFinal() {

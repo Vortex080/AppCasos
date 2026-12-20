@@ -203,6 +203,19 @@
     return s + '</svg>';
   }
 
+  // Textos claros de lo que se pide en cada paso de la acusacion
+  function accAsk(caso, step, st) {
+    const a = st.accusation, steps = caso.accusation.steps;
+    const ans = id => { const x = steps.find(z => z.id === id); if (!x || a.answers[id] == null || x.kind === 'evidence') return null; const o = accOptions(caso, x, st).find(q => q.v === a.answers[id]); return o ? o.t : null; };
+    if (step.kind === 'evidence') {
+      const key = step.id.replace(/^pruebas_/, ''), claim = ans(key), x = steps.find(z => z.id === key);
+      const topic = { culpable: 'que el culpable es quien habéis señalado', metodo: 'el método que habéis elegido', motivo: 'el motivo que habéis elegido' }[key] || ('vuestra respuesta sobre «' + key + '»');
+      return { what: `Tenéis que demostrar ${topic}.`, claim: claim || null, how: `Elegid exactamente ${step.pick} pruebas de vuestro tablón que lo demuestren. Tocad una prueba para marcarla (otra vez para quitarla). Con ${step.pick} marcadas, confirmad.`, warn: (st.cluesData || []).length < step.pick ? `Solo tenéis ${st.cluesData.length} pruebas en el tablón. Fijad más hallazgos para poder elegir ${step.pick}.` : '' };
+    }
+    const kindTxt = step.kind === 'hypothesis' ? 'la hipótesis que mejor explica el caso' : step.kind === 'suspect' ? 'al sospechoso que creéis culpable' : 'la respuesta que creéis correcta';
+    return { what: `Elegid ${kindTxt}.`, claim: null, how: 'Es UNA sola respuesta. Poneos de acuerdo antes de tocar: no se puede cambiar el paso anterior.', warn: '' };
+  }
+
   // Barajado determinista (mismo orden en movil y proyector; cambia en cada intento)
   function shuffled(list, seed) {
     let h = 1779033703 ^ String(seed).length; for (const ch of String(seed)) { h = Math.imul(h ^ ch.charCodeAt(0), 3432918353); h = (h << 13) | (h >>> 19); }
@@ -274,5 +287,5 @@
     return `<div class="full docfull ${k}"><div class="sheet"><div class="kicker">${esc((KIND_LABEL[k] || '').toUpperCase())}</div><h2>${esc(c.title)}</h2><hr>${paras}</div></div>`;
   }
 
-  window.UI = { C, API, live, esc, icon, ICON, planoSvg, thumbSvg, shuffled, accOptions, salaSvg, pieceHtml, pieceFull, KIND_LABEL, FURN };
+  window.UI = { C, API, live, esc, icon, ICON, planoSvg, thumbSvg, shuffled, accOptions, salaSvg, accAsk, pieceHtml, pieceFull, KIND_LABEL, FURN };
 })();

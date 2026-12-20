@@ -294,6 +294,18 @@ class Engine {
     return { ok: true };
   }
 
+  // Volver a un paso ya respondido para cambiarlo (sin perder los demas)
+  do_accuse_reopen({ step }) {
+    const acc = this.state.accusation, steps = this.caso.accusation.steps;
+    if (!steps.some(x => x.id === step)) return this._fail('Paso desconocido');
+    delete acc.answers[step];
+    acc.result = null;
+    this.state.ui = { presenting: false, accSel: [] };
+    this.state.view = { name: 'acusacion', id: step };
+    this.state.updated = Date.now();
+    return { ok: true };
+  }
+
   do_accuse_submit() {
     const sol = this.caso.solution;
     const steps = this.caso.accusation.steps;

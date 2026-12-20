@@ -107,3 +107,7 @@ body.hasdock #app { padding-bottom: 46vh; }
 .btn.rrow.open { background: #fffaec; border: 2px dashed #b8893a; } .btn.rrow.open em { background: #b8893a; color: #fff; }
 .btn.rrow.lock { background: repeating-linear-gradient(45deg,#d9ccaa 0 8px,#cfc2a0 8px 16px); color: #6b5b3e; border: 2px solid #b9aa84; opacity: .8; } .btn.rrow.lock em { background: #6b5b3e; color: #fff; }
 .btn.rrow { color: #2b2118; font-weight: bold; } .btn.rrow.lock { color: #6b5b3e; }
+
+.askbox { background: #fff6dc; border: 2px solid #8b2e2a; border-radius: 8px; padding: 10px 12px; margin: 8px 0 12px; } .askbox b { display: block; font-size: 17px; color: #8b2e2a; } .askbox p { margin: 6px 0 0; font-size: 15px; } .askbox .claim { margin-top: 6px; padding: 6px 8px; background: #f4ead2; border-left: 4px solid #b8893a; font-size: 15px; } .askbox .warn { color: #8b2e2a; font-weight: bold; }
+
+.accback { margin: 4px 0 12px; } .accback .pk { margin: 8px 0 4px; } .accback .chip { font-size: 13px; padding: 5px 10px; text-transform: uppercase; } .accback small { color: #6b4e2e; }
