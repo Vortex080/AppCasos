@@ -41,6 +41,8 @@ function index(caso) {
   return { rooms, objects, clues, suspects, questions, files, rounds };
 }
 
+function c_id(e) { return (e.caso.meta && e.caso.meta.id) || (e.caso.meta && e.caso.meta.title) || 'caso'; }
+
 class Engine {
   constructor(caso, state) {
     this.caso = caso;
@@ -336,6 +338,13 @@ class Engine {
   }
 
   // ---- vista publica (sin secretos) ----
+  // El orden de los sospechosos cambia en cada partida (el culpable no debe ir siempre en el mismo sitio)
+  _mixed(list) {
+    let h = 1779033703 ^ String(c_id(this)).length; for (const ch of String(c_id(this)) + '|' + (this.state.started || 0)) { h = Math.imul(h ^ ch.charCodeAt(0), 3432918353); h = (h << 13) | (h >>> 19); }
+    const rnd = () => { h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+    const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a;
+  }
+
   publicCase() {
     const c = this.caso;
     const strip = (obj, keys) => { const o = { ...obj }; keys.forEach(k => delete o[k]); return o; };
@@ -350,7 +359,7 @@ class Engine {
         })),
       },
       files: c.files.map(f => ({ id: f.id, icon: f.icon, title: f.title, subtitle: f.subtitle, unlock_phase: f.unlock_phase })),
-      suspects: c.suspects.map(s => ({
+      suspects: this._mixed(c.suspects).map(s => ({
         ...strip(s, ['secret', 'hidden_background', 'is_culprit', 'questions', 'reactions']),
         questions: (s.questions || []).map(q => ({ id: q.id, round: q.round, text: q.text })),
       })),
