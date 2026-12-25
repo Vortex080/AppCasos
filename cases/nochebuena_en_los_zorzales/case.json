@@ -1,0 +1,3932 @@
+{
+  "meta": {
+    "id": "nochebuena_en_los_zorzales",
+    "title": "Nochebuena en Los Zorzales",
+    "tagline": "El Rey del Turrón cae en Nochebuena y catorce invitados siguen brindando con la sonrisa puesta.",
+    "setting": "Finca Los Zorzales, Jaén, Nochebuena de 2026",
+    "tone": "navideno",
+    "duration_min": 180,
+    "version": 3,
+    "players": [
+      "Antonio",
+      "Andrea"
+    ],
+    "difficulty": "dificil"
+  },
+  "dossier": {
+    "case_number": "JAEN-2026/114",
+    "victim": {
+      "name": "Gaspar Quintana Mazapán",
+      "age": 72,
+      "profession": "Fundador de Turrones Quintana, el Rey del Turrón",
+      "description": "Bonachón, ruidoso y fanático de la Navidad. Cada Nochebuena se disfrazaba de Rey Mago y repartía caramelos y bromas a toda la familia y a la plantilla."
+    },
+    "date_of_death": "Nochebuena, jueves 24 de diciembre de 2026, entre las 22:35 y las 22:55",
+    "place": "Sala del belén de la Finca Los Zorzales, Jaén",
+    "cause_of_death": "Reacción grave tras la cena. Por confirmar.",
+    "lead_investigator": "Inspectora Remedios Gil, Policía Nacional de Jaén",
+    "support": [
+      {
+        "name": "Agente Telmo Ruiz",
+        "role": "Policía científica y custodia de la finca"
+      },
+      {
+        "name": "Dra. Pilar Sanz",
+        "role": "Médica forense de Jaén"
+      }
+    ],
+    "status": "Finca aislada por la niebla. Nadie sale hasta que amanezca.",
+    "case_note": "Don Gaspar apareció muerto en el belén, vestido de Rey Mago, con un estuche vacío a su lado. La inspectora no cree en casualidades de Nochebuena.",
+    "background": [
+      {
+        "title": "La finca",
+        "text": "Los Zorzales es una finca de lujo entre olivos, con domótica, spa y cine privado. Don Gaspar la reservó entera para su cena anual de Nochebuena con la familia y los suyos."
+      },
+      {
+        "title": "Los invitados",
+        "text": "Catorce personas cenaron anoche en la finca, entre ellas vosotros dos. La inspectora Gil os incluye en la lista por protocolo, aunque confía en vosotros para investigar."
+      }
+    ],
+    "synopsis": [
+      "Don Gaspar reunió en su finca a la familia, a la plantilla de confianza y a la compradora de su empresa. La cena fue larga, ruidosa y con mucho turrón, menos para el anfitrión.",
+      "A las once menos cinco, su hermana lo halló sin vida en la sala del belén. Todo apunta a algo que comió, pero nadie sabe cómo ni quién lo hizo.",
+      "La niebla ha dejado la finca aislada. Tenéis las salas, a los catorce invitados y toda la Nochebuena por delante."
+    ]
+  },
+  "intro": {
+    "title": "La noche más larga del turrón",
+    "paragraphs": [
+      "Habéis llegado a Los Zorzales con la niebla de Nochebuena. La inspectora Gil os espera en el recibidor con una taza de caldo: don Gaspar Quintana, el Rey del Turrón, ha aparecido muerto en la sala del belén. Antonio y Andrea, el expediente es vuestro.",
+      "La finca huele a canela, a velas de led y a nervios. Catorce personas cenaron aquí esta noche, vosotros incluidos, y ninguna puede marcharse hasta el amanecer. Por protocolo todos figuráis en la lista, aunque la inspectora confía en que os interroguéis con justicia.",
+      "Don Gaspar yace entre las figuras, con la barba de Rey Mago torcida y los labios hinchados. A su lado hay un estuche vacío. Para unos fue su comida, para otros un accidente, y para la inspectora algo que no encaja con una Nochebuena tranquila.",
+      "Tenéis la finca entera por delante. Hay mucho que mirar y no todo importa. Preguntad a quien haga falta y no os fiéis de nadie: aquí todos sonríen, todos brindan, todos tienen una coartada de postal y todos tienen algo que callar."
+    ],
+    "found_in_room": "belen"
+  },
+  "hypotheses": [
+    {
+      "id": "h_homicidio",
+      "text": "Alguien lo mató a propósito, aprovechando algo que él no podía comer."
+    },
+    {
+      "id": "h_accidente",
+      "text": "Comió algo con almendra por error y su pluma de adrenalina falló."
+    },
+    {
+      "id": "h_natural",
+      "text": "Sufrió un infarto por el atracón y la emoción de la noche."
+    }
+  ],
+  "map": {
+    "grid": {
+      "cols": 12,
+      "rows": 8
+    },
+    "rooms": [
+      {
+        "id": "belen",
+        "name": "Sala del Belén",
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 2,
+        "description": "Una sala enorme con el belén más grande de Jaén: trescientas figuras, un río de papel de plata y luces de colores. Huele a musgo y a canela.",
+        "unlock_phase": 1,
+        "objects": [
+          {
+            "id": "o_cuerpo",
+            "name": "Don Gaspar junto al portal",
+            "icon": "generic",
+            "examine_text": "Don Gaspar yace entre las figuras, vestido de Rey Mago, con los labios hinchados y la cara roja de ronchas. Aprieta con una mano la tela de la capa.",
+            "gives_clue": "c_cuerpo",
+            "furniture": {
+              "type": "body",
+              "x": 0.4,
+              "y": 0.275,
+              "w": 0.3,
+              "h": 0.4,
+              "marks": [
+                {
+                  "type": "sangre",
+                  "x": 0.45,
+                  "y": 0.5,
+                  "s": 0.2
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_portal",
+            "name": "Portal con el Niño Jesús",
+            "icon": "generic",
+            "examine_text": "El portal de Belén tiene un Niño Jesús de escayola, partido por la mitad. Por dentro es hueco y guarda el estuche de una pluma de adrenalina, abierto y vacío.",
+            "gives_clue": "c_nino_hueco",
+            "furniture": {
+              "type": "cuna",
+              "x": 0.463,
+              "y": 0.7,
+              "w": 0.175,
+              "h": 0.25,
+              "marks": [
+                {
+                  "type": "papel",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.25
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_mesita_velas",
+            "name": "Mesita de las velas",
+            "icon": "generic",
+            "examine_text": "Una mesita con velas de led y una caja de cerillas de decoración. Todo en su sitio, menos un cirio caído.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "desk",
+              "x": 0.05,
+              "y": 0.35,
+              "w": 0.25,
+              "h": 0.25
+            }
+          },
+          {
+            "id": "o_camello",
+            "name": "Camello de los Reyes",
+            "icon": "generic",
+            "examine_text": "Un camello de tamaño real, con alforjas de fieltro. Lleva a la espalda un cartel: «Regalo de Turrones Quintana».",
+            "gives_clue": null,
+            "furniture": {
+              "type": "trofeo",
+              "x": 0.075,
+              "y": 0.025,
+              "w": 0.125,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_oveja",
+            "name": "Oveja gigante",
+            "icon": "generic",
+            "examine_text": "Una oveja de espuma con un cascabel al cuello. El cascabel sigue sonando cuando la rozáis.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "trofeo",
+              "x": 0.75,
+              "y": 0.025,
+              "w": 0.125,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_estante_pastores",
+            "name": "Estantería de pastores",
+            "icon": "generic",
+            "examine_text": "Estantes con pastores, lavanderas y un ángel con la trompeta torcida. Cada figura lleva una etiqueta con su año de compra.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "rack",
+              "x": 0.3,
+              "y": 0.025,
+              "w": 0.25,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_vitrina_figuras",
+            "name": "Vitrina de figuras antiguas",
+            "icon": "lock",
+            "examine_text": "Una vitrina con figuras de barro del siglo pasado, aseguradas con candado. Intacta.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "vitrina",
+              "x": 0.037,
+              "y": 0.79,
+              "w": 0.225,
+              "h": 0.175
+            }
+          },
+          {
+            "id": "o_sillon_b",
+            "name": "Sillón del abuelo",
+            "icon": "generic",
+            "examine_text": "Un sillón de terciopelo verde desde donde don Gaspar contemplaba el belén cada tarde. Huele a colonia de lavanda.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "armchair",
+              "x": 0.71,
+              "y": 0.17,
+              "w": 0.175,
+              "h": 0.35
+            }
+          },
+          {
+            "id": "o_banco_pastores",
+            "name": "Banco de los pastores",
+            "icon": "generic",
+            "examine_text": "Un banco de madera rústica con un par de zambombas colgadas. Alguien ha dejado una bufanda.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "banco",
+              "x": 0.01,
+              "y": 0.17,
+              "w": 0.3,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_rio_papel",
+            "name": "Río de papel de plata",
+            "icon": "generic",
+            "examine_text": "Un río de papel de aluminio con peces de plástico. Una mano ha arrugado un trozo cerca de la orilla.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "generic",
+              "x": 0.21,
+              "y": 0.02,
+              "w": 0.087,
+              "h": 0.15,
+              "marks": [
+                {
+                  "type": "huella",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.2
+                }
+              ]
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.312,
+            "y": 0.25,
+            "w": 0.375,
+            "h": 0.5
+          },
+          {
+            "type": "clock",
+            "x": 0.91,
+            "y": 0.62,
+            "w": 0.062,
+            "h": 0.15
+          },
+          {
+            "type": "plant",
+            "x": 0.785,
+            "y": 0.57,
+            "w": 0.075,
+            "h": 0.15
+          },
+          {
+            "type": "chair",
+            "x": 0.31,
+            "y": 0.57,
+            "w": 0.075,
+            "h": 0.15
+          }
+        ],
+        "windows": [
+          {
+            "side": "n",
+            "at": 0.3
+          },
+          {
+            "side": "w",
+            "at": 0.5
+          }
+        ],
+        "marks": [
+          {
+            "type": "sangre",
+            "x": 0.4,
+            "y": 0.62,
+            "s": 0.12
+          }
+        ]
+      },
+      {
+        "id": "despacho",
+        "name": "Despacho del Rey",
+        "x": 4,
+        "y": 0,
+        "w": 3,
+        "h": 2,
+        "description": "El despacho donde don Gaspar firmaba pedidos y soñaba anuncios. Calendarios de Adviento por las paredes y un trineo de adorno sobre el escritorio.",
+        "unlock_phase": 1,
+        "objects": [
+          {
+            "id": "o_portatil",
+            "name": "Portátil del contable",
+            "icon": "doc",
+            "examine_text": "Un portátil abierto con una hoja de cálculo de transferencias a una cuenta con el nombre «Sorpresa Reyes». Lleva la pegatina del gestor de la empresa.",
+            "gives_clue": "c_transferencias_jm",
+            "furniture": {
+              "type": "maquina",
+              "x": 0.1,
+              "y": 0.15,
+              "w": 0.133,
+              "h": 0.15,
+              "marks": [
+                {
+                  "type": "papel",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.4
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_escritorio_d",
+            "name": "Escritorio del Rey",
+            "icon": "generic",
+            "examine_text": "Sobre el escritorio hay un contrato abierto, con una pluma dorada a su lado: la venta de Turrones Quintana a Dulces Globales, con firma prevista para el 26 de diciembre.",
+            "gives_clue": "c_contrato_venta",
+            "furniture": {
+              "type": "desk",
+              "x": 0.247,
+              "y": 0.02,
+              "w": 0.333,
+              "h": 0.25
+            }
+          },
+          {
+            "id": "o_calendario",
+            "name": "Calendario de Adviento gigante",
+            "icon": "generic",
+            "examine_text": "Un calendario de Adviento con cuarenta casillas, de las cuales solo quedan dos cerradas. Don Gaspar lo abría con ceremonia cada noche.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "cuadro",
+              "x": 0.58,
+              "y": 0.22,
+              "w": 0.167,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_archivador_d",
+            "name": "Archivador del Rey",
+            "icon": "generic",
+            "examine_text": "Un archivador con el cajón de arriba entreabierto. Dentro, un sobre sin cerrar con un testamento reciente, firmado en noviembre.",
+            "gives_clue": "c_testamento_asi",
+            "furniture": {
+              "type": "cajonera",
+              "x": 0.58,
+              "y": 0.02,
+              "w": 0.267,
+              "h": 0.2
+            }
+          },
+          {
+            "id": "o_agenda",
+            "name": "Agenda personal",
+            "icon": "book",
+            "examine_text": "Una agenda de cuero con un recordatorio subrayado: «Alergia a la almendra. NO decirlo. Pluma en la mesilla y otra en el Niño del belén. Solo lo saben Ana Belén y Juaní».",
+            "gives_clue": "c_agenda_gaspar",
+            "furniture": {
+              "type": "mesilla",
+              "x": 0.847,
+              "y": 0.02,
+              "w": 0.133,
+              "h": 0.2
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.25,
+            "y": 0.25,
+            "w": 0.5,
+            "h": 0.5
+          },
+          {
+            "type": "clock",
+            "x": 0.813,
+            "y": 0.82,
+            "w": 0.083,
+            "h": 0.15
+          },
+          {
+            "type": "plant",
+            "x": 0.813,
+            "y": 0.62,
+            "w": 0.1,
+            "h": 0.15
+          },
+          {
+            "type": "chair",
+            "x": 0.613,
+            "y": 0.52,
+            "w": 0.1,
+            "h": 0.15
+          }
+        ],
+        "windows": [
+          {
+            "side": "n",
+            "at": 0.5
+          }
+        ]
+      },
+      {
+        "id": "suite",
+        "name": "Suite principal",
+        "x": 7,
+        "y": 0,
+        "w": 3,
+        "h": 2,
+        "description": "La suite de don Gaspar: cama con dosel, un árbol de Navidad propio y una bañera con vistas a la sierra. Todo en rojo y dorado.",
+        "unlock_phase": 2,
+        "objects": [
+          {
+            "id": "o_cama_s",
+            "name": "Cama con dosel",
+            "icon": "generic",
+            "examine_text": "Una cama con dosel y sábanas de renos. Está hecha, con el traje de Rey Mago extendido encima.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "bed",
+              "x": 0.063,
+              "y": 0.02,
+              "w": 0.367,
+              "h": 0.65
+            }
+          },
+          {
+            "id": "o_mesilla_s",
+            "name": "Mesilla de don Gaspar",
+            "icon": "generic",
+            "examine_text": "En la mesilla hay un pastillero, unas gafas y un estuche abierto de pluma de adrenalina, vacío. La cápsula tiene un agujero casi invisible en el costado.",
+            "gives_clue": "c_pluma_vacia",
+            "furniture": {
+              "type": "mesilla",
+              "x": 0.713,
+              "y": 0.02,
+              "w": 0.133,
+              "h": 0.2,
+              "marks": [
+                {
+                  "type": "papel",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.2
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_baul_s",
+            "name": "Baúl de regalos",
+            "icon": "generic",
+            "examine_text": "Un baúl lleno de regalos envueltos y sin etiquetar. Pesan todos lo mismo.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "baul",
+              "x": 0.48,
+              "y": 0.02,
+              "w": 0.233,
+              "h": 0.2
+            }
+          },
+          {
+            "id": "o_armario_s",
+            "name": "Armario de disfraces",
+            "icon": "generic",
+            "examine_text": "Un armarito con barbas de Rey Mago, coronas y una bolsa de caramelos. Todo ordenado por colores.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "mesilla",
+              "x": 0.847,
+              "y": 0.02,
+              "w": 0.133,
+              "h": 0.2
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.25,
+            "y": 0.25,
+            "w": 0.5,
+            "h": 0.5
+          },
+          {
+            "type": "clock",
+            "x": 0.28,
+            "y": 0.67,
+            "w": 0.083,
+            "h": 0.15
+          },
+          {
+            "type": "plant",
+            "x": 0.147,
+            "y": 0.82,
+            "w": 0.1,
+            "h": 0.15
+          },
+          {
+            "type": "chair",
+            "x": 0.747,
+            "y": 0.52,
+            "w": 0.1,
+            "h": 0.15
+          }
+        ],
+        "windows": [
+          {
+            "side": "n",
+            "at": 0.5
+          }
+        ]
+      },
+      {
+        "id": "domotica",
+        "name": "Sala domótica",
+        "x": 10,
+        "y": 0,
+        "w": 2,
+        "h": 2,
+        "description": "La sala de control de la casa: pantallas, un router y el cerebro de «Zorzal», el asistente de voz. Todo parpadea en verde.",
+        "unlock_phase": 2,
+        "objects": [
+          {
+            "id": "o_panel",
+            "name": "Panel de escenas",
+            "icon": "generic",
+            "examine_text": "Un panel con escenas programadas. «Nieve en el salón, 22:40» consta como espectáculo apagón de tres minutos, creado por Antonio con Dio y Rosa.",
+            "gives_clue": "c_apagon",
+            "furniture": {
+              "type": "cuadro",
+              "x": 0.075,
+              "y": 0.025,
+              "w": 0.25,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_monitores",
+            "name": "Monitores de cámaras",
+            "icon": "glass",
+            "examine_text": "Las cámaras exteriores graban sin parar; las del pasillo tienen un hueco entre las 22:35 y las 22:42. Manuel tiene la clave.",
+            "gives_clue": "c_hueco_camaras",
+            "furniture": {
+              "type": "caja",
+              "x": 0.72,
+              "y": 0.02,
+              "w": 0.2,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_router",
+            "name": "Router de la finca",
+            "icon": "generic",
+            "examine_text": "Un router con luces azules. Guarda el historial de conexiones de los móviles de los invitados, pero pide una clave de administrador.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "cuadro",
+              "x": 0.45,
+              "y": 0.025,
+              "w": 0.25,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_sai",
+            "name": "Sistema de alimentación",
+            "icon": "generic",
+            "examine_text": "Baterías de reserva y un cuadro eléctrico con la etiqueta «Prohibido tocar». Está todo en orden.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "rack",
+              "x": 0.02,
+              "y": 0.17,
+              "w": 0.5,
+              "h": 0.15
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "clock",
+            "x": 0.07,
+            "y": 0.82,
+            "w": 0.125,
+            "h": 0.15
+          },
+          {
+            "type": "plant",
+            "x": 0.47,
+            "y": 0.82,
+            "w": 0.15,
+            "h": 0.15
+          },
+          {
+            "type": "chair",
+            "x": 0.07,
+            "y": 0.62,
+            "w": 0.15,
+            "h": 0.15
+          }
+        ],
+        "windows": [
+          {
+            "side": "n",
+            "at": 0.5
+          },
+          {
+            "side": "e",
+            "at": 0.5
+          }
+        ]
+      },
+      {
+        "id": "galeria",
+        "name": "Pasillo de los Adornos",
+        "x": 0,
+        "y": 2,
+        "w": 12,
+        "h": 1,
+        "description": "Un pasillo largo, forrado de bolas, guirnaldas y renos luminosos, que une todas las salas de la finca. Hace un ruido suave de cascabeles.",
+        "unlock_phase": 1,
+        "objects": [
+          {
+            "id": "o_reno",
+            "name": "Reno luminoso",
+            "icon": "generic",
+            "examine_text": "Un reno de led con la nariz roja. Su base lleva pegado un papelito: «No desenchufar. Z.»",
+            "gives_clue": null,
+            "furniture": {
+              "type": "perchero",
+              "x": 0.2,
+              "y": 0.3,
+              "w": 0.033,
+              "h": 0.4
+            }
+          },
+          {
+            "id": "o_banco_g",
+            "name": "Banco de los villancicos",
+            "icon": "generic",
+            "examine_text": "Un banco con cuadernillos de villancicos abiertos por «Ande, ande, ande». Alguien ha subrayado la letra.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "banco",
+              "x": 0.517,
+              "y": 0.35,
+              "w": 0.1,
+              "h": 0.3
+            }
+          },
+          {
+            "id": "o_cuadro_g",
+            "name": "Cuadro de la familia",
+            "icon": "generic",
+            "examine_text": "Una foto de la familia Quintana en el balcón de la fábrica, con el turrón gigante al fondo. Hay una cara tapada con un post-it.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "cuadro",
+              "x": 0.792,
+              "y": 0.35,
+              "w": 0.042,
+              "h": 0.3
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "plant",
+            "x": 0.029,
+            "y": 0.5,
+            "w": 0.025,
+            "h": 0.3
+          },
+          {
+            "type": "clock",
+            "x": 0.325,
+            "y": 0.35,
+            "w": 0.021,
+            "h": 0.3
+          }
+        ],
+        "windows": [
+          {
+            "side": "w",
+            "at": 0.5
+          },
+          {
+            "side": "e",
+            "at": 0.5
+          }
+        ],
+        "corridor": true
+      },
+      {
+        "id": "cine",
+        "name": "Sala de cine",
+        "x": 0,
+        "y": 3,
+        "w": 3,
+        "h": 3,
+        "description": "Una sala de cine privada con butacas de terciopelo, pantalla enorme y olor a palomitas. En la tele sigue pausada «Qué bello es vivir».",
+        "unlock_phase": 2,
+        "objects": [
+          {
+            "id": "o_butacas",
+            "name": "Butacas de cine",
+            "icon": "generic",
+            "examine_text": "Un sofá de cine reclinable con seis plazas, con una manta por cada plaza. Hay cuatro con marca de haber estado sentadas.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "sofa",
+              "x": 0.013,
+              "y": 0.013,
+              "w": 0.5,
+              "h": 0.233
+            }
+          },
+          {
+            "id": "o_pantalla",
+            "name": "Pantalla y mando de voz",
+            "icon": "generic",
+            "examine_text": "La pantalla muestra una pausa. El historial dice: «Zorzal, pausa» a las 22:06, reanudada a las 22:14.",
+            "gives_clue": "c_pausa_cine",
+            "furniture": {
+              "type": "tv",
+              "x": 0.513,
+              "y": 0.18,
+              "w": 0.333,
+              "h": 0.067
+            }
+          },
+          {
+            "id": "o_estufa_cine",
+            "name": "Estufa de pellet",
+            "icon": "generic",
+            "examine_text": "Una estufa de pellet encendida, con una taza de turrón desmigado encima. Calienta la sala hasta dar sueño.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "estufa",
+              "x": 0.513,
+              "y": 0.013,
+              "w": 0.167,
+              "h": 0.167
+            }
+          },
+          {
+            "id": "o_movil_cine",
+            "name": "Móvil olvidado en un reposabrazos",
+            "icon": "generic",
+            "examine_text": "Un móvil boca arriba con un mensaje abierto: «Esta noche se acaba todo. Mañana lo firmamos y nadie podrá frenarlo».",
+            "gives_clue": "c_mensaje_nova",
+            "furniture": {
+              "type": "mesilla",
+              "x": 0.68,
+              "y": 0.013,
+              "w": 0.133,
+              "h": 0.133
+            }
+          },
+          {
+            "id": "o_palomitas",
+            "name": "Cubo de palomitas",
+            "icon": "generic",
+            "examine_text": "Un cubo de palomitas con caramelo. Entero, menos un puñado.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "caja",
+              "x": 0.813,
+              "y": 0.013,
+              "w": 0.133,
+              "h": 0.1
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.25,
+            "y": 0.333,
+            "w": 0.5,
+            "h": 0.333
+          },
+          {
+            "type": "clock",
+            "x": 0.047,
+            "y": 0.68,
+            "w": 0.083,
+            "h": 0.1
+          },
+          {
+            "type": "plant",
+            "x": 0.313,
+            "y": 0.78,
+            "w": 0.1,
+            "h": 0.1
+          },
+          {
+            "type": "chair",
+            "x": 0.147,
+            "y": 0.713,
+            "w": 0.1,
+            "h": 0.1
+          }
+        ],
+        "windows": [
+          {
+            "side": "w",
+            "at": 0.5
+          }
+        ]
+      },
+      {
+        "id": "salon",
+        "name": "Gran salón del árbol",
+        "x": 3,
+        "y": 3,
+        "w": 4,
+        "h": 3,
+        "description": "El salón principal, con un árbol de seis metros cubierto de bolas y una chimenea eléctrica que crepita de mentira. Hay un suelo de nieve artificial.",
+        "unlock_phase": 1,
+        "objects": [
+          {
+            "id": "o_fotos_dio",
+            "name": "Cámara de Dio",
+            "icon": "photo",
+            "examine_text": "Una cámara colgada del árbol con la tarjeta sin sacar. Las fotos de la cena están ordenadas por hora. Hay un hueco de diez minutos justo después de los postres.",
+            "gives_clue": "c_fotos_dio",
+            "furniture": {
+              "type": "cuadro",
+              "x": 0.05,
+              "y": 0.017,
+              "w": 0.125,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_lampara_s",
+            "name": "Lámpara de nieve",
+            "icon": "generic",
+            "examine_text": "Una lámpara que proyecta copos en el techo. Se apaga sola cada pocos minutos.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "lampara",
+              "x": 0.01,
+              "y": 0.113,
+              "w": 0.087,
+              "h": 0.117
+            }
+          },
+          {
+            "id": "o_chimenea",
+            "name": "Chimenea eléctrica",
+            "icon": "generic",
+            "examine_text": "Una chimenea de led que crepita con sonido grabado. Los calcetines de Navidad cuelgan de la repisa.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "fire",
+              "x": 0.4,
+              "y": 0.017,
+              "w": 0.2,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_regalos_s",
+            "name": "Pila de regalos",
+            "icon": "generic",
+            "examine_text": "Regalos apilados bajo el árbol. En uno, escrito a mano: «Para Gaspar, de quien más lo quiere».",
+            "gives_clue": null,
+            "furniture": {
+              "type": "caja",
+              "x": 0.385,
+              "y": 0.113,
+              "w": 0.1,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_sofa_s",
+            "name": "Sofá del brindis",
+            "icon": "generic",
+            "examine_text": "Un sofá granate con cojines de muérdago. Hay una copa de cava a medio beber en el reposabrazos.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "sofa",
+              "x": 0.61,
+              "y": 0.013,
+              "w": 0.375,
+              "h": 0.233
+            }
+          },
+          {
+            "id": "o_aparador_s",
+            "name": "Aparador de licores",
+            "icon": "generic",
+            "examine_text": "Un aparador con licores navideños: anís, mistela y ponche. Falta la botella de coñac.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "cajonera",
+              "x": 0.185,
+              "y": 0.013,
+              "w": 0.2,
+              "h": 0.133
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.312,
+            "y": 0.333,
+            "w": 0.375,
+            "h": 0.333
+          },
+          {
+            "type": "clock",
+            "x": 0.91,
+            "y": 0.513,
+            "w": 0.062,
+            "h": 0.1
+          },
+          {
+            "type": "plant",
+            "x": 0.735,
+            "y": 0.613,
+            "w": 0.075,
+            "h": 0.1
+          },
+          {
+            "type": "chair",
+            "x": 0.585,
+            "y": 0.747,
+            "w": 0.075,
+            "h": 0.1
+          }
+        ],
+        "windows": []
+      },
+      {
+        "id": "comedor",
+        "name": "Comedor",
+        "x": 7,
+        "y": 3,
+        "w": 3,
+        "h": 3,
+        "description": "Un comedor para catorce, con mantel rojo y velas en candelabros. En la pared, un mural de la fábrica en 1953.",
+        "unlock_phase": 1,
+        "objects": [
+          {
+            "id": "o_mesa_c",
+            "name": "Mesa del banquete",
+            "icon": "generic",
+            "examine_text": "La mesa aún conserva los platos. En la cabecera hay una copa de postre vacía, con un lazo azul atado con un nudo curioso, de los de empaquetar cajas.",
+            "gives_clue": "c_nudo_fabrica",
+            "furniture": {
+              "type": "table",
+              "x": 0.013,
+              "y": 0.107,
+              "w": 0.433,
+              "h": 0.217,
+              "marks": [
+                {
+                  "type": "mancha",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "s": 0.2
+                }
+              ]
+            }
+          },
+          {
+            "id": "o_trinchero",
+            "name": "Trinchero",
+            "icon": "generic",
+            "examine_text": "Un trinchero con servilletas bordadas de renos. Dentro, un papel con el menú escrito a mano por Juaní.",
+            "gives_clue": "c_menu_cena",
+            "furniture": {
+              "type": "cajonera",
+              "x": 0.447,
+              "y": 0.013,
+              "w": 0.267,
+              "h": 0.133
+            }
+          },
+          {
+            "id": "o_aparador_c",
+            "name": "Aparador del servicio",
+            "icon": "generic",
+            "examine_text": "Un aparador con bandejas de postre sin usar. Quedan trece copitas con lazo rojo y un hueco.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "mesilla",
+              "x": 0.447,
+              "y": 0.147,
+              "w": 0.133,
+              "h": 0.133
+            }
+          },
+          {
+            "id": "o_cuadro_c",
+            "name": "Mural de la fábrica",
+            "icon": "generic",
+            "examine_text": "Un mural de la fábrica de turrones en 1953, con obreros sonrientes. Alguien ha dibujado un bigote a don Gaspar.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "cuadro",
+              "x": 0.58,
+              "y": 0.18,
+              "w": 0.167,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_estufa_co",
+            "name": "Estufa de gas",
+            "icon": "generic",
+            "examine_text": "Una estufa de gas que calienta el comedor. Está a media potencia.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "estufa",
+              "x": 0.713,
+              "y": 0.013,
+              "w": 0.167,
+              "h": 0.167
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.25,
+            "y": 0.333,
+            "w": 0.5,
+            "h": 0.333
+          },
+          {
+            "type": "clock",
+            "x": 0.747,
+            "y": 0.413,
+            "w": 0.083,
+            "h": 0.1
+          },
+          {
+            "type": "plant",
+            "x": 0.247,
+            "y": 0.48,
+            "w": 0.1,
+            "h": 0.1
+          },
+          {
+            "type": "chair",
+            "x": 0.48,
+            "y": 0.313,
+            "w": 0.1,
+            "h": 0.1
+          }
+        ],
+        "windows": []
+      },
+      {
+        "id": "cocina",
+        "name": "Cocina",
+        "x": 10,
+        "y": 3,
+        "w": 2,
+        "h": 3,
+        "description": "Una cocina industrial reluciente, con una cámara frigorífica al fondo y una pizarra con las alergias de los invitados. Huele a miel y a canela.",
+        "unlock_phase": 2,
+        "objects": [
+          {
+            "id": "o_cocina_c",
+            "name": "Fogones industriales",
+            "icon": "generic",
+            "examine_text": "Seis fuegos y una campana. Todo limpio y el trapo del delantal doblado.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "cocina",
+              "x": 0.02,
+              "y": 0.413,
+              "w": 0.9,
+              "h": 0.133
+            }
+          },
+          {
+            "id": "o_pizarra",
+            "name": "Pizarra de alergias",
+            "icon": "generic",
+            "examine_text": "Una pizarra con nombres y alergias. «Gaspar: sin frutos secos, copa con lazo azul». Sin firma.",
+            "gives_clue": "c_lista_alergenos",
+            "furniture": {
+              "type": "caja",
+              "x": 0.67,
+              "y": 0.313,
+              "w": 0.2,
+              "h": 0.1
+            }
+          },
+          {
+            "id": "o_camara",
+            "name": "Cámara frigorífica",
+            "icon": "generic",
+            "examine_text": "Dentro, tras unas cajas, una copa de postre intacta con lazo azul y doble lazada, sin tocar. Es el postre sin almendra de don Gaspar.",
+            "gives_clue": "c_copa_azul",
+            "furniture": {
+              "type": "mesilla",
+              "x": 0.67,
+              "y": 0.18,
+              "w": 0.2,
+              "h": 0.133
+            }
+          },
+          {
+            "id": "o_tarro",
+            "name": "Tarro de pasta de laboratorio",
+            "icon": "generic",
+            "examine_text": "Un tarro con etiqueta «Lote LAB-7, planta piloto, Producción». Tiene un hueco como de cucharada. No es de la cocina.",
+            "gives_clue": "c_pasta_lab7",
+            "furniture": {
+              "type": "barril",
+              "x": 0.67,
+              "y": 0.013,
+              "w": 0.25,
+              "h": 0.167
+            }
+          },
+          {
+            "id": "o_delantal",
+            "name": "Delantal de la chef",
+            "icon": "generic",
+            "examine_text": "Un delantal de chef con manchas de color almendra y un cuchillo de untar. Sobre él, una nota: «Turrón del buffet».",
+            "gives_clue": "c_delantal_juani",
+            "furniture": {
+              "type": "table",
+              "x": 0.02,
+              "y": 0.107,
+              "w": 0.65,
+              "h": 0.217
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "clock",
+            "x": 0.57,
+            "y": 0.713,
+            "w": 0.125,
+            "h": 0.1
+          },
+          {
+            "type": "plant",
+            "x": 0.07,
+            "y": 0.847,
+            "w": 0.15,
+            "h": 0.1
+          },
+          {
+            "type": "chair",
+            "x": 0.27,
+            "y": 0.847,
+            "w": 0.15,
+            "h": 0.1
+          }
+        ],
+        "windows": [
+          {
+            "side": "e",
+            "at": 0.5
+          }
+        ]
+      },
+      {
+        "id": "spa",
+        "name": "Spa",
+        "x": 3,
+        "y": 6,
+        "w": 2,
+        "h": 2,
+        "description": "Un pequeño spa con jacuzzi, sauna y tumbonas con albornoces de renos. Huele a eucalipto y a nieve.",
+        "unlock_phase": 2,
+        "objects": [
+          {
+            "id": "o_jacuzzi",
+            "name": "Jacuzzi",
+            "icon": "generic",
+            "examine_text": "Un jacuzzi apagado con la espuma aún deshaciéndose. Se ha usado hace poco.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "tub",
+              "x": 0.02,
+              "y": 0.07,
+              "w": 0.6,
+              "h": 0.3
+            }
+          },
+          {
+            "id": "o_albornoces",
+            "name": "Albornoces",
+            "icon": "generic",
+            "examine_text": "Albornoces de reno colgados en fila. Dos están mojados.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "perchero",
+              "x": 0.62,
+              "y": 0.02,
+              "w": 0.2,
+              "h": 0.2
+            }
+          },
+          {
+            "id": "o_tumbonas",
+            "name": "Tumbonas",
+            "icon": "generic",
+            "examine_text": "Dos tumbonas con toallas dobladas y un libro boca abajo.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "banco",
+              "x": 0.02,
+              "y": 0.37,
+              "w": 0.6,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_papelera_spa",
+            "name": "Papelera del spa",
+            "icon": "generic",
+            "examine_text": "Una papelera con una jeringuilla de laboratorio sin aguja, con un resto blanquecino.",
+            "gives_clue": "c_jeringa_lab",
+            "furniture": {
+              "type": "caja",
+              "x": 0.62,
+              "y": 0.22,
+              "w": 0.2,
+              "h": 0.15
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "clock",
+            "x": 0.17,
+            "y": 0.62,
+            "w": 0.125,
+            "h": 0.15
+          },
+          {
+            "type": "plant",
+            "x": 0.72,
+            "y": 0.62,
+            "w": 0.15,
+            "h": 0.15
+          },
+          {
+            "type": "chair",
+            "x": 0.82,
+            "y": 0.32,
+            "w": 0.15,
+            "h": 0.15
+          }
+        ],
+        "windows": [
+          {
+            "side": "s",
+            "at": 0.5
+          }
+        ]
+      },
+      {
+        "id": "recibidor",
+        "name": "Recibidor",
+        "x": 5,
+        "y": 6,
+        "w": 3,
+        "h": 2,
+        "description": "Un recibidor luminoso con un abeto en maceta, el libro de visitas y un perchero de renos. Es la entrada de la finca.",
+        "unlock_phase": 1,
+        "objects": [
+          {
+            "id": "o_libro_v",
+            "name": "Libro de visitas",
+            "icon": "generic",
+            "examine_text": "Un libro de firmas con dedicatorias navideñas. Todos los invitados firmaron entre las 19:00 y las 19:40.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "caja",
+              "x": 0.067,
+              "y": 0.025,
+              "w": 0.133,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_plano_r",
+            "name": "Plano de la finca",
+            "icon": "generic",
+            "examine_text": "Un plano de la finca con las habitaciones numeradas y el belén marcado con una estrella.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "cuadro",
+              "x": 0.013,
+              "y": 0.17,
+              "w": 0.167,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_botas_r",
+            "name": "Botas y trineos",
+            "icon": "generic",
+            "examine_text": "Botas de nieve alineadas en un banco. Todas secas.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "banco",
+              "x": 0.213,
+              "y": 0.02,
+              "w": 0.4,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_paraguero",
+            "name": "Paragüero",
+            "icon": "generic",
+            "examine_text": "Un paragüero con paraguas de renos. Uno huele a eucalipto.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "barril",
+              "x": 0.613,
+              "y": 0.02,
+              "w": 0.167,
+              "h": 0.25
+            }
+          },
+          {
+            "id": "o_percha_r",
+            "name": "Percha de abrigos",
+            "icon": "generic",
+            "examine_text": "Abrigos colgados de todos los invitados. En un bolsillo sobresale un fajo de albaranes.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "perchero",
+              "x": 0.78,
+              "y": 0.02,
+              "w": 0.133,
+              "h": 0.2
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "rug",
+            "x": 0.25,
+            "y": 0.25,
+            "w": 0.5,
+            "h": 0.5
+          },
+          {
+            "type": "clock",
+            "x": 0.313,
+            "y": 0.77,
+            "w": 0.083,
+            "h": 0.15
+          },
+          {
+            "type": "plant",
+            "x": 0.113,
+            "y": 0.52,
+            "w": 0.1,
+            "h": 0.15
+          },
+          {
+            "type": "chair",
+            "x": 0.247,
+            "y": 0.32,
+            "w": 0.1,
+            "h": 0.15
+          }
+        ],
+        "windows": [
+          {
+            "side": "s",
+            "at": 0.15
+          },
+          {
+            "side": "s",
+            "at": 0.85
+          }
+        ]
+      },
+      {
+        "id": "invitados",
+        "name": "Suite de invitados",
+        "x": 0,
+        "y": 6,
+        "w": 3,
+        "h": 2,
+        "description": "Una suite para los invitados con cuatro camas pequeñas y un árbol de plástico. Hay maletas abiertas por todas partes.",
+        "unlock_phase": 3,
+        "objects": [
+          {
+            "id": "o_maletin_ab",
+            "name": "Maletín de la doctora",
+            "icon": "generic",
+            "examine_text": "Un maletín médico abierto con un talonario de recetas y dos plumas de adrenalina etiquetadas a nombre de don Gaspar. Las dos están intactas.",
+            "gives_clue": "c_recetario_ab",
+            "furniture": {
+              "type": "caja",
+              "x": 0.847,
+              "y": 0.02,
+              "w": 0.133,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_baul_i",
+            "name": "Baúl de ropa",
+            "icon": "generic",
+            "examine_text": "Un baúl con jerséis navideños. Alguien ha dejado un sombrero de elfo.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "baul",
+              "x": 0.48,
+              "y": 0.02,
+              "w": 0.233,
+              "h": 0.2
+            }
+          },
+          {
+            "id": "o_cama_i",
+            "name": "Cama deshecha",
+            "icon": "generic",
+            "examine_text": "Una cama deshecha, con un chaleco de Papá Noel sobre la almohada. Parece que alguien se ha cambiado de ropa a toda prisa.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "bed",
+              "x": 0.063,
+              "y": 0.02,
+              "w": 0.367,
+              "h": 0.65
+            }
+          },
+          {
+            "id": "o_lavabo_i",
+            "name": "Lavabo",
+            "icon": "generic",
+            "examine_text": "Un lavabo con el grifo goteando. Hay un cepillo de dientes de más.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "mesilla",
+              "x": 0.713,
+              "y": 0.02,
+              "w": 0.133,
+              "h": 0.2
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "clock",
+            "x": 0.747,
+            "y": 0.32,
+            "w": 0.083,
+            "h": 0.15
+          },
+          {
+            "type": "plant",
+            "x": 0.047,
+            "y": 0.77,
+            "w": 0.1,
+            "h": 0.15
+          },
+          {
+            "type": "chair",
+            "x": 0.613,
+            "y": 0.82,
+            "w": 0.1,
+            "h": 0.15
+          }
+        ],
+        "windows": [
+          {
+            "side": "w",
+            "at": 0.5
+          },
+          {
+            "side": "s",
+            "at": 0.5
+          }
+        ]
+      },
+      {
+        "id": "bodega",
+        "name": "Bodega",
+        "x": 8,
+        "y": 6,
+        "w": 2,
+        "h": 2,
+        "description": "Una bodega de piedra con barricas de vino y un rincón de cavas para Nochevieja. Hace fresco y huele a madera.",
+        "unlock_phase": 3,
+        "objects": [
+          {
+            "id": "o_barricas",
+            "name": "Barricas de vino",
+            "icon": "generic",
+            "examine_text": "Una barrica con el grifo mal cerrado. El suelo está pegajoso.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "maquina",
+              "x": 0.22,
+              "y": 0.17,
+              "w": 0.2,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_cavas",
+            "name": "Estantería de cavas",
+            "icon": "generic",
+            "examine_text": "Botellas de cava con etiquetas de Nochevieja. Falta una.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "mesilla",
+              "x": 0.02,
+              "y": 0.17,
+              "w": 0.2,
+              "h": 0.2
+            }
+          },
+          {
+            "id": "o_mesa_cata",
+            "name": "Mesa de cata",
+            "icon": "generic",
+            "examine_text": "Una mesa de cata con catavinos y servilletas. Alguien ha escrito «Brindis a las doce».",
+            "gives_clue": null,
+            "furniture": {
+              "type": "banco",
+              "x": 0.02,
+              "y": 0.02,
+              "w": 0.6,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_taquilla_b",
+            "name": "Taquilla del sumiller",
+            "icon": "generic",
+            "examine_text": "Una taquilla con un delantal y una libreta de pedidos. Vacía de cualquier cosa sospechosa.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "baul",
+              "x": 0.62,
+              "y": 0.02,
+              "w": 0.35,
+              "h": 0.2
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "clock",
+            "x": 0.07,
+            "y": 0.37,
+            "w": 0.125,
+            "h": 0.15
+          },
+          {
+            "type": "plant",
+            "x": 0.37,
+            "y": 0.72,
+            "w": 0.15,
+            "h": 0.15
+          },
+          {
+            "type": "chair",
+            "x": 0.47,
+            "y": 0.52,
+            "w": 0.15,
+            "h": 0.15
+          }
+        ],
+        "windows": [
+          {
+            "side": "s",
+            "at": 0.5
+          }
+        ]
+      },
+      {
+        "id": "garaje",
+        "name": "Garaje y almacén",
+        "x": 10,
+        "y": 6,
+        "w": 2,
+        "h": 2,
+        "description": "Un garaje amplio que sirve de almacén: palés de turrón, carretillas y un tablón de avisos de la fábrica. Huele a cartón y a gasoil.",
+        "unlock_phase": 3,
+        "objects": [
+          {
+            "id": "o_tablon",
+            "name": "Tablón de la fábrica",
+            "icon": "generic",
+            "examine_text": "Un tablón de avisos con un parte de incidencia de 2019: «El dueño sufre un shock tras probar pasta de almendra. Atendido por Paco, jefe de producción, que le administra la adrenalina».",
+            "gives_clue": "c_incidente_2019",
+            "furniture": {
+              "type": "rack",
+              "x": 0.02,
+              "y": 0.02,
+              "w": 0.5,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_archivador_g",
+            "name": "Archivador de recetas",
+            "icon": "generic",
+            "examine_text": "Un archivador con recetas de 2004. El cuaderno original del turrón estrella lleva la firma de Paco, no la de don Gaspar.",
+            "gives_clue": "c_receta_paco",
+            "furniture": {
+              "type": "caja",
+              "x": 0.02,
+              "y": 0.17,
+              "w": 0.2,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_palet",
+            "name": "Palé de turrón",
+            "icon": "generic",
+            "examine_text": "Un palé de turrón envuelto en plástico, con el nudo de empaquetar de la fábrica.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "caja",
+              "x": 0.22,
+              "y": 0.17,
+              "w": 0.2,
+              "h": 0.15
+            }
+          },
+          {
+            "id": "o_carretilla",
+            "name": "Carretilla elevadora",
+            "icon": "generic",
+            "examine_text": "Una carretilla elevadora aparcada con las llaves puestas. Hay una caja de cartón encima.",
+            "gives_clue": null,
+            "furniture": {
+              "type": "baul",
+              "x": 0.52,
+              "y": 0.02,
+              "w": 0.35,
+              "h": 0.2
+            }
+          }
+        ],
+        "decor": [
+          {
+            "type": "clock",
+            "x": 0.52,
+            "y": 0.32,
+            "w": 0.125,
+            "h": 0.15
+          },
+          {
+            "type": "plant",
+            "x": 0.02,
+            "y": 0.57,
+            "w": 0.15,
+            "h": 0.15
+          },
+          {
+            "type": "chair",
+            "x": 0.22,
+            "y": 0.47,
+            "w": 0.15,
+            "h": 0.15
+          }
+        ],
+        "windows": [
+          {
+            "side": "e",
+            "at": 0.5
+          },
+          {
+            "side": "s",
+            "at": 0.5
+          }
+        ]
+      }
+    ],
+    "doors": [
+      {
+        "from": "belen",
+        "to": "despacho"
+      },
+      {
+        "from": "despacho",
+        "to": "suite"
+      },
+      {
+        "from": "suite",
+        "to": "domotica"
+      },
+      {
+        "from": "belen",
+        "to": "galeria"
+      },
+      {
+        "from": "despacho",
+        "to": "galeria"
+      },
+      {
+        "from": "suite",
+        "to": "galeria"
+      },
+      {
+        "from": "domotica",
+        "to": "galeria"
+      },
+      {
+        "from": "galeria",
+        "to": "cine"
+      },
+      {
+        "from": "galeria",
+        "to": "salon"
+      },
+      {
+        "from": "galeria",
+        "to": "comedor"
+      },
+      {
+        "from": "galeria",
+        "to": "cocina"
+      },
+      {
+        "from": "salon",
+        "to": "cine"
+      },
+      {
+        "from": "salon",
+        "to": "comedor"
+      },
+      {
+        "from": "comedor",
+        "to": "cocina"
+      },
+      {
+        "from": "salon",
+        "to": "recibidor"
+      },
+      {
+        "from": "recibidor",
+        "to": "spa"
+      },
+      {
+        "from": "recibidor",
+        "to": "bodega"
+      },
+      {
+        "from": "comedor",
+        "to": "bodega"
+      },
+      {
+        "from": "cocina",
+        "to": "garaje"
+      },
+      {
+        "from": "bodega",
+        "to": "garaje"
+      },
+      {
+        "from": "cine",
+        "to": "invitados"
+      },
+      {
+        "from": "spa",
+        "to": "invitados"
+      }
+    ],
+    "entrance": {
+      "room": "recibidor",
+      "side": "s",
+      "at": 0.5
+    }
+  },
+  "suspects": [
+    {
+      "id": "rosa",
+      "name": "Rosa",
+      "role": "Directora de marketing",
+      "age": 44,
+      "description": "Elegante y eléctrica, siempre con el móvil en la mano. Lleva un jersey de renos con lentejuelas y jura que lleva tres años a punto de ser socia.",
+      "personality": "rápida, ingeniosa, impaciente",
+      "relation_to_victim": "Su directora de marketing desde hace once años",
+      "apparent_motive": "Don Gaspar iba a despedirla por el anuncio fallido del turrón parlante",
+      "secret": "Negociaba en secreto con la compradora un puesto en la nueva empresa.",
+      "hidden_background": "Hablaba a escondidas con Nova sobre su futuro tras la venta, pero no conocía la alergia ni tocó plumas. De 22:00 a 22:20 estuvo en el recibidor, al teléfono con la agencia de Madrid.",
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "R",
+        "color": "#a8323e"
+      },
+      "statement": {
+        "summary": "Habló por teléfono en el recibidor durante el postre.",
+        "text": "Salí del comedor a coger una llamada de la agencia, que en Nochebuena es un delito. Estuve en el recibidor de las diez a las diez y veinte, con el abrigo puesto y el abeto de testigo. Después volví al salón para el espectáculo de la nieve. A Gaspar lo vi por última vez en la mesa, comiéndose la vida."
+      },
+      "chats": [
+        {
+          "with": "Agencia de Madrid",
+          "messages": [
+            {
+              "from": "Rosa",
+              "when": "24 dic, 21:58",
+              "text": "Dame diez minutos, me llaman de la finca. Es Nochebuena y aun así me tenéis aquí."
+            },
+            {
+              "from": "Agencia de Madrid",
+              "when": "24 dic, 21:59",
+              "text": "Perdona, es que el anuncio del turrón parlante no se puede esperar."
+            },
+            {
+              "from": "Rosa",
+              "when": "24 dic, 22:20",
+              "text": "Listo. Que ya veremos si el turrón sigue hablando mañana."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_ro_1",
+          "round": 1,
+          "text": "¿Dónde estabais mientras servían el postre?",
+          "answer": "En el recibidor, con el móvil pegado a la oreja. Me ve cualquiera que pasara por la puerta. Salí a las diez menos algo y volví a las diez y veinte, sin postre y de mal humor.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ro_2",
+          "round": 1,
+          "text": "¿Qué relación teníais con don Gaspar?",
+          "answer": "Once años de trabajo y tres anuncios fallidos. Lo quería como se quiere a un jefe que no escucha: con paciencia y cara de póker. No me iba a despedir, era una broma suya.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ro_3",
+          "round": 2,
+          "text": "¿Qué hablabais con Nova?",
+          "answer": "Cosas de trabajo, y no os las voy a negar: me interesaba saber qué pasaría con mi puesto tras la venta. Nada más. Nadie mata por un puesto de marketing, ni en Navidad.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ro_4",
+          "round": 2,
+          "text": "¿Sabíais lo de su alergia?",
+          "answer": "¿Alergia, don Gaspar? Si se comía el turrón como pan. Me suena que alguna vez dijo algo de las almendras, pero lo tomé por una de sus bromas. Nunca me lo tomé en serio.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_pasta_lab7",
+          "text": "Yo usé esa pasta para una foto del catálogo la semana pasada y devolví el tarro a la planta. Si alguien lo trajo hasta aquí, no he sido yo.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_nudo_fabrica",
+          "text": "Ese nudo lo hace cualquiera que haya envuelto turrón en campaña. Lo aprendí en 2018 y lo hago hasta con los cordones de las botas.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    },
+    {
+      "id": "dio",
+      "name": "Dio",
+      "role": "Fotógrafo y realizador",
+      "age": 47,
+      "description": "Siempre con la cámara al cuello y un chaleco con mil bolsillos. Habla de la luz como otros hablan del tiempo y no suelta el objetivo ni para cenar.",
+      "personality": "artista, despistado, cariñoso",
+      "relation_to_victim": "Hace el vídeo de Navidad de la empresa desde hace nueve años",
+      "apparent_motive": "Don Gaspar no le había pagado los tres últimos vídeos",
+      "secret": "Cambió la tarjeta de memoria a las 22:12 porque había grabado sin querer una conversación privada.",
+      "hidden_background": "Fotografió la cena y a las 22:12 se fue a la sala domótica con Antonio para preparar el espectáculo de nieve. Su hueco de fotos es solo eso. Nunca supo lo de la alergia.",
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "D",
+        "color": "#3b6a8a"
+      },
+      "statement": {
+        "summary": "Fotografió la cena y después preparó la nieve con Antonio.",
+        "text": "Hice fotos de la cena hasta las diez y doce. Luego me fui a la sala domótica con Antonio para dejar listo el espectáculo de la nieve. Volví al salón a las diez y veinticinco y ya estaba todo apagado, como en una película. De don Gaspar solo tengo fotos preciosas, nada más."
+      },
+      "chats": [
+        {
+          "with": "Antonio",
+          "messages": [
+            {
+              "from": "Dio",
+              "when": "24 dic, 22:10",
+              "text": "Vente a la domótica, que la nieve no sale sola. Tengo la batería al 12%."
+            },
+            {
+              "from": "Antonio",
+              "when": "24 dic, 22:11",
+              "text": "Voy. Pon el tercer proyector donde dije y no toques el panel."
+            },
+            {
+              "from": "Dio",
+              "when": "24 dic, 22:24",
+              "text": "Todo listo. Nieve a las 22:40, tres minutos, con aplausos."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_di_1",
+          "round": 1,
+          "text": "¿Qué fotografiasteis durante la cena?",
+          "answer": "El brindis, a don Gaspar repartiendo caramelos y a Juaní sirviendo el licor a las 22:08. A las 22:11 cogí el cava. A las 22:12 me fui con Antonio a la domótica.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_di_2",
+          "round": 1,
+          "text": "¿Por qué hay un hueco de diez minutos en vuestras fotos?",
+          "answer": "Porque estaba en la domótica con Antonio colocando proyectores. Ni siquiera saqué la cámara. Podéis preguntarle: se pasó el rato diciéndome que no tocara nada.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_di_3",
+          "round": 2,
+          "text": "¿Os debía dinero don Gaspar?",
+          "answer": "Tres vídeos. Pero nadie asesina por tres vídeos, que luego no hay quien cuente la historia. Me prometió pagarme el 26 después de la firma, y pienso cobrar.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_di_4",
+          "round": 2,
+          "text": "¿Visteis algo raro durante la cena?",
+          "answer": "Una silueta con capucha gris que iba hacia la cocina hacia las diez, de espaldas. No sé quién era: hay tres capuchas grises en esta casa y la luz era mala.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_fotos_dio",
+          "text": "Mis fotos son tan buenas que parecen prueba. Si falta alguien en ellas, no lo digáis como sospecha: a veces no salen los que no quieren salir.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_apagon",
+          "text": "El apagón era una sorpresa de Gaspar, una cosa de ilusión. Sería absurdo montar un crimen con un efecto de nieve que él mismo pidió.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    },
+    {
+      "id": "juani",
+      "name": "Juaní",
+      "role": "Chef de la finca",
+      "age": 50,
+      "description": "Robusta y mandona, con un delantal de renos y una cuchara de madera siempre en la mano. Cocina para quince como quien riñe a quince.",
+      "personality": "trabajadora, protectora, cabezota",
+      "relation_to_victim": "Chef de la finca desde hace doce años",
+      "apparent_motive": "Preparó ella el postre que mató a don Gaspar",
+      "secret": "Guardaba la alergia de don Gaspar en secreto desde hace años.",
+      "hidden_background": "Prepara el postre del Rey con lazo azul y doble lazada y lo deja en la cámara frigorífica a las 21:50. A las 22:09 ella sirve el licor a la vista de todos. Su tarjeta de servicio cuelga en el gancho y su pareja sabe dónde.",
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "J",
+        "color": "#9a5a2a"
+      },
+      "statement": {
+        "summary": "Estuvo en la cocina y sirviendo, a la vista de todos.",
+        "text": "Estuve en la cocina hasta las diez, emplatando. A las diez y ocho salí al comedor a servir el licor, y de ahí a la mesa hasta las diez y media. Don Gaspar tomó su postre del Rey con lazo azul, o eso creía yo. Que alguien lo haya cambiado me quita el sueño."
+      },
+      "chats": [
+        {
+          "with": "Paco",
+          "messages": [
+            {
+              "from": "Juaní",
+              "when": "24 dic, 21:30",
+              "text": "Cariño, el termo con tus cosas déjalo en la cámara. Y la tarjeta ya sabes dónde está, colgada."
+            },
+            {
+              "from": "Paco",
+              "when": "24 dic, 21:31",
+              "text": "Perfecto, mi vida. Ahora me meto en el cine un rato."
+            },
+            {
+              "from": "Juaní",
+              "when": "24 dic, 21:32",
+              "text": "Pues luego no me pidas postre, que te lo voy a restregar."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_ju_1",
+          "round": 1,
+          "text": "¿Quién sabía lo de la alergia de don Gaspar?",
+          "answer": "Yo y la doctora, que yo sepa. Él me lo pidió con lágrimas en los ojos: el Rey del Turrón no puede probar el turrón. Nunca lo dije a nadie, ni a mi pareja.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ju_2",
+          "round": 1,
+          "text": "¿Cómo preparasteis el postre del Rey?",
+          "answer": "Nata, miel y nada más. Lo hice a las seis, lo pasé a la cámara a las nueve y diez, con lazo azul y doble lazada de pastelera. Lo vi a las diez menos diez, intacto.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ju_3",
+          "round": 2,
+          "text": "¿Dónde cuelga vuestra tarjeta de servicio?",
+          "answer": "En el gancho junto al office. La dejo ahí porque me estorba al cocinar. Hoy no me la he puesto: la tarjeta se queda ahí, y supongo que lo sabe medio equipo, porque me ven entrar y salir.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ju_4",
+          "round": 2,
+          "text": "¿Por qué hay manchas de almendra en vuestro delantal?",
+          "answer": "Del turrón del buffet, el que lleva almendra y lazo rojo. Ese lo comieron los trece. A don Gaspar solo le servía la crema, que no tiene ni una miga de fruto seco.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_tarjeta_juani",
+          "text": "A las diez y nueve yo estaba sirviendo licor delante de catorce testigos. Esa tarjeta la llevó otra persona, con mi permiso o sin él. Que se sepa quién.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_nudo_fabrica",
+          "text": "Ese nudo no es mío. Yo hago lazo doble de pastelera, como me enseñó mi madre. Alguien con manos de fábrica ató ese lazo.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_copa_azul",
+          "text": "Esa es mi copa, la que yo hice. Si está intacta en la cámara, la que sirvieron a Gaspar no la preparé yo. Qué vergüenza no haberlo visto.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    },
+    {
+      "id": "paco",
+      "name": "Paco",
+      "role": "Jefe de producción",
+      "age": 52,
+      "description": "Corpulento y callado, con una sudadera gris de la fábrica que no se quita ni en Nochebuena. Huele a miel y a cartón, y sabe el nombre de cada máquina de la planta.",
+      "personality": "discreto, orgulloso, constante",
+      "relation_to_victim": "Jefe de producción de la fábrica desde hace veintidós años",
+      "apparent_motive": "Don Gaspar iba a vender la fábrica y despedir a toda la plantilla",
+      "secret": "Creó la receta del turrón estrella y el dueño la registró a su nombre.",
+      "hidden_background": "Creó en 2004 la receta del Turrón Zorzal, que don Gaspar patentó a su nombre. Al saber de la venta y del cierre de la planta, planeó la muerte para frenar la firma. Vació las plumas con una jeringuilla a las 19:30 y a las 22:12 cambió el postre del Rey por otro con almendra y cacao.",
+      "is_culprit": true,
+      "portrait": {
+        "emoji": "P",
+        "color": "#5a5a66"
+      },
+      "statement": {
+        "summary": "Estuvo viendo la película en el cine con Jose, Nova y Manuel.",
+        "text": "Después de cenar me metí en el cine con Jose, Nova y Manuel a ver la película de siempre. Alguien pidió una pausa y estuve ahí tan tranquilo hasta que volvió la luz del espectáculo. No me moví de la butaca más que para ir al baño un momento. De la fábrica solo diré que la quiero."
+      },
+      "chats": [
+        {
+          "with": "Juaní",
+          "messages": [
+            {
+              "from": "Paco",
+              "when": "24 dic, 19:12",
+              "text": "Llego con la mochila fría de la planta. Es para la mesa de catas, que no se entere el jefe."
+            },
+            {
+              "from": "Juaní",
+              "when": "24 dic, 19:14",
+              "text": "Pues déjala en la cámara. La tarjeta la tienes en su gancho, por si abres la despensa."
+            },
+            {
+              "from": "Paco",
+              "when": "24 dic, 19:15",
+              "text": "Gracias, cariño. Hoy sale todo redondo."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_pa_1",
+          "round": 1,
+          "text": "¿Dónde estabais mientras servían el postre?",
+          "answer": "En el cine con Jose, Nova y Manuel, viendo la película. Alguien pidió pausa y yo fui un minuto al baño. No creo que tardase ni cinco minutos, y volví para el final.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_pa_2",
+          "round": 1,
+          "text": "¿Qué relación teníais con don Gaspar?",
+          "answer": "Veintidós años de fábrica. Era mi jefe y un poco mi amigo, aunque nunca me pagó lo que merezco. Lo respetaba, aunque lo tomaba por vendido. Pero de ahí a nada más.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_pa_3",
+          "round": 2,
+          "text": "¿Sabíais lo de su alergia?",
+          "answer": "¿Alergia? Qué va, hombre. Si el Rey del Turrón se comía lo suyo a puñados. No sé de qué me habláis. Yo, desde luego, nunca he visto que le sentase mal nada.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_pa_4",
+          "round": 2,
+          "text": "¿Qué sabéis del postre del Rey?",
+          "answer": "Que le colaron la almendra con tanto cacao amargo que el pobre ni la olió. Lo que no entiendo es quién pudo hacerlo. Me parece una crueldad: morir con lo que más amaba.",
+          "gives_clue": "c_resbalon_cacao"
+        },
+        {
+          "id": "q_pa_5",
+          "round": 2,
+          "text": "¿Qué pasará con la fábrica ahora?",
+          "answer": "Sin la firma de don Gaspar no hay venta, y con su muerte la compradora se retira. La planta se salva y la plantilla sigue. No sé si es consuelo, pero es lo único bueno de esta noche.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_wifi_paco",
+          "text": "Mi móvil se queda donde quiere, que el wifi de esta casa es una calamidad. Habré ido al baño por algún pasillo. Fijaos en que yo no sé de plumas ni de cámaras.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_incidente_2019",
+          "text": "Aquel susto fue un accidente y lo viví como cualquiera. No es que supiera de alergias, es que ese día había que actuar y actué. Nada más.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_receta_paco",
+          "text": "Esa receta es mía y lo sabe media fábrica. Pero hablar de eso en Nochebuena es de mal gusto. Lo que no hice fue matar a nadie por ella.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    },
+    {
+      "id": "antonio",
+      "name": "Antonio",
+      "role": "Técnico informático de la finca",
+      "age": 40,
+      "description": "Con sudadera gris y el portátil siempre abierto, se pasa la cena mirando cómo funciona todo. Dice «en mi máquina funciona» incluso de las ovejas del belén.",
+      "personality": "ingenioso, tranquilo, perfeccionista",
+      "relation_to_victim": "Instaló la domótica de la finca y es amigo de la familia",
+      "apparent_motive": "El apagón era obra suya",
+      "secret": "Había programado el apagón de las 22:40 como sorpresa, sin sospechar nada más.",
+      "hidden_background": "Protocolo de la inspectora: como invitado a la cena, también consta en la lista. Programó el espectáculo de nieve con Dio y estuvo en la sala domótica de las 22:12 a las 22:25. No tocó plumas ni postres.",
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "A",
+        "color": "#4a6a4a"
+      },
+      "statement": {
+        "summary": "Preparó el apagón de la nieve con Dio en la domótica.",
+        "text": "La inspectora dice que, por protocolo, también figuramos en la lista. Yo estuve en la sala domótica con Dio preparando la nieve de las 22:40, que era sorpresa del propio Gaspar. Lo programé yo; el resto no me lo toméis a mal: no toqué más que el panel de escenas."
+      },
+      "chats": [
+        {
+          "with": "Andrea",
+          "messages": [
+            {
+              "from": "Antonio",
+              "when": "24 dic, 22:30",
+              "text": "Todo programado. Si algo falla, es culpa del wifi, no mía."
+            },
+            {
+              "from": "Andrea",
+              "when": "24 dic, 22:31",
+              "text": "Siempre es culpa del wifi. Yo voy al salón a ver la nieve contigo."
+            },
+            {
+              "from": "Antonio",
+              "when": "24 dic, 22:32",
+              "text": "Perfecto. No digas nada del apagón, que es sorpresa."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_an_1",
+          "round": 1,
+          "text": "¿Qué hicisteis durante el postre?",
+          "answer": "Estuve en la sala domótica con Dio, desde las diez y doce hasta las diez y veinticinco. Creamos la escena de nieve y probamos los proyectores. El panel lo confirma al segundo.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_an_2",
+          "round": 1,
+          "text": "¿Por qué se apagaron las luces a las 22:40?",
+          "answer": "Por un espectáculo de nieve que pidió el propio Gaspar para sorprender a la familia. Duraba tres minutos y se avisó a media casa. Nadie debía moverse, pero claro, siempre se mueve alguien.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_an_3",
+          "round": 2,
+          "text": "¿Quién tiene acceso al historial del router?",
+          "answer": "Solo la clave de administrador, que tengo yo. Puedo sacar el historial de conexiones de cada móvil, punto de acceso por punto de acceso. Es como el diario de la casa.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_an_4",
+          "round": 2,
+          "text": "¿Registra la casa quién abre cada puerta?",
+          "answer": "Sí, las cerraduras inteligentes anotan la tarjeta o la llave que abre cada puerta. Es cómodo para el servicio y muy incómodo para quien se pasea sin permiso por la finca.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_apagon",
+          "text": "Fue una sorpresa, y de las buenas. Si el apagón tapó algo, fue sin querer. Está todo registrado: panel, hora y duración.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_hueco_camaras",
+          "text": "Ese hueco lo causó el reinicio del sistema por el apagón. Se lo expliqué a Manuel a las diez cuarenta y cinco. Que lo diga él.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    },
+    {
+      "id": "andrea",
+      "name": "Andrea",
+      "role": "Decoradora del árbol y del belén",
+      "age": 38,
+      "description": "Con una chaqueta de lana con muérdago y una cinta métrica colgada al cuello, mide cada bola del árbol. Tiene un ojo para colocar angelitos que ya querría un general.",
+      "personality": "detallista, simpática, obstinada",
+      "relation_to_victim": "Decora la finca cada Navidad desde hace seis años",
+      "apparent_motive": "Había movido las figuras del belén el día anterior",
+      "secret": "Había reordenado el belén el día antes y escondió una figura rota para que no se notara.",
+      "hidden_background": "Protocolo de la inspectora: consta en la lista como invitada. Reordenó el belén el día anterior y rompió sin querer un angelito, que escondió en un bolsillo. Esa noche decoró el salón y estuvo con Antonio en la nieve.",
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "A",
+        "color": "#7a4a8a"
+      },
+      "statement": {
+        "summary": "Estuvo en el salón con los invitados colocando la nieve.",
+        "text": "Por protocolo también consto en la lista. Estuve en el salón terminando de colocar la nieve y, a las diez y veinte, con Ana Belén y Lourdes charlando junto al árbol. Reordené el belén ayer y, sí, rompí un angelito. Lo confieso: se me cayó y lo pegué."
+      },
+      "chats": [
+        {
+          "with": "Antonio",
+          "messages": [
+            {
+              "from": "Andrea",
+              "when": "24 dic, 22:05",
+              "text": "Yo termino la nieve. Tú no toques el panel, que lo conozco."
+            },
+            {
+              "from": "Antonio",
+              "when": "24 dic, 22:06",
+              "text": "Cuando se apague todo, no digas que fui yo."
+            },
+            {
+              "from": "Andrea",
+              "when": "24 dic, 22:07",
+              "text": "Si me preguntan, digo la verdad: fuiste tú."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_ad_1",
+          "round": 1,
+          "text": "¿Qué hicisteis durante el postre?",
+          "answer": "Estuve en el salón junto al árbol con Ana Belén y Lourdes, repasando bolas de colores. Ana Belén me contó un chiste muy malo de médicos. Allí me tienen, a la vista de todos.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ad_2",
+          "round": 1,
+          "text": "¿Tocasteis algo del belén?",
+          "answer": "Ayer reordené las figuras y rompí un angelito, que pegué con pegamento. El Niño Jesús lo dejé tal cual, hueco como siempre. Nunca me pareció raro, pero don Gaspar lo cuidaba con celo.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ad_3",
+          "round": 2,
+          "text": "¿Sabíais que el Niño del belén guardaba algo?",
+          "answer": "Solo que era hueco y que don Gaspar lo cerraba con cinta. Pensé que guardaba una sorpresa para los Reyes. Si lo sé, no lo habría movido ni medio centímetro.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ad_4",
+          "round": 2,
+          "text": "¿Notasteis algo extraño en el belén ayer?",
+          "answer": "Que alguien había abierto el Niño y lo cerró mal, con la cinta torcida. Yo lo arreglé sin darle importancia. Pensé que era cosa de Lourdes, que siempre toquetea las figuras.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_nino_hueco",
+          "text": "Eso es lo que yo vi ayer: el Niño abierto y cerrado a medias. No sabía lo que era, se lo juro. Si lo hubiera sabido, habría avisado a don Gaspar.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_cuerpo",
+          "text": "No quiero ni mirarlo. Don Gaspar tenía su belén por orgullo y morir ahí, entre figuras, es una crueldad. Me duele más de lo que parece.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    },
+    {
+      "id": "mdm",
+      "name": "María del Mar",
+      "role": "Abogada de la empresa",
+      "age": 49,
+      "description": "Traje impecable bajo un gorro de Papá Noel que se ha puesto para no desentonar. Habla despacio y escucha con las cejas, sin soltar jamás su cartera de documentos.",
+      "personality": "serena, exacta, prudente",
+      "relation_to_victim": "Abogada de Turrones Quintana desde hace catorce años",
+      "apparent_motive": "Redactó el contrato de venta y conocía el testamento",
+      "secret": "Había aconsejado a don Gaspar no vender hasta que ella revisase una cláusula.",
+      "hidden_background": "Redactó el contrato y el testamento. A las 22:20 discutió con su marido José Manuel en el pasillo sobre la cláusula 9. Nunca supo de la alergia ni de las plumas.",
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "M",
+        "color": "#2a3a5a"
+      },
+      "statement": {
+        "summary": "Estuvo en el pasillo hablando con su marido sobre el contrato.",
+        "text": "A las diez y veinte salí al pasillo con José Manuel a repasar una cláusula del contrato. Nos oyó Andrea al pasar. Luego volvimos al salón para la nieve. Don Gaspar quería firmar mañana y yo le pedí una semana más. Se rió y dijo que Nochebuena no se discute."
+      },
+      "chats": [
+        {
+          "with": "José Manuel",
+          "messages": [
+            {
+              "from": "María del Mar",
+              "when": "24 dic, 22:19",
+              "text": "Sal al pasillo, que no me fío de la cláusula nueve."
+            },
+            {
+              "from": "José Manuel",
+              "when": "24 dic, 22:19",
+              "text": "Voy. Dile que no firme sin que yo vea los números."
+            },
+            {
+              "from": "María del Mar",
+              "when": "24 dic, 22:21",
+              "text": "Ya se lo he dicho. Dice que mañana. Qué cabezota."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_mm_1",
+          "round": 1,
+          "text": "¿Qué os preocupaba del contrato?",
+          "answer": "La cláusula nueve: el cierre de la planta de Jaén. No quería que don Gaspar firmase sin compensaciones para la plantilla. Es un buen hombre con malas costumbres de negociador.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_mm_2",
+          "round": 1,
+          "text": "¿Dónde estabais a las diez y veinte?",
+          "answer": "En el pasillo con mi marido, discutiendo bajito esa cláusula. Andrea pasó por allí con una bola de espejos. Nadie más. A las diez y media estábamos en el salón.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_mm_3",
+          "round": 2,
+          "text": "¿Quién se beneficiaba de la muerte de don Gaspar?",
+          "answer": "Sin su firma no hay venta, y la compradora se retira. Beneficia a quien quería salvar la fábrica y perjudica a quien quería cobrar. Yo no estoy en ninguna de las dos listas.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_mm_4",
+          "round": 2,
+          "text": "¿Conocíais el testamento?",
+          "answer": "Lo redacté yo. Deja casi todo a Asi y a Jose, pero en diciembre firmó un codicilo para una fundación navideña. Asi lo sabía y estaba de acuerdo; no tenía motivo.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_contrato_venta",
+          "text": "Ese contrato es mío y es limpio. Lo único feo es el cierre de la planta. Si alguien mató para evitarlo, tendría un buen motivo, pero no soy yo.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_testamento_asi",
+          "text": "Ese papel ya no vale tanto: hay un cambio posterior. Lo que parece una fortuna para Asi y Jose se queda en poco.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    },
+    {
+      "id": "josemanuel",
+      "name": "José Manuel",
+      "role": "Contable y gestor",
+      "age": 51,
+      "description": "Con gafas de media luna y una calculadora en el bolsillo de la camisa, lo anota todo en una libreta. Cuenta los polvorones antes de comerse el primero.",
+      "personality": "meticuloso, tímido, ahorrador",
+      "relation_to_victim": "Contable de la empresa desde hace dieciocho años",
+      "apparent_motive": "Había transferido dinero a una cuenta personal sin explicación",
+      "secret": "Ocultaba un fondo de sorpresa para Reyes por vergüenza.",
+      "hidden_background": "Reunía en una cuenta personal 800 € al mes para un viaje sorpresa de Reyes a toda la plantilla, y lo escondió por miedo a parecer ladrón. A las 22:20 estuvo en el pasillo con su mujer.",
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "J",
+        "color": "#6a5a2a"
+      },
+      "statement": {
+        "summary": "Estuvo en el pasillo hablando con su mujer sobre el contrato.",
+        "text": "A las diez y veinte salí con María del Mar al pasillo a hablar del contrato. Quería ver los números antes de que se firmase. No he robado nada: esas transferencias son de un fondo secreto para un regalo. Me da vergüenza explicarlo, pero es verdad."
+      },
+      "chats": [
+        {
+          "with": "María del Mar",
+          "messages": [
+            {
+              "from": "José Manuel",
+              "when": "24 dic, 22:22",
+              "text": "No me saques los números ahora, que estoy contando los polvorones."
+            },
+            {
+              "from": "María del Mar",
+              "when": "24 dic, 22:22",
+              "text": "Los polvorones no entran en la cláusula nueve. Concéntrate."
+            },
+            {
+              "from": "José Manuel",
+              "when": "24 dic, 22:23",
+              "text": "Perdona. Cuarenta y dos polvorones, ya me concentro."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_jm_1",
+          "round": 1,
+          "text": "¿Qué son las transferencias a «Sorpresa Reyes»?",
+          "answer": "Un fondo que reunía yo para un viaje sorpresa de Reyes a toda la plantilla. Lo guardé en mi cuenta por no levantar sospechas. Si lo supieran, no habría sorpresa. Es lo más honrado que he hecho.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_jm_2",
+          "round": 1,
+          "text": "¿Dónde estabais a las diez y veinte?",
+          "answer": "En el pasillo con María del Mar, repasando el contrato. Andrea pasó con una bola de espejos y se asustó al vernos hablar tan bajito. De ahí al salón a ver la nieve.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_jm_3",
+          "round": 2,
+          "text": "¿Cómo iba la empresa?",
+          "answer": "Mal, aunque no lo digo en voz alta. La venta era la salvación del balance y la ruina de la plantilla. Por eso discutíamos: yo veía los números y ella veía a las personas.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_jm_4",
+          "round": 2,
+          "text": "¿Sabíais lo de la alergia?",
+          "answer": "No. Yo solo sé que don Gaspar pedía siempre el postre aparte y con un lazo, pero lo tomaba por capricho. Nunca pensé que fuese cuestión de vida o muerte.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_transferencias_jm",
+          "text": "Sí, son mías y las ocultaba, pero para un regalo. Si pensáis que he robado, comprobad la cuenta: no he gastado un euro. Qué vergüenza, con lo cuidadoso que soy.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_contrato_venta",
+          "text": "Ese contrato salvaba el balance y hundía a la plantilla. Yo lo odiaba y lo firmaba a la vez. Matar al vendedor no arregla nada, solo lo retrasa.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    },
+    {
+      "id": "anabelen",
+      "name": "Ana Belén",
+      "role": "Médica de la familia",
+      "age": 46,
+      "description": "Con bata blanca sobre el vestido de fiesta, por si acaso, y un maletín que no suelta ni para cenar. Receta chistes malos con la misma convicción que antibióticos.",
+      "personality": "amable, responsable, bromista",
+      "relation_to_victim": "Médica de cabecera de la familia Quintana desde hace diez años",
+      "apparent_motive": "Recetó las plumas de adrenalina de don Gaspar",
+      "secret": "Guardaba el secreto médico de la alergia de don Gaspar.",
+      "hidden_background": "Recetó las dos plumas y guardó el secreto médico. A las 22:30, tras avisarla Lourdes, intentó reanimarlo; ya era tarde. Sus plumas de repuesto están intactas en su maletín.",
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "A",
+        "color": "#3a7a6a"
+      },
+      "statement": {
+        "summary": "Estuvo en el salón junto al árbol con Andrea y Lourdes.",
+        "text": "Estuve junto al árbol con Andrea y Lourdes hasta las diez y media. Luego salí por un momento al pasillo a coger aire. Cuando Lourdes gritó a las once menos cinco, corrí al belén con el maletín. Ya no había nada que hacer, aunque lo intenté con todo."
+      },
+      "chats": [
+        {
+          "with": "Manuel",
+          "messages": [
+            {
+              "from": "Ana Belén",
+              "when": "24 dic, 22:25",
+              "text": "Manuel, ¿todo bien? Gaspar ha salido del comedor muy pálido."
+            },
+            {
+              "from": "Manuel",
+              "when": "24 dic, 22:26",
+              "text": "Lo he visto. Voy a mirar el pasillo. Tú quédate cerca por si acaso."
+            },
+            {
+              "from": "Ana Belén",
+              "when": "24 dic, 22:27",
+              "text": "Me quedo. Tengo el maletín a mano."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_ab_1",
+          "round": 1,
+          "text": "¿Qué hicisteis cuando Lourdes gritó?",
+          "answer": "Corrí al belén con el maletín. Don Gaspar tenía los labios hinchados y el pulso casi perdido. Probé con la pluma de mi maletín, pero ya era tarde. Me dolerá toda la vida.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ab_2",
+          "round": 1,
+          "text": "¿Qué sabíais de su alergia?",
+          "answer": "Que era grave: alergia severa a la almendra. Le receté dos plumas y le insistí en llevarlas siempre encima. Era un secreto médico y un capricho de marca: el Rey del Turrón no podía probar el turrón.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ab_3",
+          "round": 2,
+          "text": "¿Quién más conocía la alergia?",
+          "answer": "Juaní, que le preparaba el postre aparte. Y lo sospecho de Manuel, que cuidaba de él. Don Gaspar creía que solo lo sabíamos dos, pero en una fábrica los secretos se pasan de mano en mano.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ab_4",
+          "round": 2,
+          "text": "¿Cuántas plumas tenía don Gaspar?",
+          "answer": "Las dos que le receté, una en la mesilla y otra en el belén. Él las repartió. Yo guardé otras dos de reserva en mi maletín, intactas. Quien las vació conocía muy bien dónde estaban.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_recetario_ab",
+          "text": "Esas son las de repuesto, intactas y selladas. Si alguien creyó que eran las de la mesilla, se equivocó. Las vaciadas eran las que él llevaba y las del Niño.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_agenda_gaspar",
+          "text": "Solo nosotras dos, dijo. Pero de eso hace años y la gente habla. Cualquiera pudo enterarse por un descuido de la fábrica o de la casa.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    },
+    {
+      "id": "manuel",
+      "name": "Manuel",
+      "role": "Jefe de seguridad y chófer",
+      "age": 53,
+      "description": "Alto y serio, con un pinganillo en la oreja y un gorro de Papá Noel sin ironía. Camina por la finca como si cada puerta le debiera explicaciones.",
+      "personality": "leal, observador, reservado",
+      "relation_to_victim": "Chófer y jefe de seguridad de don Gaspar desde hace quince años",
+      "apparent_motive": "Tenía la clave de las cámaras, que tienen un hueco",
+      "secret": "Conocía la alergia de don Gaspar y vigilaba sus platos.",
+      "hidden_background": "Conocía la alergia y vigilaba a distancia los platos del Rey. A las 22:20 vio la película con Paco, Jose y Nova y salió a las 22:35 a revisar las cámaras por el reinicio del sistema. Avisó del hueco antes de que se lo preguntaran.",
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "M",
+        "color": "#444444"
+      },
+      "statement": {
+        "summary": "Estuvo en el cine y después revisó las cámaras.",
+        "text": "Estuve en el cine con Paco, Jose y Nova hasta las diez y treinta y cinco. Luego salí a ver las cámaras, porque el reinicio del apagón las dejó a cero. Se lo dije a la inspectora antes de que me preguntara. Lo del hueco no es sospechoso: es cosa del sistema."
+      },
+      "chats": [
+        {
+          "with": "Ana Belén",
+          "messages": [
+            {
+              "from": "Manuel",
+              "when": "24 dic, 22:26",
+              "text": "Lo he visto salir pálido. Ten el maletín listo, doctora."
+            },
+            {
+              "from": "Ana Belén",
+              "when": "24 dic, 22:27",
+              "text": "Listo. Dime si lo ves por el pasillo."
+            },
+            {
+              "from": "Manuel",
+              "when": "24 dic, 22:36",
+              "text": "No lo veo. Las cámaras se han reiniciado. Voy a buscarlo."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_ma_1",
+          "round": 1,
+          "text": "¿Dónde estabais mientras servían el postre?",
+          "answer": "En el cine con Paco, Jose y Nova. Se pidió pausa en algún momento para ir al baño, y yo me quedé en mi butaca. Salí a las diez y treinta y cinco, por las cámaras.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ma_2",
+          "round": 1,
+          "text": "¿Por qué hay un hueco en las cámaras del pasillo?",
+          "answer": "Por el reinicio del sistema durante el apagón, entre las diez y treinta y cinco y las diez y cuarenta y dos. Se lo conté a la inspectora antes de que me lo preguntara. Antonio lo confirmará.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ma_3",
+          "round": 2,
+          "text": "¿Sabíais lo de la alergia?",
+          "answer": "Sí. Lo supe hace años y lo guardé. Vigilaba que no tomara nada con almendra, aunque no podía vigilar la cocina. Esta noche no vi el postre; si lo hubiera visto, habría dado la voz de alarma.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_ma_4",
+          "round": 2,
+          "text": "¿Quién se movía por los pasillos a las diez?",
+          "answer": "Vi pasar a Rosa hacia el recibidor, a Dio y Antonio hacia la domótica y a alguien con capucha gris por el pasillo de la cocina. No lo vi de frente: hay varias capuchas en esta casa.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_hueco_camaras",
+          "text": "Lo avisé yo mismo antes de que lo notaran. Si hubiera borrado algo, no habría dicho nada. Un sistema que se reinicia no es un delito, es un fastidio.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_agenda_gaspar",
+          "text": "Conocía el secreto y lo guardé como una tumba. Si alguien más lo sabía, no fue por mí.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    },
+    {
+      "id": "asi",
+      "name": "Asi",
+      "role": "Sobrina y heredera",
+      "age": 33,
+      "description": "Con un jersey navideño enorme y calcetines de renos, es la sobrina favorita y lo sabe. Pide siempre el último trozo y lo reparte con el que tiene al lado.",
+      "personality": "cálida, golosa, cabezota",
+      "relation_to_victim": "Sobrina de don Gaspar y heredera señalada en el testamento",
+      "apparent_motive": "Era heredera de gran parte de su fortuna",
+      "secret": "Sabía del codicilo que destinaba la herencia a una fundación y lo había aceptado.",
+      "hidden_background": "Estuvo en el spa de 21:50 a 22:30 con una mascarilla. Conocía el testamento y el codicilo. Presenció la discusión de su tía Lourdes con su tío antes de la cena y de joven trabajó en la línea de envasado.",
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "A",
+        "color": "#b06a8a"
+      },
+      "statement": {
+        "summary": "Estuvo en el spa con una mascarilla.",
+        "text": "Me fui al spa a las diez menos diez con una mascarilla de oro, que luego me sale la cara de reno. Volví al salón a las diez y media. Mi tío y mi tía discutieron antes de la cena por el belén, pero se reconciliaron. Yo no gano nada con su muerte."
+      },
+      "chats": [
+        {
+          "with": "Jose",
+          "messages": [
+            {
+              "from": "Asi",
+              "when": "24 dic, 21:48",
+              "text": "Me voy al spa un rato. Si preguntan, estoy relajándome, no ocultando nada."
+            },
+            {
+              "from": "Jose",
+              "when": "24 dic, 21:49",
+              "text": "Disfruta. Yo veo la peli con los chicos."
+            },
+            {
+              "from": "Asi",
+              "when": "24 dic, 22:31",
+              "text": "Vuelvo ya. Ni una arruga en la cara. Y huele a eucalipto."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_as_1",
+          "round": 1,
+          "text": "¿Alguien discutió con don Gaspar?",
+          "answer": "Mi tía Lourdes, antes de la cena, a gritos, por el presupuesto del belén. Salió furiosa, pero se reconciliaron al brindis. Discuten así cada Nochebuena y luego se abrazan.",
+          "gives_clue": "c_discusion_lourdes"
+        },
+        {
+          "id": "q_as_2",
+          "round": 1,
+          "text": "¿Dónde estabais mientras servían el postre?",
+          "answer": "En el spa, con mascarilla y albornoz. Estuve desde las diez menos diez hasta las diez y media. Dos tumbonas, una vela y cero chismes. Me ve cualquiera que bajase al spa.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_as_3",
+          "round": 2,
+          "text": "¿Qué sabéis del testamento?",
+          "answer": "Que mi tío dejaba todo a mí y a Jose, y en diciembre firmó un codicilo para una fundación. Me lo contó y me pareció lindo. No tenía nada que ganar con su muerte.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_as_4",
+          "round": 2,
+          "text": "¿Sabéis hacer ese nudo de empaquetar?",
+          "answer": "Sí, de adolescente trabajé en la línea de envasado, igual que medio pueblo. Pero ese nudo lo hace mucha gente, y yo a esa hora estaba con una mascarilla en el spa.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_testamento_asi",
+          "text": "Estaba desfasado y yo lo sabía: el codicilo lo anulaba. Si me querían culpar por eso, tendrían que haber leído la letra pequeña.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_nudo_fabrica",
+          "text": "Lo sé hacer, claro, como medio pueblo. Pero que no se lo carguen a la familia a la ligera, que luego cuesta mucho quitarlo.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    },
+    {
+      "id": "jose",
+      "name": "Jose",
+      "role": "Emprendedor y yerno",
+      "age": 36,
+      "description": "Con una sudadera gris y un gorro de elfo ladeado, siempre tiene una idea de negocio entre manos. Mira el belén como si calculase su rentabilidad.",
+      "personality": "optimista, inquieto, charlatán",
+      "relation_to_victim": "Marido de Asi y yerno de la familia",
+      "apparent_motive": "Tenía deudas y habría heredado con ella",
+      "secret": "Había pedido dinero a don Gaspar para un negocio de renos hinchables.",
+      "hidden_background": "Pidió un préstamo a don Gaspar para su negocio de renos hinchables y se lo negó. Vio la película con Paco, Nova y Manuel. A mitad de la pausa se durmió un rato y no sabe cuánto tardó Paco.",
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "J",
+        "color": "#6a8a3a"
+      },
+      "statement": {
+        "summary": "Estuvo en el cine viendo la película con Paco, Nova y Manuel.",
+        "text": "Estuve en el cine con Paco, Nova y Manuel. Hubo una pausa para ir al baño y me dormí un poco; no sé cuánto tardó cada uno. Mi tío político me dijo que no a un préstamo para mi negocio de renos hinchables, pero eso se arregla vendiendo más renos."
+      },
+      "chats": [
+        {
+          "with": "Asi",
+          "messages": [
+            {
+              "from": "Jose",
+              "when": "24 dic, 21:50",
+              "text": "Vamos a ver la peli. Yo creo que Paco ronca más que el proyector."
+            },
+            {
+              "from": "Asi",
+              "when": "24 dic, 21:51",
+              "text": "Pues tú duérmete, que te hace falta. No hagas ruido."
+            },
+            {
+              "from": "Jose",
+              "when": "24 dic, 22:15",
+              "text": "Me he dormido un poco. Ya ha vuelto la peli."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_jo_1",
+          "round": 1,
+          "text": "¿Dónde estabais mientras servían el postre?",
+          "answer": "En el cine con Paco, Nova y Manuel. Hubo una pausa de la película y me dormí un rato. No sé cuánto duró ni quién salió, pero al despertar estábamos todos.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_jo_2",
+          "round": 1,
+          "text": "¿Qué relación teníais con don Gaspar?",
+          "answer": "Era mi tío político y mi inversor favorito, o eso creía. Me dijo que no a un préstamo para mis renos hinchables. Me dolió, pero es cosa de negocios. No lo llevaré a más.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_jo_3",
+          "round": 2,
+          "text": "¿Quién salió durante la pausa?",
+          "answer": "Paco se fue al baño, creo, y Manuel miraba el móvil. A las diez y catorce, cuando volvió la película, ya estábamos otra vez los cuatro. No sé cuánto duró aquello, porque me adormilé.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_jo_4",
+          "round": 2,
+          "text": "¿Debíais dinero a don Gaspar?",
+          "answer": "Un préstamo que pedí y no me dieron, así que no. No tengo deudas con él. Mi problema es que nadie cree en los renos hinchables, pero ya creerán.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_pausa_cine",
+          "text": "Hubo pausa, sí, y yo me dormí. No vi a nadie hacer nada. Puede que Paco tardase, puede que no. De verdad que no lo sé.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_testamento_asi",
+          "text": "Eso nos lo dijo mi mujer: el testamento estaba anulado. A mí no me beneficia nada, ni un reno.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    },
+    {
+      "id": "lourdes",
+      "name": "Lourdes",
+      "role": "Hermana de don Gaspar",
+      "age": 68,
+      "description": "Menuda y de ojos vivos, con una diadema de espumillón y un bolso grande lleno de mantecados. Riñe a su hermano a gritos y lo adora en silencio.",
+      "personality": "sincera, mandona, entrañable",
+      "relation_to_victim": "Hermana mayor de don Gaspar",
+      "apparent_motive": "Discutió con él por el presupuesto del belén",
+      "secret": "Encontró el cuerpo y calló que había pegado un angelito del belén roto.",
+      "hidden_background": "Vio salir a Gaspar del comedor a las 22:28, pálido y con los labios hinchados. Fue quien halló el cuerpo a las 22:55 y no oyó bien lo que decía. Discutió con él antes de la cena y se reconciliaron.",
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "L",
+        "color": "#a0522d"
+      },
+      "statement": {
+        "summary": "Estuvo en el comedor y halló el cuerpo a las 22:55.",
+        "text": "Estuve en el comedor hasta que mi hermano salió, pálido y muy raro, a las diez y veintiocho. Fui a buscarlo después del apagón y lo encontré en el belén a las once menos cinco. Discutimos antes de cenar, sí, pero nos abrazamos. Es lo que hacemos cada año."
+      },
+      "chats": [
+        {
+          "with": "Nova",
+          "messages": [
+            {
+              "from": "Lourdes",
+              "when": "24 dic, 22:30",
+              "text": "Gaspar se ha ido pálido. Voy detrás cuando acabe el postre."
+            },
+            {
+              "from": "Nova",
+              "when": "24 dic, 22:31",
+              "text": "Tranquila, ya volverá. Tu hermano siempre se pierde por el belén."
+            },
+            {
+              "from": "Lourdes",
+              "when": "24 dic, 22:56",
+              "text": "Lo he encontrado. Ven, por favor. Ven ya."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_lo_1",
+          "round": 1,
+          "text": "¿Qué visteis cuando salió de la mesa?",
+          "answer": "A las diez y veintiocho salió pálido, con los labios hinchados y la voz rota. Dijo: «Voy a por mi niño». Pensé que iba a ver el belén. Nadie entendió que hablaba de la pluma.",
+          "gives_clue": "c_ultimas_palabras"
+        },
+        {
+          "id": "q_lo_2",
+          "round": 1,
+          "text": "¿Cómo encontrasteis a vuestro hermano?",
+          "answer": "En el belén, entre las figuras, tendido junto al portal. Ana Belén vino corriendo, pero ya era tarde. Me quedé a su lado hasta que llegó la inspectora, sin soltarle la mano.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_lo_3",
+          "round": 2,
+          "text": "¿Por qué discutíais con él?",
+          "answer": "Por el presupuesto del belén, que se llevaba más dinero que la nómina entera. Es un tonto con ilusión. Lo quería y lo regañaba a gritos, como se hace en esta familia.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_lo_4",
+          "round": 2,
+          "text": "¿Cuánto sabíais de su alergia?",
+          "answer": "Que no podía comer almendra. Lo sé desde niños, cuando en casa se hacía el mazapán. Cuando fundó la fábrica, me hizo jurar silencio, y lo he cumplido sesenta años.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_ultimas_palabras",
+          "text": "Eso fue lo último que le oí. Si hubiera sabido de qué hablaba, habría corrido con él. Me pesará mientras viva no haberlo entendido.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_discusion_lourdes",
+          "text": "Gritamos, sí, como cada año. Me dolió más a mí que a él. Esa noche nos abrazamos y yo le pedí perdón.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    },
+    {
+      "id": "nova",
+      "name": "Nova",
+      "role": "Representante de Dulces Globales",
+      "age": 41,
+      "description": "Elegante y con un abrigo gris perla, se sienta en el borde de la silla como quien llega tarde a una reunión. Sonríe poco y mide mucho.",
+      "personality": "estratégico, frío, cordial",
+      "relation_to_victim": "Representante de la empresa compradora, Dulces Globales",
+      "apparent_motive": "Su empresa perdía el trato con la muerte de don Gaspar",
+      "secret": "Había enviado un mensaje que suena a amenaza sobre la firma.",
+      "hidden_background": "Su mensaje hablaba de cerrar el trato al día siguiente y de nadie pudiera frenarlo, no de una muerte. Vio la película con Paco, Jose y Manuel y no se movió de su butaca durante la pausa.",
+      "is_culprit": false,
+      "portrait": {
+        "emoji": "N",
+        "color": "#6a6a8a"
+      },
+      "statement": {
+        "summary": "Estuvo en el cine viendo la película con Paco, Jose y Manuel.",
+        "text": "Estuve en el cine con Paco, Jose y Manuel hasta el apagón. Mi mensaje decía que mañana se firmaba y nadie podría frenarlo. Es una frase de negociación, no de amenaza. Me conviene un don Gaspar vivo y con pluma, no un cadáver."
+      },
+      "chats": [
+        {
+          "with": "Dulces Globales",
+          "messages": [
+            {
+              "from": "Nova",
+              "when": "24 dic, 21:45",
+              "text": "Mañana se firma a las diez. Nadie podrá frenarlo. Todo en orden."
+            },
+            {
+              "from": "Dulces Globales",
+              "when": "24 dic, 21:46",
+              "text": "Perfecto. Pase lo que pase, asegúrate de que firme."
+            },
+            {
+              "from": "Nova",
+              "when": "24 dic, 22:57",
+              "text": "Se ha muerto. La operación se cae. Necesito instrucciones."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_no_1",
+          "round": 1,
+          "text": "¿Qué significa vuestro mensaje?",
+          "answer": "Que mañana se firmaba y que nadie, ni el clima ni las dudas, iba a frenar la operación. Es lenguaje de negocio. A mí me interesaba un don Gaspar firmando, no un cadáver.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_no_2",
+          "round": 1,
+          "text": "¿Dónde estabais mientras servían el postre?",
+          "answer": "En el cine, con Paco, Jose y Manuel. Hubo una pausa a las diez y seis y me quedé sentada. Alguien salió al baño y volvió. No miré el reloj: estaba pendiente de mi móvil.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_no_3",
+          "round": 2,
+          "text": "¿Qué pasa con la venta ahora?",
+          "answer": "La cláusula siete exige su firma personal; sin ella se cae. Mi empresa pierde meses de trabajo y no habrá cierre de planta. No me convenía su muerte en absoluto.",
+          "gives_clue": null
+        },
+        {
+          "id": "q_no_4",
+          "round": 2,
+          "text": "¿Quién salió del cine durante la pausa?",
+          "answer": "Paco dijo que iba al baño. Jose dormitaba y Manuel miraba el móvil. A las diez y catorce volvió la película y ya estábamos todos. No puedo asegurar cuánto tiempo estuvo fuera.",
+          "gives_clue": null
+        }
+      ],
+      "reactions": [
+        {
+          "trigger_clue": "c_mensaje_nova",
+          "text": "Es mi mensaje y es lo que parece: un cierre de trato. Si queréis una amenaza, está en mi cargo, no en mi frase. Yo sin la firma no gano nada.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        },
+        {
+          "trigger_clue": "c_contrato_venta",
+          "text": "Con ese contrato en vigor, mi empresa cerraba la planta. Sin él, se salva. Que sea otro quien saque conclusiones: yo solo sé de firmas.",
+          "unlocks_clue": null,
+          "sets_flag": null
+        }
+      ]
+    }
+  ],
+  "interrogation_rounds": [
+    {
+      "id": 1,
+      "name": "Primeras impresiones",
+      "unlock_phase": 1
+    },
+    {
+      "id": 2,
+      "name": "Cara a cara",
+      "unlock_phase": 3
+    }
+  ],
+  "clues": [
+    {
+      "id": "c_atestado",
+      "title": "Atestado del hallazgo",
+      "text": "El atestado fija el hallazgo a las 22:55 en la sala del belén, la muerte entre las 22:35 y las 22:55, y anota una pluma de adrenalina vacía junto al cuerpo.",
+      "type": "document",
+      "phase": 1,
+      "points_to": [],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "ATESTADO. Finca Los Zorzales, Jaén, Nochebuena de 2026.\n\nA las 22:55 doña Lourdes halla a don Gaspar Quintana sin vida en la sala del belén, vestido de Rey Mago. Labios hinchados, ronchas en el cuello. Estuche de pluma de adrenalina vacío en el portal. Puertas sin forzar. Apagón programado del salón entre las 22:40 y las 22:43.",
+      "timeline_entry": {
+        "time": "22:55",
+        "text": "Lourdes encuentra a don Gaspar muerto en la sala del belén."
+      }
+    },
+    {
+      "id": "c_cuerpo",
+      "title": "Don Gaspar entre las figuras",
+      "text": "Don Gaspar, vestido de Rey Mago, tiene los labios hinchados y ronchas rojas por el cuello. No parece un golpe ni un infarto, sino una reacción grave a algo que comió.",
+      "type": "physical",
+      "phase": 1,
+      "points_to": [],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence"
+    },
+    {
+      "id": "c_nino_hueco",
+      "title": "Niño Jesús hueco con estuche",
+      "text": "El Niño Jesús de escayola del portal es hueco y guarda el estuche de una pluma de adrenalina, abierto y vacío. Don Gaspar corrió a buscar ayuda y no la encontró.",
+      "type": "physical",
+      "phase": 1,
+      "points_to": [],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence"
+    },
+    {
+      "id": "c_menu_cena",
+      "title": "Menú de la cena",
+      "text": "El menú escrito por Juaní anota para el Rey la «Crema del Rey: nata y miel, sin frutos secos, lazo azul». Los demás comensales toman «crema de turrón, lazo rojo».",
+      "type": "document",
+      "phase": 1,
+      "points_to": [
+        "juani"
+      ],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "MENÚ DE NOCHEBUENA.\n\nCrema de calabaza. Pularda trufada. Cordero asado.\nPostre del buffet: crema de turrón con almendra (lazo rojo).\nPostre del Rey: crema de nata y miel, sin frutos secos (lazo azul).\n\nJuaní."
+    },
+    {
+      "id": "c_nudo_fabrica",
+      "title": "Nudo de empaquetar en el lazo",
+      "text": "La copa de postre de don Gaspar lleva un lazo azul atado con un nudo plano de los que usan en la fábrica para cerrar cajas de turrón. Juaní ata siempre un lazo doble de pastelera.",
+      "type": "physical",
+      "phase": 1,
+      "points_to": [
+        "paco",
+        "asi",
+        "rosa"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence"
+    },
+    {
+      "id": "c_agenda_gaspar",
+      "title": "Agenda con la alergia secreta",
+      "text": "La agenda de don Gaspar dice que es alérgico a la almendra, que lo oculta por imagen de marca y que guarda una pluma en la mesilla y otra en el belén. Solo lo saben Ana Belén y Juaní.",
+      "type": "document",
+      "phase": 1,
+      "points_to": [
+        "anabelen",
+        "juani"
+      ],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "AGENDA PERSONAL.\n\n«Alergia a la almendra. El Rey del Turrón no puede probar su turrón. NO DECIRLO.\nPluma de adrenalina en la mesilla y otra dentro del Niño del belén.\nSolo lo saben Ana Belén y Juaní.»"
+    },
+    {
+      "id": "c_contrato_venta",
+      "title": "Contrato de venta a Dulces Globales",
+      "text": "El contrato vende Turrones Quintana a Dulces Globales, con firma prevista el 26 de diciembre y cierre de la planta de Jaén en seis meses. Sin la firma de don Gaspar no hay trato.",
+      "type": "document",
+      "phase": 1,
+      "points_to": [
+        "mdm",
+        "nova",
+        "paco",
+        "josemanuel"
+      ],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "CONTRATO DE COMPRAVENTA.\n\nVendedor: D. Gaspar Quintana Mazapán. Compradora: Dulces Globales S.A.\nFirma: 26 de diciembre, 10:00.\nCláusula 7: la operación depende de la firma personal del vendedor.\nCláusula 9: cierre de la planta de Jaén en seis meses."
+    },
+    {
+      "id": "c_testamento_asi",
+      "title": "Testamento reciente en el archivador",
+      "text": "Un testamento firmado en noviembre deja casi todo a Asi y a Jose. Parece un móvil muy claro para los dos.",
+      "type": "document",
+      "phase": 1,
+      "points_to": [
+        "asi",
+        "jose"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "En diciembre don Gaspar firmó un codicilo que destinaba todo a una fundación navideña. Asi lo sabía y le parecía bien: no tenía nada que ganar.",
+      "kind": "document",
+      "body": "TESTAMENTO. Noviembre de 2026.\n\nInstituyo herederos a mi sobrina Asi y a su marido Jose, a partes iguales. Anotado al margen, a lápiz: «Pendiente de revisar con María del Mar»."
+    },
+    {
+      "id": "c_transferencias_jm",
+      "title": "Transferencias a «Sorpresa Reyes»",
+      "text": "En el portátil del contable hay transferencias de la empresa a una cuenta sin identificar. Parece un desvío de fondos de José Manuel.",
+      "type": "document",
+      "phase": 1,
+      "points_to": [
+        "josemanuel"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "Era un fondo para pagar por sorpresa un viaje de Reyes a toda la plantilla. José Manuel lo ocultó por vergüenza, no por robo.",
+      "kind": "document",
+      "body": "HOJA DE CÁLCULO. «Sorpresa Reyes».\n\n12 transferencias de 800 € entre octubre y diciembre.\nDestino: cuenta personal de J. M.\nConcepto: «Regalo, no tocar»."
+    },
+    {
+      "id": "c_fotos_dio",
+      "title": "Fotos de la cena de Dio",
+      "text": "Las fotos de la cena van por hora: a las 22:08 sirve licor Juaní y a las 22:11 es el brindis. Paco no sale entre las 21:45 y las 22:20. Dio tiene un hueco de 22:12 a 22:22.",
+      "type": "physical",
+      "phase": 1,
+      "points_to": [
+        "dio",
+        "paco"
+      ],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "photo",
+      "timeline_entry": {
+        "time": "22:11",
+        "text": "Brindis en el comedor, sin Paco en las fotos."
+      }
+    },
+    {
+      "id": "c_ultimas_palabras",
+      "title": "Las últimas palabras de Gaspar",
+      "text": "Lourdes vio salir a don Gaspar del comedor a las 22:28, pálido y con la voz rota. Dijo: «Voy a por mi niño», y nadie entendió que hablaba de la pluma escondida.",
+      "type": "testimony",
+      "phase": 1,
+      "points_to": [
+        "lourdes"
+      ],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "note",
+      "timeline_entry": {
+        "time": "22:28",
+        "text": "Gaspar sale del comedor con los labios hinchados: «Voy a por mi niño»."
+      }
+    },
+    {
+      "id": "c_lista_alergenos",
+      "title": "Pizarra de alergias",
+      "text": "La pizarra de la cocina anota, junto a «Gaspar», «sin frutos secos, copa con lazo azul». Cualquiera que pasara por la cocina pudo leerla.",
+      "type": "physical",
+      "phase": 2,
+      "points_to": [
+        "juani"
+      ],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence"
+    },
+    {
+      "id": "c_pluma_vacia",
+      "title": "Pluma de la mesilla vacía",
+      "text": "La pluma de la mesilla de don Gaspar tiene un agujero casi invisible en la cápsula, hecho con una aguja fina. Alguien extrajo la adrenalina con una jeringuilla.",
+      "type": "physical",
+      "phase": 2,
+      "points_to": [],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence"
+    },
+    {
+      "id": "c_apagon",
+      "title": "Apagón programado del salón",
+      "text": "El panel de escenas confirma que el apagón de las 22:40 fue un espectáculo de nieve preparado por Antonio, Dio y Rosa. Parece una coartada, pero lo sabía toda la casa.",
+      "type": "physical",
+      "phase": 2,
+      "points_to": [
+        "antonio",
+        "dio",
+        "rosa"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "Era una sorpresa anunciada para las 22:40 que pidió el propio don Gaspar. Los tres estaban a la vista de media casa y nadie pasó por el belén.",
+      "kind": "evidence"
+    },
+    {
+      "id": "c_hueco_camaras",
+      "title": "Hueco en las cámaras del pasillo",
+      "text": "Las cámaras del pasillo tienen un hueco entre las 22:35 y las 22:42. Manuel tiene la clave del sistema y parece que borró algo.",
+      "type": "physical",
+      "phase": 2,
+      "points_to": [
+        "manuel"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "El hueco coincide con el reinicio del sistema por el apagón programado. Manuel lo avisó a la inspectora antes de que se lo preguntaran.",
+      "kind": "evidence"
+    },
+    {
+      "id": "c_pausa_cine",
+      "title": "Pausa de la película",
+      "text": "El historial de «Zorzal» anota «pausa» a las 22:06 y la película se reanuda a las 22:14. Quien estaba viendo la película pudo moverse esos ocho minutos.",
+      "type": "physical",
+      "phase": 2,
+      "points_to": [
+        "paco",
+        "jose",
+        "nova",
+        "manuel"
+      ],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence"
+    },
+    {
+      "id": "c_mensaje_nova",
+      "title": "Mensaje en un móvil olvidado",
+      "text": "Nova dejó un móvil con un mensaje abierto: «Esta noche se acaba todo. Mañana lo firmamos y nadie podrá frenarlo». Suena a amenaza.",
+      "type": "testimony",
+      "phase": 2,
+      "points_to": [
+        "nova"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "Nova negociaba el cierre de la compra y hablaba de las firmas del día siguiente. Pensaba conseguir la venta con la firma de don Gaspar, vivo.",
+      "kind": "note"
+    },
+    {
+      "id": "c_copa_azul",
+      "title": "Copa azul intacta en la cámara",
+      "text": "En la cámara frigorífica, tras unas cajas, hay una copa de postre sin tocar con lazo azul y doble lazada de pastelera: es el postre sin almendra de don Gaspar. Alguien la escondió.",
+      "type": "physical",
+      "phase": 2,
+      "points_to": [
+        "paco"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence"
+    },
+    {
+      "id": "c_pasta_lab7",
+      "title": "Tarro de pasta del laboratorio",
+      "text": "Un tarro de pasta de almendra con la etiqueta «Lote LAB-7, planta piloto» está en la cocina con un hueco de cucharada. Solo Producción lo maneja y no figura en el menú.",
+      "type": "physical",
+      "phase": 2,
+      "points_to": [
+        "paco",
+        "rosa"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence"
+    },
+    {
+      "id": "c_delantal_juani",
+      "title": "Delantal con manchas de almendra",
+      "text": "El delantal de Juaní tiene manchas color almendra. Puede indicar que ella manejó el mazapán que mató a don Gaspar.",
+      "type": "physical",
+      "phase": 2,
+      "points_to": [
+        "juani"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "Eran del turrón del buffet, el mismo que comieron los trece comensales con lazo rojo. Don Gaspar nunca tomó ese postre.",
+      "kind": "evidence"
+    },
+    {
+      "id": "c_analisis_crema",
+      "title": "Análisis de la crema servida",
+      "text": "La crema de la copa del Rey contenía pasta de almendra amasada con cacao amargo para disimular el sabor. El resultado queda reservado a la inspectora y a la policía científica.",
+      "type": "document",
+      "phase": 2,
+      "points_to": [],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "INFORME DE LABORATORIO (reservado).\n\nCopa del puesto del Rey. Contenido: crema de nata con pasta de almendra y cacao amargo.\nCantidad: más de diez gramos de almendra. Lazo azul con nudo de empaquetar.\nSolo lo conocen la inspectora Gil y la policía científica.",
+      "timeline_entry": {
+        "time": "22:20",
+        "text": "Don Gaspar toma el postre con almendra disfrazada."
+      }
+    },
+    {
+      "id": "c_tarjeta_juani",
+      "title": "Registro de cerraduras",
+      "text": "El registro anota la tarjeta SERV-02, la de Juaní, en la suite a las 19:32 y en la puerta de servicio de la cocina a las 22:09. A esa hora Juaní estaba a la vista de todos.",
+      "type": "document",
+      "phase": 2,
+      "points_to": [
+        "juani",
+        "paco"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "REGISTRO DE CERRADURAS INTELIGENTES.\n\n19:32 Suite principal. Tarjeta SERV-02.\n22:09 Puerta de servicio de cocina. Tarjeta SERV-02.\nAsignada a: J. (cocina). Colgada en el gancho junto al office.",
+      "timeline_entry": {
+        "time": "19:32",
+        "text": "La tarjeta de Juaní abre la suite principal."
+      }
+    },
+    {
+      "id": "c_jeringa_lab",
+      "title": "Jeringuilla de laboratorio en el spa",
+      "text": "En una papelera del spa hay una jeringuilla de laboratorio sin aguja con un resto blanquecino. El modelo solo se usa en la planta piloto de la fábrica.",
+      "type": "physical",
+      "phase": 2,
+      "points_to": [
+        "paco",
+        "rosa",
+        "dio"
+      ],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "evidence"
+    },
+    {
+      "id": "c_recetario_ab",
+      "title": "Plumas intactas de la doctora",
+      "text": "El maletín de Ana Belén tiene dos plumas a nombre de don Gaspar. Parece que le vendió plumas defectuosas y podría ocultarlo.",
+      "type": "physical",
+      "phase": 3,
+      "points_to": [
+        "anabelen"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "Las dos están intactas y selladas; son las de repuesto que recetó. Las vaciadas eran otras, preparadas en la finca.",
+      "kind": "evidence"
+    },
+    {
+      "id": "c_incidente_2019",
+      "title": "Parte de incidencia de 2019",
+      "text": "El parte de 2019 dice que don Gaspar sufrió un shock tras probar pasta de almendra en la fábrica y fue atendido por Paco, jefe de producción, que le administró la adrenalina. Paco conocía la alergia.",
+      "type": "document",
+      "phase": 3,
+      "points_to": [
+        "paco"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "PARTE DE INCIDENCIA. Fábrica Quintana, febrero de 2019.\n\nEl dueño prueba por error pasta de almendra y sufre shock anafiláctico. Atendido en el acto por Paco, jefe de producción, con la pluma que llevaba el propio dueño. Se ordena silencio."
+    },
+    {
+      "id": "c_receta_paco",
+      "title": "Cuaderno de recetas de 2004",
+      "text": "El cuaderno original de la receta del turrón estrella lleva la firma de Paco, no la de don Gaspar. La empresa patentó la receta a nombre del dueño.",
+      "type": "document",
+      "phase": 3,
+      "points_to": [
+        "paco"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "CUADERNO DE RECETAS. 2004.\n\n«Turrón Zorzal: almendra marcona, miel de azahar, clara a punto de nieve. Receta y pruebas: P. R.»\nLa patente de 2005 figura a nombre de Gaspar Quintana."
+    },
+    {
+      "id": "c_forense_informe",
+      "title": "Informe de la médica forense",
+      "text": "La forense dictamina que don Gaspar murió de un shock anafiláctico entre las 22:35 y las 22:55. Las dos plumas estaban vaciadas con aguja fina, y ninguna falló por caducidad.",
+      "type": "document",
+      "phase": 3,
+      "points_to": [],
+      "is_key": false,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "INFORME FORENSE.\n\nCausa: shock anafiláctico por ingesta de almendra.\nHora: entre las 22:35 y las 22:55.\nLas dos plumas de adrenalina fueron vaciadas con una aguja fina antes de la cena.\nNo hay signos de violencia. Es un homicidio.",
+      "timeline_entry": {
+        "time": "22:50",
+        "text": "Don Gaspar muere en el belén sin poder usar ninguna pluma."
+      }
+    },
+    {
+      "id": "c_wifi_paco",
+      "title": "Registro del router",
+      "text": "El router sitúa el móvil de Paco en la suite a las 19:30, en el belén a las 19:36, en el spa a las 19:41 y en la cocina de 22:06 a 22:14. Él dijo que no salió del cine.",
+      "type": "document",
+      "phase": 3,
+      "points_to": [
+        "paco"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "document",
+      "body": "REGISTRO DE CONEXIONES WIFI. Móviles de la finca.\n\nMóvil «Paco»: 19:30 Suite. 19:36 Belén. 19:41 Spa. 22:06 Cocina. 22:14 Cine.\nMóvil «Rosa»: 22:00 Recibidor.\nMóvil «Dio»: 22:12 Domótica.\nResto de móviles: sin cambios de punto de acceso entre 22:00 y 22:30.",
+      "timeline_entry": {
+        "time": "22:09",
+        "text": "Paco, en la cocina según el wifi, mientras dice estar en el cine."
+      }
+    },
+    {
+      "id": "c_discusion_lourdes",
+      "title": "Discusión de Lourdes con su hermano",
+      "text": "Asi cuenta que Lourdes y don Gaspar discutieron a gritos por el presupuesto del belén antes de la cena. Lourdes salió furiosa.",
+      "type": "testimony",
+      "phase": 1,
+      "points_to": [
+        "lourdes"
+      ],
+      "is_key": false,
+      "is_red_herring": true,
+      "explained_by": "Discutían cada Nochebuena por lo mismo y se abrazaban a los postres. Esa noche también se reconciliaron antes del brindis.",
+      "kind": "note"
+    },
+    {
+      "id": "c_resbalon_cacao",
+      "title": "Habló del cacao que nadie sabía",
+      "text": "Paco dijo que a don Gaspar le colaron la almendra con cacao amargo. Ese dato solo figura en el análisis reservado: lo sabía quien preparó la crema.",
+      "type": "testimony",
+      "phase": 3,
+      "points_to": [
+        "paco"
+      ],
+      "is_key": true,
+      "is_red_herring": false,
+      "explained_by": null,
+      "kind": "note"
+    }
+  ],
+  "files": [
+    {
+      "id": "f_atestado",
+      "icon": "doc",
+      "title": "Atestado del hallazgo",
+      "subtitle": "Policía Nacional, 23:30",
+      "unlock_phase": 1,
+      "sections": [
+        {
+          "heading": "Hallazgo",
+          "text": "A las 22:55 Lourdes halla a don Gaspar sin vida en la sala del belén, vestido de Rey Mago. Labios hinchados y ronchas en el cuello."
+        },
+        {
+          "heading": "Estado de la finca",
+          "text": "Puertas sin forzar. Apagón programado en el salón de 22:40 a 22:43. Todos los invitados siguen en la finca."
+        }
+      ],
+      "gives_clue": "c_atestado"
+    },
+    {
+      "id": "f_analisis",
+      "icon": "doc",
+      "title": "Análisis de la crema",
+      "subtitle": "Policía científica, reservado",
+      "unlock_phase": 2,
+      "unlock_text": "La policía científica analiza la copa de postre del Rey y la inspectora os pasa el resultado, bajo reserva: ya está en los archivos.",
+      "sections": [
+        {
+          "heading": "Resultado",
+          "text": "Crema de nata con pasta de almendra y cacao amargo para disimular el sabor."
+        },
+        {
+          "heading": "Reserva",
+          "text": "Solo lo conocen la inspectora Gil y la policía científica. Nadie de la finca lo sabe."
+        }
+      ],
+      "gives_clue": "c_analisis_crema"
+    },
+    {
+      "id": "f_cerraduras",
+      "icon": "lock",
+      "title": "Registro de cerraduras",
+      "subtitle": "Sistema de la finca",
+      "unlock_phase": 2,
+      "unlock_text": "Antonio descarga el registro de cerraduras inteligentes y lo deja en vuestros archivos.",
+      "sections": [
+        {
+          "heading": "Tarjeta SERV-02",
+          "text": "Abre la suite principal a las 19:32 y la puerta de servicio de la cocina a las 22:09."
+        },
+        {
+          "heading": "Titular",
+          "text": "La tarjeta es de Juaní y se cuelga en el gancho junto al office."
+        }
+      ],
+      "gives_clue": "c_tarjeta_juani"
+    },
+    {
+      "id": "f_forense",
+      "icon": "doc",
+      "title": "Informe de la médica forense",
+      "subtitle": "Dra. Sanz, Jaén",
+      "unlock_phase": 3,
+      "unlock_text": "La médica forense llega de Jaén de madrugada: su informe ya está en los archivos.",
+      "sections": [
+        {
+          "heading": "Causa",
+          "text": "Shock anafiláctico por ingesta de almendra, entre las 22:35 y las 22:55."
+        },
+        {
+          "heading": "Plumas",
+          "text": "Las dos plumas de adrenalina estaban vaciadas con aguja fina. Ninguna falló por caducidad."
+        }
+      ],
+      "gives_clue": "c_forense_informe"
+    },
+    {
+      "id": "f_wifi",
+      "icon": "folder",
+      "title": "Registro del router",
+      "subtitle": "Conexiones de los móviles",
+      "unlock_phase": 3,
+      "unlock_text": "Antonio saca la clave del router y vuelca el historial de conexiones: ya está en los archivos.",
+      "sections": [
+        {
+          "heading": "Móvil de Paco",
+          "text": "19:30 suite, 19:36 belén, 19:41 spa, 22:06 cocina, 22:14 cine."
+        },
+        {
+          "heading": "Resto",
+          "text": "Rosa en el recibidor a las 22:00. Dio en la sala domótica a las 22:12. Nadie más cambia de punto de acceso."
+        }
+      ],
+      "gives_clue": "c_wifi_paco"
+    }
+  ],
+  "timeline": [
+    {
+      "time": "Jueves, 19:30",
+      "who": "paco",
+      "event": "Usa la tarjeta de servicio de Juaní para abrir la suite principal y vaciar con una jeringuilla la pluma de la mesilla."
+    },
+    {
+      "time": "Jueves, 19:36",
+      "who": "paco",
+      "event": "Vacía del mismo modo la pluma de repuesto escondida en el Niño Jesús del belén."
+    },
+    {
+      "time": "Jueves, 19:41",
+      "who": "paco",
+      "event": "Tira la jeringuilla en una papelera del spa."
+    },
+    {
+      "time": "Jueves, 20:30",
+      "who": "victim",
+      "event": "Preside la cena vestido de Rey Mago y reparte caramelos."
+    },
+    {
+      "time": "Jueves, 21:40",
+      "who": "paco",
+      "event": "Se sienta en el cine con Jose, Nova y Manuel."
+    },
+    {
+      "time": "Jueves, 22:06",
+      "who": "paco",
+      "event": "Pide una pausa y sale del cine diciendo que va al baño."
+    },
+    {
+      "time": "Jueves, 22:09",
+      "who": "paco",
+      "event": "Abre con la tarjeta de Juaní la puerta de servicio de la cocina."
+    },
+    {
+      "time": "Jueves, 22:12",
+      "who": "paco",
+      "event": "Cambia la copa del Rey por otra con almendra y cacao, con lazo de empaquetar, y esconde la original en la cámara."
+    },
+    {
+      "time": "Jueves, 22:14",
+      "who": "paco",
+      "event": "Vuelve al cine y se reanuda la película."
+    },
+    {
+      "time": "Jueves, 22:20",
+      "who": "victim",
+      "event": "Toma el postre que le sirven con lazo azul."
+    },
+    {
+      "time": "Jueves, 22:28",
+      "who": "victim",
+      "event": "Sale del comedor con los labios hinchados diciendo que va a por su niño."
+    },
+    {
+      "time": "Jueves, 22:40",
+      "who": "antonio",
+      "event": "Comienza el apagón programado de nieve en el salón, de tres minutos."
+    },
+    {
+      "time": "Jueves, 22:50",
+      "who": "victim",
+      "event": "Muere en el belén sin poder usar ninguna de sus plumas."
+    },
+    {
+      "time": "Jueves, 22:55",
+      "who": "lourdes",
+      "event": "Encuentra el cuerpo en el belén y da la voz de alarma."
+    }
+  ],
+  "phases": [
+    {
+      "id": 1,
+      "name": "La noche de la niebla",
+      "enter_narration": "Viernes, la una de la madrugada. La niebla no deja salir a nadie y las luces de colores siguen encendidas. Tenéis el belén, el despacho, el salón, el comedor, el pasillo y el recibidor: mirad en todas partes y decidid qué cuenta.",
+      "advance_when": {
+        "min_clues_found": 8,
+        "min_questions_asked": 12,
+        "required_clues": [
+          "c_cuerpo",
+          "c_nino_hueco",
+          "c_nudo_fabrica"
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "name": "Lo que guarda la casa",
+      "enter_narration": "Las tres de la madrugada. La inspectora levanta el precinto de la suite, la sala domótica, el cine, la cocina y el spa. Llegan los primeros análisis y Antonio puede sacar los registros de las cerraduras.",
+      "advance_when": {
+        "min_clues_found": 18,
+        "min_questions_asked": 20,
+        "required_clues": [
+          "c_pluma_vacia",
+          "c_copa_azul",
+          "c_tarjeta_juani"
+        ],
+        "required_presentations": [
+          {
+            "clue": "c_tarjeta_juani",
+            "suspect": "juani"
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "name": "Cara a cara",
+      "enter_narration": "Amanece y llega la médica forense. Se abren la suite de invitados, la bodega y el garaje, y Antonio vuelca el historial del router. Empieza la segunda ronda de interrogatorios, más dura que la primera.",
+      "advance_when": {
+        "min_clues_found": 28,
+        "min_questions_asked": 36,
+        "required_clues": [
+          "c_wifi_paco",
+          "c_incidente_2019",
+          "c_receta_paco",
+          "c_forense_informe"
+        ],
+        "required_presentations": [
+          {
+            "clue": "c_wifi_paco",
+            "suspect": "paco"
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "name": "La acusación",
+      "enter_narration": "Todo está sobre la mesa. Solo falta decidir quién lo hizo, cómo y por qué, y demostrarlo con lo que habéis reunido.",
+      "advance_when": {}
+    }
+  ],
+  "solution": {
+    "culprit": "paco",
+    "mode": "h_homicidio",
+    "method": "Vació con una jeringuilla las dos plumas de adrenalina de don Gaspar y, durante la cena, cambió su postre sin almendra por una copa con pasta de almendra y cacao, disfrazada con un lazo azul de nudo de fábrica.",
+    "motive": "Frenar la venta de la fábrica y el cierre de la planta, y vengarse de que don Gaspar patentara a su nombre la receta del turrón estrella que él creó en 2004.",
+    "opportunity": "Aprovechó la pausa de la película para salir del cine, entrar en la cocina con la tarjeta de servicio de su pareja y cambiar la copa sin que nadie lo viera.",
+    "knowledge_slip": "c_resbalon_cacao",
+    "key_clue_chain": [
+      "c_cuerpo",
+      "c_nino_hueco",
+      "c_pluma_vacia",
+      "c_nudo_fabrica",
+      "c_copa_azul",
+      "c_pasta_lab7",
+      "c_tarjeta_juani",
+      "c_wifi_paco",
+      "c_incidente_2019",
+      "c_receta_paco",
+      "c_resbalon_cacao"
+    ],
+    "explanation": "Paco sabía de la alergia desde 2019 y dejó sin carga las dos plumas por la tarde. En la pausa del cine cambió el postre del Rey por otro con almendra y cacao, atado con nudo de fábrica. Su error fue hablar del cacao amargo, un dato que solo conocían la inspectora y quien había preparado la crema.",
+    "final_scene_text": "Paco escucha en silencio cómo le enseñáis el registro del router y el cuaderno de 2004. Después se encoge de hombros y dice que no quería matar a un hombre, solo parar una firma que mataba una fábrica. Juaní se tapa la boca. Lourdes mira al belén. La inspectora Gil se lo lleva por el pasillo, entre luces de colores que siguen parpadeando. Antonio y Andrea, el caso está resuelto: feliz Navidad, buen trabajo y que nadie vuelva a tocar el turrón sin mirar el lazo."
+  },
+  "accusation": {
+    "steps": [
+      {
+        "id": "modo",
+        "prompt": "¿Cómo murió don Gaspar?",
+        "kind": "hypothesis"
+      },
+      {
+        "id": "culpable",
+        "prompt": "¿Quién lo hizo?",
+        "kind": "suspect"
+      },
+      {
+        "id": "metodo",
+        "prompt": "¿Cómo lo mató?",
+        "kind": "options",
+        "options": [
+          "Cambió su postre sin almendra por otro con almendra y cacao, tras vaciar sus plumas de adrenalina",
+          "Envenenó su copa de cava con un veneno de laboratorio",
+          "Le provocó un infarto con un susto en el apagón",
+          "Manipuló las pastillas de su pastillero para que se ahogara",
+          "Le subió la calefacción hasta provocarle un golpe de calor",
+          "Mezcló almendra en el cordero asado de la cena"
+        ],
+        "correct": "Cambió su postre sin almendra por otro con almendra y cacao, tras vaciar sus plumas de adrenalina"
+      },
+      {
+        "id": "preparacion",
+        "prompt": "¿Cómo lo dejó indefenso?",
+        "kind": "options",
+        "options": [
+          "Vació las dos plumas con una jeringuilla: la de la mesilla y la del Niño del belén",
+          "Escondió las plumas en la bodega durante la cena",
+          "Cambió las plumas por otras caducadas del maletín de la doctora",
+          "Rompió el botiquín de la finca antes de la cena",
+          "Se llevó las dos plumas y las tiró al jacuzzi",
+          "Rompió las plumas contra el suelo del belén"
+        ],
+        "correct": "Vació las dos plumas con una jeringuilla: la de la mesilla y la del Niño del belén"
+      },
+      {
+        "id": "oportunidad",
+        "prompt": "¿Cómo llegó hasta el postre?",
+        "kind": "options",
+        "options": [
+          "Aprovechó la pausa de la película para entrar en la cocina con la tarjeta de servicio de Juaní",
+          "Se coló por la ventana de la cocina durante el apagón",
+          "Se hizo pasar por ayudante de cocina a las diez",
+          "Le pidió a Juaní que le dejase servir el postre",
+          "Forzó la cámara frigorífica con una ganzúa",
+          "Cambió la copa en el comedor mientras todos brindaban"
+        ],
+        "correct": "Aprovechó la pausa de la película para entrar en la cocina con la tarjeta de servicio de Juaní"
+      },
+      {
+        "id": "coartada",
+        "prompt": "¿Cómo fingió estar en el cine?",
+        "kind": "options",
+        "options": [
+          "Pidió una pausa y salió diciendo que iba al baño, mientras el resto veía la película",
+          "Grabó un vídeo y lo dejó puesto en la sala",
+          "Dejó su móvil en el cine y salió sin él",
+          "Pidió a Manuel que lo cubriera ante los demás",
+          "Fingió dormir con una manta sobre la butaca",
+          "Salió durante el apagón y volvió antes de que acabara"
+        ],
+        "correct": "Pidió una pausa y salió diciendo que iba al baño, mientras el resto veía la película"
+      },
+      {
+        "id": "motivo",
+        "prompt": "¿Por qué lo hizo?",
+        "kind": "options",
+        "options": [
+          "Impedir la venta y el cierre de la fábrica, y vengarse de que le robaran la receta del turrón estrella",
+          "Quedarse con la herencia de don Gaspar",
+          "Evitar que descubrieran un desvío de fondos de la empresa",
+          "Cobrar unos servicios que don Gaspar nunca pagó",
+          "Vengar una discusión antigua sobre el presupuesto del belén",
+          "Cerrar él mismo la venta a la compradora"
+        ],
+        "correct": "Impedir la venta y el cierre de la fábrica, y vengarse de que le robaran la receta del turrón estrella"
+      },
+      {
+        "id": "delata",
+        "prompt": "¿Qué dato lo delató?",
+        "kind": "options",
+        "options": [
+          "Habló del cacao amargo que ocultaba la almendra antes de que nadie se lo dijera",
+          "Dijo la hora exacta de la muerte sin que se la dijeran",
+          "Mencionó el lazo azul de la copa del Rey antes de verlo",
+          "Sabía que las plumas estaban vacías sin que nadie lo dijera",
+          "Citó la cámara frigorífica sin que se la hubieran nombrado",
+          "Habló del apagón de la nieve como si lo hubiera programado él"
+        ],
+        "correct": "Habló del cacao amargo que ocultaba la almendra antes de que nadie se lo dijera"
+      },
+      {
+        "id": "pruebas_culpable",
+        "prompt": "Presentad tres pruebas que señalen al culpable.",
+        "kind": "evidence",
+        "pick": 3,
+        "valid": [
+          "c_wifi_paco",
+          "c_resbalon_cacao",
+          "c_nudo_fabrica",
+          "c_tarjeta_juani",
+          "c_incidente_2019",
+          "c_pasta_lab7",
+          "c_fotos_dio"
+        ]
+      },
+      {
+        "id": "pruebas_metodo",
+        "prompt": "Presentad tres pruebas del método empleado.",
+        "kind": "evidence",
+        "pick": 3,
+        "valid": [
+          "c_cuerpo",
+          "c_nino_hueco",
+          "c_pluma_vacia",
+          "c_copa_azul",
+          "c_analisis_crema",
+          "c_forense_informe"
+        ]
+      },
+      {
+        "id": "pruebas_motivo",
+        "prompt": "Presentad dos pruebas del motivo.",
+        "kind": "evidence",
+        "pick": 2,
+        "valid": [
+          "c_receta_paco",
+          "c_contrato_venta",
+          "c_incidente_2019"
+        ]
+      }
+    ]
+  }
+}

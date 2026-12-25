@@ -49,6 +49,12 @@
 .scard .pt { width: 190px; height: 240px; background: var(--paper2); border: 2px solid var(--sepia); display: grid; place-items: center; flex: none; }
 .scard h4 { margin: 0; font-size: 30px; } .scard .role { font-style: italic; color: var(--sepia); font-size: 20px; }
 .scard .desc { font-size: 17px; line-height: 1.4; margin-top: 10px; }
+.sgrid.dense { left: 50px; right: 50px; top: 36px; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.sgrid.dense .scard { height: 296px; padding: 16px; gap: 14px; }
+.sgrid.dense .scard .pt { width: 84px; height: 108px; }
+.sgrid.dense .scard h4 { font-size: 24px; } .sgrid.dense .scard .role { font-size: 16px; line-height: 1.2; }
+.sgrid.dense .scard .desc { display: none; }
+.sgrid.dense .scard .prog { left: 16px; right: 16px; bottom: 16px; font-size: 14px; }
 .scard .prog { position: absolute; left: 22px; right: 22px; bottom: 22px; font: 16px 'Courier New', monospace; color: var(--sepia); }
 .bar { height: 12px; background: var(--line); border-radius: 6px; margin-top: 6px; } .bar i { display: block; height: 100%; background: var(--gold); border-radius: 6px; }
 .ficha { position: absolute; left: 80px; top: 40px; width: 520px; bottom: 50px; padding: 26px; }
@@ -218,3 +224,4 @@
 .accbox .qi.picked { background: #3e5a3c; color: #fff; border-color: #fff; transform: scale(1.03); box-shadow: 0 0 0 4px #d9a441, 0 8px 18px rgba(0,0,0,.4); font-weight: bold; } .accbox .qi .pn { margin-left: auto; width: 32px; height: 32px; border-radius: 50%; background: #d9a441; color: #1d1611; display: grid; place-items: center; font: bold 20px Georgia, serif; flex: none; }
 
 .steps .step.bad i { background: #8b2e2a; color: #fff; animation: glow 1.4s ease-out 2; } .steps .step.bad { color: #8b2e2a; font-weight: bold; } .steps .step.lockd i { background: #3e5a3c; }
+.sgrid.dense .scard .pt svg { width: 56px; height: 56px; }

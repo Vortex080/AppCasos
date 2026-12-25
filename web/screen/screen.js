@@ -95,7 +95,7 @@
   function vSospechosos(st) {
     const id = st.view.id;
     if (!id) {
-      return `<div class="view"><div class="sgrid">${caso.suspects.map(s => { const n = st.askedData.filter(a => a.suspect === s.id).length, t = s.questions.filter(q => (caso.interrogation_rounds.find(r => r.id === q.round) || {}).unlock_phase <= st.phase).length; return `<div class="scard paper">${portrait(s, 110)}<div><h4>${esc(s.name)}</h4><div class="role">${esc(s.role)}${s.age ? ' · ' + s.age + ' años' : ''}</div><div class="desc">${esc(s.description)}</div></div><div class="prog">Interrogatorio: ${n} / ${t}<div class="bar"><i style="width:${t ? 100 * n / t : 0}%"></i></div></div></div>`; }).join('')}</div></div>`;
+      return `<div class="view"><div class="sgrid${caso.suspects.length > 9 ? ' dense' : ''}">${caso.suspects.map(s => { const n = st.askedData.filter(a => a.suspect === s.id).length, t = s.questions.filter(q => (caso.interrogation_rounds.find(r => r.id === q.round) || {}).unlock_phase <= st.phase).length; return `<div class="scard paper">${portrait(s, 110)}<div><h4>${esc(s.name)}</h4><div class="role">${esc(s.role)}${s.age ? ' · ' + s.age + ' años' : ''}</div><div class="desc">${esc(s.description)}</div></div><div class="prog">Interrogatorio: ${n} / ${t}<div class="bar"><i style="width:${t ? 100 * n / t : 0}%"></i></div></div></div>`; }).join('')}</div></div>`;
     }
     const s = suspect(id), qa = st.askedData.filter(a => a.suspect === id);
     const lastPresent = st.last && st.last.type === 'present' && st.last.suspect === id ? st.last : null;
