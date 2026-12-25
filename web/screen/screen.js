@@ -143,9 +143,9 @@
   }
 
   function vSelector() {
-    return `<div class="center"><div><div class="mono" style="font-size:26px;letter-spacing:14px">MISTERIO</div><h1 class="big">en casa</h1>
+    return `<div class="center"><div class="sel${cases.length > 10 ? ' many' : ''}"><div class="mono" style="font-size:26px;letter-spacing:14px">MISTERIO</div><h1 class="big">en casa</h1>
       <p style="font-size:28px;font-style:italic;color:var(--sepia);margin:18px 0 34px">Elige un caso en el móvil para empezar.</p>
-      <div class="cases">${cases.map(c => `<div class="ccard paper">${c.difficulty ? `<i class="ribbon ${c.difficulty}">${{facil:'FÁCIL',medio:'MEDIO',dificil:'DIFÍCIL'}[c.difficulty] || ''}</i>` : ''}<div class="cthumb">${UI.thumbSvg(c.thumb)}</div><h4>${esc(c.title)}</h4><div class="mono">${c.duration_min || '?'} MIN${c.progress ? ' · EN CURSO' : ''}</div></div>`).join('')}</div></div></div>`;
+      ${(() => { const n = cases.length, cols = n <= 4 ? Math.max(n, 1) : n <= 6 ? 3 : n <= 8 ? 4 : n <= 15 ? 5 : 6; return `<div class="cases" style="--cols:${cols};--rows:${Math.ceil(n / cols)}">`; })()}${cases.map(c => `<div class="ccard paper">${c.difficulty ? `<i class="ribbon ${c.difficulty}">${{facil:'FÁCIL',medio:'MEDIO',dificil:'DIFÍCIL'}[c.difficulty] || ''}</i>` : ''}<div class="cthumb">${UI.thumbSvg(c.thumb)}</div><h4>${esc(c.title)}</h4><div class="mono">${c.duration_min || '?'} MIN${c.progress ? ' · EN CURSO' : ''}</div></div>`).join('')}</div></div></div>`;
   }
 
   const VIEWS = { expediente: vExpediente, plano: vPlano, historia: vHistoria, cronologia: vCronologia, sala: vSala, tablon: vTablon, sospechosos: vSospechosos, archivos: vArchivos, acusacion: vAcusacion, final: vFinal };
